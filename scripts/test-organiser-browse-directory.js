@@ -97,6 +97,16 @@ assert(
   /fetchPublishedEventRows\(sb,\s*DIRECTORY_EVENT_QUERY\)/.test(browseSrc)
 );
 assert(
+  'organiser profile event index defaults to upcoming-only',
+  /async function loadPublishedEventIndex[\s\S]*?upcomingOnly:\s*options\.upcomingOnly !== false/.test(
+    browseSrc
+  )
+);
+assert(
+  'organiser profile listings sort soonest-first',
+  /function eventsForOrganiser[\s\S]*?return ta - tb/.test(browseSrc)
+);
+assert(
   'list cards omit the duplicated search blob',
   /listCard[\s\S]*?claimable:[\s\S]*?if \(!listCard\)/.test(browseSrc) ||
     /prebuilt `search` blob/.test(browseSrc)

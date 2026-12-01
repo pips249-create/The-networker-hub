@@ -340,9 +340,12 @@ function indexPublicOrganiserEvents(organisers, eventRows) {
 
 async function loadPublishedEventIndex(sb, options = {}) {
   const organiserId = String(options.organiserId || '').trim() || null;
+  // Profile “Upcoming listings” must match directory browse: future starts_at only.
+  // Without upcomingOnly, past occurrences sort first (ascending) under that heading.
   const eventRows = await fetchPublishedEventRows(sb, {
     select: DIRECTORY_EVENT_SELECT,
     organiserId,
+    upcomingOnly: options.upcomingOnly !== false,
   });
 
   let orgById = new Map();
