@@ -125,7 +125,7 @@
     var heroSlot = document.getElementById('hero-sponsor-slot');
     if (!hub || !heroSlot) return;
     if (hub.parentElement !== heroSlot) heroSlot.appendChild(hub);
-    heroSlot.hidden = false;
+    // Visibility is owned by sponsor-hub.js (hidden when the slot has no live sponsor).
     hub.classList.add('sponsor-hub--in-hero');
     hub.setAttribute('data-slot', sponsorSlotForMode(mode || currentMode()));
   }
