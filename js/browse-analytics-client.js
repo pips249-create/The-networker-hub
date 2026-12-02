@@ -14,12 +14,45 @@
     return false;
   }
 
+  function normalizeQueryForLog(raw) {
+    var q = String(raw || '')
+      .trim()
+      .replace(/\s+/g, ' ');
+    // Match server MIN_QUERY_CHARS — skip 1–2 letter keystroke noise.
+    if (q.length > 0 && q.length < 3) return '';
+    return q;
+  }
+
   function logBrowseSearch(payload) {
     try {
       if (!hasAnalyticsConsent()) return;
-      var body = payload && typeof payload === 'object' ? payload : {};
+      var body = payload && typeof payload === 'object' ? Object.assign({}, payload) : {};
       var source = String(body.source || 'events_browse').trim() || 'events_browse';
+      body.q = normalizeQueryForLog(body.q || body.query || body.queryText || '');
+      delete body.query;
+      delete body.queryText;
       var resultCount = Number(body.resultCount) || 0;
+      var hasOtherSignal =
+        Boolean(body.location || body.locationText) ||
+        Boolean(body.regionSlug || body.region) ||
+        Boolean(body.types) ||
+        body.inPerson === true ||
+        body.inPerson === '1' ||
+        body.online === true ||
+        body.online === '1' ||
+        body.free === true ||
+        body.free === '1' ||
+        body.fiveStars === true ||
+        body.fiveStars === '1' ||
+        Boolean(body.dateFrom || body.dateTo) ||
+        Boolean(body.priceMin || body.priceMax) ||
+        Boolean(body.tab && body.tab !== 'all') ||
+        body.hasListings === true ||
+        body.guestVisits === true ||
+        Boolean(body.category) ||
+        Boolean(body.invest && body.invest !== 'all') ||
+        Boolean(body.commitment);
+      if (!body.q && !hasOtherSignal) return;
       var signature =
         source +
         '|' +

@@ -9,6 +9,8 @@ const MAX_LOCATION = 80;
 const MAX_TYPES = 12;
 const MAX_TYPE_LEN = 40;
 const MAX_SOURCE = 40;
+/** Ignore 1–2 character keystroke noise in Demand analytics. */
+const MIN_QUERY_CHARS = 3;
 
 const ALLOWED_SOURCES = new Set([
   'events_browse',
@@ -112,7 +114,11 @@ function sanitizeExtraFilters(input, source) {
 function sanitizeBrowseSearchPayload(body) {
   const input = body && typeof body === 'object' ? body : {};
   const source = normalizeSource(input.source);
-  const queryText = normalizeQuery(input.q || input.query || input.queryText);
+  let queryText = normalizeQuery(input.q || input.query || input.queryText);
+  // Typing "f" → "fi" → "first" was flooding zero-result charts; keep real phrases only.
+  if (queryText && [...queryText].length < MIN_QUERY_CHARS) {
+    queryText = '';
+  }
   const locationText = normalizeLocation(input.location || input.locationText);
   const filters = sanitizeExtraFilters(input, source);
   const resultCount = Math.max(0, Math.min(1_000_000, Number(input.resultCount) || 0));
@@ -196,4 +202,5 @@ module.exports = {
   normalizeQuery,
   normalizeLocation,
   ALLOWED_SOURCES,
+  MIN_QUERY_CHARS,
 };

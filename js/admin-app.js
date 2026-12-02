@@ -113,7 +113,7 @@
   var PAGE_META = {
     dashboard: {
       title: 'Home',
-      subtitle: 'Do this next — then glance at numbers and recent activity',
+      subtitle: 'Do this next first — numbers are further down when you need them',
     },
     analytics: {
       title: 'Analytics',
@@ -255,8 +255,8 @@
       steps: [
         'Start with Do this next — Urgent first, then Soon. Click Go there on each row.',
         'Open Later / polish only when you have spare time (incomplete groups, soft data gaps).',
-        'Glance at the numbers at the top, then Quick links if you already know where to go.',
-        'Recent activity and At a glance are for context — not the daily queue.',
+        'Use Quick links when you already know where to go.',
+        'Platform numbers sit further down — open them when you need a glance, not as the daily queue.',
       ],
     },
     system: {
@@ -8655,22 +8655,9 @@
     if (!document.getElementById('dashboard-inbox') && !document.getElementById('dashboard-action-queue') && !document.getElementById('dashboard-alerts')) {
       main.innerHTML =
         '<div class="space-y-5">' +
-        '<section class="admin-stat-grid admin-stat-grid--4" id="dashboard-metrics">' +
-        card('Booking fees', '…', 'Loading…') +
-        card('Organiser accounts', '…', 'Loading…') +
-        card('Events by users', '…', 'Loading…') +
-        card('Member accounts', '…', 'Loading…') +
-        '</section>' +
-        '<p class="admin-stat-row-label">Outreach &amp; nudges</p>' +
-        '<section class="admin-stat-grid admin-stat-grid--4" id="dashboard-outreach-metrics">' +
-        card('Claim outreach', '…', 'Loading…') +
-        card('Signup nudges', '…', 'Loading…') +
-        card('Connect nudges', '…', 'Loading…') +
-        card('Walkthroughs', '…', 'Loading…') +
-        '</section>' +
         '<section class="admin-inbox" id="dashboard-inbox">' +
         '<div class="admin-inbox-head"><h3>Do this next</h3>' +
-        '<p>Urgent and soon — click through to clear them.</p></div>' +
+        '<p>Urgent and soon — click through to clear them. Platform totals sit further down.</p></div>' +
         '<div id="dashboard-inbox-urgent" class="admin-inbox-group" hidden></div>' +
         '<div id="dashboard-inbox-soon" class="admin-inbox-group" hidden></div>' +
         '<p id="dashboard-inbox-empty" class="admin-inbox-empty" hidden>Nothing urgent — you’re clear for now.</p>' +
@@ -8708,6 +8695,24 @@
         '<a href="#moderation/reports" class="admin-shortcut"><span class="admin-shortcut-label">Open reports</span><span class="admin-shortcut-desc">Listing and review reports</span></a>' +
         '<a href="#analytics/insights" class="admin-shortcut"><span class="admin-shortcut-label">Analytics</span><span class="admin-shortcut-desc">Tickets, demand, growth</span></a>' +
         '</div></div></section>' +
+        '<details class="admin-dash-section" id="dashboard-platform-numbers">' +
+        '<summary class="admin-dash-section-head cursor-pointer list-none">' +
+        '<h3>Platform numbers</h3>' +
+        '<p>Lifetime totals — open when you want a glance, not the daily queue.</p></summary>' +
+        '<div class="admin-dash-section-body space-y-4">' +
+        '<section class="admin-stat-grid admin-stat-grid--4" id="dashboard-metrics">' +
+        card('Booking fees', '…', 'Loading…') +
+        card('Organiser accounts', '…', 'Loading…') +
+        card('Events by users', '…', 'Loading…') +
+        card('Member accounts', '…', 'Loading…') +
+        '</section>' +
+        '<p class="admin-stat-row-label">Outreach &amp; nudges</p>' +
+        '<section class="admin-stat-grid admin-stat-grid--4" id="dashboard-outreach-metrics">' +
+        card('Claim outreach', '…', 'Loading…') +
+        card('Signup nudges', '…', 'Loading…') +
+        card('Connect nudges', '…', 'Loading…') +
+        card('Walkthroughs', '…', 'Loading…') +
+        '</section>' +
         '<section class="grid lg:grid-cols-2 gap-5">' +
         '<div class="admin-dash-section min-w-0">' +
         '<div class="admin-dash-section-head"><h3>Recent activity</h3>' +
@@ -8719,6 +8724,7 @@
         '<p>Key numbers from the database.</p></div>' +
         '<div class="admin-dash-section-body pt-0">' +
         '<div id="live-metrics" class="text-base text-slate-600 min-h-[10rem]">Loading…</div></div></div></section>' +
+        '</div></details>' +
         '<a href="#analytics/demand" class="admin-quick-link group">' +
         '<div><p class="admin-quick-link-title">Analytics — demand &amp; tickets</p>' +
         '<p class="admin-quick-link-desc">Searches, saves, tickets bought, and platform growth.</p></div>' +

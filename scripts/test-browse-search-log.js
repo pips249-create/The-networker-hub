@@ -38,4 +38,21 @@ assert.strictEqual(zero.row.zero_results, true);
 const zeroOnly = sanitizeBrowseSearchPayload({ resultCount: 0 });
 assert.strictEqual(zeroOnly.ok, false);
 
+const shortNoise = sanitizeBrowseSearchPayload({ q: 'fi', resultCount: 0 });
+assert.strictEqual(shortNoise.ok, false);
+assert.strictEqual(shortNoise.error, 'no_signal');
+
+const shortWithFilter = sanitizeBrowseSearchPayload({
+  q: 'te',
+  inPerson: '1',
+  resultCount: 12,
+});
+assert.strictEqual(shortWithFilter.ok, true);
+assert.strictEqual(shortWithFilter.row.query_text, '');
+assert.strictEqual(shortWithFilter.row.filters.inPerson, true);
+
+const threeLetters = sanitizeBrowseSearchPayload({ q: 'bni', resultCount: 40 });
+assert.strictEqual(threeLetters.ok, true);
+assert.strictEqual(threeLetters.row.query_text, 'bni');
+
 console.log('test-browse-search-log: ok');

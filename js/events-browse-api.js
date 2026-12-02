@@ -297,8 +297,17 @@
     return !!(consent && consent.analytics);
   }
 
+  function browseQueryForAnalytics(raw) {
+    var q = String(raw || '')
+      .trim()
+      .replace(/\s+/g, ' ');
+    // Match server MIN_QUERY_CHARS — do not log 1–2 letter keystroke noise.
+    if (q.length < 3) return '';
+    return q;
+  }
+
   function browseHasDemandSignal(params, resultCount) {
-    if (params.q) return true;
+    if (browseQueryForAnalytics(params.q)) return true;
     if (params.location) return true;
     if (params.types) return true;
     if (params.inPerson === '1' || params.online === '1') return true;
@@ -317,7 +326,7 @@
       var regional = window.hubRegionalLanding || null;
       var payload = {
         source: 'events_browse',
-        q: params.q || '',
+        q: browseQueryForAnalytics(params.q),
         location: params.location || '',
         regionSlug: (regional && regional.slug) || '',
         types: params.types || '',

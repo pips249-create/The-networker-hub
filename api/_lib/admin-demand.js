@@ -95,7 +95,8 @@ async function aggregateBrowseSearches(sb, since) {
     const zero = !!row.zero_results || Number(row.result_count) === 0;
     if (zero) zeroResults += 1;
     bump(sourceCounts, source);
-    if (q) {
+    // Skip 1–2 character keystroke noise (legacy rows + any short logs).
+    if (q && [...q].length >= 3) {
       withQuery += 1;
       const prev = queryStats.get(q) || { count: 0, zeroCount: 0, resultSum: 0 };
       prev.count += 1;
