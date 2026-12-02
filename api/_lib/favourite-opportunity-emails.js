@@ -22,6 +22,11 @@ function reminderWindow(targetDays) {
   };
 }
 
+/** Monthly Stripe listings renew — they are not really “closing”. */
+function hasActiveListingSubscription(row) {
+  return Boolean(String((row && row.listing_stripe_subscription_id) || '').trim());
+}
+
 function buildSavedOpportunityClosingSoonVars({ attendee, opportunityRow, siteUrl }) {
   const site = siteBase(siteUrl);
   const name = String(attendee?.name || '').trim() || 'there';
@@ -55,7 +60,7 @@ async function sendDueSavedOpportunityClosingEmails(sb) {
   const favRes = await sb
     .from('opportunity_favourites')
     .select(
-      'id, attendee_id, opportunity_id, notify_email, expiry_reminded_at, attendees(id, email, name), business_opportunities(id, title, slug, host, status, listing_expires_at)'
+      'id, attendee_id, opportunity_id, notify_email, expiry_reminded_at, attendees(id, email, name), business_opportunities(id, title, slug, host, status, listing_expires_at, listing_stripe_subscription_id)'
     )
     .eq('notify_email', true)
     .is('expiry_reminded_at', null);
@@ -71,6 +76,13 @@ async function sendDueSavedOpportunityClosingEmails(sb) {
     const attendeeEmail = String(attendee?.email || '').trim().toLowerCase();
 
     if (!opportunityRow || String(opportunityRow.status || '').toLowerCase() !== 'published') {
+      result.skipped += 1;
+      continue;
+    }
+
+    // Same rule as owner listing-expiry reminders: active monthly subscriptions
+    // extend listing_expires_at on each invoice, so “closing soon” is wrong.
+    if (hasActiveListingSubscription(opportunityRow)) {
       result.skipped += 1;
       continue;
     }
@@ -124,5 +136,6 @@ async function sendDueSavedOpportunityClosingEmails(sb) {
 
 module.exports = {
   buildSavedOpportunityClosingSoonVars,
+  hasActiveListingSubscription,
   sendDueSavedOpportunityClosingEmails,
 };

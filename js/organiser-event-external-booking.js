@@ -49,6 +49,7 @@
   const linkOutChoiceNudge = document.getElementById('ee-link-out-choice-nudge');
   const useHubBtn = document.getElementById('ee-use-hub-tickets');
   const useHubBtnAlt = document.getElementById('ee-use-hub-tickets-alt');
+  const useLinkOutBtn = document.getElementById('ee-use-link-out');
   let preferHubTickets = false;
 
   function preferHubStorageKey(eventId) {
@@ -206,7 +207,9 @@
     var cardTitle = card.querySelector('h2');
     if (cardTitle) {
       if (on) {
-        cardTitle.textContent = linkOutOnly ? 'Link Out' : 'Booking system';
+        cardTitle.textContent = linkOutOnly
+          ? 'Option B — Link Out (your booking page)'
+          : 'Option B — External booking system';
       } else if (linkOutOnly || billingActive) {
         cardTitle.textContent = linkOutOnly
           ? 'Option B — Link Out (your booking page)'
@@ -215,24 +218,32 @@
     }
     var intro = document.getElementById('ee-external-booking-intro');
     if (intro && linkOutOnly) {
-      intro.innerHTML = on
-        ? '<p>Buyers stay on The Networker UK listing, then go to <strong>your</strong> booking page. No webhook or attendee sync — just the redirect button.</p>'
-        : '<p>Send buyers to Eventbrite, your website, or an email-to-book address. Prefer checkout on our platform? Use <strong>Option A</strong> above.</p>';
+      intro.innerHTML =
+        '<p>Buyers stay on The Networker UK listing, then go to <strong>your</strong> booking page. No webhook or attendee sync — just the redirect button.</p>';
     }
-    // Option A card when both paths are offered; Option B footer switch when Link Out-only.
-    if (hubChoiceCard) hubChoiceCard.hidden = on;
-    if (hubChoiceEl) hubChoiceEl.hidden = !on;
-    if (linkOutChoiceNudge) linkOutChoiceNudge.hidden = on;
-    // CTA label is set in refreshCardVisibility (depends on whether a URL exists).
+    // Mutual exclusivity is applied in applyBookingPathChoice.
+  }
+
+  /** Show only the chosen path; collapse the other. */
+  function applyBookingPathChoice(preferHub) {
+    var hubPath = Boolean(preferHub);
+    writePreferHubTickets(hubPath);
+    setConnectedOnlyLayout(!hubPath);
+
+    if (hubChoiceCard) {
+      hubChoiceCard.hidden = !hubPath;
+      hubChoiceCard.classList.toggle('is-active', hubPath);
+    }
+    // Option B collapses when Option A is chosen (and vice versa).
+    card.hidden = hubPath;
+    card.classList.toggle('is-active', !hubPath);
+
+    if (hubChoiceEl) hubChoiceEl.hidden = hubPath;
+    if (linkOutChoiceNudge) linkOutChoiceNudge.hidden = !hubPath;
   }
 
   function showHubTicketPanels() {
-    writePreferHubTickets(true);
-    setConnectedOnlyLayout(false);
-    if (hubChoiceCard) {
-      hubChoiceCard.classList.add('is-active');
-      card.classList.remove('is-active');
-    }
+    applyBookingPathChoice(true);
     if (hubPanels) {
       try {
         hubPanels.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -242,6 +253,19 @@
     }
     showStatus(
       'Using The Networker UK tickets (Option A). Choose how people get in below, then add ticket types.',
+      'ok'
+    );
+  }
+
+  function showLinkOutPanels() {
+    applyBookingPathChoice(false);
+    try {
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      /* ignore */
+    }
+    showStatus(
+      'Using Link Out (Option B). Pick where people book, then continue to set your checkout link.',
       'ok'
     );
   }
@@ -538,15 +562,17 @@
   function refreshCardVisibility() {
     const show = shouldShowCard();
     preferHubTickets = readPreferHubTickets();
-    card.hidden = !show;
-    if (hubChoiceCard) hubChoiceCard.hidden = !show;
     if (!show) {
       setConnectedOnlyLayout(false);
       document.documentElement.classList.remove('ee-connected-tickets-checking');
+      card.hidden = true;
       card.classList.remove('is-active');
-      if (hubChoiceCard) hubChoiceCard.classList.remove('is-active');
+      if (hubChoiceCard) {
+        hubChoiceCard.hidden = true;
+        hubChoiceCard.classList.remove('is-active');
+      }
       if (hubChoiceEl) hubChoiceEl.hidden = true;
-      if (hubChoiceCard) hubChoiceCard.hidden = true;
+      if (linkOutChoiceNudge) linkOutChoiceNudge.hidden = true;
       showStatus('');
       refreshCurrentBookingLinkUi();
       return;
@@ -556,9 +582,6 @@
 
     const eid = resolveEventId();
     var linkOutOnly = linkOutGranted && !billingActive;
-    // Link Out / Connected must not hide Hub tickets unless this event already
-    // uses an external booking link — organisers still need "use ours".
-    var forceExternalOnly = eventUsesExternalBooking(loadedEvent) && !preferHubTickets;
     if (setupLink) {
       var setupHref;
       if (typeof embed.buildEmbedHref === 'function' && eid) {
@@ -600,11 +623,9 @@
       }
     }
 
-    setConnectedOnlyLayout(forceExternalOnly);
-    if (hubChoiceCard) hubChoiceCard.hidden = forceExternalOnly;
-    // When Link Out-only, offer a switch back to Option A under Option B.
-    if (hubChoiceEl) hubChoiceEl.hidden = !forceExternalOnly;
-    if (linkOutChoiceNudge) linkOutChoiceNudge.hidden = forceExternalOnly;
+    // Mutual exclusivity: A open → B collapsed; B open → A collapsed.
+    applyBookingPathChoice(preferHubTickets);
+
     if (gate === 'ok' || gate === 'unknown' || gate === 'inactive') {
       initPlatformPicker();
       loadProviderCatalogForTickets();
@@ -614,48 +635,43 @@
 
     refreshCurrentBookingLinkUi();
 
-    if (eventUsesExternalBooking(loadedEvent) && !preferHubTickets) {
-      card.classList.add('is-active');
-      if (hubChoiceCard) hubChoiceCard.classList.remove('is-active');
+    if (!preferHubTickets) {
       var mode = String((loadedEvent && loadedEvent.checkoutMode) || '').trim();
-      if (linkOutOnly || (!billingActive && linkOutGranted)) {
-        showStatus(
-          'This event sends buyers to your booking link (Option B). Open Change booking link / price to paste the correct Eventbrite (or other) URL for this date.',
-          'ok'
-        );
-      } else if (!billingActive && !linkOutGranted) {
-        showStatus(
-          'This listing already has a booking link-out. Open Change booking link / price to update the Eventbrite URL, or ask The Networker UK if the editor is blocked.',
-          'ok'
-        );
+      if (eventUsesExternalBooking(loadedEvent)) {
+        if (linkOutOnly || (!billingActive && linkOutGranted)) {
+          showStatus(
+            'This event sends buyers to your booking link (Option B). Open Change booking link / price to paste the correct Eventbrite (or other) URL for this date.',
+            'ok'
+          );
+        } else if (!billingActive && !linkOutGranted) {
+          showStatus(
+            'This listing already has a booking link-out. Open Change booking link / price to update the Eventbrite URL, or ask The Networker UK if the editor is blocked.',
+            'ok'
+          );
+        } else {
+          showStatus(
+            mode === 'external_link'
+              ? 'This event uses Link Out (Option B). Use Connected event setup to edit the display price and booking link.'
+              : 'This event uses Connected booking (Option B). Use Connected event setup to edit price and booking link.',
+            'ok'
+          );
+        }
       } else {
         showStatus(
-          mode === 'external_link'
-            ? 'This event uses Link Out (Option B). Use Connected event setup to edit the display price and booking link.'
-            : 'This event uses Connected booking (Option B). Use Connected event setup to edit price and booking link.',
+          'Option B — Link Out. Pick where people book, then continue. Switch to Option A anytime for Networker UK tickets.',
           'ok'
         );
       }
+    } else if (!billingActive && !linkOutGranted && eventUsesExternalBooking(loadedEvent)) {
+      showStatus(
+        'This event uses Connected booking but your plan is not active. Renew or contact us.',
+        'error'
+      );
     } else {
-      card.classList.remove('is-active');
-      if (hubChoiceCard) hubChoiceCard.classList.add('is-active');
-      if (!billingActive && !linkOutGranted) {
-        showStatus(
-          'This event uses Connected booking but your plan is not active. Renew or contact us.',
-          'error'
-        );
-      } else if (preferHubTickets) {
-        showStatus(
-          'Option A — Networker UK tickets. Continue below, or use Option B (Link Out) if buyers should leave for your own booking page.',
-          'ok'
-        );
-      } else {
-        showStatus(
-          linkOutGranted && !billingActive
-            ? 'Option A is Networker UK tickets; Option B is Link Out to your booking page.'
-            : ''
-        );
-      }
+      showStatus(
+        'Option A — Networker UK tickets. Continue below, or switch to Option B (Link Out) if buyers should leave for your own booking page.',
+        'ok'
+      );
     }
   }
 
@@ -681,6 +697,13 @@
   }
   bindUseHubButton(useHubBtn);
   bindUseHubButton(useHubBtnAlt);
+
+  if (useLinkOutBtn && !useLinkOutBtn.dataset.boundLinkOut) {
+    useLinkOutBtn.dataset.boundLinkOut = '1';
+    useLinkOutBtn.addEventListener('click', function () {
+      showLinkOutPanels();
+    });
+  }
 
   if (setupLink) {
     setupLink.addEventListener('mouseenter', cacheSetupPrefetch);

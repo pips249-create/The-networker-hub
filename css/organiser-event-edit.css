@@ -5775,7 +5775,15 @@ a.ee-btn.ee-btn-primary {
 }
 
 .ee-link-out-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
   margin: 12px 0 0;
+}
+
+.ee-link-out-choice .ee-btn {
+  flex: 0 0 auto;
 }
 
 .ee-hub-tickets-choice {
@@ -5790,6 +5798,10 @@ a.ee-btn.ee-btn-primary {
 
 .ee-hub-tickets-choice .ee-btn {
   flex: 0 0 auto;
+}
+
+#ee-external-booking-status:not([hidden]) {
+  margin: 0 0 16px;
 }
 
 body.ee-connected-tickets-only .ee-lock-banner,

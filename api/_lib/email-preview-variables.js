@@ -706,7 +706,6 @@ function mergeEmailPreviewVariables(slug, extraVars, siteUrl) {
   }
 
   if (slug === 'event_attend_enquiry_received') {
-    vars.organiser_greeting = vars.organiser_greeting || 'Sara';
     vars.organiser_name = vars.organiser_name || '4N Online';
     vars.event_name = vars.event_name || '4N Ipswich Brunch';
     vars.event_when = vars.event_when || 'Thu 27 Nov 2025, 10:00';
@@ -726,7 +725,7 @@ function mergeEmailPreviewVariables(slug, extraVars, siteUrl) {
     vars.claim_cta_label = vars.claim_cta_label || 'Claim your free profile';
     vars.claim_prompt_html =
       vars.claim_prompt_html ||
-      'This listing was added for your group. <strong style="color:#452d5c;">Claim your free Networker UK profile</strong> to edit events and reply to guests.';
+      'We added your event to The Networker UK to give it more visibility. <strong style="color:#452d5c;">Claim your free profile</strong> to edit the listing, collect reviews, and reply to guests.';
   }
 
   if (slug === 'event_attend_enquiry_sent') {

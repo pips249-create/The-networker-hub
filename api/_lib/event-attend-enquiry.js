@@ -229,7 +229,7 @@ async function submitEventAttendEnquiry(body) {
   const claimCtaLabel = claimed ? 'Open organiser dashboard' : 'Claim your free profile';
   const claimPromptHtml = claimed
     ? 'Manage this listing and reply to guests from your organiser workspace.'
-    : 'This listing was added for your group. <strong style="color:#452d5c;">Claim your free Networker UK profile</strong> to edit events, collect reviews, and reply to people like ' +
+    : 'We added your event to The Networker UK to give it more visibility. <strong style="color:#452d5c;">Claim your free profile</strong> to edit the listing, collect reviews, and reply to people like ' +
       escapeHtml(firstName(name)) +
       '.';
 
@@ -242,7 +242,6 @@ async function submitEventAttendEnquiry(body) {
       replyTo: email,
       skipEmailCheck: true,
       variables: {
-        organiser_greeting: firstName(organiserName),
         organiser_name: organiserName,
         event_name: eventName,
         event_when: eventWhen,

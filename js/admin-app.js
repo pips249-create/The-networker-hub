@@ -6097,20 +6097,55 @@
     kent: [51.2787, 0.5217],
     essex: [51.7343, 0.4685],
     suffolk: [52.1872, 0.9708],
+    norfolk: [52.6309, 1.2974],
+    bedfordshire: [52.135, -0.466],
+    beds: [52.135, -0.466],
+    hertfordshire: [51.809, -0.237],
+    herts: [51.809, -0.237],
+    buckinghamshire: [51.783, -0.833],
+    bucks: [51.783, -0.833],
+    cambridgeshire: [52.2053, 0.1218],
+    cambs: [52.2053, 0.1218],
+    berkshire: [51.4543, -0.9781],
+    berks: [51.4543, -0.9781],
+    wiltshire: [51.349, -1.992],
+    warwickshire: [52.2823, -1.5849],
+    staffordshire: [52.812, -2.106],
+    derbyshire: [53.122, -1.514],
+    nottinghamshire: [53.1, -1.0],
+    notts: [53.1, -1.0],
+    leicestershire: [52.6369, -1.1398],
+    leics: [52.6369, -1.1398],
+    northamptonshire: [52.2405, -0.9027],
+    northants: [52.2405, -0.9027],
+    lincolnshire: [53.2307, -0.5406],
+    lincs: [53.2307, -0.5406],
+    cumbria: [54.577, -2.797],
+    shropshire: [52.7073, -2.7553],
+    herefordshire: [52.076, -2.655],
+    worcestershire: [52.1936, -2.2216],
+    gloucestershire: [51.8642, -2.2382],
+    gloucs: [51.8642, -2.2382],
     sussex: [50.95, -0.15],
     'west sussex': [50.928, -0.461],
     'east sussex': [50.908, 0.248],
     hampshire: [51.0577, -1.3081],
+    hants: [51.0577, -1.3081],
     yorkshire: [53.959, -1.082],
     'west yorkshire': [53.8008, -1.5491],
     'south yorkshire': [53.3811, -1.4701],
     'north yorkshire': [54.05, -1.4],
+    'east riding of yorkshire': [53.84, -0.43],
     lancashire: [53.7632, -2.7031],
+    lancs: [53.7632, -2.7031],
     cheshire: [53.1934, -2.8931],
     devon: [50.7184, -3.5339],
     cornwall: [50.266, -5.053],
     somerset: [51.105, -2.926],
     dorset: [50.748, -2.344],
+    'west midlands': [52.4862, -1.8904],
+    merseyside: [53.4084, -2.9916],
+    'tyne and wear': [54.9783, -1.6178],
     wales: [52.13, -3.78],
     scotland: [56.49, -4.2],
     england: [52.55, -1.46],
@@ -6142,7 +6177,7 @@
 
   function readMemberPlaceCache() {
     try {
-      var raw = sessionStorage.getItem('admin-member-place-coords-v1');
+      var raw = sessionStorage.getItem('admin-member-place-coords-v2');
       return raw ? JSON.parse(raw) : {};
     } catch (e) {
       return {};
@@ -6151,7 +6186,7 @@
 
   function writeMemberPlaceCache(cache) {
     try {
-      sessionStorage.setItem('admin-member-place-coords-v1', JSON.stringify(cache));
+      sessionStorage.setItem('admin-member-place-coords-v2', JSON.stringify(cache));
     } catch (e) {
       /* ignore quota */
     }
@@ -6379,10 +6414,19 @@
       if (!mount) return;
       var plotted = [];
       var missed = [];
+      var skippedVague = [];
       rows.forEach(function (row) {
-        var coords = cache[memberPlaceKey(row.area)];
-        if (isUkMemberCoord(coords)) plotted.push({ area: row.area, users: row.users, coords: coords });
-        else missed.push(row.area);
+        var key = memberPlaceKey(row.area);
+        var coords = cache[key];
+        if (isUkMemberCoord(coords)) {
+          plotted.push({ area: row.area, users: row.users, coords: coords });
+          return;
+        }
+        if (MEMBER_PLACE_SKIP.test(key) || MEMBER_PLACE_SKIP.test(String(row.area || '').trim())) {
+          skippedVague.push(row.area);
+          return;
+        }
+        missed.push(row.area);
       });
       if (note) {
         var noteText =
@@ -6397,6 +6441,15 @@
             ' not placed (' +
             missed.slice(0, 4).join(', ') +
             (missed.length > 4 ? '…' : '') +
+            ')';
+        }
+        if (skippedVague.length) {
+          noteText +=
+            ' · ' +
+            skippedVague.length +
+            ' too vague for a pin (' +
+            skippedVague.slice(0, 3).join(', ') +
+            (skippedVague.length > 3 ? '…' : '') +
             ')';
         }
         note.textContent = noteText;

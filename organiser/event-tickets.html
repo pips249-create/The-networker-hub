@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="../css/hub.css?v=20261110guestnav1" />
     <link rel="stylesheet" href="../css/hub-dashboard-layout.css?v=20260614" />
     <link rel="stylesheet" href="../css/fact-loader.css?v=20260723" />
-    <link rel="stylesheet" href="../css/organiser-event-edit.css?v=20261119huboptA1" />
+    <link rel="stylesheet" href="../css/organiser-event-edit.css?v=20261202optAB1" />
     <link rel="stylesheet" href="../css/organiser-flow-tour.css?v=20260701" />
     <link rel="stylesheet" href="../css/hub-field-tip.css?v=20260711" />
     <link rel="stylesheet" href="../css/hub-mobile.css?v=20260812doors2" />
@@ -81,7 +81,10 @@
             </button>
           </p>
           <p class="ee-hint ee-link-out-choice" id="ee-link-out-choice-nudge">
-            Prefer Eventbrite, your website, or email-to-book instead? See <strong>Option B</strong> below.
+            Prefer Eventbrite, your website, or email-to-book instead?
+            <button type="button" class="ee-btn ee-btn-outline ee-btn-sm" id="ee-use-link-out">
+              Use Link Out →
+            </button>
           </p>
         </div>
 
@@ -128,7 +131,6 @@
               Use Networker UK tickets →
             </button>
           </p>
-          <p class="ee-hint" id="ee-external-booking-status" hidden role="status"></p>
           <div id="ee-external-booking-controls" hidden aria-hidden="true">
             <input type="checkbox" id="ee-external-booking-enabled" hidden />
             <input type="url" id="ee-external-booking-url" hidden />
@@ -137,6 +139,8 @@
             <button type="button" id="ee-external-booking-publish" hidden></button>
           </div>
         </div>
+
+        <p class="ee-hint" id="ee-external-booking-status" hidden role="status"></p>
 
         <div id="ee-hub-ticket-panels">
         <div class="ee-card ee-attendance-card-wrap" id="ee-attendance-card-wrap">
@@ -807,6 +811,6 @@
     <script src="../js/organiser-launch-setup.js?v=20260820hubreview1" defer></script>
     <script src="../js/organiser-event-tickets.js?v=20260910tickets1" defer></script>
     <script src="../js/organiser-connected-platform.js?v=20261029book1" defer></script>
-    <script src="../js/organiser-event-external-booking.js?v=20261119huboptA1" defer></script>
+    <script src="../js/organiser-event-external-booking.js?v=20261202optAB1" defer></script>
   </body>
 </html>
