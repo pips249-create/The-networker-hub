@@ -248,7 +248,13 @@
     // /networking/:city shares this shell. Intro + FAQ are event-city SEO — hide
     // them in Organisers mode (location filter can still use hubRegionalLanding).
     var isOrganisers = mode === 'organisers';
-    ['networking-region-intro', 'networking-region-faq'].forEach(function (id) {
+    [
+      'networking-region-intro',
+      'networking-region-faq',
+      'networking-region-scene',
+      'networking-region-organisers',
+      'networking-region-hubs',
+    ].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
       if (isOrganisers) {

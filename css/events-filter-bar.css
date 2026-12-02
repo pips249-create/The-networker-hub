@@ -406,6 +406,18 @@
   text-transform: uppercase;
 }
 
+.filter-time-of-day {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter-time-of-day .filter-format-pill-face {
+  min-width: 0;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
 .filter-format-pills {
   display: inline-flex;
   flex-wrap: nowrap;

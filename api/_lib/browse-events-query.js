@@ -133,6 +133,12 @@ function parseBrowseQuery(query) {
       : sortRaw
     : 'recommended';
 
+  const timeOfDayAllowed = new Set(['morning', 'lunch', 'evening']);
+  const timeOfDay = String(q.timeOfDay || q.tod || '')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter((s) => timeOfDayAllowed.has(s));
+
   return {
     limit,
     page,
@@ -155,6 +161,7 @@ function parseBrowseQuery(query) {
         : null,
     dateFrom: q.dateFrom || null,
     dateTo: q.dateTo || null,
+    timeOfDay,
     location: String(q.location || '').trim(),
     outcodes,
     lat: q.lat != null && String(q.lat).trim() !== '' ? Number(q.lat) : null,
@@ -168,6 +175,47 @@ function parseBrowseQuery(query) {
     sort,
     sortSeed: String(q.sortSeed || q.randomSeed || '').trim().slice(0, 64),
   };
+}
+
+/** Local UK hour (0–23) from starts_at for morning / lunch / evening buckets. */
+function londonHourFromStartsAt(startsAt) {
+  if (!startsAt) return null;
+  const d = new Date(startsAt);
+  if (Number.isNaN(d.getTime())) return null;
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/London',
+      hour: 'numeric',
+      hourCycle: 'h23',
+    }).formatToParts(d);
+    const hourPart = parts.find((p) => p.type === 'hour');
+    if (!hourPart) return null;
+    const hour = Number(hourPart.value);
+    if (!Number.isFinite(hour)) return null;
+    return hour === 24 ? 0 : hour;
+  } catch (e) {
+    return null;
+  }
+}
+
+function hourInTimeOfDayBucket(hour, bucket) {
+  if (!Number.isFinite(hour)) return false;
+  if (bucket === 'morning') return hour >= 5 && hour < 12;
+  if (bucket === 'lunch') return hour >= 12 && hour < 15;
+  if (bucket === 'evening') return hour >= 17 && hour <= 23;
+  return false;
+}
+
+function rowPassesTimeOfDay(row, buckets) {
+  if (!buckets || !buckets.length) return true;
+  const hour = londonHourFromStartsAt(row && row.starts_at);
+  if (hour == null) return false;
+  return buckets.some((bucket) => hourInTimeOfDayBucket(hour, bucket));
+}
+
+function filterRowsByTimeOfDay(rows, buckets) {
+  if (!buckets || !buckets.length) return rows || [];
+  return (rows || []).filter((row) => rowPassesTimeOfDay(row, buckets));
 }
 
 function hasGeoRadius(params) {
@@ -266,6 +314,7 @@ function applySearchFilter(query, params) {
   // Keep the PostgREST OR list small. Leading-wildcard ILIKE cannot use btree
   // indexes, so scanning `description` (and meeting/format tabs) on every typo
   // variant was making browse search take several seconds per keystroke.
+  // organiser_name is included so group names match without needing the title.
   const exactFields = [
     'title',
     'city',
@@ -924,7 +973,8 @@ async function fetchMatchingRows(sb, params, select, options) {
 async function fetchBrowseTypeCounts(sb, params) {
   // Same rows as the grid (type chip is applied later). A second catalogue
   // scan here is what pushed /api/hub-listings past the function timeout.
-  const rows = await loadBrowseCatalogue(sb, params);
+  let rows = await loadBrowseCatalogue(sb, params);
+  rows = filterRowsByTimeOfDay(rows, params.timeOfDay);
   return tallyTypeCounts(rows);
 }
 
@@ -991,6 +1041,7 @@ async function fetchBrowsePageIds(sb, params) {
   const catalogue = await loadBrowseCatalogue(sb, params);
   const datesCapped = !!catalogue.capped;
   let filtered = filterRowsByTypes(catalogue, params.types);
+  filtered = filterRowsByTimeOfDay(filtered, params.timeOfDay);
   if (needsOrganiserRatingSort(params)) {
     filtered = await attachOrganiserRatings(sb, filtered);
     if (params.fiveStarsOnly) {
@@ -1046,6 +1097,7 @@ async function fetchBrowseEventsPage(sb, rawQuery) {
       slim = await fetchAllMatchingSlim(sb, pinParams, PIN_SELECT);
     }
     const datesCapped = !!slim.capped;
+    slim = filterRowsByTimeOfDay(slim, params.timeOfDay);
     if (ratingSort) {
       slim = await attachOrganiserRatings(sb, slim);
       if (params.fiveStarsOnly) {
@@ -1168,6 +1220,10 @@ module.exports = {
   rowToBrowsePin,
   withDefaultBrowseHorizon,
   defaultBrowseDateTo,
+  londonHourFromStartsAt,
+  hourInTimeOfDayBucket,
+  rowPassesTimeOfDay,
+  filterRowsByTimeOfDay,
   DEFAULT_BROWSE_HORIZON_MONTHS,
   BROWSE_VIEW,
   BROWSE_SLIM_SELECT,

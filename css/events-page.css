@@ -2094,6 +2094,46 @@ a.empty-state-btn:focus-visible {
   outline-offset: 3px;
 }
 
+.empty-state-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+
+.empty-state-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(91, 47, 153, 0.22);
+  background: #fff;
+  color: var(--lavender-deep, #5b2f99);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+a.empty-state-chip:link,
+a.empty-state-chip:visited {
+  color: var(--lavender-deep, #5b2f99);
+  text-decoration: none;
+}
+
+.empty-state-chip:hover {
+  border-color: rgba(91, 47, 153, 0.45);
+  background: rgba(91, 47, 153, 0.06);
+}
+
+.empty-state-chip:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 2px;
+}
+
 /* Hero cross-link — points to the other browse mode (nav handles primary switching) */
 .events-hero-browse-link {
   margin: 0;

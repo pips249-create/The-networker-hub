@@ -262,6 +262,9 @@
   var checkOnline = document.getElementById('check-online');
   var checkFreeOnly = document.getElementById('filter-free-only');
   var checkFiveStarsOnly = document.getElementById('filter-five-stars-only');
+  var todMorning = document.getElementById('tod-morning');
+  var todLunch = document.getElementById('tod-lunch');
+  var todEvening = document.getElementById('tod-evening');
   var priceMinInput = document.getElementById('price-min-input');
   var priceMaxInput = document.getElementById('price-max-input');
   var toggleNearMe = document.getElementById('toggle-nearme');
@@ -283,8 +286,80 @@
   var flatpickrInstance = null;
   var locationResolveTimer = null;
   var locationRadiusTimer = null;
+  var sortUserPicked = false;
+  var sortAutoNudged = false;
   var FILTER_STORAGE_KEY = 'hubEventBrowseFilters';
   var BROWSE_ALL_EVENTS_HREF = '/events/?browse=all';
+
+  function activeTimeOfDayBuckets() {
+    var buckets = [];
+    if (todMorning && todMorning.checked) buckets.push('morning');
+    if (todLunch && todLunch.checked) buckets.push('lunch');
+    if (todEvening && todEvening.checked) buckets.push('evening');
+    return buckets;
+  }
+
+  window.hubGetActiveTimeOfDay = activeTimeOfDayBuckets;
+
+  function londonHourFromEvent(ev) {
+    var raw = (ev && (ev.starts_at || ev.dateRaw || ev.nextDate || ev.date)) || '';
+    if (!raw) return null;
+    var d = new Date(raw);
+    if (Number.isNaN(d.getTime())) return null;
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London',
+        hour: 'numeric',
+        hourCycle: 'h23',
+      }).formatToParts(d);
+      var hourPart = null;
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === 'hour') {
+          hourPart = parts[i];
+          break;
+        }
+      }
+      if (!hourPart) return null;
+      var hour = Number(hourPart.value);
+      if (!Number.isFinite(hour)) return null;
+      return hour === 24 ? 0 : hour;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function eventMatchesTimeOfDay(ev) {
+    var buckets = activeTimeOfDayBuckets();
+    if (!buckets.length) return true;
+    var hour = londonHourFromEvent(ev);
+    if (hour == null) return false;
+    for (var i = 0; i < buckets.length; i++) {
+      var b = buckets[i];
+      if (b === 'morning' && hour >= 5 && hour < 12) return true;
+      if (b === 'lunch' && hour >= 12 && hour < 15) return true;
+      if (b === 'evening' && hour >= 17 && hour <= 23) return true;
+    }
+    return false;
+  }
+
+  function hasSearchOrLocationIntent() {
+    var q = searchInput ? String(searchInput.value || '').trim() : '';
+    var loc = postcodeInput ? String(postcodeInput.value || '').trim() : '';
+    return Boolean(q) || Boolean(loc) || isNearMeActive();
+  }
+
+  function maybeNudgeSortForIntent() {
+    if (!sortSelect || sortUserPicked) return;
+    if (hasSearchOrLocationIntent()) {
+      if (sortSelect.value === 'recommended' || sortSelect.value === 'random') {
+        sortSelect.value = 'date';
+        sortAutoNudged = true;
+      }
+    } else if (sortAutoNudged && sortSelect.value === 'date') {
+      sortSelect.value = 'recommended';
+      sortAutoNudged = false;
+    }
+  }
 
   function isBrowseAllResetRequested() {
     try {
@@ -1033,6 +1108,8 @@
       if (dateToTs && evTs > dateToTs) return false;
     }
 
+    if (!eventMatchesTimeOfDay(ev)) return false;
+
     if (checkFreeOnly && checkFreeOnly.checked) {
       if (
         window.HubBookingFees &&
@@ -1197,6 +1274,7 @@
       if (window.hubApplyOrganiserFilters) window.hubApplyOrganiserFilters();
       return;
     }
+    maybeNudgeSortForIntent();
     if (window.hubServerBrowse && (window.hubBrowseFetchDebounced || window.hubBrowseFetchNow)) {
       window.hubBrowseCurrentPage = 1;
       if (options.immediate && window.hubBrowseFetchNow) {
@@ -1235,9 +1313,12 @@
           fiveStarsOnly: !!(checkFiveStarsOnly && checkFiveStarsOnly.checked),
           inPerson: !!(checkInPerson && checkInPerson.checked),
           online: !!(checkOnline && checkOnline.checked),
+          timeOfDay: activeTimeOfDayBuckets(),
           priceMin: priceMinInput ? priceMinInput.value : '',
           priceMax: priceMaxInput ? priceMaxInput.value : '',
           sort: sortSelect ? sortSelect.value : 'recommended',
+          sortUserPicked: sortUserPicked,
+          sortAutoNudged: sortAutoNudged,
           typeTabs: activeTypeTabs.slice(),
           dateFrom: dateFromTs ? new Date(dateFromTs).toISOString() : '',
           dateTo: dateToTs ? new Date(dateToTs).toISOString() : '',
@@ -1419,6 +1500,8 @@
        * regional landings still apply full filter state above.
        */
       if (sortSelect && prefs.sort) sortSelect.value = prefs.sort;
+      sortUserPicked = Boolean(prefs.sortUserPicked);
+      sortAutoNudged = Boolean(prefs.sortAutoNudged);
       return Promise.resolve();
     } catch (e) {
       /* ignore */
@@ -1479,6 +1562,7 @@
     var regional = window.hubRegionalLanding;
     if (searchInput && String(searchInput.value || '').trim()) return true;
     if (dateFromTs || dateToTs) return true;
+    if (activeTimeOfDayBuckets().length) return true;
     if (checkFreeOnly && checkFreeOnly.checked) return true;
     if (checkFiveStarsOnly && checkFiveStarsOnly.checked) return true;
     if (priceMinInput && String(priceMinInput.value || '').trim()) return true;
@@ -1523,6 +1607,8 @@
 
     if (searchInput) searchInput.value = '';
     if (sortSelect) sortSelect.value = 'recommended';
+    sortUserPicked = false;
+    sortAutoNudged = false;
     if (flatpickrInstance) flatpickrInstance.clear();
     syncDateWrapState([]);
     dateFromTs = null;
@@ -1530,6 +1616,9 @@
     syncBrowseDateParams();
     if (checkInPerson) checkInPerson.checked = true;
     if (checkOnline) checkOnline.checked = !(regional && regional.location);
+    if (todMorning) todMorning.checked = false;
+    if (todLunch) todLunch.checked = false;
+    if (todEvening) todEvening.checked = false;
     if (checkFreeOnly) checkFreeOnly.checked = false;
     if (checkFiveStarsOnly) checkFiveStarsOnly.checked = false;
     if (priceMinInput) priceMinInput.value = '';
@@ -1603,6 +1692,7 @@
 
   window.hubApplyFilters = applyFilters;
   window.hubResetFilters = resetFilters;
+  window.hubClearAllFilters = resetFilters;
   window.hubSetTypeTab = setActiveTypeTab;
   window.hubGetActiveTypeTabs = function () {
     return activeTypeTabs.slice();
@@ -1682,7 +1772,16 @@
     applyFilters();
   }
 
-  [searchInput, sortSelect, checkFreeOnly, checkFiveStarsOnly].forEach(bindFilter);
+  [searchInput, checkFreeOnly, checkFiveStarsOnly].forEach(bindFilter);
+  [todMorning, todLunch, todEvening].forEach(bindFilter);
+
+  if (sortSelect) {
+    sortSelect.addEventListener('change', function () {
+      sortUserPicked = true;
+      sortAutoNudged = false;
+      applyFilters();
+    });
+  }
 
   if (checkInPerson) checkInPerson.addEventListener('change', onFormatFilterChange);
   if (checkOnline) checkOnline.addEventListener('change', onFormatFilterChange);
@@ -1755,6 +1854,7 @@
           }
         }
         if (dateFromTs || dateToTs) return true;
+        if (activeTimeOfDayBuckets().length) return true;
         if (checkFreeOnly && checkFreeOnly.checked) return true;
         if (checkFiveStarsOnly && checkFiveStarsOnly.checked) return true;
         if (window.hubRegionalLanding && window.hubRegionalLanding.location) {

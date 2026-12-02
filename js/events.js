@@ -636,6 +636,184 @@
     return parts.length ? parts.join(' · ') : 'your filters';
   }
 
+  function editDistance(a, b) {
+    const s = String(a || '').toLowerCase();
+    const t = String(b || '').toLowerCase();
+    if (!s) return t.length;
+    if (!t) return s.length;
+    const rows = [];
+    for (let i = 0; i <= s.length; i++) {
+      rows[i] = [i];
+    }
+    for (let j = 0; j <= t.length; j++) {
+      rows[0][j] = j;
+    }
+    for (let i = 1; i <= s.length; i++) {
+      for (let j = 1; j <= t.length; j++) {
+        const cost = s.charAt(i - 1) === t.charAt(j - 1) ? 0 : 1;
+        rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + cost);
+      }
+    }
+    return rows[s.length][t.length];
+  }
+
+  function didYouMeanPlaces(query) {
+    const q = String(query || '')
+      .trim()
+      .toLowerCase();
+    if (q.length < 3) return [];
+    const regions = window.HUB_NETWORKING_REGIONS || {};
+    const scored = [];
+    Object.keys(regions).forEach(function (slug) {
+      const region = regions[slug];
+      if (!region || !region.name) return;
+      const name = String(region.name).trim();
+      const dist = editDistance(q, name.toLowerCase());
+      const maxLen = Math.max(q.length, name.length);
+      if (dist === 0 || dist > 2 || dist / maxLen > 0.4) return;
+      scored.push({ slug: slug, name: name, dist: dist, areaType: region.areaType || 'city' });
+    });
+    scored.sort(function (a, b) {
+      if (a.dist !== b.dist) return a.dist - b.dist;
+      return a.name.localeCompare(b.name);
+    });
+    return scored.slice(0, 2);
+  }
+
+  function nearbyPlaceSuggestions(locationQ, regional) {
+    let slug = '';
+    if (regional && regional.slug) slug = String(regional.slug);
+    else if (window.HUB_resolveNetworkingRegionSlug) {
+      slug = window.HUB_resolveNetworkingRegionSlug(locationQ || '') || '';
+    }
+    if (!slug || !window.HUB_nearbyCountiesForCity) return [];
+    return window.HUB_nearbyCountiesForCity(slug).slice(0, 2);
+  }
+
+  function buildEmptyStateSuggestionsHtml(opts) {
+    opts = opts || {};
+    const chips = [];
+    const searchQ = String(opts.searchQ || '').trim();
+    const locationQ = String(opts.locationQ || '').trim();
+
+    if (searchQ) {
+      const typos = didYouMeanPlaces(searchQ);
+      typos.forEach(function (place) {
+        chips.push({
+          label: 'Did you mean ' + place.name + '?',
+          action: 'place',
+          value: place.name,
+          href: window.HUB_networkingRegionPath
+            ? window.HUB_networkingRegionPath(place.slug)
+            : '/networking/' + encodeURIComponent(place.slug),
+        });
+      });
+      chips.push({
+        label: 'Search organisers for “' + searchQ + '”',
+        action: 'organisers',
+        value: searchQ,
+        href: '/events/?mode=organisers&q=' + encodeURIComponent(searchQ),
+      });
+      chips.push({
+        label: 'Opportunities like this',
+        action: 'link',
+        href: '/opportunities/?q=' + encodeURIComponent(searchQ),
+      });
+    }
+
+    nearbyPlaceSuggestions(locationQ, opts.regional).forEach(function (place) {
+      chips.push({
+        label: 'Nearby: ' + place.name,
+        action: 'link',
+        href: place.path || '/networking/' + encodeURIComponent(place.slug),
+      });
+    });
+
+    if (
+      window.hubGetActiveTimeOfDay &&
+      typeof window.hubGetActiveTimeOfDay === 'function' &&
+      window.hubGetActiveTimeOfDay().length
+    ) {
+      chips.push({
+        label: 'Any start time',
+        action: 'clear-tod',
+      });
+    }
+
+    if (!chips.length) return '';
+    return (
+      '<div class="empty-state-suggestions" role="list">' +
+      chips
+        .slice(0, 5)
+        .map(function (chip) {
+          if (chip.href && chip.action !== 'place') {
+            return (
+              '<a class="empty-state-chip" role="listitem" href="' +
+              escapeHtml(chip.href) +
+              '">' +
+              escapeHtml(chip.label) +
+              '</a>'
+            );
+          }
+          return (
+            '<button type="button" class="empty-state-chip" role="listitem" data-empty-action="' +
+            escapeHtml(chip.action) +
+            '" data-empty-value="' +
+            escapeHtml(chip.value || '') +
+            '"' +
+            (chip.href ? ' data-empty-href="' + escapeHtml(chip.href) + '"' : '') +
+            '>' +
+            escapeHtml(chip.label) +
+            '</button>'
+          );
+        })
+        .join('') +
+      '</div>'
+    );
+  }
+
+  function bindEmptyStateSuggestions() {
+    if (!els.listings) return;
+    els.listings.querySelectorAll('[data-empty-action]').forEach(function (btn) {
+      if (btn.dataset.boundEmpty) return;
+      btn.dataset.boundEmpty = '1';
+      btn.addEventListener('click', function () {
+        const action = btn.getAttribute('data-empty-action') || '';
+        const value = btn.getAttribute('data-empty-value') || '';
+        const href = btn.getAttribute('data-empty-href') || '';
+        if (action === 'place') {
+          const postcodeInput = document.getElementById('postcode');
+          const searchInput = document.getElementById('search');
+          if (searchInput) searchInput.value = '';
+          if (postcodeInput) {
+            postcodeInput.value = value;
+            postcodeInput.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          if (href) {
+            /* Prefer city landing when we know the slug path. */
+            window.location.href = href;
+            return;
+          }
+          if (window.hubApplyFilters) window.hubApplyFilters({ immediate: true });
+          return;
+        }
+        if (action === 'organisers') {
+          window.location.href = '/events/?mode=organisers&q=' + encodeURIComponent(value);
+          return;
+        }
+        if (action === 'clear-tod') {
+          ['tod-morning', 'tod-lunch', 'tod-evening'].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) el.checked = false;
+          });
+          if (window.hubApplyFilters) window.hubApplyFilters({ immediate: true });
+          return;
+        }
+        if (href) window.location.href = href;
+      });
+    });
+  }
+
   function bindEmptySaveSearch() {
     const btn = document.getElementById('empty-save-search');
     const status = document.getElementById('empty-save-search-status');
@@ -992,7 +1170,9 @@
 
     if (!listingTotal && !rows.length) {
       const searchInput = document.getElementById('search');
+      const postcodeInput = document.getElementById('postcode');
       const searchQ = searchInput ? String(searchInput.value || '').trim() : '';
+      const locationQ = postcodeInput ? String(postcodeInput.value || '').trim() : '';
       const regional = window.hubRegionalLanding;
       const regionalName = regional && regional.name ? String(regional.name).trim() : '';
       const isRegionalPage =
@@ -1005,16 +1185,18 @@
             ? 'No upcoming events in this area yet'
             : 'No events match your filters';
       const emptyText = searchQ
-        ? 'Check the spelling or try a shorter word, or browse <a href="/opportunities/?q=' +
-          encodeURIComponent(searchQ) +
-          '">opportunities matching “' +
-          escapeHtml(searchQ) +
-          '”</a>.'
+        ? 'We search titles, organiser names, cities and venues. Try a shorter word, another spelling, or switch to organisers.'
         : isRegionalPage
           ? 'Check back soon, or <a href="' +
             (window.hubBrowseAllEventsHref || '/events/?browse=all') +
             '">browse all UK events</a>. Organisers can list a group from the button above.'
           : 'Try clearing filters, choosing a different date range, or browsing all event types.';
+      const suggestionsHtml = buildEmptyStateSuggestionsHtml({
+        searchQ: searchQ,
+        locationQ: locationQ,
+        regional: regional,
+        isRegionalPage: isRegionalPage,
+      });
       const emptyAction = isRegionalPage
         ? '<a class="empty-state-btn" href="' +
           (window.hubBrowseAllEventsHref || '/events/?browse=all') +
@@ -1037,6 +1219,7 @@
         '<p class="empty-state-text">' +
         emptyText +
         '</p>' +
+        suggestionsHtml +
         '<div class="empty-state-actions">' +
         emptyAction +
         notifyBtn +
@@ -1044,6 +1227,7 @@
         '</div></div>';
       updateResultsSummary(0);
       bindEmptySaveSearch();
+      bindEmptyStateSuggestions();
       return;
     }
 

@@ -155,6 +155,14 @@
     if (window.hubBrowseDateFrom) params.dateFrom = window.hubBrowseDateFrom;
     if (window.hubBrowseDateTo) params.dateTo = window.hubBrowseDateTo;
 
+    var todBuckets =
+      window.hubGetActiveTimeOfDay && typeof window.hubGetActiveTimeOfDay === 'function'
+        ? window.hubGetActiveTimeOfDay()
+        : [];
+    if (todBuckets && todBuckets.length) {
+      params.timeOfDay = todBuckets.join(',');
+    }
+
     return params;
   }
 

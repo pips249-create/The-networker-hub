@@ -956,7 +956,9 @@ function injectNetworkingRegionContent(html, meta) {
   );
   out = out.replace(
     /<h2 class="listings-header" id="all-heading">[\s\S]*?<\/h2>/i,
-    '<h2 class="listings-header" id="all-heading">All listings</h2>'
+    '<h2 class="listings-header" id="all-heading">' +
+      escapeHtml(meta.listingsHeading || 'All listings') +
+      '</h2>'
   );
   out = out.replace(
     /<section class="networking-region-intro"[^>]*id="networking-region-intro"[^>]*>/i,
@@ -986,6 +988,27 @@ function injectNetworkingRegionContent(html, meta) {
         '</div>'
       : '<div class="networking-region-landmark" id="networking-region-skyline" hidden aria-hidden="true"></div>'
   );
+
+  if (meta.sceneHtml && /id=["']networking-region-scene["']/i.test(out)) {
+    out = out.replace(
+      /<section[^>]*id=["']networking-region-scene["'][^>]*>[\s\S]*?<\/section>/i,
+      meta.sceneHtml
+    );
+  }
+
+  if (meta.organisersHtml && /id=["']networking-region-organisers["']/i.test(out)) {
+    out = out.replace(
+      /<section[^>]*id=["']networking-region-organisers["'][^>]*>[\s\S]*?<\/section>/i,
+      meta.organisersHtml
+    );
+  }
+
+  if (meta.hubsHtml && /id=["']networking-region-hubs["']/i.test(out)) {
+    out = out.replace(
+      /<section[^>]*id=["']networking-region-hubs["'][^>]*>[\s\S]*?<\/section>/i,
+      meta.hubsHtml
+    );
+  }
 
   if (meta.listingsHtml) {
     const listingsReplaced = out.replace(

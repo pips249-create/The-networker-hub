@@ -13,15 +13,15 @@ assert.strictEqual(canSeePipsActivity('rosie@thenetworkeruk.com'), false);
 const report = buildPipActivityReport({
   activityRows: [
     {
-      created_at: '2026-10-02T09:00:00.000Z',
+      created_at: '2026-12-02T09:00:00.000Z',
       actor_email: 'pips249@gmail.com',
       entity_id: 'ev-1',
       organiser_id: 'org-1',
       action: 'event_created',
-      summary: 'Added series date: Breakfast (2 Oct 2026)',
+      summary: 'Added series date: Breakfast (2 Dec 2026)',
     },
     {
-      created_at: '2026-10-02T09:00:01.000Z',
+      created_at: '2026-12-02T09:00:01.000Z',
       actor_email: 'pips249@gmail.com',
       entity_id: 'ev-1',
       organiser_id: 'org-1',
@@ -29,7 +29,7 @@ const report = buildPipActivityReport({
       summary: 'duplicate',
     },
     {
-      created_at: '2026-10-02T11:00:00.000Z',
+      created_at: '2026-12-02T11:00:00.000Z',
       actor_email: 'jamie@thenetworkeruk.com',
       entity_id: 'ev-j',
       organiser_id: 'org-2',
@@ -37,7 +37,7 @@ const report = buildPipActivityReport({
       summary: 'Added event: Jamie listing',
     },
     {
-      created_at: '2026-09-01T11:00:00.000Z',
+      created_at: '2026-11-01T11:00:00.000Z',
       actor_email: 'catherine@thenetworkeruk.com',
       entity_id: 'ev-old',
       organiser_id: 'org-9',
@@ -47,7 +47,7 @@ const report = buildPipActivityReport({
   ],
   demos: [
     {
-      shown_at: '2026-10-02',
+      shown_at: '2026-12-02',
       shown_by: 'Catherine',
       organiser_name: 'Delta Network',
       organiser_id: 'org-5',
@@ -55,7 +55,7 @@ const report = buildPipActivityReport({
       created_by_email: 'pips249@gmail.com',
     },
     {
-      shown_at: '2026-10-03',
+      shown_at: '2026-12-03',
       shown_by: 'Catherine',
       organiser_name: 'Alpha Network',
       organiser_id: 'org-1',
@@ -63,14 +63,14 @@ const report = buildPipActivityReport({
       created_by_email: 'catherine@thenetworkeruk.com',
     },
     {
-      shown_at: '2026-10-04',
+      shown_at: '2026-12-04',
       shown_by: 'Catherine',
       organiser_name: 'Beta',
       notes: 'Meeting — Thursday',
       created_by_email: 'catherine@thenetworkeruk.com',
     },
     {
-      shown_at: '2026-10-04',
+      shown_at: '2026-12-04',
       shown_by: 'Jamie',
       organiser_name: 'Gamma',
       notes: 'Meeting',
@@ -82,7 +82,7 @@ const report = buildPipActivityReport({
       id: 'ev-listed',
       title: 'County lunch',
       organiser_id: 'org-1',
-      created_at: '2026-10-05T10:00:00.000Z',
+      created_at: '2026-12-05T10:00:00.000Z',
     },
   ],
 });

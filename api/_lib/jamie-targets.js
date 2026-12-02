@@ -1,18 +1,18 @@
 /**
- * Jamie's November targets for Command Centre.
+ * Jamie's December targets for Command Centre.
  * Visible to Catherine and Jamie. Counts come from her CRM meetings,
  * organiser claims she was last to work, and events she adds (including series dates).
- * October's closed period is logged below so the scoreboard stays on record.
+ * Closed periods are logged below so the scoreboard stays on record.
  */
 const { shownByFromEmail } = require('./organiser-sales-outreach');
 
-const PERIOD_START = '2026-11-01';
-const PERIOD_END = '2026-11-30';
-const PERIOD_START_ISO = '2026-11-01T00:00:00.000Z';
-const PERIOD_END_EXCLUSIVE_ISO = '2026-12-01T00:00:00.000Z';
+const PERIOD_START = '2026-12-01';
+const PERIOD_END = '2026-12-31';
+const PERIOD_START_ISO = '2026-12-01T00:00:00.000Z';
+const PERIOD_END_EXCLUSIVE_ISO = '2027-01-01T00:00:00.000Z';
 const LOOKBACK_DAYS = 90;
-const LOOKBACK_START = '2026-08-03';
-const LOOKBACK_START_ISO = '2026-08-02T23:00:00.000Z';
+const LOOKBACK_START = '2026-09-02';
+const LOOKBACK_START_ISO = '2026-09-01T23:00:00.000Z';
 
 const TARGETS = {
   meetings: 4,
@@ -88,7 +88,7 @@ function periodMeta(now) {
     daysElapsed = daysTotal;
   }
   return {
-    label: '1 – 30 November 2026',
+    label: '1 – 31 December 2026',
     start: PERIOD_START,
     end: PERIOD_END,
     daysTotal,

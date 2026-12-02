@@ -23,6 +23,7 @@ const { publicOpportunitySlug } = require('./opportunity-slug');
 const { eventImageUrl } = require('./event-image');
 const { getNetworkingRegion } = require('./networking-regions');
 const { buildNetworkingRegionSsr } = require('./networking-region-ssr');
+const { buildCityEditorialBlocks } = require('./networking-city-editorial');
 const {
   buildNetworkingRegionSeoCopy,
   buildNetworkingRegionFaqSchema,
@@ -787,6 +788,19 @@ async function buildNetworkingRegionMeta(slug, origin) {
     dateCount,
     ssr.organiserNames || []
   );
+  let editorial = {
+    sceneHtml: '',
+    organisersHtml: '',
+    hubsHtml: '',
+    listingsHeading: '',
+  };
+  try {
+    const { getSupabaseAdmin, isSupabaseConfigured } = require('./supabase');
+    const sb = isSupabaseConfigured() ? getSupabaseAdmin() : null;
+    editorial = await buildCityEditorialBlocks(region.slug, sb);
+  } catch (e) {
+    /* editorial is optional */
+  }
   const { getNearbyCountiesForCity } = require('./networking-city-counties');
   const nearbyCountySlugs =
     region.areaType === 'city' || region.areaType === 'London area'
@@ -889,6 +903,10 @@ async function buildNetworkingRegionMeta(slug, origin) {
     listingsHtml: ssr.listingsHtml,
     listingsTotal: eventCount,
     dateTotal: dateCount,
+    listingsHeading: editorial.listingsHeading || '',
+    sceneHtml: editorial.sceneHtml || '',
+    organisersHtml: editorial.organisersHtml || '',
+    hubsHtml: editorial.hubsHtml || '',
     answerText: copy.answerText,
     faqHtml: copy.faqHtml,
     nearbyCounties: nearbyCounties.map(function (county) {

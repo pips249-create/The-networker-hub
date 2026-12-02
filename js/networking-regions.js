@@ -59,7 +59,12 @@
         onlineAccent.textContent = String(year);
         if (theme.accentHero) onlineAccent.style.color = theme.accentHero;
       }
-    } else if (slug === 'glasgow' || slug === 'bristol' || slug === 'edinburgh') {
+    } else if (
+      slug === 'glasgow' ||
+      slug === 'bristol' ||
+      slug === 'edinburgh' ||
+      slug === 'manchester'
+    ) {
       heading.innerHTML = 'Business networking events in <span class="accent"></span>';
       var cityAccent = heading.querySelector('.accent');
       if (cityAccent) {
@@ -87,7 +92,9 @@
         '.<br>Filter by online/in person, date, location and price.';
     }
   }
-  // Keep listings h2 as "All listings" — city is already in the hero.
+  if (typeof window.HUB_mountCityEditorial === 'function') {
+    window.HUB_mountCityEditorial(slug);
+  }
 
   var intro = document.getElementById('networking-region-intro');
   if (intro) {

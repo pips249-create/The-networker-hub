@@ -1,6 +1,6 @@
 /**
  * Pip's activity for Command Centre. Visible only to Catherine.
- * Same window as Jamie's targets: 1–30 November 2026.
+ * Same window as Jamie's targets: 1–31 December 2026.
  */
 const { shownByFromEmail } = require('./organiser-sales-outreach');
 const {
@@ -8,6 +8,7 @@ const {
   PERIOD_END,
   PERIOD_START_ISO,
   PERIOD_END_EXCLUSIVE_ISO,
+  periodMeta,
   isBookedMeetingNotes,
   creditListedEvents,
 } = require('./jamie-targets');
@@ -230,9 +231,10 @@ function buildPipActivityReport(input) {
 
   const count = (kind) => activity.filter((item) => item.kind === kind).length;
 
+  const period = periodMeta();
   return {
     period: {
-      label: '1 – 30 November 2026',
+      label: period.label,
       start: PERIOD_START,
       end: PERIOD_END,
     },
