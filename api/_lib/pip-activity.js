@@ -1,6 +1,7 @@
 /**
  * Pip's activity for Command Centre. Visible only to Catherine.
- * Same window as Jamie's targets: 1–31 December 2026.
+ * Live window matches Jamie's targets: 1–31 December 2026.
+ * Previous calendar month (November) is returned alongside for comparison.
  */
 const { shownByFromEmail } = require('./organiser-sales-outreach');
 const {
@@ -16,6 +17,15 @@ const {
 const PITCH_DECK_MEETING = /^Meeting — (Updated )?Tailored pitch deck\b/i;
 const TOUCHES = ['Attempted call', 'Called', 'Emailed', 'Meeting', 'LinkedIn'];
 const REFERRED_NOTE = 'Referred to Jamie';
+
+/** Closed / previous window shown under the live December scores. */
+const PREVIOUS_PERIOD = {
+  label: '1 – 30 November 2026',
+  start: '2026-11-01',
+  end: '2026-11-30',
+  startIso: '2026-11-01T00:00:00.000Z',
+  endExclusiveIso: '2026-12-01T00:00:00.000Z',
+};
 
 function canSeePipsActivity(email) {
   return shownByFromEmail(email) === 'Catherine';
@@ -45,15 +55,15 @@ function formatWhen(iso, dateOnly) {
   }).format(d);
 }
 
-function inPeriodIso(iso) {
+function inIsoRange(iso, startIso, endExclusiveIso) {
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return false;
-  return t >= Date.parse(PERIOD_START_ISO) && t < Date.parse(PERIOD_END_EXCLUSIVE_ISO);
+  return t >= Date.parse(startIso) && t < Date.parse(endExclusiveIso);
 }
 
-function inPeriodDate(dateStr) {
+function inDateRange(dateStr, start, end) {
   const day = String(dateStr || '').slice(0, 10);
-  return day >= PERIOD_START && day <= PERIOD_END;
+  return day >= start && day <= end;
 }
 
 function noteLines(notes) {
@@ -183,8 +193,30 @@ function logActivity(row) {
   return null;
 }
 
+function resolvePeriodBounds(source) {
+  const custom = source && source.periodBounds;
+  if (custom && custom.start && custom.end && custom.startIso && custom.endExclusiveIso) {
+    return {
+      label: custom.label || custom.start + ' – ' + custom.end,
+      start: custom.start,
+      end: custom.end,
+      startIso: custom.startIso,
+      endExclusiveIso: custom.endExclusiveIso,
+    };
+  }
+  const meta = periodMeta();
+  return {
+    label: meta.label,
+    start: PERIOD_START,
+    end: PERIOD_END,
+    startIso: PERIOD_START_ISO,
+    endExclusiveIso: PERIOD_END_EXCLUSIVE_ISO,
+  };
+}
+
 function buildPipActivityReport(input) {
   const source = input || {};
+  const bounds = resolvePeriodBounds(source);
   const activityRows = Array.isArray(source.activityRows) ? source.activityRows : [];
   const demos = Array.isArray(source.demos) ? source.demos : [];
   const activity = [];
@@ -192,7 +224,7 @@ function buildPipActivityReport(input) {
 
   activityRows.forEach((row) => {
     if (shownByFromEmail(row.actor_email) !== 'Catherine') return;
-    if (!inPeriodIso(row.created_at)) return;
+    if (!inIsoRange(row.created_at, bounds.startIso, bounds.endExclusiveIso)) return;
     if (String(row.action || '') === 'event_created') {
       const entityId = String(row.entity_id || '');
       if (!entityId || eventIds.has(entityId)) return;
@@ -203,10 +235,10 @@ function buildPipActivityReport(input) {
   });
 
   (Array.isArray(source.listedEvents) ? source.listedEvents : []).forEach((eventRow) => {
-    const entityId = String(eventRow && (eventRow.id || eventRow.entity_id) || '');
+    const entityId = String((eventRow && (eventRow.id || eventRow.entity_id)) || '');
     if (!entityId || eventIds.has(entityId)) return;
     const created = eventRow.created_at || eventRow.createdAt;
-    if (!inPeriodIso(created)) return;
+    if (!inIsoRange(created, bounds.startIso, bounds.endExclusiveIso)) return;
     eventIds.add(entityId);
     const title = String(eventRow.title || '').trim();
     activity.push({
@@ -223,7 +255,7 @@ function buildPipActivityReport(input) {
 
   demos.forEach((row) => {
     if (String(row.shown_by || '') !== 'Catherine') return;
-    if (!inPeriodDate(row.shown_at || row.created_at)) return;
+    if (!inDateRange(row.shown_at || row.created_at, bounds.start, bounds.end)) return;
     activity.push(demoActivity(row));
   });
 
@@ -231,12 +263,11 @@ function buildPipActivityReport(input) {
 
   const count = (kind) => activity.filter((item) => item.kind === kind).length;
 
-  const period = periodMeta();
   return {
     period: {
-      label: period.label,
-      start: PERIOD_START,
-      end: PERIOD_END,
+      label: bounds.label,
+      start: bounds.start,
+      end: bounds.end,
     },
     counts: {
       events: eventIds.size,
@@ -261,7 +292,7 @@ async function selectPages(buildQuery) {
   return rows;
 }
 
-async function getPipsActivity(sb) {
+async function fetchPipWindow(sb, bounds) {
   const activityRows = await selectPages(() =>
     sb
       .from('entity_activity_log')
@@ -270,8 +301,8 @@ async function getPipsActivity(sb) {
       .or(
         'actor_email.ilike.catherine@*,actor_email.ilike.pips249@gmail.com,actor_email.ilike.hancher249@gmail.com'
       )
-      .gte('created_at', PERIOD_START_ISO)
-      .lt('created_at', PERIOD_END_EXCLUSIVE_ISO)
+      .gte('created_at', bounds.startIso)
+      .lt('created_at', bounds.endExclusiveIso)
       .order('created_at', { ascending: false })
   );
 
@@ -280,8 +311,8 @@ async function getPipsActivity(sb) {
       .from('organiser_sales_demos')
       .select('id, shown_at, shown_by, organiser_name, organiser_id, notes, created_by_email, created_at')
       .eq('shown_by', 'Catherine')
-      .gte('shown_at', PERIOD_START)
-      .lte('shown_at', PERIOD_END)
+      .gte('shown_at', bounds.start)
+      .lte('shown_at', bounds.end)
       .order('shown_at', { ascending: false })
   );
 
@@ -300,21 +331,44 @@ async function getPipsActivity(sb) {
         .from('events')
         .select('id, title, organiser_id, created_at, starts_at')
         .in('organiser_id', chunk)
-        .gte('created_at', PERIOD_START_ISO)
-        .lt('created_at', PERIOD_END_EXCLUSIVE_ISO)
+        .gte('created_at', bounds.startIso)
+        .lt('created_at', bounds.endExclusiveIso)
     );
     listedRows.push(...batch);
   }
 
   return buildPipActivityReport({
+    periodBounds: bounds,
     activityRows,
     demos,
     listedEvents: creditListedEvents(demos, listedRows, 'Catherine'),
   });
 }
 
+async function getPipsActivity(sb) {
+  const currentBounds = {
+    label: periodMeta().label,
+    start: PERIOD_START,
+    end: PERIOD_END,
+    startIso: PERIOD_START_ISO,
+    endExclusiveIso: PERIOD_END_EXCLUSIVE_ISO,
+  };
+  const [current, previous] = await Promise.all([
+    fetchPipWindow(sb, currentBounds),
+    fetchPipWindow(sb, PREVIOUS_PERIOD),
+  ]);
+  return {
+    ...current,
+    previous: {
+      period: previous.period,
+      counts: previous.counts,
+    },
+  };
+}
+
 module.exports = {
   canSeePipsActivity,
   buildPipActivityReport,
   getPipsActivity,
+  PREVIOUS_PERIOD,
 };

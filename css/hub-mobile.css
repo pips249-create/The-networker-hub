@@ -3350,14 +3350,14 @@ body.nav-menu-open {
     order: 8;
   }
 
-  .event-detail-page .weekly-picks-rail--detail {
-    order: 9;
-  }
-
   .event-detail-page #ev-related-section {
-    order: 10;
+    order: 9;
     /* Clear sticky ticket jump so related cards stay tappable */
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .event-detail-page .weekly-picks-rail--detail {
+    order: 10;
   }
 
   .event-detail-page .event-listing-report-footer {

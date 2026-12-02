@@ -217,7 +217,7 @@
     },
     'pips-activity': {
       title: "Pip's Activity",
-      subtitle: '1 – 31 December — events you add, CRM logs, and referrals',
+      subtitle: 'December live · November underneath — events, CRM logs, referrals',
     },
     'jamie-targets': {
       title: "Jamie's targets",
@@ -457,7 +457,7 @@
       title: "How Pip's Activity works",
       steps: [
         'This page is only for you. Jamie and Rosie cannot open it.',
-        'It covers the same dates as Jamie\'s targets: 1 through 31 December.',
+        'Live scores cover 1–31 December (same window as Jamie). November totals sit under Last month.',
         'Events you add, including every date in a series, show here. So do CRM logs, meetings, and meetings you refer to Jamie.',
       ],
     },
@@ -555,7 +555,12 @@
   var groupCleanupCache = null;
   var groupCleanupFetchGen = 0;
   var eventCleanupCache = null;
-  var analyticsState = { period: '30d', demandCache: null, waitlistCache: null };
+  var analyticsState = {
+    period: '30d',
+    demandCache: null,
+    waitlistCache: null,
+    weeklyPicksCache: null,
+  };
   var financialsState = {
     organisersPage: 0,
     organisersQ: '',
@@ -2015,6 +2020,9 @@
       }
       if (hash.indexOf('waitlist') !== -1) {
         return 'Launch and peek email sign-ups by source.';
+      }
+      if (hash.indexOf('weekly-picks') !== -1) {
+        return 'Friday weekly picks emails from event pages, by city.';
       }
       return 'Visitor traffic, platform activity, tickets, and demand signals.';
     }
@@ -7115,6 +7123,10 @@
         exportPreviewWaitlistCsv(analyticsState.waitlistCache);
         return;
       }
+      if (e.target.closest('#weekly-picks-export-csv')) {
+        exportWeeklyPicksCsv(analyticsState.weeklyPicksCache);
+        return;
+      }
       var btn = e.target.closest('[data-analytics-period]');
       if (!btn) return;
       var period = btn.getAttribute('data-analytics-period');
@@ -7241,7 +7253,7 @@
       '<ul id="analytics-activity" class="admin-activity-feed space-y-0 min-h-0 pr-1 -mr-1">' +
       '<li class="text-sm text-slate-500">Loading…</li></ul>' +
       '</aside></div>' +
-      '<p class="text-sm text-slate-500">Need deeper signals? Open <a href="#analytics/demand" class="font-semibold text-brand-700 hover:underline">Demand</a>, <a href="#analytics/insights" class="font-semibold text-brand-700 hover:underline">Insights</a>, or <a href="#analytics/waitlist" class="font-semibold text-brand-700 hover:underline">Waitlist</a>.</p>' +
+      '<p class="text-sm text-slate-500">Need deeper signals? Open <a href="#analytics/demand" class="font-semibold text-brand-700 hover:underline">Demand</a>, <a href="#analytics/insights" class="font-semibold text-brand-700 hover:underline">Insights</a>, <a href="#analytics/waitlist" class="font-semibold text-brand-700 hover:underline">Waitlist</a>, or <a href="#analytics/weekly-picks" class="font-semibold text-brand-700 hover:underline">Weekly picks</a>.</p>' +
       '</div>';
     paintAnalyticsOverviewMetrics();
   }
@@ -7428,6 +7440,219 @@
     loadAnalyticsWaitlistPanel();
   }
 
+  function weeklyPicksSourceLabel(source) {
+    var key = String(source || '')
+      .trim()
+      .toLowerCase();
+    if (key === 'event_page') return 'Event page';
+    if (key === 'event_detail') return 'Event detail';
+    if (key === 'browse') return 'Browse';
+    if (key === 'home') return 'Home';
+    if (!key) return 'Unknown';
+    return key.replace(/_/g, ' ').replace(/\b\w/g, function (c) {
+      return c.toUpperCase();
+    });
+  }
+
+  function weeklyPicksRegionLabel(slug) {
+    var key = String(slug || '')
+      .trim()
+      .toLowerCase();
+    if (!key || key === 'unknown') return 'Unknown';
+    return key
+      .split(/[-_]/)
+      .filter(Boolean)
+      .map(function (part) {
+        return part.charAt(0).toUpperCase() + part.slice(1);
+      })
+      .join(' ');
+  }
+
+  function exportWeeklyPicksCsv(data) {
+    var entries = (data && data.entries) || [];
+    var rows = [['email', 'location', 'region_slug', 'source', 'source_label', 'created_at']];
+    entries.forEach(function (row) {
+      rows.push([
+        row.email || '',
+        row.location || '',
+        row.regionSlug || '',
+        row.source || '',
+        weeklyPicksSourceLabel(row.source),
+        row.createdAt || '',
+      ]);
+    });
+    if (rows.length === 1) {
+      window.alert('No weekly picks sign-ups to export yet.');
+      return;
+    }
+    downloadAdminCsv('weekly-picks-signups.csv', rows);
+  }
+
+  function renderWeeklyPicksPanel(data) {
+    if (!data || data.error || data.ok === false) {
+      return (
+        '<p class="text-sm text-red-700">' +
+        esc((data && data.message) || (data && data.error) || 'Could not load weekly picks.') +
+        '</p>'
+      );
+    }
+    var totals = data.totals || {};
+    var byRegion = data.byRegion || [];
+    var bySource = data.bySource || [];
+    var entries = data.entries || [];
+
+    var regionCards =
+      byRegion.length > 0
+        ? byRegion
+            .map(function (row) {
+              return (
+                '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">' +
+                '<p class="text-xs text-slate-500">' +
+                esc(weeklyPicksRegionLabel(row.label)) +
+                '</p>' +
+                '<p class="text-lg font-bold text-brand-900">' +
+                esc(String(row.count || 0)) +
+                '</p>' +
+                '<p class="text-[11px] text-slate-400 mt-0.5">' +
+                esc(row.label || '') +
+                '</p></div>'
+              );
+            })
+            .join('')
+        : '<p class="text-sm text-slate-500 sm:col-span-2">No city breakdown yet — regions appear as people join.</p>';
+
+    var sourceCards =
+      bySource.length > 0
+        ? bySource
+            .map(function (row) {
+              return (
+                '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">' +
+                '<p class="text-xs text-slate-500">' +
+                esc(weeklyPicksSourceLabel(row.label)) +
+                '</p>' +
+                '<p class="text-lg font-bold text-brand-900">' +
+                esc(String(row.count || 0)) +
+                '</p></div>'
+              );
+            })
+            .join('')
+        : '';
+
+    var tableRows =
+      entries.length > 0
+        ? entries
+            .map(function (row) {
+              return (
+                '<tr class="border-t border-slate-100">' +
+                '<td class="px-3 py-2 text-sm whitespace-nowrap">' +
+                esc(formatAdminDateTime(row.createdAt)) +
+                '</td>' +
+                '<td class="px-3 py-2 text-sm break-all"><a class="text-brand-700 hover:underline" href="mailto:' +
+                attrEsc(row.email || '') +
+                '">' +
+                esc(row.email || '—') +
+                '</a></td>' +
+                '<td class="px-3 py-2 text-sm">' +
+                esc(row.location || weeklyPicksRegionLabel(row.regionSlug) || '—') +
+                (row.regionSlug
+                  ? '<br><span class="text-xs text-slate-400">' + esc(row.regionSlug) + '</span>'
+                  : '') +
+                '</td>' +
+                '<td class="px-3 py-2 text-sm">' +
+                esc(weeklyPicksSourceLabel(row.source)) +
+                '</td>' +
+                '<td class="px-3 py-2 text-sm text-right">' +
+                '<button type="button" class="rounded border border-slate-200 text-slate-600 px-2 py-1 text-xs font-semibold hover:bg-slate-50" data-weekly-picks-remove="' +
+                attrEsc(row.id || '') +
+                '">Remove</button></td></tr>'
+              );
+            })
+            .join('')
+        : '<tr><td colspan="5" class="px-3 py-6 text-sm text-slate-500 text-center">No weekly picks sign-ups yet. They’ll appear here when someone joins from an event page.</td></tr>';
+
+    return (
+      '<div class="space-y-4">' +
+      '<div class="flex flex-wrap items-start justify-between gap-3">' +
+      '<div><h3 class="font-bold text-brand-900">Friday weekly picks</h3>' +
+      '<p class="text-xs text-slate-500 mt-1">Emails from the “Get weekly picks” rail on event pages — export when you send Friday’s roundup.</p></div>' +
+      '<button type="button" id="weekly-picks-export-csv" class="rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold px-3 py-2 hover:bg-slate-50">Export CSV</button></div>' +
+      '<div class="grid gap-3 sm:grid-cols-3">' +
+      '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"><p class="text-xs text-slate-500">Total sign-ups</p><p class="text-lg font-bold text-brand-900">' +
+      esc(String(totals.total || 0)) +
+      '</p></div>' +
+      '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"><p class="text-xs text-slate-500">Last 7 days</p><p class="text-lg font-bold text-brand-900">' +
+      esc(String(totals.last7Days || 0)) +
+      '</p></div>' +
+      '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"><p class="text-xs text-slate-500">Last 30 days</p><p class="text-lg font-bold text-brand-900">' +
+      esc(String(totals.last30Days || 0)) +
+      '</p></div></div>' +
+      '<div><h4 class="text-sm font-bold text-brand-900 mb-2">By city</h4>' +
+      '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">' +
+      regionCards +
+      '</div></div>' +
+      (sourceCards
+        ? '<div><h4 class="text-sm font-bold text-brand-900 mb-2">By source</h4><div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">' +
+          sourceCards +
+          '</div></div>'
+        : '') +
+      '<div class="overflow-x-auto rounded-xl border border-slate-200">' +
+      '<table class="min-w-full text-left">' +
+      '<thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">' +
+      '<tr><th class="px-3 py-2">Signed up</th><th class="px-3 py-2">Email</th><th class="px-3 py-2">City</th><th class="px-3 py-2">Source</th><th class="px-3 py-2 text-right"> </th></tr>' +
+      '</thead><tbody>' +
+      tableRows +
+      '</tbody></table></div></div>'
+    );
+  }
+
+  function loadAnalyticsWeeklyPicksPanel() {
+    var panel = document.getElementById('analytics-weekly-picks');
+    if (!panel) return;
+    panel.innerHTML = '<p class="text-sm text-slate-500">Loading weekly picks…</p>';
+    adminGet('/api/admin/weekly-picks-signups?limit=500')
+      .then(function (data) {
+        analyticsState.weeklyPicksCache = data;
+        if (!panel.isConnected) return;
+        if (!data || data.error || data.ok === false) {
+          throw new Error((data && data.message) || (data && data.error) || 'weekly_picks_load_failed');
+        }
+        panel.innerHTML = renderWeeklyPicksPanel(data);
+        panel.querySelectorAll('[data-weekly-picks-remove]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-weekly-picks-remove');
+            if (!id || !window.confirm('Remove this weekly picks email?')) return;
+            btn.disabled = true;
+            adminPost('/api/admin/weekly-picks-signups', { action: 'remove', id: id })
+              .then(function (res) {
+                if (!res || res.error || res.ok === false) {
+                  throw new Error((res && res.message) || (res && res.error) || 'remove_failed');
+                }
+                loadAnalyticsWeeklyPicksPanel();
+              })
+              .catch(function (err) {
+                btn.disabled = false;
+                window.alert((err && err.message) || 'Could not remove weekly picks entry');
+              });
+          });
+        });
+      })
+      .catch(function (err) {
+        if (!panel.isConnected) return;
+        panel.innerHTML =
+          '<p class="text-sm text-red-700">' +
+          esc((err && err.message) || 'Could not load weekly picks') +
+          '</p>';
+      });
+  }
+
+  function renderAnalyticsWeeklyPicks() {
+    main.innerHTML =
+      '<div class="space-y-4 min-w-0">' +
+      '<p class="text-sm text-slate-500">Friday weekly picks emails from the event-page rail — by city, ready to export for the roundup.</p>' +
+      '<div id="analytics-weekly-picks" class="bg-white rounded-xl border border-slate-200 shadow-sm p-5"><p class="text-sm text-slate-500">Loading weekly picks…</p></div></div>';
+    loadAnalyticsWeeklyPicksPanel();
+  }
+
   function renderAnalyticsInsights() {
     main.innerHTML =
       '<div class="space-y-4 min-w-0">' +
@@ -7441,7 +7666,12 @@
 
   function renderAnalyticsHub(fullHash) {
     bindAnalyticsControls();
-    var tab = resolveHubTab(fullHash, 'analytics', ['overview', 'demand', 'insights', 'waitlist'], 'overview');
+    var tab = resolveHubTab(
+      fullHash,
+      'analytics',
+      ['overview', 'demand', 'insights', 'waitlist', 'weekly-picks'],
+      'overview'
+    );
     if (!tab) return;
     var tabsHtml = adminHubTabsHtml(
       [
@@ -7449,12 +7679,14 @@
         { key: 'demand', label: 'Demand', href: '#analytics/demand' },
         { key: 'insights', label: 'Insights', href: '#analytics/insights' },
         { key: 'waitlist', label: 'Waitlist', href: '#analytics/waitlist' },
+        { key: 'weekly-picks', label: 'Weekly picks', href: '#analytics/weekly-picks' },
       ],
       tab
     );
     if (tab === 'demand') withHubTabs(tabsHtml, renderAnalyticsDemand);
     else if (tab === 'insights') withHubTabs(tabsHtml, renderAnalyticsInsights);
     else if (tab === 'waitlist') withHubTabs(tabsHtml, renderAnalyticsWaitlist);
+    else if (tab === 'weekly-picks') withHubTabs(tabsHtml, renderAnalyticsWeeklyPicks);
     else withHubTabs(tabsHtml, renderAnalyticsOverview);
   }
 
@@ -8606,20 +8838,26 @@
     });
   }
 
+  function adminDisplayValue(value) {
+    var s = String(value == null ? '' : value).trim();
+    if (!s || s === '—' || s === '-' || s === 'null' || s === 'undefined') return '';
+    return s;
+  }
+
   function formatAccountDate(iso) {
-    if (!iso) return '—';
+    if (!iso) return '';
     try {
-      return fmtTime(iso);
+      return fmtTime(iso) || '';
     } catch (e) {
-      return '—';
+      return '';
     }
   }
 
   function formatRelativeActivity(iso) {
-    if (!iso) return '—';
+    if (!iso) return '';
     try {
       var ms = Date.now() - new Date(iso).getTime();
-      if (!Number.isFinite(ms)) return '—';
+      if (!Number.isFinite(ms)) return '';
       if (ms < 60000) return 'Just now';
       var mins = Math.floor(ms / 60000);
       if (mins < 60) return mins + ' min ago';
@@ -8629,8 +8867,100 @@
       if (days < 7) return days + ' day' + (days === 1 ? '' : 's') + ' ago';
       return formatAccountDate(iso);
     } catch (e) {
-      return '—';
+      return '';
     }
+  }
+
+  function adminDetailRow(label, valueHtml) {
+    if (!valueHtml) return '';
+    return (
+      '<div class="flex justify-between gap-4"><dt class="text-slate-500 shrink-0">' +
+      esc(label) +
+      '</dt><dd class="font-medium text-right">' +
+      valueHtml +
+      '</dd></div>'
+    );
+  }
+
+  function bookingStatusLabel(booking) {
+    if (booking && booking.cancelledAt) {
+      if (String(booking.paymentStatus || '').toLowerCase() === 'refunded') return 'Cancelled · refunded';
+      return 'Cancelled';
+    }
+    var status = String((booking && booking.paymentStatus) || '').trim();
+    return status || 'Booked';
+  }
+
+  function renderUserDrawerBookings(bookings) {
+    var rows = bookings || [];
+    if (!rows.length) {
+      return '<p class="text-sm text-slate-500">No bookings for this email.</p>';
+    }
+    return (
+      '<ul class="space-y-3">' +
+      rows
+        .slice(0, 8)
+        .map(function (b) {
+          return (
+            '<li class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">' +
+            '<p class="text-sm font-semibold text-brand-900">' +
+            esc(b.eventTitle || 'Event') +
+            '</p>' +
+            '<p class="text-xs text-slate-600 mt-0.5">' +
+            esc(bookingStatusLabel(b)) +
+            (b.ticketName ? ' · ' + esc(b.ticketName) : '') +
+            '</p>' +
+            '<p class="text-[11px] text-slate-400 mt-1">Booked ' +
+            esc(formatAccountDate(b.createdAt) || '—') +
+            (b.cancelledAt ? ' · Cancelled ' + esc(formatAccountDate(b.cancelledAt) || '—') : '') +
+            (b.bookingReference ? ' · ' + esc(b.bookingReference) : '') +
+            '</p></li>'
+          );
+        })
+        .join('') +
+      '</ul>' +
+      (rows.length > 8
+        ? '<p class="text-xs text-slate-500 mt-2">Showing 8 of ' + rows.length + '.</p>'
+        : '') +
+      '<a href="#bookings" class="inline-block mt-2 text-xs font-semibold text-brand-700 hover:underline" data-drawer-bookings-search="' +
+      attrEsc((rows[0] && rows[0].attendeeEmail) || '') +
+      '">Open in Bookings ↗</a>'
+    );
+  }
+
+  function loadUserDrawerBookings(email) {
+    var panel = document.getElementById('drawer-user-bookings');
+    if (!panel) return;
+    var em = String(email || '').trim();
+    if (!em || em.indexOf('@') === -1) {
+      panel.innerHTML = '<p class="text-sm text-slate-500">No email on this account.</p>';
+      return;
+    }
+    panel.innerHTML = '<p class="text-sm text-slate-500">Loading bookings…</p>';
+    adminGet('/api/admin/bookings?q=' + encodeURIComponent(em))
+      .then(function (data) {
+        if (!panel.isConnected) return;
+        if (!data || data.error || data.ok === false) {
+          throw new Error((data && data.message) || (data && data.error) || 'Could not load bookings');
+        }
+        panel.innerHTML = renderUserDrawerBookings(data.bookings || []);
+        var jump = panel.querySelector('[data-drawer-bookings-search]');
+        if (jump) {
+          jump.addEventListener('click', function (e) {
+            var q = jump.getAttribute('data-drawer-bookings-search') || em;
+            try {
+              sessionStorage.setItem('adminBookingsPrefillQ', q);
+            } catch (err) {
+              /* ignore */
+            }
+          });
+        }
+      })
+      .catch(function (err) {
+        if (!panel.isConnected) return;
+        panel.innerHTML =
+          '<p class="text-sm text-red-700">' + esc((err && err.message) || 'Could not load bookings') + '</p>';
+      });
   }
 
   function userOnlineStatusHtml(u) {
@@ -9127,39 +9457,48 @@
       u.role === 'Admin'
         ? ''
         : '<button type="button" class="w-full rounded-lg border border-brand-200 text-brand-800 py-2.5 text-sm font-semibold hover:bg-brand-50 mb-4" id="drawer-impersonate">Impersonate this user</button>';
+    var locationLabel = adminDisplayValue(u.location) || adminDisplayValue(u.city);
+    var lastSignInLabel = formatAccountDate(u.lastSignInAt);
+    var lastSeenRel = formatRelativeActivity(u.lastSeenAt);
+    var lastSeenAbs = formatAccountDate(u.lastSeenAt);
+    var createdLabel = formatAccountDate(u.accountCreatedAt || u.authCreatedAt) || '—';
     document.getElementById('drawer-body').innerHTML =
       impersonateAction +
       '<dl class="space-y-3 text-sm border-t border-slate-100 pt-4">' +
-      '<div class="flex justify-between gap-4"><dt class="text-slate-500 shrink-0">Role</dt><dd class="font-medium text-right">' +
-      esc(u.role) +
-      '</dd></div>' +
-      '<div class="flex justify-between gap-4"><dt class="text-slate-500 shrink-0">Public view</dt><dd class="font-medium text-right">' +
-      esc(hubViewLabel(u.hubView)) +
-      '</dd></div>' +
-      '<div class="flex justify-between gap-4"><dt class="text-slate-500 shrink-0">Location</dt><dd class="font-medium text-right">' +
-      esc(u.location || u.city || '—') +
-      '</dd></div>' +
-      '<div class="flex justify-between gap-4"><dt class="text-slate-500 shrink-0">Last sign-in</dt><dd class="font-medium text-right text-xs">' +
-      esc(formatAccountDate(u.lastSignInAt)) +
-      '</dd></div>' +
-      '<div class="flex justify-between gap-4"><dt class="text-slate-500 shrink-0">Last seen</dt><dd class="font-medium text-right text-xs">' +
-      esc(formatRelativeActivity(u.lastSeenAt)) +
-      (u.lastSeenAt ? '<span class="block text-slate-400 font-normal">' + esc(formatAccountDate(u.lastSeenAt)) + '</span>' : '') +
-      '</dd></div>' +
+      adminDetailRow('Role', esc(u.role || 'Attendee')) +
+      adminDetailRow('Public view', esc(hubViewLabel(u.hubView))) +
+      adminDetailRow('Location', locationLabel ? esc(locationLabel) : '') +
+      adminDetailRow(
+        'Last sign-in',
+        lastSignInLabel
+          ? '<span class="text-xs">' + esc(lastSignInLabel) + '</span>'
+          : '<span class="text-xs text-slate-500">Never signed in</span><span class="block text-[11px] text-slate-400 font-normal">Checkout can create an account without a sign-in.</span>'
+      ) +
+      adminDetailRow(
+        'Last seen on site',
+        lastSeenRel
+          ? '<span class="text-xs">' +
+            esc(lastSeenRel) +
+            (lastSeenAbs
+              ? '<span class="block text-slate-400 font-normal">' + esc(lastSeenAbs) + '</span>'
+              : '') +
+            '</span>'
+          : '<span class="text-xs text-slate-500">No signed-in visit yet</span>'
+      ) +
       '<div class="flex justify-between gap-4"><dt class="text-slate-500 shrink-0">Status</dt><dd class="font-medium text-right text-xs">' +
       userOnlineStatusHtml(u) +
       '</dd></div>' +
-      '<div class="flex justify-between gap-4"><dt class="text-slate-500 shrink-0">Account created</dt><dd class="font-medium text-right text-xs">' +
-      esc(formatAccountDate(u.accountCreatedAt || u.authCreatedAt)) +
-      '</dd></div>' +
+      adminDetailRow('Account created', '<span class="text-xs">' + esc(createdLabel) + '</span>') +
       (u.organiserListingStatus
-        ? '<div class="flex justify-between gap-4"><dt class="text-slate-500 shrink-0">Organiser page</dt><dd class="font-medium text-right">' +
-          esc(u.organiserListingStatus) +
-          '</dd></div>'
+        ? adminDetailRow('Organiser page', esc(u.organiserListingStatus))
         : '') +
-      '<div class="flex justify-between gap-4"><dt class="text-slate-500 shrink-0">Featured organiser</dt><dd class="font-medium text-right">' +
-      (u.featured ? 'Yes' : 'No') +
-      '</dd></div></dl>' +
+      (u.organiserId
+        ? adminDetailRow('Featured organiser', u.featured ? 'Yes' : 'No')
+        : '') +
+      '</dl>' +
+      '<div class="border-t border-slate-100 pt-4 mt-4">' +
+      '<p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Bookings</p>' +
+      '<div id="drawer-user-bookings" class="text-sm text-slate-500">Loading bookings…</div></div>' +
       '<div class="border-t border-slate-100 pt-4 mt-4">' +
       '<p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Account settings (as user sees)</p>' +
       '<dl class="space-y-3 text-sm">' +
@@ -9201,6 +9540,9 @@
           '<p class="text-xs font-semibold text-slate-500 uppercase tracking-wide pt-2">Password support</p>' +
           '<button type="button" class="w-full rounded-lg border border-brand-200 text-brand-800 py-2 text-sm font-semibold hover:bg-brand-50" id="drawer-reset-link">Send password reset email</button>' +
           '<button type="button" class="w-full rounded-lg border border-slate-200 text-slate-800 py-2 text-sm font-semibold hover:bg-slate-50" id="drawer-temp-password">Set temporary password</button>' +
+          '<p class="text-xs font-semibold text-slate-500 uppercase tracking-wide pt-2">Delete account</p>' +
+          '<button type="button" class="w-full rounded-lg border border-red-200 text-red-700 py-2 text-sm font-semibold hover:bg-red-50" id="drawer-delete-account">Delete this account</button>' +
+          '<p class="text-xs text-slate-500">Removes their login and personal profile. Booking records stay anonymised where we must keep them.</p>' +
           '<p class="text-xs text-slate-500 hidden" id="drawer-password-result"></p></div>'
         : '');
     document.getElementById('user-drawer').classList.remove('hidden');
@@ -9392,6 +9734,69 @@
           });
       });
     }
+    var deleteBtn = document.getElementById('drawer-delete-account');
+    if (deleteBtn) {
+      deleteBtn.addEventListener('click', function () {
+        var emailLabel = u.email || u.name || 'this account';
+        if (
+          !window.confirm(
+            'Delete ' +
+              emailLabel +
+              ' permanently?\n\nThis removes their login and personal profile. Booking records stay without their name where we must keep them.'
+          )
+        ) {
+          return;
+        }
+        var typed = window.prompt('Type DELETE to confirm deleting ' + emailLabel + '.');
+        if (String(typed || '').trim().toUpperCase() !== 'DELETE') {
+          window.alert('Deletion cancelled.');
+          return;
+        }
+        deleteBtn.disabled = true;
+        function runDelete(confirmOrganiserUnlink) {
+          return adminPost('/api/admin/users', {
+            action: 'delete_account',
+            userId: u.id,
+            email: u.email,
+            confirmOrganiserUnlink: !!confirmOrganiserUnlink,
+          }).then(function (data) {
+            if (data && data.ok) return data;
+            var code = data && data.error;
+            if (
+              !confirmOrganiserUnlink &&
+              (code === 'organiser_owned' || code === 'organiser_stripe_linked')
+            ) {
+              var okUnlink = window.confirm(
+                (data && data.message) +
+                  '\n\nUnlink their organiser page(s) and delete the login anyway?'
+              );
+              if (!okUnlink) {
+                throw new Error('Deletion cancelled.');
+              }
+              return runDelete(true);
+            }
+            throw new Error((data && data.message) || (data && data.error) || 'Delete failed');
+          });
+        }
+        runDelete(false)
+          .then(function (data) {
+            liveUsers = liveUsers.filter(function (x) {
+              return x.id !== u.id;
+            });
+            liveUsersComplete = false;
+            selectedUser = null;
+            var drawer = document.getElementById('user-drawer');
+            if (drawer) drawer.classList.add('hidden');
+            window.alert((data && data.message) || 'Account deleted.');
+            renderUsers();
+          })
+          .catch(function (err) {
+            deleteBtn.disabled = false;
+            if (String(err && err.message) === 'Deletion cancelled.') return;
+            window.alert((err && err.message) || 'Could not delete account.');
+          });
+      });
+    }
     var impersonateBtn = document.getElementById('drawer-impersonate');
     if (impersonateBtn) {
       impersonateBtn.addEventListener('click', function () {
@@ -9413,6 +9818,7 @@
         });
       });
     }
+    loadUserDrawerBookings(u.email);
   }
 
   function listingActionCell(l) {
@@ -26984,6 +27390,15 @@
   }
 
   function renderSupportBookings() {
+    try {
+      var prefill = sessionStorage.getItem('adminBookingsPrefillQ');
+      if (prefill) {
+        bookingsSearchState.q = prefill;
+        sessionStorage.removeItem('adminBookingsPrefillQ');
+      }
+    } catch (e) {
+      /* ignore */
+    }
     main.innerHTML =
       '<div class="space-y-4">' +
       '<p class="text-sm text-slate-600 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">Search by attendee email, booking reference (<code class="text-[11px]">HUB-…</code>), registration ID, or event title. Use results to answer payment and ticket questions — refunds are handled via Stripe and organiser flows.</p>' +
@@ -35536,6 +35951,9 @@
       var report = data.activity;
       var period = report.period || {};
       var counts = report.counts || {};
+      var previous = report.previous || null;
+      var previousCounts = (previous && previous.counts) || {};
+      var previousPeriod = (previous && previous.period) || {};
       var items = Array.isArray(report.activity) ? report.activity : [];
       function stat(label, value, hint) {
         return (
@@ -35582,6 +36000,20 @@
           '</ul>'
         : '<p class="text-sm text-slate-500">Nothing logged in this period yet. Events you add, CRM logs, and meetings you refer to Jamie will show up here.</p>';
 
+      var previousHtml = previous
+        ? '<section class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">' +
+          '<p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Last month</p>' +
+          '<p class="text-base font-bold text-slate-800 mt-1">' +
+          esc(previousPeriod.label || '1 – 30 November 2026') +
+          '</p>' +
+          '<p class="text-sm text-slate-600 mt-1">Totals for the previous window. Live scoring above is December only.</p>' +
+          '<div class="grid sm:grid-cols-3 gap-3 mt-4">' +
+          stat('Events added', previousCounts.events, 'November dates you added, including series dates.') +
+          stat('Meetings logged', previousCounts.meetings, 'Meeting touches logged in November.') +
+          stat('Referred to Jamie', previousCounts.referrals, 'Meetings referred in November.') +
+          '</div></section>'
+        : '';
+
       main.innerHTML =
         '<div class="space-y-5">' +
         '<section class="rounded-xl border border-brand-200 bg-gradient-to-r from-brand-50 to-white p-4 sm:p-5">' +
@@ -35589,15 +36021,16 @@
         '<p class="text-lg font-bold text-brand-900 mt-1">' +
         esc(period.label || '1 – 31 December 2026') +
         '</p>' +
-        '<p class="text-sm text-slate-600 mt-1">Only you can see this page. It sits under CRM, above Jamie\'s targets.</p></section>' +
+        '<p class="text-sm text-slate-600 mt-1">Only you can see this page. It sits under CRM, above Jamie\'s targets. November is under Last month below.</p></section>' +
         '<section class="grid sm:grid-cols-3 gap-3">' +
         stat('Events added', counts.events, 'Each date you add, including every date in a series.') +
         stat('Meetings logged', counts.meetings, 'Meeting touches you log in the organiser sales kit.') +
         stat('Referred to Jamie', counts.referrals, 'Meetings you have referred across to Jamie.') +
         '</section>' +
+        previousHtml +
         '<section class="admin-dash-section">' +
         '<div class="admin-dash-section-head"><h3>Activity</h3>' +
-        '<p>Events you add, CRM logs, claim invites, and meetings you refer to Jamie.</p></div>' +
+        '<p>December only — events you add, CRM logs, claim invites, and meetings you refer to Jamie.</p></div>' +
         '<div class="admin-dash-section-body">' +
         activityHtml +
         '</div></section></div>';

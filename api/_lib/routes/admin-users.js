@@ -245,6 +245,27 @@ module.exports = async function handler(req, res) {
       }
     }
 
+    if (action === 'delete_account' || action === 'delete_user') {
+      try {
+        const { deleteAdminUserAccount } = require('../admin-delete-user');
+        const result = await deleteAdminUserAccount({
+          userId,
+          email,
+          actorUserId: session && (session.sub || session.userId || session.user_id),
+          confirmOrganiserUnlink: Boolean(
+            body.confirmOrganiserUnlink || body.confirm_organiser_unlink || body.force
+          ),
+        });
+        return json(res, 200, result);
+      } catch (e) {
+        return json(res, e.status || 500, {
+          ok: false,
+          error: e.code || 'delete_failed',
+          message: e.message || 'Could not delete account.',
+        });
+      }
+    }
+
     if (action === 'resend_organiser_verification' || action === 'mark_organiser_email_verified') {
       try {
         let targetId = userId;
