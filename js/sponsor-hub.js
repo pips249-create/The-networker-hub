@@ -5,28 +5,21 @@
   var SPONSOR_ENQUIRE_MAILTO =
     'mailto:rosie@thenetworkeruk.com?subject=' + encodeURIComponent('Powered by hero enquiry');
 
-  var SPONSOR_SLOT_AD_PATHS = {
-    events_sponsor_hub: '/advertising#ad-panel-events',
-    organisers_sponsor_hub: '/advertising#ad-panel-organisers',
-    opportunities_sponsor_hub: '/advertising#ad-panel-opportunities',
-    sponsor_hub: '/advertising#ad-panel-events',
-  };
+  function heroSponsorSlotEl(els) {
+    if (els && els.sponsorHub) {
+      var wrap = els.sponsorHub.closest('#hero-sponsor-slot, .events-hero-sponsor-slot, .opp-hero-sponsor-slot');
+      if (wrap) return wrap;
+    }
+    return document.getElementById('hero-sponsor-slot');
+  }
 
-  var SPONSOR_FALLBACK = {
-    headline: 'Get your brand seen here',
-    ctaLabel: 'View sponsorship options →',
-  };
-
-  var SPONSOR_FALLBACK_PRICES = {
-    events_sponsor_hub: '£2,000 / month + VAT',
-    organisers_sponsor_hub: '£1,000 / month + VAT',
-    opportunities_sponsor_hub: '£2,000 / month + VAT',
-    sponsor_hub: '£2,000 / month + VAT',
-  };
-
-  function advertisingUrlForSlot(slot) {
-    var key = String(slot || '').trim().toLowerCase();
-    return SPONSOR_SLOT_AD_PATHS[key] || '/advertising';
+  function setSponsorSlotVisible(els, visible) {
+    var show = !!visible;
+    if (els && els.sponsorHub) {
+      els.sponsorHub.hidden = !show;
+    }
+    var slot = heroSponsorSlotEl(els);
+    if (slot) slot.hidden = !show;
   }
 
   function slotPlacement(els) {
@@ -221,17 +214,11 @@
     return hasLogo;
   }
 
-  function renderSponsorFallback(els, slot) {
+  function renderSponsorFallback(els) {
     if (!els.sponsorHub) return;
     els.sponsorHub.classList.remove('sponsor-hub--active', 'sponsor-hub--logo-only');
     els.sponsorHub.classList.add('sponsor-hub--fallback');
     clearHeroLogoLink(els);
-
-    var slotKey =
-      String(slot || els.sponsorHub.getAttribute('data-slot') || 'events_sponsor_hub').trim() ||
-      'events_sponsor_hub';
-    var ctaUrl = advertisingUrlForSlot(slotKey);
-    var price = SPONSOR_FALLBACK_PRICES[slotKey] || SPONSOR_FALLBACK_PRICES.events_sponsor_hub;
 
     if (els.sponsorLogo) {
       els.sponsorLogo.hidden = true;
@@ -243,14 +230,14 @@
       els.sponsorLogoLink.removeAttribute('href');
     }
     if (els.sponsorLogoWrap) {
-      els.sponsorLogoWrap.hidden = false;
+      els.sponsorLogoWrap.hidden = true;
       els.sponsorLogoWrap.classList.remove('has-logo');
       if (window.CmsSponsorFields) {
         window.CmsSponsorFields.applyLogoBand(els.sponsorLogoWrap, null, false);
       }
     }
     if (els.sponsorLogoPlaceholder) {
-      els.sponsorLogoPlaceholder.hidden = false;
+      els.sponsorLogoPlaceholder.hidden = true;
       els.sponsorLogoPlaceholder.textContent = 'Your logo';
     }
     if (els.sponsorCompany) {
@@ -258,32 +245,31 @@
       els.sponsorCompany.textContent = '';
     }
     if (els.sponsorTagline) {
-      els.sponsorTagline.hidden = false;
-      els.sponsorTagline.innerHTML =
-        escapeHtml(SPONSOR_FALLBACK.headline) +
-        '<span class="sponsor-fallback-price">' +
-        escapeHtml(price) +
-        '</span>';
+      els.sponsorTagline.hidden = true;
+      els.sponsorTagline.textContent = '';
     }
     if (els.sponsorBody) {
       els.sponsorBody.hidden = true;
       els.sponsorBody.textContent = '';
     }
     if (els.sponsorCta) {
-      els.sponsorCta.textContent = SPONSOR_FALLBACK.ctaLabel;
-      els.sponsorCta.href = ctaUrl;
-      els.sponsorCta.hidden = false;
+      els.sponsorCta.hidden = true;
+      els.sponsorCta.removeAttribute('href');
+      els.sponsorCta.textContent = '';
       if (window.CmsSponsorFields) {
         window.CmsSponsorFields.applyCtaColor(els.sponsorCta, '');
-        window.CmsSponsorFields.applyCtaLink(els.sponsorCta, ctaUrl);
       }
     }
+
+    // Empty Powered by inventory: hide the whole hero slot (no “Your logo” sales card).
+    setSponsorSlotVisible(els, false);
   }
 
   function renderSponsorAd(els, block) {
     if (!els.sponsorHub) return;
     els.sponsorHub.classList.add('sponsor-hub--active');
     els.sponsorHub.classList.remove('sponsor-hub--fallback');
+    setSponsorSlotVisible(els, true);
 
     var company = window.CmsSponsorFields
       ? window.CmsSponsorFields.companyName(block)
@@ -407,11 +393,11 @@
       if (data && data.ok && data.block) {
         renderSponsorBlock(els, data.block);
       } else {
-        renderSponsorFallback(els, slotKey);
+        renderSponsorFallback(els);
       }
     } catch (e) {
       if (generation !== loadGeneration) return;
-      renderSponsorFallback(els, slotKey);
+      renderSponsorFallback(els);
     }
 
     if (generation !== loadGeneration) return;
