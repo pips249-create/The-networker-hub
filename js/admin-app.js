@@ -8693,6 +8693,11 @@
         '<div class="admin-dash-section-head"><h3>Quick links</h3>' +
         '<p>Jump straight to the pages you use most often.</p></div>' +
         '<div class="admin-dash-section-body"><div class="admin-shortcut-grid">' +
+        '<a href="#analytics/weekly-picks" class="admin-shortcut"><span class="admin-shortcut-label">Weekly picks</span><span class="admin-shortcut-desc">Friday email sign-ups by city</span></a>' +
+        '<a href="#users" class="admin-shortcut"><span class="admin-shortcut-label">User accounts</span><span class="admin-shortcut-desc">Bookings, emails, delete account</span></a>' +
+        (canSeePipsActivity()
+          ? '<a href="#pips-activity" class="admin-shortcut"><span class="admin-shortcut-label">Pip\'s Activity</span><span class="admin-shortcut-desc">December live · November underneath</span></a>'
+          : '') +
         '<a href="#cleanup/groups" class="admin-shortcut"><span class="admin-shortcut-label">Fix listings</span><span class="admin-shortcut-desc">Group pages and events</span></a>' +
         '<a href="#spotlight/events" class="admin-shortcut"><span class="admin-shortcut-label">Premium Spotlight</span><span class="admin-shortcut-desc">Featured carousels</span></a>' +
         '<a href="#financials" class="admin-shortcut"><span class="admin-shortcut-label">Payments</span><span class="admin-shortcut-desc">Ticket revenue &amp; payouts</span></a>' +
