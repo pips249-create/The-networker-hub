@@ -444,55 +444,87 @@ async function fetchOrganiserReviews(sb, organiserId) {
     return data || [];
   }
 
+  const withEvent =
+    'id, rating, review_text, organiser_response, created_at, provenance, event_id, events ( title ), attendees(name, email, public_review_name)';
+  const withEventNoPublicName =
+    'id, rating, review_text, organiser_response, created_at, provenance, event_id, events ( title ), attendees(name, email)';
+  const legacy =
+    'id, rating, review_text, organiser_response, created_at, provenance, attendees(name, email, public_review_name)';
+
   let data = [];
   try {
-    data = await run(
-      'id, rating, review_text, organiser_response, created_at, provenance, attendees(name, email, public_review_name)'
-    );
+    data = await run(withEvent);
   } catch (err) {
     const msg = String(err?.message || '').toLowerCase();
-    if (msg.includes('provenance')) {
+    if (msg.includes('events') || msg.includes('event_id')) {
+      try {
+        data = await run(legacy);
+      } catch (errLegacy) {
+        const msgL = String(errLegacy?.message || '').toLowerCase();
+        if (msgL.includes('public_review_name')) {
+          data = await run(
+            'id, rating, review_text, organiser_response, created_at, provenance, attendees(name, email)'
+          );
+        } else if (msgL.includes('provenance')) {
+          data = await run(
+            'id, rating, review_text, organiser_response, created_at, attendees(name, email)'
+          );
+        } else {
+          throw errLegacy;
+        }
+      }
+    } else if (msg.includes('provenance')) {
       try {
         data = await run(
-          'id, rating, review_text, organiser_response, created_at, attendees(name, email, public_review_name)'
+          'id, rating, review_text, organiser_response, created_at, event_id, events ( title ), attendees(name, email, public_review_name)'
         );
       } catch (err2) {
         const msg2 = String(err2?.message || '').toLowerCase();
         if (msg2.includes('public_review_name')) {
           data = await run(
-            'id, rating, review_text, organiser_response, created_at, attendees(name, email)'
+            'id, rating, review_text, organiser_response, created_at, event_id, events ( title ), attendees(name, email)'
           );
         } else {
           throw err2;
         }
       }
     } else if (msg.includes('public_review_name')) {
-      data = await run('id, rating, review_text, organiser_response, created_at, attendees(name, email)');
+      data = await run(withEventNoPublicName);
     } else {
       throw err;
     }
   }
 
   return data
-    .map((row) => ({
-      id: row.id,
-      rating: Number(row.rating) || 0,
-      text: String(row.review_text || '').trim(),
-      reply: String(row.organiser_response || '').trim() || null,
-      name: reviewerDisplayName(row.attendees),
-      provenance: String(row.provenance || 'verified'),
-      badge:
-        String(row.provenance || '') === 'organiser_confirmed'
-          ? 'Organiser confirmed'
-          : 'Verified attendee',
-      date: row.created_at
-        ? new Date(row.created_at).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-          })
-        : '',
-    }))
+    .map((row) => {
+      const eventJoin = row.events;
+      const eventTitle = String(
+        (eventJoin && !Array.isArray(eventJoin) && eventJoin.title) ||
+          (Array.isArray(eventJoin) && eventJoin[0] && eventJoin[0].title) ||
+          ''
+      ).trim();
+      return {
+        id: row.id,
+        rating: Number(row.rating) || 0,
+        text: String(row.review_text || '').trim(),
+        reply: String(row.organiser_response || '').trim() || null,
+        name: reviewerDisplayName(row.attendees),
+        provenance: String(row.provenance || 'verified'),
+        badge:
+          String(row.provenance || '') === 'organiser_confirmed'
+            ? 'Organiser confirmed'
+            : 'Verified attendee',
+        eventId: row.event_id || null,
+        eventTitle: eventTitle || null,
+        date: row.created_at
+          ? new Date(row.created_at).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+            })
+          : '',
+      };
+    })
     .filter((item) => item.rating > 0);
 }
 

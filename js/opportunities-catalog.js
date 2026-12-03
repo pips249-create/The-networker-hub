@@ -777,6 +777,32 @@
     };
   }
 
+  /** Hotlink hosts that Cloudflare / bot checks often break in the browser. */
+  var PROXY_IMAGE_HOSTS = {
+    'www.franchiselocal.co.uk': true,
+    'franchiselocal.co.uk': true,
+    'www.franchiseinfo.co.uk': true,
+    'franchiseinfo.co.uk': true,
+    'www.franchise-uk.co.uk': true,
+    'franchise-uk.co.uk': true,
+  };
+
+  function displayImageUrl(url) {
+    var raw = String(url || '').trim();
+    if (!raw) return '';
+    if (/^\/api\/public-image\?/i.test(raw)) return raw;
+    try {
+      var parsed = new URL(raw, window.location.origin);
+      var host = String(parsed.hostname || '').toLowerCase();
+      if (PROXY_IMAGE_HOSTS[host]) {
+        return '/api/public-image?url=' + encodeURIComponent(parsed.toString());
+      }
+    } catch (e) {
+      /* keep original */
+    }
+    return raw;
+  }
+
   function normalizeListing(seed, index) {
     var item = Object.assign({}, seed);
     if (!item.id) item.id = 'opp-' + (index + 1);
@@ -787,9 +813,11 @@
     item.about = (seed.about || []).slice();
     item = coerceLegacyAffiliateListing(item);
     var assetSlug = seedAssetSlug(seed);
-    item.logoUrl = String(seed.logoUrl || seedLogoUrl(assetSlug) || '').trim();
-    item.imageUrl = String(seed.imageUrl || seedCoverUrl(assetSlug) || '').trim();
-    item.displayCoverUrl = String(seed.displayCoverUrl || item.imageUrl || item.logoUrl || '').trim();
+    item.logoUrl = displayImageUrl(String(seed.logoUrl || seedLogoUrl(assetSlug) || '').trim());
+    item.imageUrl = displayImageUrl(String(seed.imageUrl || seedCoverUrl(assetSlug) || '').trim());
+    item.displayCoverUrl = displayImageUrl(
+      String(seed.displayCoverUrl || item.imageUrl || item.logoUrl || '').trim()
+    );
     item.coverIsLogoFallback =
       seed.coverIsLogoFallback === true ||
       (!String(seed.imageUrl || '').trim() && Boolean(item.displayCoverUrl));
@@ -1068,6 +1096,7 @@
     COUNTY_PLACE_TERMS: COUNTY_PLACE_TERMS,
     buildSearchText: buildSearchText,
     normalizeListing: normalizeListing,
+    displayImageUrl: displayImageUrl,
     expandCatalog: expandCatalog,
     loadCatalog: loadCatalog,
     loadCatalogAsync: loadCatalogAsync,

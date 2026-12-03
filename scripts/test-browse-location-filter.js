@@ -142,4 +142,21 @@ assert(
   'city-name-only Glasgow listing still matches'
 );
 
+const yorkshireOutcodes = outcodeListForLocation('Yorkshire');
+assert(Array.isArray(yorkshireOutcodes));
+assert(yorkshireOutcodes.length > 120, 'Yorkshire has more than 120 sectors');
+assert(yorkshireOutcodes.includes('S1'), 'Sheffield S1 belongs on Yorkshire');
+assert(yorkshireOutcodes.includes('HU1'), 'Hull HU1 belongs on Yorkshire');
+assert(yorkshireOutcodes.includes('DN1'), 'Doncaster DN1 belongs on Yorkshire');
+
+const { regionLocationTextFilters } = require('../api/_lib/uk-outcode');
+const yorkText = regionLocationTextFilters('yorkshire');
+assert(yorkText && /yorkshire/i.test(yorkText.cityName));
+assert(
+  Array.isArray(yorkText.placeNames) &&
+    yorkText.placeNames.some((n) => /leeds/i.test(n)) &&
+    yorkText.placeNames.some((n) => /sheffield/i.test(n)),
+  'Yorkshire text fallback includes nested cities'
+);
+
 console.log('test-browse-location-filter: ok');

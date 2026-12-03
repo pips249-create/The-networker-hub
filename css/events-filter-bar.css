@@ -799,22 +799,39 @@
 
 .filter-bar-primary .filter-price-range--inline,
 .filter-price-range--inline {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   width: auto;
   flex-wrap: nowrap;
 }
 
 .filter-bar-primary .filter-price-range--inline .filter-price-range-controls {
   flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .filter-bar-primary .filter-price-range--inline .filter-price-bounds {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-width: 0;
 }
 
 .filter-bar-primary .filter-price-range--inline .filter-price-bound {
   flex: 0 0 auto;
-  max-width: 150px;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  gap: 6px;
+  padding: 0 10px;
+  min-height: 40px;
+}
+
+.filter-bar-primary .filter-price-range--inline .filter-price-bound-input {
+  width: 3.25rem;
+  min-width: 3.25rem;
+  flex: 0 0 3.25rem;
+  padding: 8px 0;
 }
 
 .filter-rating-filter {
@@ -850,10 +867,10 @@
 .filter-price-range-controls .filter-price-bounds {
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 10px;
-  flex: 1 1 200px;
+  gap: 8px;
+  flex: 0 1 auto;
   min-width: 0;
 }
 

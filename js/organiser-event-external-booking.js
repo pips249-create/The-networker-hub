@@ -50,7 +50,27 @@
   const useHubBtn = document.getElementById('ee-use-hub-tickets');
   const useHubBtnAlt = document.getElementById('ee-use-hub-tickets-alt');
   const useLinkOutBtn = document.getElementById('ee-use-link-out');
+  const readyPanel = document.getElementById('ee-external-booking-ready');
+  const setupPanel = document.getElementById('ee-external-booking-setup');
+  const readySummaryEl = document.getElementById('ee-external-booking-ready-summary');
+  const changePlatformDetails = document.getElementById('ee-external-change-platform');
+  const platformPickerRoot = document.getElementById('ee-connected-platform-picker');
   let preferHubTickets = false;
+
+  function bindChangePlatformDetails() {
+    if (!changePlatformDetails || changePlatformDetails.dataset.boundChange === '1') return;
+    changePlatformDetails.dataset.boundChange = '1';
+    changePlatformDetails.addEventListener('toggle', function () {
+      card.classList.toggle('is-changing-platform', changePlatformDetails.open);
+      if (changePlatformDetails.open && setupPanel && platformPickerRoot) {
+        changePlatformDetails.appendChild(platformPickerRoot);
+        if (setupPanel) setupPanel.hidden = true;
+      } else if (platformPickerRoot && setupPanel) {
+        setupPanel.insertBefore(platformPickerRoot, setupPanel.firstChild);
+      }
+      card.classList.toggle('is-configured', Boolean(readyPanel && !readyPanel.hidden));
+    });
+  }
 
   function preferHubStorageKey(eventId) {
     var id = String(eventId || '').trim();
@@ -206,20 +226,14 @@
     }
     var cardTitle = card.querySelector('h2');
     if (cardTitle) {
-      if (on) {
-        cardTitle.textContent = linkOutOnly
-          ? 'Option B — Link Out (your booking page)'
-          : 'Option B — External booking system';
-      } else if (linkOutOnly || billingActive) {
-        cardTitle.textContent = linkOutOnly
-          ? 'Option B — Link Out (your booking page)'
-          : 'Option B — External booking system';
-      }
+      cardTitle.textContent = linkOutOnly
+        ? 'Option B — Link Out'
+        : 'Option B — External booking';
     }
     var intro = document.getElementById('ee-external-booking-intro');
     if (intro && linkOutOnly) {
-      intro.innerHTML =
-        '<p>Buyers stay on The Networker UK listing, then go to <strong>your</strong> booking page. No webhook or attendee sync — just the redirect button.</p>';
+      intro.textContent =
+        'Buyers stay on your Networker UK listing, then go to your booking page to pay.';
     }
     // Mutual exclusivity is applied in applyBookingPathChoice.
   }
@@ -367,10 +381,10 @@
       if (guideLink && showGuide) {
         if (keyEarly === 'own_site') {
           guideLink.href = '/guides/connect-own-website';
-          guideLink.textContent = 'Open the own-website setup guide ↗';
+          guideLink.textContent = 'Own-website setup guide ↗';
         } else {
           guideLink.href = '/guides/connect-eventbrite';
-          guideLink.textContent = 'Open the Eventbrite setup guide ↗';
+          guideLink.textContent = 'Eventbrite setup guide ↗';
         }
       }
     }
@@ -401,36 +415,37 @@
     const tokenOk = key !== 'eventbrite' || Boolean(p && p.eventbriteApiTokenConfigured);
 
     if (webhookReady && (key === 'own_site' || key === 'eventbrite' ? tokenOk : true)) {
+      if (eventHasExternalBookingUrl()) {
+        accountStatusEl.hidden = true;
+        accountStatusEl.textContent = '';
+        return;
+      }
       accountStatusEl.hidden = false;
       accountStatusEl.className = 'ee-hint ee-alert-ok';
-      let msg =
-        providerLabel(key) +
-        ' is already connected on your account (webhook ready). On the next screen you only add price, booking URL';
       if (key === 'eventbrite' && !tokenOk) {
         accountStatusEl.className = 'ee-hint';
-        msg =
-          providerLabel(key) +
-          ' webhook is ready — you still need to paste your Eventbrite API token once on Connected setup.';
+        accountStatusEl.textContent =
+          'Eventbrite webhook is ready — add your API token once on the next screen.';
       } else if (linkedId) {
-        msg += ', and confirm the link for this event (already linked as ' + linkedId + ').';
-      } else if (key === 'ticket_tailor') {
-        msg += ', and the ev_… event id for this listing.';
-      } else if (key === 'eventbrite') {
-        msg += ', and your Eventbrite event id (we usually fill this from the booking URL).';
+        accountStatusEl.textContent =
+          providerLabel(key) + ' is connected. Next: price and booking link for this event.';
       } else {
-        msg += ', and the provider event id for this listing.';
+        accountStatusEl.textContent =
+          providerLabel(key) + ' is connected on your account. Next: add price and booking link.';
       }
-      accountStatusEl.textContent = msg;
       return;
     }
 
     if (p && key !== 'custom') {
+      if (eventHasExternalBookingUrl()) {
+        accountStatusEl.hidden = true;
+        accountStatusEl.textContent = '';
+        return;
+      }
       accountStatusEl.hidden = false;
       accountStatusEl.className = 'ee-hint';
       accountStatusEl.textContent =
-        'First time with ' +
-        providerLabel(key) +
-        ' on this account? You will enable the webhook once on Connected setup (about a minute), then repeat only price + booking link for each new event.';
+        'First time with ' + providerLabel(key) + '? The next screen walks you through a one-time connect.';
       return;
     }
 
@@ -529,17 +544,56 @@
     });
   }
 
+  function eventHasExternalBookingUrl() {
+    return Boolean(
+      String(
+        (loadedEvent && (loadedEvent.externalBookingUrl || loadedEvent.external_booking_url)) || ''
+      ).trim()
+    );
+  }
+
+  function refreshConfiguredLayout() {
+    var configured = eventHasExternalBookingUrl();
+    card.classList.toggle('is-configured', configured);
+    card.classList.toggle(
+      'is-changing-platform',
+      Boolean(configured && changePlatformDetails && changePlatformDetails.open)
+    );
+    if (readyPanel) readyPanel.hidden = !configured;
+    if (setupPanel) {
+      setupPanel.hidden = configured && !(changePlatformDetails && changePlatformDetails.open);
+    }
+    if (changePlatformDetails) changePlatformDetails.hidden = !configured;
+    if (guideNudgeEl && configured) guideNudgeEl.hidden = true;
+    if (accountStatusEl && configured) accountStatusEl.hidden = true;
+    var hint = card.querySelector('[data-connected-platform-hint]');
+    if (hint && configured) hint.hidden = true;
+    bindChangePlatformDetails();
+  }
+
   function refreshCurrentBookingLinkUi() {
     var wrap = document.getElementById('ee-external-booking-current');
     var linkEl = document.getElementById('ee-external-booking-current-link');
     var priceEl = document.getElementById('ee-external-booking-current-price');
-    if (!wrap || !linkEl) return;
     var url = String(
       (loadedEvent && (loadedEvent.externalBookingUrl || loadedEvent.external_booking_url)) || ''
     ).trim();
     var price = String(
       (loadedEvent && (loadedEvent.externalPriceLabel || loadedEvent.external_price_label)) || ''
     ).trim();
+    var platform = selectedPlatform();
+    var label = providerLabel(platform) || 'External booking';
+
+    if (readySummaryEl) {
+      readySummaryEl.textContent = price
+        ? label + ' · ' + price
+        : label + ' connected';
+    }
+
+    if (!wrap || !linkEl) {
+      refreshConfiguredLayout();
+      return;
+    }
     if (!url) {
       wrap.hidden = true;
       linkEl.removeAttribute('href');
@@ -548,15 +602,23 @@
         priceEl.hidden = true;
         priceEl.textContent = '';
       }
+      refreshConfiguredLayout();
       return;
     }
     wrap.hidden = false;
     linkEl.href = url;
-    linkEl.textContent = url;
-    if (priceEl) {
-      priceEl.hidden = !price;
-      priceEl.textContent = price ? 'Listed price: ' + price : '';
+    try {
+      linkEl.textContent = 'Open ' + new URL(url).hostname.replace(/^www\./, '') + ' link';
+    } catch (e) {
+      linkEl.textContent = 'Open booking link';
     }
+    linkEl.title = url;
+    // Price lives in the summary line — keep this slot empty to avoid a second grey row.
+    if (priceEl) {
+      priceEl.hidden = true;
+      priceEl.textContent = '';
+    }
+    refreshConfiguredLayout();
   }
 
   function refreshCardVisibility() {
@@ -604,12 +666,12 @@
       );
       if (linkOutOnly) {
         setupLink.textContent = hasBookingUrl
-          ? 'Change booking link / price →'
+          ? 'Edit price & booking link →'
           : 'Continue to set booking URL →';
       } else if (hasBookingUrl) {
         setupLink.textContent = 'Edit price & booking link →';
       } else {
-        setupLink.textContent = 'Continue to Connected setup →';
+        setupLink.textContent = 'Continue to setup →';
       }
       if (eid && setupHref) {
         var pf = document.querySelector('link[data-connected-setup-prefetch]');
@@ -636,31 +698,11 @@
     refreshCurrentBookingLinkUi();
 
     if (!preferHubTickets) {
-      var mode = String((loadedEvent && loadedEvent.checkoutMode) || '').trim();
-      if (eventUsesExternalBooking(loadedEvent)) {
-        if (linkOutOnly || (!billingActive && linkOutGranted)) {
-          showStatus(
-            'This event sends buyers to your booking link (Option B). Open Change booking link / price to paste the correct Eventbrite (or other) URL for this date.',
-            'ok'
-          );
-        } else if (!billingActive && !linkOutGranted) {
-          showStatus(
-            'This listing already has a booking link-out. Open Change booking link / price to update the Eventbrite URL, or ask The Networker UK if the editor is blocked.',
-            'ok'
-          );
-        } else {
-          showStatus(
-            mode === 'external_link'
-              ? 'This event uses Link Out (Option B). Use Connected event setup to edit the display price and booking link.'
-              : 'This event uses Connected booking (Option B). Use Connected event setup to edit price and booking link.',
-            'ok'
-          );
-        }
+      if (eventUsesExternalBooking(loadedEvent) || eventHasExternalBookingUrl()) {
+        // Ready state already shows the summary + primary CTA — avoid a second status wall.
+        showStatus('');
       } else {
-        showStatus(
-          'Option B — Link Out. Pick where people book, then continue. Switch to Option A anytime for Networker UK tickets.',
-          'ok'
-        );
+        showStatus('Pick where people book, then continue.', 'ok');
       }
     } else if (!billingActive && !linkOutGranted && eventUsesExternalBooking(loadedEvent)) {
       showStatus(

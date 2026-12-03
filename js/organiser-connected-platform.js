@@ -66,8 +66,7 @@
 
   var DEFAULT_LIVE_PLATFORM = 'eventbrite';
 
-  var PICK_STEP_HINT =
-    'Tap <strong>Continue to setup</strong> next — you will add listing price and your checkout link there.';
+  var PICK_STEP_HINT = 'Then continue — you’ll add price and checkout link next.';
 
   function isLivePlatform(key) {
     var p = PLATFORMS[key];
@@ -152,11 +151,14 @@
       var p = PLATFORMS[id];
       if (!p) return;
       var live = isLivePlatform(id);
+      var wordmark = id === 'eventbrite' || id === 'ticket_tailor';
       parts.push(
         '<button type="button" class="ecs-platform-card' +
           (live ? '' : ' is-disabled') +
           '" data-connected-platform="' +
           escAttr(id) +
+          '" aria-label="' +
+          escAttr(p.label) +
           '" aria-pressed="false"' +
           (live ? '' : ' disabled aria-disabled="true" title="Coming soon"') +
           '>' +
@@ -165,7 +167,9 @@
           escAttr(p.logo) +
           '" alt="" width="120" height="32" decoding="async" />' +
           '</span>' +
-          '<span class="ecs-platform-card-label">' +
+          '<span class="ecs-platform-card-label' +
+          (wordmark ? ' ee-sr-only' : '') +
+          '">' +
           escAttr(p.label) +
           '</span>' +
           (live

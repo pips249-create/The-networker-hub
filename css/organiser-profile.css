@@ -436,6 +436,13 @@
   white-space: nowrap;
 }
 
+.org-review-card-event {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted, #5b6b76);
+}
+
 .org-review-card-stars {
   color: #e8a317;
   font-size: 13px;

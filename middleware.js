@@ -771,6 +771,32 @@ function setImgSrcById(html, id, src, alt) {
   });
 }
 
+/** Keep in sync with api/_lib/listing-detail-ssr.js injectOpportunityDetailContent. */
+function injectOpportunityDetailContent(html, meta) {
+  const ssr = meta && meta.detailSsr;
+  if (!ssr || !ssr.title) return html;
+
+  let out = String(html || '');
+  out = setElementTextById(out, 'opp-title', ssr.title);
+  out = setElementTextById(out, 'opp-trail-current', ssr.trail || ssr.title);
+  out = setElementTextById(out, 'opp-host-name', ssr.hostName);
+  out = setElementTextById(out, 'opp-type-badge', ssr.typeLabel);
+  out = setElementTextById(out, 'opp-desc', ssr.about || meta.description || '');
+  out = setElementTextById(out, 'opp-poster-name', ssr.hostName);
+  if (ssr.imageUrl) {
+    out = setImgSrcById(out, 'opp-detail-cover-img', ssr.imageUrl, ssr.title);
+    out = unhideElementById(out, 'opp-detail-cover');
+  }
+
+  out = unhideElementById(out, 'opp-detail-layout');
+  out = hideElementById(out, 'opp-not-found');
+  // Crawlers often ignore `hidden` — never leave "Opportunity not found" in the HTML body.
+  out = setElementTextById(out, 'opp-not-found-title', '', { allowEmpty: true });
+  out = setElementTextById(out, 'opp-not-found-text', '', { allowEmpty: true });
+
+  return out;
+}
+
 function injectEventDetailContent(html, meta) {
   const ssr = meta && meta.detailSsr;
   if (!ssr || !ssr.title) return html;
@@ -1955,6 +1981,8 @@ export default async function middleware(request) {
       html = injectEventDetailContent(html, meta);
     } else if (type === 'organiser') {
       html = injectOrganiserDetailContent(html, meta);
+    } else if (type === 'opportunity') {
+      html = injectOpportunityDetailContent(html, meta);
     } else if (type === 'networking-region') {
       html = injectNetworkingRegionContent(html, meta);
     } else if (type === 'opportunity-industry') {

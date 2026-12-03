@@ -176,10 +176,14 @@
     var src = String((item && (item.imageUrl || item.logoUrl)) || '').trim();
     var letter = String((item && item.title) || '?').trim().charAt(0).toUpperCase() || '?';
     if (src) {
+      var proxied =
+        window.HubOpportunitiesCatalog && window.HubOpportunitiesCatalog.displayImageUrl
+          ? window.HubOpportunitiesCatalog.displayImageUrl(src)
+          : src;
       return (
         '<div class="opp-compare-media"><img src="' +
-        escapeHtml(src) +
-        '" alt="" width="160" height="96" loading="lazy" /></div>'
+        escapeHtml(proxied) +
+        '" alt="" width="160" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>'
       );
     }
     return (

@@ -262,11 +262,17 @@ function rowMatchesMetroSectors(row, params) {
   if (oc && outcodes && outcodes.length && outcodes.includes(oc)) return true;
 
   const textFilters = regionLocationTextFilters(region);
-  const cityName = textFilters && textFilters.cityName ? String(textFilters.cityName).trim() : '';
-  if (cityName.length >= 3) {
-    const needle = cityName.toLowerCase();
-    const hay = [row.city, row.location_label].filter(Boolean).join(' ').toLowerCase();
-    if (hay.includes(needle)) return true;
+  const names = [];
+  if (textFilters && textFilters.cityName) names.push(textFilters.cityName);
+  if (textFilters && Array.isArray(textFilters.placeNames)) {
+    textFilters.placeNames.forEach((n) => names.push(n));
+  }
+  const hay = [row.city, row.location_label].filter(Boolean).join(' ').toLowerCase();
+  for (let i = 0; i < names.length; i++) {
+    const needle = String(names[i] || '')
+      .trim()
+      .toLowerCase();
+    if (needle.length >= 3 && hay.includes(needle)) return true;
   }
   return false;
 }
@@ -348,25 +354,43 @@ function applySearchFilter(query, params) {
   return next;
 }
 
+function outcodeInOrParts(outcodes) {
+  const list = Array.isArray(outcodes) ? outcodes.filter(Boolean) : [];
+  if (!list.length) return [];
+  const parts = [];
+  for (let i = 0; i < list.length; i += IN_CHUNK) {
+    parts.push(`outcode.in.(${list.slice(i, i + IN_CHUNK).join(',')})`);
+  }
+  return parts;
+}
+
+function regionTextOrParts(region) {
+  const textFilters = regionLocationTextFilters(region);
+  if (!textFilters) return [];
+  const parts = [];
+  const names = [];
+  if (textFilters.cityName) names.push(textFilters.cityName);
+  if (Array.isArray(textFilters.placeNames)) {
+    textFilters.placeNames.forEach((n) => names.push(n));
+  }
+  const seen = new Set();
+  names.forEach((name) => {
+    const cityTerm = sanitizeSearchTerm(String(name || '').toLowerCase());
+    if (cityTerm.length < 3 || seen.has(cityTerm)) return;
+    seen.add(cityTerm);
+    parts.push(`city.ilike.%${cityTerm}%`);
+    parts.push(`location_label.ilike.%${cityTerm}%`);
+  });
+  return parts;
+}
+
 function applyOutcodeFilter(query, params) {
   if (hasGeoRadius(params) && !prefersOutcodeLocation(params)) return query;
   const outcodes = outcodeListForLocation(params.location, params.outcodes);
   if (outcodes && outcodes.length) {
-    const ocList = outcodes.length <= 120 ? outcodes : outcodes.slice(0, 120);
     const region = cityRegionFromInput(params.location);
-    const orParts = [`outcode.in.(${ocList.join(',')})`];
-
-    if (region) {
-      const textFilters = regionLocationTextFilters(region);
-      if (textFilters && textFilters.cityName) {
-        const cityTerm = sanitizeSearchTerm(textFilters.cityName.toLowerCase());
-        if (cityTerm.length >= 3) {
-          orParts.push(`city.ilike.%${cityTerm}%`);
-          orParts.push(`location_label.ilike.%${cityTerm}%`);
-        }
-      }
-    }
-
+    const orParts = outcodeInOrParts(outcodes).concat(regionTextOrParts(region));
+    if (!orParts.length) return query;
     return query.or(orParts.join(','));
   }
 
@@ -408,18 +432,8 @@ function applyGeoBboxFilter(query, params) {
   const region = metroCityRegion(params);
   if (region) {
     const outcodes = outcodeListForLocation(params.location, params.outcodes);
-    if (outcodes && outcodes.length) {
-      const ocList = outcodes.length <= 120 ? outcodes : outcodes.slice(0, 120);
-      orParts.push(`outcode.in.(${ocList.join(',')})`);
-    }
-    const textFilters = regionLocationTextFilters(region);
-    if (textFilters && textFilters.cityName) {
-      const cityTerm = sanitizeSearchTerm(textFilters.cityName.toLowerCase());
-      if (cityTerm.length >= 3) {
-        orParts.push(`city.ilike.%${cityTerm}%`);
-        orParts.push(`location_label.ilike.%${cityTerm}%`);
-      }
-    }
+    outcodeInOrParts(outcodes).forEach((part) => orParts.push(part));
+    regionTextOrParts(region).forEach((part) => orParts.push(part));
   }
 
   return query.or(orParts.join(','));

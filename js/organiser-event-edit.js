@@ -124,13 +124,10 @@
   let autodraftDisabled = false;
   let cachedLocationFields = null;
 
-  const AUTODRAFT_INLINE_DEFAULT =
-    'Progress backs up here automatically. Listings stay Draft until Confirm & publish.';
+  const AUTODRAFT_INLINE_DEFAULT = 'Stays Draft until Confirm & publish.';
 
   function autodraftInlineDefault() {
-    return editId
-      ? 'Edits save to your account automatically. Listings stay Draft until Confirm & publish.'
-      : AUTODRAFT_INLINE_DEFAULT;
+    return AUTODRAFT_INLINE_DEFAULT;
   }
 
   function countWords(text) {
@@ -150,14 +147,14 @@
     opts = opts || {};
     if (opts.server) {
       if (draft && draft.hadUploadedPhoto) {
-        return 'Saved to your account — re-select a new upload if you change the image.';
+        return 'Saved — re-select the image if you change it.';
       }
-      return 'Saved to your account';
+      return 'Saved';
     }
     if (draft && draft.hadUploadedPhoto) {
-      return 'Saved a backup in this browser — re-select the uploaded image if you leave.';
+      return 'Browser backup saved — re-select the image if you leave.';
     }
-    return 'Saved a backup in this browser';
+    return 'Browser backup saved';
   }
 
   function setAutodraftStatus(text, tone) {

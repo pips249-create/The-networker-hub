@@ -308,7 +308,7 @@ function resolveRegionSlug(input) {
   );
 }
 
-/** City name + postcode prefix for text fallbacks when outcode column is empty. */
+/** City/county name + nested places for text fallbacks when outcode column is empty. */
 function regionLocationTextFilters(regionKey) {
   const region = String(regionKey || '').trim().toLowerCase();
   if (!region) return null;
@@ -316,8 +316,20 @@ function regionLocationTextFilters(regionKey) {
   const { getNetworkingRegion } = require('./networking-regions');
   const meta = getNetworkingRegion(region);
   const cityName = meta && meta.name ? String(meta.name).trim() : '';
+  const placeNames = [];
+  if (Array.isArray(meta && meta.cities)) {
+    meta.cities.forEach((slug) => {
+      const nested = getNetworkingRegion(slug);
+      const label =
+        (nested && nested.name) ||
+        String(slug || '')
+          .replace(/-/g, ' ')
+          .replace(/\b\w/g, (c) => c.toUpperCase());
+      if (label) placeNames.push(label);
+    });
+  }
 
-  return { cityName };
+  return { cityName, placeNames };
 }
 
 /** Returns unique outcodes for SQL .in() filter, or null if no outcode-based filter. */

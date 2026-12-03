@@ -258,6 +258,13 @@
     body.textContent = review.text || '';
     card.appendChild(header);
     card.appendChild(stars);
+    var eventTitle = String(review.eventTitle || review.event_title || '').trim();
+    if (eventTitle) {
+      var attended = document.createElement('p');
+      attended.className = 'org-review-card-event';
+      attended.textContent = 'Attended: ' + eventTitle;
+      card.appendChild(attended);
+    }
     card.appendChild(body);
     var reply = review.reply ? String(review.reply).trim() : '';
     if (reply) {

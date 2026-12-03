@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="../css/hub.css?v=20261110guestnav1" />
     <link rel="stylesheet" href="../css/hub-dashboard-layout.css?v=20260614" />
     <link rel="stylesheet" href="../css/fact-loader.css?v=20260723" />
-    <link rel="stylesheet" href="../css/organiser-event-edit.css?v=20261202optAB1" />
+    <link rel="stylesheet" href="../css/organiser-event-edit.css?v=20261202optAB2" />
     <link rel="stylesheet" href="../css/organiser-flow-tour.css?v=20260701" />
     <link rel="stylesheet" href="../css/hub-field-tip.css?v=20260711" />
     <link rel="stylesheet" href="../css/hub-mobile.css?v=20260812doors2" />
@@ -89,44 +89,49 @@
         </div>
 
         <div class="ee-card ee-connected-booking-card" id="ee-external-booking-card" hidden>
-          <h2>Option B — Link Out (your booking page)</h2>
-          <div class="ee-connected-booking-callout" id="ee-external-booking-intro" role="note">
-            <p>
-              Payment stays on <strong>your</strong> booking system — not on The Networker UK. Choose a live option
-              below (greyed ones are not ready yet), then continue to price, checkout link, and registration sync.
-            </p>
-          </div>
-          <fieldset class="ecs-platform-picker" id="ee-connected-platform-picker">
-            <legend>Where do people book?</legend>
-            <div class="ecs-platform-grid" data-connected-platform-grid aria-label="Booking system"></div>
-            <p class="ee-hint ecs-platform-hint" data-connected-platform-hint hidden role="status"></p>
-          </fieldset>
-          <p class="ee-hint ee-connected-guide-nudge" id="ee-connected-guide-nudge" hidden>
-            First time linking this platform?
-            <a href="/guides/connect-eventbrite" id="ee-connected-guide-link" target="_blank" rel="noopener noreferrer"
-              >Open the step-by-step guide ↗</a
-            >
+          <h2>Option B — External booking</h2>
+          <p class="ee-connected-booking-lead" id="ee-external-booking-intro">
+            Buyers leave The Networker UK to pay on your system.
           </p>
-          <p class="ee-hint ee-alert-ok" id="ee-connected-account-status" hidden role="status"></p>
-          <div class="ee-hint" id="ee-external-booking-current" hidden role="status">
-            <p class="ee-external-booking-current-label">
-              <strong>Current booking link</strong> (this is what the public “Book on …” button opens)
-            </p>
-            <p class="ee-external-booking-current-url">
+
+          <div class="ee-external-ready" id="ee-external-booking-ready" hidden>
+            <p class="ee-external-ready-kicker">Ready for this event</p>
+            <p class="ee-external-ready-summary" id="ee-external-booking-ready-summary"></p>
+            <p class="ee-external-ready-link-wrap" id="ee-external-booking-current" hidden>
               <a id="ee-external-booking-current-link" href="#" target="_blank" rel="noopener noreferrer"></a>
             </p>
-            <p class="ee-hint" id="ee-external-booking-current-price" hidden></p>
+            <p class="ee-external-ready-price" id="ee-external-booking-current-price" hidden></p>
           </div>
-          <p class="ee-attendance-next">
-            <a class="ee-btn ee-btn-gold" id="ee-connected-setup-link" href="/organiser/event-connected-setup"
-              >Continue to Connected setup →</a
+
+          <div class="ee-external-setup" id="ee-external-booking-setup">
+            <fieldset class="ecs-platform-picker" id="ee-connected-platform-picker">
+              <legend>Where do people book?</legend>
+              <div class="ecs-platform-grid" data-connected-platform-grid aria-label="Booking system"></div>
+              <p class="ee-hint ecs-platform-hint" data-connected-platform-hint hidden role="status"></p>
+            </fieldset>
+            <p class="ee-hint ee-connected-guide-nudge" id="ee-connected-guide-nudge" hidden>
+              <a href="/guides/connect-eventbrite" id="ee-connected-guide-link" target="_blank" rel="noopener noreferrer"
+                >Setup guide ↗</a
+              >
+            </p>
+            <p class="ee-hint ee-alert-ok" id="ee-connected-account-status" hidden role="status"></p>
+          </div>
+
+          <p class="ee-attendance-next ee-external-primary-actions">
+            <a class="ee-btn ee-btn-gold ee-btn-lg" id="ee-connected-setup-link" href="/organiser/event-connected-setup"
+              >Continue to setup →</a
             >
             <a class="ee-btn ee-btn-outline" id="ee-connected-plan-link" href="/organiser/#groups" hidden
               >Assign organiser pages</a
             >
           </p>
+
+          <details class="ee-external-ready-change" id="ee-external-change-platform" hidden>
+            <summary>Change booking system</summary>
+          </details>
+
           <p class="ee-hint ee-hub-tickets-choice" id="ee-hub-tickets-choice" hidden>
-            Prefer tickets and checkout <strong>on The Networker UK</strong> instead?
+            Prefer tickets on The Networker UK?
             <button type="button" class="ee-btn ee-btn-outline ee-btn-sm" id="ee-use-hub-tickets-alt">
               Use Networker UK tickets →
             </button>
@@ -810,7 +815,7 @@
     <script src="../js/hub-field-tip.js?v=20260711" defer></script>
     <script src="../js/organiser-launch-setup.js?v=20260820hubreview1" defer></script>
     <script src="../js/organiser-event-tickets.js?v=20260910tickets1" defer></script>
-    <script src="../js/organiser-connected-platform.js?v=20261029book1" defer></script>
-    <script src="../js/organiser-event-external-booking.js?v=20261202optAB1" defer></script>
+    <script src="../js/organiser-connected-platform.js?v=20261202optAB2" defer></script>
+    <script src="../js/organiser-event-external-booking.js?v=20261202optAB2" defer></script>
   </body>
 </html>

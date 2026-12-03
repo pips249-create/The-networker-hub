@@ -4369,6 +4369,13 @@
     body.textContent = text;
     card.appendChild(header);
     card.appendChild(stars);
+    const eventTitle = String(review.eventTitle || review.event_title || '').trim();
+    if (eventTitle) {
+      const attended = document.createElement('p');
+      attended.className = 'review-card-event';
+      attended.textContent = 'Attended: ' + eventTitle;
+      card.appendChild(attended);
+    }
     if (text) card.appendChild(body);
     const reply = review.reply ? String(review.reply).trim() : '';
     if (reply) {

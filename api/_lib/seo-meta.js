@@ -37,7 +37,11 @@ const {
 const { getPublicRankingLeaderboard } = require('./organiser-ranking-snapshot');
 const { rankingBadgeImageUrl } = require('./ranking-badge-svg');
 const { OG_SHARE_IMAGE } = require('./hub-brand');
-const { buildEventDetailSsr, buildOrganiserDetailSsr } = require('./listing-detail-ssr');
+const {
+  buildEventDetailSsr,
+  buildOrganiserDetailSsr,
+  buildOpportunityDetailSsr,
+} = require('./listing-detail-ssr');
 
 function buildRankingBadgeImageUrl(origin, opts) {
   const o = opts || {};
@@ -635,6 +639,7 @@ async function buildOpportunityMeta(slug, origin) {
     openGraph: buildOpenGraphTags(meta),
     schema: buildSchemaGraphFromParts([opportunitySchema, breadcrumbs], origin),
     breadcrumbs: breadcrumbs.itemListElement,
+    detailSsr: buildOpportunityDetailSsr(item, origin),
   };
 }
 

@@ -11,6 +11,8 @@
 
   var els = {
     notFound: document.getElementById('opp-not-found'),
+    notFoundTitle: document.getElementById('opp-not-found-title'),
+    notFoundText: document.getElementById('opp-not-found-text'),
     layout: document.getElementById('opp-detail-layout'),
     trailCurrent: document.getElementById('opp-trail-current'),
     hostLogo: document.getElementById('opp-host-logo'),
@@ -673,6 +675,11 @@
 
   function showNotFound() {
     document.title = 'Opportunity not found – The Networker UK';
+    if (els.notFoundTitle) els.notFoundTitle.textContent = 'Opportunity not found';
+    if (els.notFoundText) {
+      els.notFoundText.textContent =
+        "We couldn't find that listing. It may have been removed or the link is incorrect.";
+    }
     if (els.notFound) els.notFound.hidden = false;
     if (els.layout) els.layout.hidden = true;
     if (els.trailCurrent) els.trailCurrent.textContent = 'Not found';
@@ -684,7 +691,12 @@
       item.displayCoverUrl || item.imageUrl || item.logoUrl || ''
     ).trim();
     if (cover) {
-      els.coverImg.src = cover;
+      var proxied =
+        window.HubOpportunitiesCatalog && window.HubOpportunitiesCatalog.displayImageUrl
+          ? window.HubOpportunitiesCatalog.displayImageUrl(cover)
+          : cover;
+      els.coverImg.referrerPolicy = 'no-referrer';
+      els.coverImg.src = proxied;
       els.coverImg.alt = item.title ? item.title + ' photo' : 'Opportunity photo';
       els.cover.classList.toggle(
         'opp-detail-cover--logo-fallback',

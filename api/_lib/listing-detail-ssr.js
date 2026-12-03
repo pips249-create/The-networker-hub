@@ -140,6 +140,62 @@ function buildEventDetailSsr(ev, origin) {
   };
 }
 
+const OPPORTUNITY_TYPE_LABELS = {
+  franchise: 'Franchise',
+  'side-hustle': 'Side hustle',
+  partnership: 'Partnership',
+  affiliate: 'Affiliate',
+  networking: 'Networking group / Ambassador',
+  'network-marketing': 'Network marketing',
+  'business-opportunity': 'Business opportunity',
+  distributorship: 'Distributorship / Reseller',
+};
+
+const PROXY_IMAGE_HOSTS = new Set([
+  'www.franchiselocal.co.uk',
+  'franchiselocal.co.uk',
+  'www.franchiseinfo.co.uk',
+  'franchiseinfo.co.uk',
+  'www.franchise-uk.co.uk',
+  'franchise-uk.co.uk',
+]);
+
+function publicImageUrl(raw, origin) {
+  const cover = String(raw || '').trim();
+  if (!cover) return '';
+  if (/^\/api\/public-image\?/i.test(cover)) return absoluteUrl(origin, cover);
+  let absolute = cover;
+  if (!/^https?:\/\//i.test(cover)) {
+    absolute = absoluteUrl(origin, cover.startsWith('/') ? cover : '/' + cover);
+  }
+  try {
+    const parsed = new URL(absolute);
+    if (PROXY_IMAGE_HOSTS.has(String(parsed.hostname || '').toLowerCase())) {
+      return absoluteUrl(origin, '/api/public-image?url=' + encodeURIComponent(parsed.toString()));
+    }
+  } catch {
+    /* keep absolute */
+  }
+  return absolute;
+}
+
+function buildOpportunityDetailSsr(item, origin) {
+  if (!item || !item.title) return null;
+  const cover = String(
+    item.displayCoverUrl || item.imageUrl || item.image_url || item.logoUrl || item.logo_url || ''
+  ).trim();
+  const imageUrl = publicImageUrl(cover, origin);
+  const typeKey = String(item.type || '').trim();
+  return {
+    title: String(item.title || '').trim(),
+    trail: trimText(item.title, 48),
+    hostName: String(item.host || '').trim(),
+    typeLabel: OPPORTUNITY_TYPE_LABELS[typeKey] || 'Business opportunity',
+    about: trimText(item.desc || item.description, 600),
+    imageUrl: imageUrl,
+  };
+}
+
 function buildOrganiserDetailSsr(org, origin, upcomingEvents) {
   if (!org || !org.name) return null;
   const slug = org.slug || '';
@@ -181,8 +237,9 @@ function buildOrganiserDetailSsr(org, origin, upcomingEvents) {
   };
 }
 
-function setElementTextById(html, id, text) {
-  if (!text) return html;
+function setElementTextById(html, id, text, options) {
+  const allowEmpty = options && options.allowEmpty;
+  if (!allowEmpty && (text == null || text === '')) return html;
   const safeId = String(id || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const re = new RegExp(
     '(<(?:h1|h2|h3|span|div|p|strong|a)[^>]*\\bid=["\']' +
@@ -191,7 +248,7 @@ function setElementTextById(html, id, text) {
     'i'
   );
   if (!re.test(html)) return html;
-  return html.replace(re, '$1' + escapeHtml(text) + '$3');
+  return html.replace(re, '$1' + escapeHtml(text == null ? '' : String(text)) + '$3');
 }
 
 function unhideElementById(html, id) {
@@ -201,6 +258,16 @@ function unhideElementById(html, id) {
     'i'
   );
   return html.replace(re, '$1$2');
+}
+
+function hideElementById(html, id) {
+  const safeId = String(id || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp('(<[^>]*\\bid=["\']' + safeId + '["\'][^>]*)(>)', 'i');
+  if (!re.test(html)) return html;
+  return html.replace(re, function (_m, before, close) {
+    if (/\bhidden\b/i.test(before)) return before + close;
+    return before + ' hidden' + close;
+  });
 }
 
 function setImgSrcById(html, id, src, alt) {
@@ -280,6 +347,33 @@ function injectEventDetailContent(html, meta) {
   return out;
 }
 
+/** Keep in sync with middleware.js injectOpportunityDetailContent. */
+function injectOpportunityDetailContent(html, meta) {
+  const ssr = meta && meta.detailSsr;
+  if (!ssr || !ssr.title) return html;
+
+  let out = String(html || '');
+  out = setElementTextById(out, 'opp-title', ssr.title);
+  out = setElementTextById(out, 'opp-trail-current', ssr.trail || ssr.title);
+  out = setElementTextById(out, 'opp-host-name', ssr.hostName);
+  out = setElementTextById(out, 'opp-type-badge', ssr.typeLabel);
+  out = setElementTextById(out, 'opp-desc', ssr.about || meta.description || '');
+  out = setElementTextById(out, 'opp-poster-name', ssr.hostName);
+  if (ssr.imageUrl) {
+    out = setImgSrcById(out, 'opp-detail-cover-img', ssr.imageUrl, ssr.title);
+    out = unhideElementById(out, 'opp-detail-cover');
+  }
+
+  // Reveal the listing shell for crawlers / no-JS; client still hydrates fully.
+  out = unhideElementById(out, 'opp-detail-layout');
+  out = hideElementById(out, 'opp-not-found');
+  // Crawlers often ignore `hidden` — never leave "Opportunity not found" in the HTML body.
+  out = setElementTextById(out, 'opp-not-found-title', '', { allowEmpty: true });
+  out = setElementTextById(out, 'opp-not-found-text', '', { allowEmpty: true });
+
+  return out;
+}
+
 /** Keep in sync with middleware.js injectOrganiserDetailContent. */
 function injectOrganiserDetailContent(html, meta) {
   const ssr = meta && meta.detailSsr;
@@ -329,6 +423,8 @@ module.exports = {
   escapeHtml,
   buildEventDetailSsr,
   buildOrganiserDetailSsr,
+  buildOpportunityDetailSsr,
   injectEventDetailContent,
   injectOrganiserDetailContent,
+  injectOpportunityDetailContent,
 };

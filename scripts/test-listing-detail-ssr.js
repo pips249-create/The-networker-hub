@@ -9,8 +9,10 @@ const path = require('path');
 const {
   buildEventDetailSsr,
   buildOrganiserDetailSsr,
+  buildOpportunityDetailSsr,
   injectEventDetailContent,
   injectOrganiserDetailContent,
+  injectOpportunityDetailContent,
 } = require('../api/_lib/listing-detail-ssr');
 
 const ORIGIN = 'https://www.thenetworkeruk.com';
@@ -99,14 +101,54 @@ const nameHits = (injectedOrg.match(/121 Business Links/g) || []).length;
 assert.ok(nameHits >= 1 && nameHits <= 3, 'expected name in profile fields only, got ' + nameHits);
 console.log('ok — organiser.html fills profile fields without duplicate header');
 
+const oppSsr = buildOpportunityDetailSsr(
+  {
+    title: 'Personal Development & Leadership Education, Independent Business',
+    host: 'RiseBeyond.Today',
+    type: 'business-opportunity',
+    desc: 'Explore building an independent, flexible business in personal development.',
+    displayCoverUrl: 'https://example.com/cover.jpg',
+  },
+  ORIGIN
+);
+assert.strictEqual(
+  oppSsr.title,
+  'Personal Development & Leadership Education, Independent Business'
+);
+assert.strictEqual(oppSsr.hostName, 'RiseBeyond.Today');
+assert.strictEqual(oppSsr.typeLabel, 'Business opportunity');
+assert.ok(oppSsr.about.includes('independent, flexible business'));
+assert.strictEqual(oppSsr.imageUrl, 'https://example.com/cover.jpg');
+console.log('ok — opportunity detail SSR payload');
+
+const oppHtml = fs.readFileSync(path.join(__dirname, '../opportunities/opportunity.html'), 'utf8');
+assert.ok(!/Opportunity not found/i.test(oppHtml), 'shell must not hard-code not-found copy');
+const injectedOpp = injectOpportunityDetailContent(oppHtml, {
+  description: 'fallback',
+  detailSsr: oppSsr,
+});
+assert.ok(
+  injectedOpp.includes(
+    '>Personal Development &amp; Leadership Education, Independent Business</h1>'
+  )
+);
+assert.ok(injectedOpp.includes('RiseBeyond.Today'));
+assert.ok(injectedOpp.includes('independent, flexible business'));
+assert.ok(/id=["']opp-detail-layout["'](?![^>]*\bhidden\b)/i.test(injectedOpp));
+assert.ok(/id=["']opp-not-found["'][^>]*\bhidden\b/i.test(injectedOpp));
+assert.ok(!/Opportunity not found/i.test(injectedOpp));
+console.log('ok — opportunity.html SSR fills listing fields without not-found copy');
+
 const mw = fs.readFileSync(path.join(__dirname, '../middleware.js'), 'utf8');
 assert.ok(mw.includes('function injectEventDetailContent'));
 assert.ok(mw.includes('function injectOrganiserDetailContent'));
+assert.ok(mw.includes('function injectOpportunityDetailContent'));
 assert.ok(mw.includes("type === 'event'"));
 assert.ok(mw.includes("type === 'organiser'"));
+assert.ok(mw.includes("type === 'opportunity'"));
 assert.ok(mw.includes('Always noindex'));
 assert.ok(!mw.includes('hub-ssr-event-facts" class="hub-ssr-event-facts"'));
 assert.ok(!mw.includes('class="hub-ssr-organiser"'));
-console.log('ok — middleware wires slim event/organiser SSR injectors');
+console.log('ok — middleware wires slim event/organiser/opportunity SSR injectors');
 
 console.log('All listing-detail-ssr checks passed.');

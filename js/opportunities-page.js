@@ -719,7 +719,7 @@
         escapeHtml(cover) +
         '" alt="' +
         escapeHtml(item.title || 'Opportunity cover') +
-        '" loading="lazy" decoding="async" />'
+        '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.remove();" />'
       : '<span class="opp-premium-thumb-emoji" aria-hidden="true">' + thumb.emoji + '</span>';
 
     return (
@@ -1031,16 +1031,25 @@
   }
 
   function mediaHtml(item, thumb) {
-    if (item.imageUrl) {
+    var cover = String((item && item.imageUrl) || '').trim();
+    var logo = String((item && item.logoUrl) || '').trim();
+    if (cover) {
       var logoClass = isLogoCoverImage(item) ? ' is-logo-cover' : '';
+      var fallback = logo && logo !== cover ? logo : '';
       return (
         '<img class="event-grid-img' +
         logoClass +
         '" src="' +
-        escapeHtml(item.imageUrl) +
+        escapeHtml(cover) +
         '" alt="' +
         escapeHtml(item.title || 'Opportunity cover') +
-        '" loading="lazy" decoding="async" />'
+        '" loading="lazy" decoding="async" referrerpolicy="no-referrer"' +
+        (fallback
+          ? ' data-fallback-src="' +
+            escapeHtml(fallback) +
+            '" onerror="if(this.dataset.fallbackSrc){this.src=this.dataset.fallbackSrc;delete this.dataset.fallbackSrc;}else{this.onerror=null;this.classList.add(\'is-placeholder\');this.removeAttribute(\'src\');}"'
+          : ' onerror="this.onerror=null;this.classList.add(\'is-placeholder\');this.removeAttribute(\'src\');"') +
+        ' />'
       );
     }
     return (
