@@ -374,6 +374,13 @@ function buildIntlEventsItemListJsonLd(events) {
     let price = 0;
     if (row.priceNum != null && Number.isFinite(Number(row.priceNum))) price = Number(row.priceNum);
     else if (row.price != null && Number.isFinite(Number(row.price))) price = Number(row.price);
+    const isMailto = /^mailto:/i.test(externalUrl);
+    const organiserWebsite = String(row.organiserWebsite || '').trim();
+    const schemaUrl = isMailto
+      ? /^https?:\/\//i.test(organiserWebsite)
+        ? organiserWebsite
+        : ''
+      : externalUrl;
     const eventNode = {
       '@type': 'Event',
       name: title,
@@ -384,11 +391,9 @@ function buildIntlEventsItemListJsonLd(events) {
         ? 'https://schema.org/OnlineEventAttendanceMode'
         : 'https://schema.org/OfflineEventAttendanceMode',
       eventStatus: 'https://schema.org/EventScheduled',
-      url: externalUrl,
       location: online
         ? {
             '@type': 'VirtualLocation',
-            url: externalUrl,
             name:
               row.city && String(row.city).trim().toLowerCase() !== 'online'
                 ? 'Online · ' + String(row.city)
@@ -405,13 +410,17 @@ function buildIntlEventsItemListJsonLd(events) {
           },
       offers: {
         '@type': 'Offer',
-        url: externalUrl,
         availability: 'https://schema.org/InStock',
         price: price,
         priceCurrency: intlSchemaCurrencyForCountry(row.countryCode),
         validFrom: validFrom,
       },
     };
+    if (schemaUrl) {
+      eventNode.url = schemaUrl;
+      if (online && eventNode.location) eventNode.location.url = schemaUrl;
+      eventNode.offers.url = schemaUrl;
+    }
     if (row.imageUrl) eventNode.image = [String(row.imageUrl)];
     if (row.organiserName) {
       const orgName = String(row.organiserName);

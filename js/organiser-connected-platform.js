@@ -66,8 +66,6 @@
 
   var DEFAULT_LIVE_PLATFORM = 'eventbrite';
 
-  var PICK_STEP_HINT = 'Then continue — you’ll add price and checkout link next.';
-
   function isLivePlatform(key) {
     var p = PLATFORMS[key];
     return Boolean(p && String(p.status || '').toLowerCase() === 'live');
@@ -83,7 +81,8 @@
   function hintForContext(platformKey, context) {
     var p = PLATFORMS[platformKey];
     if (!p) return '';
-    if (context === 'pick') return PICK_STEP_HINT;
+    // Tickets Option B already has a gold Continue CTA — skip the gray “then continue” strip.
+    if (context === 'pick') return '';
     return p.hint;
   }
 

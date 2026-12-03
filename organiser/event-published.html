@@ -15,7 +15,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../css/hub.css?v=20261110guestnav1" />
-    <link rel="stylesheet" href="../css/organiser-event-edit.css?v=20260812uxnext" />
+    <link rel="stylesheet" href="../css/organiser-event-edit.css?v=20261203pub1" />
     <link rel="stylesheet" href="../css/organiser-opportunity-edit.css?v=20260714cls" />
     <link rel="stylesheet" href="../css/hub-mobile.css?v=20261016signin1" />
   </head>
@@ -35,180 +35,142 @@
           </p>
         </div>
 
-        <div class="ee-card ep-launch-continue" id="ep-launch-continue" hidden style="margin:16px 0 24px;padding:18px 20px;">
-          <p class="ee-hint" style="margin:0 0 10px;font-weight:600;color:#1c2040;" id="ep-launch-continue-title">
+        <div class="ee-card ep-launch-continue" id="ep-launch-continue" hidden>
+          <p class="ee-hint ep-launch-continue-title" id="ep-launch-continue-title">
             Finish the rest of your setup
           </p>
-          <p class="ee-hint" style="margin:0 0 14px;" id="ep-launch-continue-body">
+          <p class="ee-hint" id="ep-launch-continue-body">
             You still have organiser pages or draft events to finish. Publish drafts in the workspace — public ticket buying opens 1 September.
           </p>
           <a class="ee-btn ee-btn-gold" id="ep-launch-continue-go" href="/organiser/?onboard=launch">Continue setup →</a>
         </div>
 
-      <div class="ep-promote-section" id="ep-promote-section">
-        <div class="ep-promote-split">
-          <section class="ee-card ep-share-card ep-share-card--hero ep-promote-split-col" aria-labelledby="ep-share-heading">
-            <div class="ep-promote-card-top">
-              <p class="ep-promote-card-kicker">Free — social media</p>
-              <h2 class="ep-promote-card-heading" id="ep-share-heading">Share your event</h2>
-              <p class="ee-hint ep-promote-card-lead" id="ep-share-hint">
-                Create LinkedIn posts, download images, and share from Promote in your organiser dashboard.
-              </p>
+        <div class="ep-promote-section" id="ep-promote-section">
+          <section class="ep-share-panel" aria-labelledby="ep-share-heading">
+            <header class="ep-panel-head">
+              <h2 class="ep-panel-title" id="ep-share-heading">Share your event</h2>
+              <p class="ep-panel-lead" id="ep-share-hint">Copy a post, download the image, or share the link.</p>
+            </header>
 
-              <div class="ep-share-primary-action">
-                <a
-                  class="ee-btn ee-btn-gold"
-                  id="ep-share-promote"
-                  href="/organiser/#social"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open Promote tools
-                </a>
-                <p class="ep-linkedin-next" id="ep-linkedin-next">
-                  Opens Promote in a new tab — pick a post style, copy the text, download your picture, and share on
-                  LinkedIn, Facebook, or Instagram.
+            <div class="ep-share-pack" id="ep-share-pack">
+              <div class="ep-share-image-wrap">
+                <div class="ep-share-image-loading" id="ep-share-image-loading" role="status">Creating your social image…</div>
+                <img
+                  class="ep-share-image-preview"
+                  id="ep-share-image-preview"
+                  alt="Social media image preview for your event"
+                  hidden
+                />
+              </div>
+              <div class="ep-comms-preview" id="ep-comms-preview">
+                <div class="ep-caption-variants" id="ep-caption-variants" hidden>
+                  <p class="ep-comms-preview-label">Post style</p>
+                  <div class="ep-caption-variant-list" id="ep-caption-variant-list" role="radiogroup" aria-label="Post style"></div>
+                </div>
+                <p class="ep-comms-preview-label">Suggested post</p>
+                <pre class="ep-comms-preview-text" id="ep-comms-caption" data-comms-caption></pre>
+                <div class="ep-comms-actions">
+                  <button type="button" class="ee-btn ee-btn-gold" id="ep-copy-caption">Copy social post</button>
+                  <button type="button" class="ee-btn ee-btn-outline" id="ep-download-image" disabled>Download image</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ep-share-link-row">
+              <input type="text" class="ep-share-input" id="ep-share-url" readonly aria-label="Share link" />
+              <button type="button" class="ee-btn ee-btn-outline" id="ep-copy-link">Copy link</button>
+            </div>
+            <p class="ep-share-soft-launch" id="ep-share-soft-launch">
+              Public browsing is open. Ticket buying and enquiries open at 9am on 1 September.
+            </p>
+            <p class="ep-copy-feedback" id="ep-copy-feedback" hidden>Link copied to clipboard</p>
+
+            <details class="ep-share-more">
+              <summary>More ways to share</summary>
+              <div class="ep-share-more-body">
+                <p class="ep-instagram-tip" id="ep-instagram-tip">
+                  <strong>Instagram:</strong> Download the image, then post to Stories. Tap the
+                  <strong>chain-link icon</strong> to add your listing link.
+                </p>
+                <div class="ep-share-quick" role="group" aria-label="Quick share links">
+                  <a class="ep-share-btn ep-share-linkedin" id="ep-share-linkedin" href="#" target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                  <a class="ep-share-btn ep-share-facebook" id="ep-share-facebook" href="#" target="_blank" rel="noopener noreferrer">
+                    Facebook
+                  </a>
+                  <a class="ep-share-btn ep-share-x" id="ep-share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+                  <a class="ep-share-btn ep-share-whatsapp" id="ep-share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                  </a>
+                  <a class="ep-share-btn ep-share-email" id="ep-share-email" href="#">Email</a>
+                </div>
+                <p class="ep-share-customise">
+                  Want a different look?
+                  <a href="/organiser/#social" id="ep-share-customise" target="_blank" rel="noopener noreferrer"
+                    >Open Promote tools</a
+                  >
                 </p>
               </div>
-            </div>
-
-            <div class="ep-promote-card-body">
-              <div class="ep-share-pack" id="ep-share-pack">
-                <div class="ep-share-image-wrap">
-                  <div class="ep-share-image-loading" id="ep-share-image-loading" role="status">Creating your social image…</div>
-                  <img
-                    class="ep-share-image-preview"
-                    id="ep-share-image-preview"
-                    alt="Social media image preview for your event"
-                    hidden
-                  />
-                </div>
-                <div class="ep-comms-preview" id="ep-comms-preview">
-                  <div class="ep-caption-variants" id="ep-caption-variants" hidden>
-                    <p class="ep-comms-preview-label">Choose a post style</p>
-                    <div class="ep-caption-variant-list" id="ep-caption-variant-list" role="radiogroup" aria-label="Post style"></div>
-                  </div>
-                  <p class="ep-comms-preview-label">Suggested social post</p>
-                  <pre class="ep-comms-preview-text" id="ep-comms-caption" data-comms-caption></pre>
-                  <div class="ep-comms-actions">
-                    <button type="button" class="ee-btn ee-btn-primary" id="ep-copy-caption">Copy social post</button>
-                    <button type="button" class="ee-btn ee-btn-outline" id="ep-download-image" disabled>Download image</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="ep-share-link-row">
-                <input type="text" class="ep-share-input" id="ep-share-url" readonly aria-label="Share link" />
-                <button type="button" class="ee-btn ee-btn-outline" id="ep-copy-link">Copy link</button>
-              </div>
-              <p class="ep-share-soft-launch" id="ep-share-soft-launch">
-                Public browsing is open. Ticket buying and enquiries open at 9am on 1 September.
-              </p>
-              <p class="ep-copy-feedback" id="ep-copy-feedback" hidden>Link copied to clipboard</p>
-
-              <details class="ep-share-more">
-                <summary>More ways to share</summary>
-                <div class="ep-share-more-body">
-                  <p class="ep-instagram-tip" id="ep-instagram-tip">
-                    <strong>Instagram:</strong> Download the image, then post to Stories. Tap the <strong>chain-link icon</strong> to add your listing link.
-                  </p>
-                  <div class="ep-share-quick" role="group" aria-label="Quick share links">
-                    <a class="ep-share-btn ep-share-linkedin" id="ep-share-linkedin" href="#" target="_blank" rel="noopener noreferrer">
-                      LinkedIn
-                    </a>
-                    <a class="ep-share-btn ep-share-facebook" id="ep-share-facebook" href="#" target="_blank" rel="noopener noreferrer">
-                      Facebook
-                    </a>
-                    <a class="ep-share-btn ep-share-x" id="ep-share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
-                    <a class="ep-share-btn ep-share-whatsapp" id="ep-share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
-                      WhatsApp
-                    </a>
-                    <a class="ep-share-btn ep-share-email" id="ep-share-email" href="#">Email</a>
-                  </div>
-                  <p class="ep-share-customise">
-                    Want a different look?
-                    <a href="/organiser/#social" id="ep-share-customise" target="_blank" rel="noopener noreferrer">Open LinkedIn tools in Promote</a>
-                  </p>
-                </div>
-              </details>
-            </div>
+            </details>
+            <!-- Kept for JS listeners that still bind promote deep-links -->
+            <a id="ep-share-promote" href="/organiser/#social" hidden tabindex="-1" aria-hidden="true">Open Promote tools</a>
           </section>
 
           <section
-            class="ee-card oe-premium-upsell ep-featured-upsell ep-spotlight-secondary ep-promote-split-col"
+            class="ep-feature-strip ep-featured-upsell"
             id="ep-featured-upsell"
             aria-labelledby="ep-featured-heading"
           >
-            <div class="ep-promote-card-top">
-              <p class="ep-promote-card-kicker ep-promote-card-kicker--paid">Paid — extra visibility</p>
-              <h2 class="ep-promote-card-heading" id="ep-featured-heading">Feature your event</h2>
-              <p class="ee-hint ep-promote-card-lead" id="ep-featured-lede">
-                Optional one-time boost. Your event is marked Premium and listed ahead of standard results
-                when people search your area — only <strong>12 featured slots</strong> at any time.
-                Placement runs until your event (up to 30 days), from <strong>£10 + VAT</strong>. Not a subscription.
-              </p>
-            </div>
-
             <input type="hidden" name="featured-plan" value="1month" />
-            <div class="ep-promote-card-body ep-featured-body">
-              <div class="ep-featured-preview" id="ep-featured-preview" aria-labelledby="ep-featured-preview-label">
-                <p class="ep-featured-preview-label" id="ep-featured-preview-label">Preview — featured listing</p>
-                <div class="ep-featured-spotlight-frame" aria-hidden="true">
-                  <div class="ep-featured-spotlight-frame-head">
-                    <span class="ep-featured-spotlight-frame-title"><span class="icon">★</span> Premium Spotlight</span>
-                    <span class="ep-featured-spotlight-frame-link">View all</span>
-                  </div>
-                  <div class="ep-featured-spotlight-frame-track" id="ep-featured-preview-card"></div>
-                </div>
-                <p class="ep-featured-preview-note">Your event stays in the listings with a Premium badge, ahead of standard results.</p>
-              </div>
-              <div class="ep-featured-main">
-                <ul class="oe-premium-features">
-                  <li>Listed ahead of standard results for your area and dates</li>
-                  <li>Top of search and filtered results</li>
-                  <li>Featured badge on your listing card</li>
-                  <li>Priority exposure to motivated attendees</li>
-                </ul>
-                <p class="oe-premium-note ep-featured-duration-note" id="ep-featured-duration-note" hidden role="note"></p>
-                <p class="oe-premium-slot-status" id="ep-featured-slot-status" hidden role="status"></p>
-                <p class="oe-premium-note" id="ep-featured-error" hidden role="alert"></p>
+            <div class="ep-feature-strip-copy">
+              <p class="ep-feature-strip-kicker">Optional boost</p>
+              <h2 class="ep-feature-strip-title" id="ep-featured-heading">Feature your event</h2>
+              <p class="ep-feature-strip-lead" id="ep-featured-lede">
+                Premium badge and higher placement when people browse your area — up to 30 days.
+              </p>
+              <p class="oe-premium-note ep-featured-duration-note" id="ep-featured-duration-note" hidden role="note"></p>
+              <p class="oe-premium-slot-status" id="ep-featured-slot-status" hidden role="status"></p>
+              <p class="oe-premium-note" id="ep-featured-error" hidden role="alert"></p>
+            </div>
+            <div class="ep-feature-strip-cta ep-featured-price-block">
+              <p class="ep-featured-single-price">
+                <span class="ep-featured-plan-price">£10</span>
+                <span class="ep-featured-plan-duration" id="ep-featured-plan-duration">one-time · up to 30 days</span>
+              </p>
+              <button type="button" class="ee-btn ee-btn-gold" id="ep-featured-yes">Feature my event</button>
+              <a
+                class="ee-btn ee-btn-outline"
+                id="ep-featured-dashboard"
+                href="/organiser/#social-spotlight"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                Open Promote in dashboard
+              </a>
+            </div>
+            <!-- Preview mount kept for JS; not shown on this page -->
+            <div class="ep-featured-preview" id="ep-featured-preview" hidden aria-hidden="true">
+              <p class="ep-featured-preview-label" id="ep-featured-preview-label">Preview</p>
+              <div class="ep-featured-spotlight-frame">
+                <div class="ep-featured-spotlight-frame-track" id="ep-featured-preview-card"></div>
               </div>
             </div>
-
-            <div class="ep-promote-card-footer ep-featured-footer" aria-labelledby="ep-featured-heading">
-              <div class="ep-featured-price-block">
-                <p class="ep-featured-single-price">
-                  <span class="ep-featured-plan-price">£10.00</span>
-                  <span class="ep-featured-plan-duration" id="ep-featured-plan-duration">one-time</span>
-                </p>
-              </div>
-              <div class="oe-premium-actions">
-                <button type="button" class="ee-btn ee-btn-gold" id="ep-featured-yes">
-                  Yes — feature my event
-                </button>
-                <a
-                  class="ee-btn ee-btn-outline"
-                  id="ep-featured-dashboard"
-                  href="/organiser/#social-spotlight"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  hidden
-                >
-                  Open Promote in dashboard
-                </a>
-              </div>
-            </div>
+            <ul class="oe-premium-features" hidden>
+              <li>Listed ahead of standard results</li>
+              <li>Featured badge on your listing card</li>
+            </ul>
           </section>
+
+          <p class="ep-promote-skip">
+            <a href="/organiser/#events-list" id="ep-promote-skip">Skip for now — go to My Events</a>
+          </p>
         </div>
 
-        <p class="ep-promote-skip">
-          <a href="/organiser/#events-list" id="ep-promote-skip">Skip for now — go to My Events</a>
-        </p>
-      </div>
-
-        <section class="ee-card ep-preview-card" aria-labelledby="ep-preview-heading">
+        <section class="ep-preview-panel" aria-labelledby="ep-preview-heading">
           <h2 id="ep-preview-heading">Preview your listing</h2>
-          <p class="ee-hint ep-preview-hint" id="ep-preview-hint">This is how your event appears on the browse page.</p>
+          <p class="ee-hint ep-preview-hint" id="ep-preview-hint">How it appears on the browse page.</p>
           <div id="ep-preview-loading" class="ep-preview-loading">Loading preview…</div>
           <article class="ep-listing-preview" id="ep-listing-preview" hidden>
             <a class="ep-preview-media" id="ep-preview-link" href="#" target="_blank" rel="noopener">
@@ -222,10 +184,10 @@
           </article>
         </section>
 
-        <div class="ee-card ep-members-cta" id="ep-members-cta" hidden>
+        <div class="ep-members-cta" id="ep-members-cta" hidden>
           <p class="ep-members-cta-kicker">Next for this listing</p>
           <h2 class="ep-members-cta-title" id="ep-members-cta-title">Add people to your member list</h2>
-          <p class="ee-hint" id="ep-members-cta-body" style="margin-top:0">
+          <p class="ee-hint" id="ep-members-cta-body">
             Your listing is live. Closed member booking opens once someone is on your list — add them under Memberships in your workspace.
           </p>
           <div class="ep-members-cta-actions">
@@ -246,6 +208,6 @@
     <script src="../js/hub-comms-pack.js?v=20261001ask2" defer></script>
     <script src="../js/hub-going-share.js?v=20260727share" defer></script>
     <script src="../js/organiser-featured-duration.js?v=20260806onetime" defer></script>
-    <script src="../js/organiser-event-published.js?v=20261001ask2" defer></script>
+    <script src="../js/organiser-event-published.js?v=20261203pub1" defer></script>
   </body>
 </html>

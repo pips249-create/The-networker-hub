@@ -265,10 +265,8 @@
         /* ignore */
       }
     }
-    showStatus(
-      'Using The Networker UK tickets (Option A). Choose how people get in below, then add ticket types.',
-      'ok'
-    );
+    // Cards already explain the path — keep the green status strip for errors only.
+    showStatus('');
   }
 
   function showLinkOutPanels() {
@@ -278,10 +276,7 @@
     } catch (e) {
       /* ignore */
     }
-    showStatus(
-      'Using Link Out (Option B). Pick where people book, then continue to set your checkout link.',
-      'ok'
-    );
+    showStatus('');
   }
 
   function bindPlanLink() {
@@ -365,7 +360,11 @@
     const blocked = gate === 'wrong-page' || gate === 'needs-assignment';
     if (picker) picker.hidden = blocked;
     if (setupLink) setupLink.hidden = blocked;
-    if (planLink) planLink.hidden = gate === 'ok';
+    // Only surface Assign when the Connected slot gate actually needs it —
+    // not for Link Out / inactive plan (that was a second competing CTA).
+    if (planLink) {
+      planLink.hidden = !(gate === 'needs-assignment' || gate === 'wrong-page');
+    }
     return gate;
   }
 
@@ -375,17 +374,15 @@
     const keyEarly = String(platform || selectedPlatform() || '').trim();
     if (guideNudgeEl) {
       const guideLink = document.getElementById('ee-connected-guide-link');
-      const showGuide = keyEarly === 'eventbrite' || keyEarly === 'own_site';
+      // Only nudge the Eventbrite guide when the account is not connected yet.
+      const pEarly = providersById[keyEarly];
+      const needsEventbriteGuide =
+        keyEarly === 'eventbrite' && !(pEarly && pEarly.webhookUrl);
       guideNudgeEl.hidden =
-        !showGuide || gate === 'needs-assignment' || gate === 'wrong-page';
-      if (guideLink && showGuide) {
-        if (keyEarly === 'own_site') {
-          guideLink.href = '/guides/connect-own-website';
-          guideLink.textContent = 'Own-website setup guide ↗';
-        } else {
-          guideLink.href = '/guides/connect-eventbrite';
-          guideLink.textContent = 'Eventbrite setup guide ↗';
-        }
+        !needsEventbriteGuide || gate === 'needs-assignment' || gate === 'wrong-page';
+      if (guideLink && needsEventbriteGuide) {
+        guideLink.href = '/guides/connect-eventbrite';
+        guideLink.textContent = 'Eventbrite setup guide ↗';
       }
     }
     if (gate === 'needs-assignment') {
@@ -420,19 +417,10 @@
         accountStatusEl.textContent = '';
         return;
       }
-      accountStatusEl.hidden = false;
-      accountStatusEl.className = 'ee-hint ee-alert-ok';
-      if (key === 'eventbrite' && !tokenOk) {
-        accountStatusEl.className = 'ee-hint';
-        accountStatusEl.textContent =
-          'Eventbrite webhook is ready — add your API token once on the next screen.';
-      } else if (linkedId) {
-        accountStatusEl.textContent =
-          providerLabel(key) + ' is connected. Next: price and booking link for this event.';
-      } else {
-        accountStatusEl.textContent =
-          providerLabel(key) + ' is connected on your account. Next: add price and booking link.';
-      }
+      // Informational only — no green alert box (the gold Continue CTA is the next step).
+      accountStatusEl.hidden = true;
+      accountStatusEl.textContent = '';
+      accountStatusEl.className = 'ee-hint';
       return;
     }
 
@@ -697,23 +685,14 @@
 
     refreshCurrentBookingLinkUi();
 
-    if (!preferHubTickets) {
-      if (eventUsesExternalBooking(loadedEvent) || eventHasExternalBookingUrl()) {
-        // Ready state already shows the summary + primary CTA — avoid a second status wall.
-        showStatus('');
-      } else {
-        showStatus('Pick where people book, then continue.', 'ok');
-      }
-    } else if (!billingActive && !linkOutGranted && eventUsesExternalBooking(loadedEvent)) {
+    if (!billingActive && !linkOutGranted && eventUsesExternalBooking(loadedEvent)) {
       showStatus(
         'This event uses Connected booking but your plan is not active. Renew or contact us.',
         'error'
       );
     } else {
-      showStatus(
-        'Option A — Networker UK tickets. Continue below, or switch to Option B (Link Out) if buyers should leave for your own booking page.',
-        'ok'
-      );
+      // Path cards + Step 1 already say what to do — no green “you are on Option A/B” strip.
+      showStatus('');
     }
   }
 

@@ -130,6 +130,15 @@ function buildEventNode(row) {
       .trim()
       .toLowerCase() === 'online';
   const externalUrl = String(row.externalUrl);
+  const isMailto = /^mailto:/i.test(externalUrl);
+  const organiserWebsite = String(row.organiserWebsite || '').trim();
+  // Schema.org Event/Offer URLs should be http(s). Email-to-book listings use the
+  // organiser website when present; otherwise omit url fields (CTA stays mailto on-page).
+  const schemaUrl = isMailto
+    ? /^https?:\/\//i.test(organiserWebsite)
+      ? organiserWebsite
+      : ''
+    : externalUrl;
 
   const node = {
     '@type': 'Event',
@@ -141,11 +150,9 @@ function buildEventNode(row) {
       ? 'https://schema.org/OnlineEventAttendanceMode'
       : 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
-    url: externalUrl,
     location: online
       ? {
           '@type': 'VirtualLocation',
-          url: externalUrl,
           name:
             row.city && String(row.city).trim().toLowerCase() !== 'online'
               ? 'Online · ' + String(row.city)
@@ -162,13 +169,17 @@ function buildEventNode(row) {
         },
     offers: {
       '@type': 'Offer',
-      url: externalUrl,
       availability: 'https://schema.org/InStock',
       price: offerPrice(row),
       priceCurrency: currencyForCountry(row.countryCode),
       validFrom: offerValidFrom(row, startDate),
     },
   };
+  if (schemaUrl) {
+    node.url = schemaUrl;
+    if (online && node.location) node.location.url = schemaUrl;
+    node.offers.url = schemaUrl;
+  }
 
   if (row.imageUrl) node.image = [String(row.imageUrl)];
   if (row.organiserName) {

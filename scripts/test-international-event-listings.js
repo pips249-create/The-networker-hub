@@ -43,6 +43,17 @@ const badUrl = validateInput(normalizeInput({ ...base, externalUrl: 'ftp://examp
 assert.strictEqual(badUrl.ok, false);
 assert.strictEqual(badUrl.error, 'invalid_url');
 
+const emailLink = normalizeInput({ ...base, externalUrl: 'info@btob-events.co.uk' });
+assert.strictEqual(emailLink.externalUrl, 'mailto:info@btob-events.co.uk');
+assert.strictEqual(validateInput(emailLink).ok, true);
+
+const mailtoLink = normalizeInput({
+  ...base,
+  externalUrl: 'mailto:Info@Btob-Events.co.uk',
+});
+assert.strictEqual(mailtoLink.externalUrl, 'mailto:info@btob-events.co.uk');
+assert.strictEqual(validateInput(mailtoLink).ok, true);
+
 const missingOrg = validateInput(normalizeInput({ ...base, organiserName: '' }));
 assert.strictEqual(missingOrg.ok, false);
 assert.strictEqual(missingOrg.error, 'missing_organiser');

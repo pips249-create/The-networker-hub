@@ -113,7 +113,7 @@
   var PAGE_META = {
     dashboard: {
       title: 'Home',
-      subtitle: 'Do this next first — numbers are further down when you need them',
+      subtitle: 'Platform totals, quick links, and anything that needs a look',
     },
     analytics: {
       title: 'Analytics',
@@ -253,10 +253,10 @@
     dashboard: {
       title: 'How to use Home',
       steps: [
-        'Start with Do this next — Urgent first, then Soon. Click Go there on each row.',
-        'Open Later / polish only when you have spare time (incomplete groups, soft data gaps).',
+        'Glance at the four platform totals (fees, organisers, events, members).',
         'Use Quick links when you already know where to go.',
-        'Platform numbers sit further down — open them when you need a glance, not as the daily queue.',
+        'Open More detail for outreach nudges, recent activity, and the full at-a-glance list.',
+        'Scheduled reminders, disputes, and claim requests appear above the numbers when they apply.',
       ],
     },
     system: {
@@ -8652,21 +8652,12 @@
   }
 
   function renderDashboard() {
-    if (!document.getElementById('dashboard-inbox') && !document.getElementById('dashboard-action-queue') && !document.getElementById('dashboard-alerts')) {
+    if (!document.getElementById('dashboard-platform-numbers') && !document.getElementById('dashboard-metrics')) {
       main.innerHTML =
         '<div class="space-y-5">' +
-        '<section class="admin-inbox" id="dashboard-inbox">' +
-        '<div class="admin-inbox-head"><h3>Do this next</h3>' +
-        '<p>Urgent and soon — click through to clear them. Platform totals sit further down.</p></div>' +
-        '<div id="dashboard-inbox-urgent" class="admin-inbox-group" hidden></div>' +
-        '<div id="dashboard-inbox-soon" class="admin-inbox-group" hidden></div>' +
-        '<p id="dashboard-inbox-empty" class="admin-inbox-empty" hidden>Nothing urgent — you’re clear for now.</p>' +
-        '<details class="admin-inbox-later" id="dashboard-inbox-later" hidden>' +
-        '<summary>Later / polish <span id="dashboard-inbox-later-count" class="admin-inbox-later-count"></span></summary>' +
-        '<div id="dashboard-inbox-later-body" class="admin-inbox-later-body"></div></details></section>' +
         '<section class="admin-dash-section" id="dashboard-scheduled-reminders-section">' +
         '<div class="admin-dash-section-head"><h3>Scheduled reminders</h3>' +
-        '<p>Future tasks — these move into Do this next when due.</p></div>' +
+        '<p>Dated ops tasks for this page.</p></div>' +
         '<div class="admin-dash-section-body" id="dashboard-scheduled-reminders"></div></section>' +
         '<section class="admin-dash-section" id="dashboard-disputes-section" hidden>' +
         '<div class="admin-dash-section-head"><h3>Group profile disputes</h3>' +
@@ -8676,6 +8667,16 @@
         '<div class="admin-dash-section-head"><h3>Organiser claim requests</h3>' +
         '<p>Someone asked to claim a public group profile — verify the claimant, then approve.</p></div>' +
         '<div class="admin-dash-section-body" id="dashboard-claim-requests"><p class="text-sm text-slate-500">Loading…</p></div></section>' +
+        '<section class="admin-dash-section" id="dashboard-platform-numbers">' +
+        '<div class="admin-dash-section-head"><h3>Platform numbers</h3>' +
+        '<p>Fees, organisers, events, and members — the four totals worth a daily glance.</p></div>' +
+        '<div class="admin-dash-section-body">' +
+        '<section class="admin-stat-grid admin-stat-grid--4" id="dashboard-metrics">' +
+        card('Booking fees', '…', 'Loading…') +
+        card('Organiser accounts', '…', 'Loading…') +
+        card('Events by users', '…', 'Loading…') +
+        card('Member accounts', '…', 'Loading…') +
+        '</section></div></section>' +
         '<section class="admin-dash-section">' +
         '<div class="admin-dash-section-head"><h3>Quick links</h3>' +
         '<p>Jump straight to the pages you use most often.</p></div>' +
@@ -8695,17 +8696,11 @@
         '<a href="#moderation/reports" class="admin-shortcut"><span class="admin-shortcut-label">Open reports</span><span class="admin-shortcut-desc">Listing and review reports</span></a>' +
         '<a href="#analytics/insights" class="admin-shortcut"><span class="admin-shortcut-label">Analytics</span><span class="admin-shortcut-desc">Tickets, demand, growth</span></a>' +
         '</div></div></section>' +
-        '<details class="admin-dash-section" id="dashboard-platform-numbers">' +
+        '<details class="admin-dash-section" id="dashboard-platform-more">' +
         '<summary class="admin-dash-section-head cursor-pointer list-none">' +
-        '<h3>Platform numbers</h3>' +
-        '<p>Lifetime totals — open when you want a glance, not the daily queue.</p></summary>' +
+        '<h3>More detail</h3>' +
+        '<p>Outreach nudges, recent activity, and the full at-a-glance list.</p></summary>' +
         '<div class="admin-dash-section-body space-y-4">' +
-        '<section class="admin-stat-grid admin-stat-grid--4" id="dashboard-metrics">' +
-        card('Booking fees', '…', 'Loading…') +
-        card('Organiser accounts', '…', 'Loading…') +
-        card('Events by users', '…', 'Loading…') +
-        card('Member accounts', '…', 'Loading…') +
-        '</section>' +
         '<p class="admin-stat-row-label">Outreach &amp; nudges</p>' +
         '<section class="admin-stat-grid admin-stat-grid--4" id="dashboard-outreach-metrics">' +
         card('Claim outreach', '…', 'Loading…') +
@@ -35251,8 +35246,8 @@
       '<input id="intl-add-organiser" required class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm bg-white" placeholder="Group name" /></div>' +
       '<div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1" for="intl-add-org-site">Organiser website <span class="font-normal normal-case">(optional)</span></label>' +
       '<input id="intl-add-org-site" type="url" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm bg-white" placeholder="https://" /></div>' +
-      '<div class="lg:col-span-2"><label class="block text-xs font-semibold text-slate-500 uppercase mb-1" for="intl-add-url">Booking / info URL</label>' +
-      '<input id="intl-add-url" type="url" required class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm bg-white" placeholder="https://" /></div>' +
+      '<div class="lg:col-span-2"><label class="block text-xs font-semibold text-slate-500 uppercase mb-1" for="intl-add-url">Booking / info URL or email</label>' +
+      '<input id="intl-add-url" type="text" required class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm bg-white" placeholder="https://… or email@…" inputmode="url" autocomplete="off" /></div>' +
       '<div class="lg:col-span-2"><label class="block text-xs font-semibold text-slate-500 uppercase mb-1" for="intl-add-image">Photo URL <span class="font-normal normal-case">(optional)</span></label>' +
       '<input id="intl-add-image" type="url" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm bg-white" placeholder="https://" /></div>' +
       '<div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1" for="intl-add-contact">Contact name <span class="font-normal normal-case">(optional)</span></label>' +
@@ -35396,7 +35391,15 @@
               (row.externalUrl
                 ? '<div><a class="text-xs text-brand-700 hover:underline" href="' +
                   attrEsc(row.externalUrl) +
-                  '" target="_blank" rel="noopener">Link out</a></div>'
+                  '"' +
+                  (/^mailto:/i.test(String(row.externalUrl || ''))
+                    ? ''
+                    : ' target="_blank" rel="noopener"') +
+                  '>' +
+                  (/^mailto:/i.test(String(row.externalUrl || ''))
+                    ? 'Email to book'
+                    : 'Link out') +
+                  '</a></div>'
                 : '') +
               (row.imageUrl
                 ? '<div><a class="text-xs text-brand-700 hover:underline" href="' +

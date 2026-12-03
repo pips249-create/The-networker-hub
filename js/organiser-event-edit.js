@@ -127,7 +127,9 @@
   const AUTODRAFT_INLINE_DEFAULT = 'Stays Draft until Confirm & publish.';
 
   function autodraftInlineDefault() {
-    return AUTODRAFT_INLINE_DEFAULT;
+    return editId
+      ? 'Edits save to your account automatically.'
+      : AUTODRAFT_INLINE_DEFAULT;
   }
 
   function countWords(text) {
@@ -2688,7 +2690,13 @@
     }
 
     const built = buildEventSavePayload({ quiet: true });
-    if (!built.ok) return null;
+    if (!built.ok) {
+      const draft = collectAutodraft();
+      if (autodraftHasWork(draft)) {
+        setAutodraftStatus(autodraftSavedMessage(draft, { server: false }), 'saved');
+      }
+      return null;
+    }
 
     const fingerprint = serverAutodraftFingerprint(built.payload);
     if (fingerprint && fingerprint === lastServerAutodraftFingerprint) return null;

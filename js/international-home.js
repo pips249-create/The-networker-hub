@@ -648,9 +648,7 @@
       '</p>' +
       description +
       organiser +
-      '<a class="intl-browse-card-cta" href="' +
-      escapeAttr(row.externalUrl || '#') +
-      '" target="_blank" rel="noopener noreferrer">Open booking page →</a>' +
+      bookingCtaHtml(row, 'intl-browse-card-cta') +
       '</div></li>'
     );
   }
@@ -1154,9 +1152,7 @@
           '</p>' +
           description +
           organiser +
-          '<a class="intl-events-item-link" href="' +
-          escapeAttr(row.externalUrl || '#') +
-          '" target="_blank" rel="noopener noreferrer">Open booking page →</a>' +
+          bookingCtaHtml(row, 'intl-events-item-link') +
           '</div></li>'
         );
       })
@@ -1175,6 +1171,40 @@
 
   function escapeAttr(value) {
     return escapeHtml(value).replace(/'/g, '&#39;');
+  }
+
+  function isMailtoBookingUrl(raw) {
+    return /^mailto:/i.test(String(raw || '').trim());
+  }
+
+  function bookingCtaHtml(row, className) {
+    var url = String((row && row.externalUrl) || '').trim() || '#';
+    var mailto = isMailtoBookingUrl(url);
+    return (
+      '<a class="' +
+      escapeAttr(className || 'intl-browse-card-cta') +
+      '" href="' +
+      escapeAttr(url) +
+      '"' +
+      (mailto ? '' : ' target="_blank" rel="noopener noreferrer"') +
+      '>' +
+      (mailto ? 'Email to book →' : 'Open booking page →') +
+      '</a>'
+    );
+  }
+
+  function looksLikeBookingLinkOrEmail(raw) {
+    var value = String(raw || '').trim();
+    if (!value) return false;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return true;
+    if (/^mailto:/i.test(value)) return value.length > 7;
+    if (!/^https?:\/\//i.test(value)) return false;
+    try {
+      var parsed = new URL(value);
+      return Boolean(parsed.host);
+    } catch (err) {
+      return false;
+    }
   }
 
   function padEventSchemaTime(raw) {
@@ -1269,6 +1299,14 @@
       var price = 0;
       if (row.priceNum != null && isFinite(Number(row.priceNum))) price = Number(row.priceNum);
       else if (row.price != null && isFinite(Number(row.price))) price = Number(row.price);
+      var externalUrl = String(row.externalUrl);
+      var mailto = isMailtoBookingUrl(externalUrl);
+      var organiserWebsite = String(row.organiserWebsite || '').trim();
+      var schemaUrl = mailto
+        ? /^https?:\/\//i.test(organiserWebsite)
+          ? organiserWebsite
+          : ''
+        : externalUrl;
       var eventNode = {
         '@type': 'Event',
         name: String(row.title),
@@ -1279,11 +1317,9 @@
           ? 'https://schema.org/OnlineEventAttendanceMode'
           : 'https://schema.org/OfflineEventAttendanceMode',
         eventStatus: 'https://schema.org/EventScheduled',
-        url: String(row.externalUrl),
         location: online
           ? {
               '@type': 'VirtualLocation',
-              url: String(row.externalUrl),
               name: formatEventPlace(row),
             }
           : {
@@ -1297,13 +1333,17 @@
             },
         offers: {
           '@type': 'Offer',
-          url: String(row.externalUrl),
           availability: 'https://schema.org/InStock',
           price: price,
           priceCurrency: intlOfferCurrency(row.countryCode),
           validFrom: validFrom,
         },
       };
+      if (schemaUrl) {
+        eventNode.url = schemaUrl;
+        if (online && eventNode.location) eventNode.location.url = schemaUrl;
+        eventNode.offers.url = schemaUrl;
+      }
       if (row.imageUrl) eventNode.image = [String(row.imageUrl)];
       if (row.organiserName) {
         var orgName = String(row.organiserName);
@@ -1771,8 +1811,8 @@
       els.eventError.hidden = false;
       return;
     }
-    if (!externalUrl) {
-      els.eventError.textContent = 'Enter a booking or info URL.';
+    if (!looksLikeBookingLinkOrEmail(externalUrl)) {
+      els.eventError.textContent = 'Enter a booking or info link (https://…) or an email address.';
       els.eventError.hidden = false;
       return;
     }

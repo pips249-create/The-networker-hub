@@ -26,8 +26,12 @@
   let currentEventLocked = false;
   let currentSeriesDateOnly = false;
   let autodraftTimer = null;
+  let serverAutodraftTimer = null;
+  let serverAutodraftInFlight = null;
+  let lastServerAutodraftFingerprint = '';
   let restoringAutodraft = false;
   let autodraftDisabled = false;
+  const SERVER_AUTODRAFT_DELAY_MS = 2500;
 
   const FORMAT_LABELS = {
     'in-person': 'In person',
@@ -166,11 +170,22 @@
 
   function setAutodraftStatus(text, tone) {
     const el = document.getElementById('ee-autodraft-status');
+    const inline = document.getElementById('ee-autodraft-inline');
+    if (inline && tone !== 'error') {
+      inline.textContent = 'Edits save to your account automatically.';
+      inline.classList.remove('is-error', 'is-saving');
+    }
     if (!el) return;
     el.textContent = text || '';
     el.className =
       'ee-hint ee-autodraft-status' +
-      (tone === 'restored' ? ' is-restored' : tone === 'error' ? ' is-error' : '');
+      (tone === 'restored'
+        ? ' is-restored'
+        : tone === 'error'
+          ? ' is-error'
+          : tone === 'saving'
+            ? ' is-saving'
+            : '');
   }
 
   function collectLocationAutodraft() {
@@ -196,7 +211,8 @@
         String(draft.city || '').trim() ||
         String(draft.postcode || '').trim() ||
         String(draft.platform || '').trim() ||
-        String(draft.joinLink || '').trim()
+        String(draft.joinLink || '').trim() ||
+        normalizeEventFormat(draft.eventFormat) === 'online'
     );
   }
 
@@ -256,20 +272,99 @@
     try {
       if (!autodraftHasWork(draft)) {
         localStorage.removeItem(key);
-        setAutodraftStatus('');
         return;
       }
       localStorage.setItem(key, JSON.stringify(draft));
-      setAutodraftStatus('Unsaved location changes kept in this browser.');
     } catch {
-      setAutodraftStatus('Could not autosave in this browser.', 'error');
+      setAutodraftStatus('Could not save a browser backup.', 'error');
     }
+  }
+
+  function serverAutodraftFingerprint(locFields) {
+    try {
+      return JSON.stringify({
+        eventFormat: locFields && locFields.eventFormat,
+        venue: locFields && locFields.venue,
+        addressLine1: locFields && locFields.addressLine1,
+        city: locFields && locFields.city,
+        postcode: locFields && locFields.postcode,
+        onlinePlatform: locFields && locFields.onlinePlatform,
+        onlineLink: locFields && locFields.onlineLink,
+      });
+    } catch {
+      return String(Date.now());
+    }
+  }
+
+  async function saveServerAutodraftNow() {
+    if (restoringAutodraft || autodraftDisabled || currentSeriesDateOnly) return null;
+    if (!loadedEvent || !eventIds.length) return null;
+    saveAutodraftNow();
+
+    const locFields = buildLocationFields();
+    const fingerprint = serverAutodraftFingerprint(locFields);
+    if (fingerprint && fingerprint === lastServerAutodraftFingerprint) return null;
+
+    const patchPayload = buildPatchPayload(locFields);
+    if (!patchPayload.organiserGroupId || !patchPayload.title) {
+      setAutodraftStatus('Browser backup saved — open Event details if save keeps failing.', 'error');
+      return null;
+    }
+
+    const ids = eventIds.slice();
+    const run = (async function () {
+      setAutodraftStatus('Saving to your account…', 'saving');
+      for (const id of ids) {
+        const res = await api('/api/organiser/events', {
+          method: 'PATCH',
+          body: JSON.stringify({ id, ...patchPayload }),
+        });
+        if (!res.ok) {
+          setAutodraftStatus(
+            "Couldn't save to your account — kept a browser backup.",
+            'error'
+          );
+          return res;
+        }
+        if (res.data && res.data.event && id === (loadedEvent && loadedEvent.id)) {
+          loadedEvent = Object.assign({}, loadedEvent, res.data.event);
+        }
+      }
+      lastServerAutodraftFingerprint = fingerprint;
+      setAutodraftStatus('Saved', 'saved');
+      return { ok: true };
+    })();
+
+    serverAutodraftInFlight = run;
+    try {
+      return await run;
+    } finally {
+      if (serverAutodraftInFlight === run) serverAutodraftInFlight = null;
+    }
+  }
+
+  async function flushServerAutodraft() {
+    window.clearTimeout(serverAutodraftTimer);
+    window.clearTimeout(autodraftTimer);
+    saveAutodraftNow();
+    if (serverAutodraftInFlight) {
+      try {
+        await serverAutodraftInFlight;
+      } catch {
+        /* ignore */
+      }
+    }
+    return saveServerAutodraftNow();
   }
 
   function scheduleAutodraft() {
     if (restoringAutodraft || autodraftDisabled) return;
     window.clearTimeout(autodraftTimer);
     autodraftTimer = window.setTimeout(saveAutodraftNow, 700);
+    window.clearTimeout(serverAutodraftTimer);
+    serverAutodraftTimer = window.setTimeout(function () {
+      saveServerAutodraftNow();
+    }, SERVER_AUTODRAFT_DELAY_MS);
   }
 
   function restoreLocationAutodraft() {
@@ -305,6 +400,15 @@
         el.addEventListener('input', scheduleAutodraft);
         el.addEventListener('change', scheduleAutodraft);
       });
+    });
+    window.addEventListener('pagehide', function () {
+      saveAutodraftNow();
+      flushServerAutodraft();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'hidden') return;
+      saveAutodraftNow();
+      flushServerAutodraft();
     });
   }
 
@@ -645,13 +749,27 @@
 
   function buildPatchPayload(locFields) {
     const ev = loadedEvent || {};
+    const existingStatus = String(ev.listingStatus || ev.status || '')
+      .trim()
+      .toLowerCase();
     const payload = {
       organiserGroupId: ev.organiserGroupId || ev.groupId || '',
       title: ev.title || '',
       type: ev.type || ev.eventType || 'Meeting',
-      listingStatus: 'draft',
       ...locFields,
     };
+    // Never demote a live listing to draft when editing location.
+    if (
+      existingStatus === 'published' ||
+      existingStatus === 'live' ||
+      existingStatus === 'publish'
+    ) {
+      payload.listingStatus = 'published';
+    } else if (existingStatus && existingStatus !== 'draft') {
+      payload.listingStatus = existingStatus;
+    } else {
+      payload.listingStatus = 'draft';
+    }
     if (Object.prototype.hasOwnProperty.call(ev, 'description')) {
       payload.description = ev.description || '';
     }
@@ -847,7 +965,16 @@
     prefillLocationFromEvent(ev);
     mergeEditStepAutodraft();
     applyLockUi(ev.locked || eventTicketsSoldCount(ev) > 0);
-    restoreLocationAutodraft();
+    const restoredDraft = restoreLocationAutodraft();
+    try {
+      // If a browser draft was restored, leave fingerprint empty so it PATCHes to the account.
+      lastServerAutodraftFingerprint = restoredDraft
+        ? ''
+        : serverAutodraftFingerprint(buildLocationFields());
+    } catch {
+      lastServerAutodraftFingerprint = '';
+    }
+    if (restoredDraft) scheduleAutodraft();
     bindBackLinks();
 
     const titleEl = document.getElementById('ee-page-title');

@@ -83,15 +83,10 @@ function normalizeLocalTime(raw) {
 }
 
 function normalizeExternalUrl(raw) {
-  const value = String(raw || '').trim();
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    if (!['http:', 'https:'].includes(url.protocol)) return null;
-    return url.toString();
-  } catch {
-    return null;
-  }
+  // Same rules as Link Out: https booking page, or email / mailto: for “email to book”.
+  const { normalizeExternalBookingUrl } = require('./connected-booking-util');
+  const normalized = normalizeExternalBookingUrl(raw);
+  return normalized || null;
 }
 
 function greetingName(contactName) {
@@ -315,7 +310,7 @@ function validateInput(input) {
     return {
       ok: false,
       error: 'invalid_url',
-      message: 'Enter a valid booking or info URL (https://…).',
+      message: 'Enter a booking or info link (https://…) or an email address.',
     };
   }
   if (input.imageUrlRaw && !input.imageUrl) {
