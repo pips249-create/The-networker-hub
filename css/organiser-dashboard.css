@@ -8112,6 +8112,34 @@ body.org-notifications-open {
   gap: 12px;
 }
 
+.hub-payment-setup-card--inline {
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  gap: 0;
+  align-items: center;
+  background: #f7f4fb;
+  border-color: rgba(91, 47, 153, 0.18);
+  box-shadow: none;
+}
+
+.hub-payment-setup-inline-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #4a4446;
+}
+
+.hub-payment-setup-inline-text strong {
+  color: #3b1f6e;
+}
+
+.hub-payment-setup-inline-link {
+  font-weight: 600;
+  color: #452d5c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .hub-payment-setup-card--collapsible {
   flex-direction: column;
   gap: 0;

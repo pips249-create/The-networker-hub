@@ -2579,7 +2579,7 @@
           </div>
 
           <p class="org-events-nav-hint">
-            Open <strong>My events</strong> in the sidebar, then switch between Events, Tickets, Attendees, Reviews, and Revenue using the tabs below.
+            Open <strong>My events</strong> in the sidebar, then switch between Events, Tickets, Attendees, Attend enquiries, Reviews, and Revenue using the tabs below.
           </p>
           <nav class="org-events-subnav" id="org-events-subnav" role="tablist" aria-label="Events sections">
             <button type="button" role="tab" class="org-events-tab is-active" id="events-tab-list" data-events-tab="events-list" aria-controls="sub-events-list" aria-selected="true">
@@ -2593,6 +2593,10 @@
             <button type="button" role="tab" class="org-events-tab" id="events-tab-attendees" data-events-tab="events-attendees" aria-controls="sub-events-attendees" aria-selected="false" tabindex="-1">
               <svg class="org-events-tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 3.1-6 7-6"/><path d="M14 20c0-2.2 2.7-4.5 6-4.5"/></svg>
               <span class="org-events-tab-label">Attendees <span class="org-events-tab-badge" id="org-events-tab-applications-badge" hidden>Review</span></span>
+            </button>
+            <button type="button" role="tab" class="org-events-tab" id="events-tab-attend-enquiries" data-events-tab="events-attend-enquiries" aria-controls="sub-events-attend-enquiries" aria-selected="false" tabindex="-1">
+              <svg class="org-events-tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+              <span class="org-events-tab-label">Attend enquiries <span class="org-events-tab-count" id="tab-count-attend-enquiries">0</span> <span class="org-events-tab-badge" id="org-events-tab-attend-enquiries-badge" hidden>New</span></span>
             </button>
             <button type="button" role="tab" class="org-events-tab" id="events-tab-cancellations" data-events-tab="events-cancellations" aria-controls="sub-events-cancellations" aria-selected="false" tabindex="-1">
               <svg class="org-events-tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
@@ -3017,6 +3021,39 @@
               </div>
             </div>
             <nav class="org-pagination" id="pagination-cancellations" data-list="cancellations" aria-label="Cancellations pages" hidden></nav>
+          </div>
+
+          <!-- Attend enquiries (email / Link Out "I'd like to attend") -->
+          <div class="org-sub-page" id="sub-events-attend-enquiries" role="tabpanel" data-events-panel="events-attend-enquiries" aria-labelledby="events-tab-attend-enquiries" hidden>
+            <div class="org-toolbar org-toolbar--section">
+              <p class="org-section-sub org-sub-lead org-sub-lead--flush">
+                People who asked to attend via The Networker UK (email Link Out). Reply by email — totals here show your ROI from the directory.
+              </p>
+            </div>
+            <p class="org-load-hint" id="attend-enquiries-load-hint" hidden>Loading attend enquiries…</p>
+            <p class="org-reviews-summary" id="attend-enquiries-summary">0 enquiries</p>
+            <div class="org-table-wrap org-opp-enquiries-wrap org-stack-wrap">
+              <table class="org-opp-enquiries-table org-stack-table">
+                <thead>
+                  <tr>
+                    <th>Received</th>
+                    <th>Event</th>
+                    <th>From</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="attend-enquiries-body"></tbody>
+              </table>
+              <div class="org-empty-state" id="attend-enquiries-empty" hidden role="status">
+                <div class="org-empty-state-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+                </div>
+                <h3 class="org-empty-state-title">No attend enquiries yet</h3>
+                <p class="org-empty-state-text">When someone uses “I’d like to attend” on an email Link Out event, their request appears here so you can track Networker UK leads.</p>
+              </div>
+            </div>
           </div>
 
           <!-- Reviews -->
@@ -4243,7 +4280,7 @@
     <script src="../js/organiser-group-edit.js?v=20261029drawer-eb1" defer></script>
     <script src="../js/organiser-group-booking-connect.js?v=20261029ebdedupe1" defer></script>
     <script src="../js/organiser-eventbrite-events-panel.js?v=20261031ebrev1" defer></script>
-    <script src="../js/organiser-payment-setup.js?v=20260909impersonate1" defer></script>
+    <script src="../js/organiser-payment-setup.js?v=20261204bankInline1" defer></script>
     <script src="../js/review-report.js?v=20260708" defer></script>
     <script src="../js/hub-event-timezone.js?v=20260812dst" defer></script>
     <script src="../js/organiser-featured-duration.js?v=20260806onetime" defer></script>
@@ -4256,7 +4293,7 @@
     <script src="../js/organiser-connected-booking-page.js?v=20261029booksys1" defer></script>
     <script src="../js/organiser-connected-booking-providers.js?v=20261030ebhook4" defer></script>
     <script src="../js/organiser-event-list-visibility.js?v=20260925recent1" defer></script>
-    <script src="../js/organiser-dashboard.js?v=20261117badges5" defer></script>
+    <script src="../js/organiser-dashboard.js?v=20261204bankInline1" defer></script>
     <script src="../js/organiser-workspace-comfort.js?v=20261008profile1" defer></script>
   </body>
 </html>

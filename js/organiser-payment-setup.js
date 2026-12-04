@@ -24,10 +24,19 @@
     const lead =
       opts.lead ||
       'You are impersonating this account. Finish ticket setup and save — the organiser adds bank details and accepts terms when they log in.';
+    // My Events overview: one-line strip so tabs stay above the fold.
+    if (compact) {
+      return (
+        '<div class="hub-payment-setup-card hub-payment-setup-card--impersonation hub-payment-setup-card--compact hub-payment-setup-card--inline" role="status">' +
+        '<p class="hub-payment-setup-inline-text">' +
+        '<strong>Bank details:</strong> organiser only while you impersonate. ' +
+        '<a class="hub-payment-setup-inline-link" href="#events-revenue">Revenue</a> has the full note — not needed for Link Out / email bookings.' +
+        '</p>' +
+        '</div>'
+      );
+    }
     return (
-      '<div class="hub-payment-setup-card hub-payment-setup-card--impersonation' +
-      (compact ? ' hub-payment-setup-card--compact' : '') +
-      '" role="status">' +
+      '<div class="hub-payment-setup-card hub-payment-setup-card--impersonation" role="status">' +
       '<div class="hub-payment-setup-icon" aria-hidden="true">🏦</div>' +
       '<div class="hub-payment-setup-body">' +
       '<h2 class="hub-payment-setup-title">' +

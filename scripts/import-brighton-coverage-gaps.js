@@ -5,6 +5,10 @@
  * Workflow (matches Command Centre / Glasgow import):
  *  - Existing published groups → add events only (no invite email).
  *  - New groups → create as published with send_invite OFF, then add events.
+ *  - Organiser email: only a real public contact. Never hi@thenetworkeruk.com.
+ *    Unknown contact → leave email null (do not invent Hub inbox).
+ *  - Dates: no duplicates. If the series already exists, only add missing dates
+ *    onto the same series_group_id.
  *  - Event cover images: listing’s own image (Eventbrite og:image / cdn.evbuc /
  *    page og:image). Never rely on Unsplash stock fallbacks.
  *  - Link Out: checkout_mode=external_link + booking URL + price label so the
@@ -40,6 +44,10 @@ const {
   normalizeExternalBookingUrl,
   normalizeExternalPriceLabel,
 } = require('../api/_lib/connected-booking-util');
+const {
+  sanitizeOrganiserEmail,
+  planSeriesDateUpsert,
+} = require('./lib/coverage-event-upsert');
 
 const APPLY = process.argv.includes('--apply');
 
@@ -69,7 +77,7 @@ const NEW_GROUPS = [
   {
     key: 'networkingInBrighton',
     name: 'Networking in Brighton - Women in Business',
-    email: 'hi@thenetworkeruk.com',
+    email: null,
     website: 'https://networkinginbrighton.co.uk/',
     description:
       'Women’s business lunch and supper club in Brighton — informal networking, short introductions and a meal at The Coal Shed.',
@@ -89,7 +97,7 @@ const NEW_GROUPS = [
   {
     key: 'bniBrightonRocks',
     name: 'BNI Brighton Rocks',
-    email: 'hi@thenetworkeruk.com',
+    email: null,
     website: 'https://bnisussex.co.uk/',
     description:
       'Brighton BNI chapter — weekly structured referral networking for local business owners (one member per professional category).',
@@ -97,7 +105,7 @@ const NEW_GROUPS = [
   {
     key: 'bniHoveAlbion',
     name: 'BNI Hove Albion',
-    email: 'hi@thenetworkeruk.com',
+    email: null,
     website: 'https://bnisussex.co.uk/',
     description:
       'Hove BNI chapter — weekly structured referral networking for local business owners across Brighton & Hove.',
@@ -105,7 +113,7 @@ const NEW_GROUPS = [
   {
     key: 'bniBrightonPavilion',
     name: 'BNI Brighton Pavilion',
-    email: 'hi@thenetworkeruk.com',
+    email: null,
     website: 'https://bnisussex.co.uk/sussex-east-pavilion-bni-brighton/en-GB/index',
     description:
       'BNI Brighton Pavilion chapter — weekly referral networking for businesses in Brighton and the surrounding area.',
@@ -113,7 +121,7 @@ const NEW_GROUPS = [
   {
     key: 'bniCityHove',
     name: 'BNI City (Hove)',
-    email: 'hi@thenetworkeruk.com',
+    email: null,
     website: 'https://bnisussex.co.uk/',
     description:
       'BNI City chapter meeting in Hove — weekly structured referral networking for local professionals.',
@@ -121,7 +129,7 @@ const NEW_GROUPS = [
   {
     key: 'fsbConnectBrighton',
     name: 'FSB Connect Brighton',
-    email: 'hi@thenetworkeruk.com',
+    email: null,
     website: 'https://www.fsb.org.uk/',
     description:
       'Federation of Small Businesses Connect Brighton — regular networking at Brighton Marina Yacht Club for members and non-members.',
@@ -139,7 +147,7 @@ const NEW_GROUPS = [
     key: 'networkMyClub',
     preferExistingId: EXISTING.networkMyClub,
     name: 'Network My Club',
-    email: 'hi@thenetworkeruk.com',
+    email: null,
     website: 'https://www.networkmyclub.co.uk/',
     description:
       'Premium bi-monthly networking lunches for SME directors and decision-makers — including events at the Amex Stadium, Brighton.',
@@ -362,9 +370,11 @@ async function ensureNewGroup(sb, spec, createdMap) {
     }
   }
 
+  const email = sanitizeOrganiserEmail(spec.email);
+
   const { data: byName } = await sb
     .from('organisers')
-    .select('id, name, listing_status, slug')
+    .select('id, name, listing_status, slug, email, contact_email')
     .ilike('name', spec.name)
     .limit(1)
     .maybeSingle();
@@ -375,23 +385,38 @@ async function ensureNewGroup(sb, spec, createdMap) {
       if (spec.website) patch.website = spec.website;
       if (spec.description) patch.description = spec.description;
       if (spec.photoUrl) patch.photo_url = spec.photoUrl;
+      const nextEmail = sanitizeOrganiserEmail(byName.email);
+      const nextContact = sanitizeOrganiserEmail(byName.contact_email);
+      const hadPlaceholder =
+        (String(byName.email || '').trim() && nextEmail === null) ||
+        (String(byName.contact_email || '').trim() && nextContact === null);
+      if (hadPlaceholder) {
+        patch.email = nextEmail;
+        patch.contact_email = nextContact;
+      }
       await sb.from('organisers').update(patch).eq('id', byName.id);
-      console.log('    published / refreshed (no invite email)');
+      console.log(
+        hadPlaceholder
+          ? '    published / refreshed + cleared staff placeholder email'
+          : '    published / refreshed (no invite email)'
+      );
     }
     createdMap[spec.key] = byName.id;
     return byName.id;
   }
 
   if (!APPLY) {
-    console.log(`  · would create published group (no email): ${spec.name} <${spec.email}>`);
+    console.log(
+      `  · would create published group: ${spec.name}${email ? ' <' + email + '>' : ' (no contact email)'}`
+    );
     createdMap[spec.key] = `dry-run:${spec.key}`;
     return createdMap[spec.key];
   }
 
   const created = await createGroup({
     name: spec.name,
-    contactEmail: spec.email,
-    email: spec.email,
+    contactEmail: email,
+    email: email,
     description: spec.description,
     website: spec.website,
     listingStatus: 'published',
@@ -411,41 +436,58 @@ async function ensureNewGroup(sb, spec, createdMap) {
   return created.id;
 }
 
-async function eventExists(sb, organiserId, titlePrefix) {
-  if (String(organiserId).startsWith('dry-run:')) return false;
-  const { data, error } = await sb
-    .from('events')
-    .select('id, title, starts_at, image_url, checkout_mode, external_booking_url, external_price_label')
-    .eq('organiser_id', organiserId)
-    .ilike('title', titlePrefix + '%')
-    .gte('starts_at', new Date().toISOString())
-    .limit(5);
-  if (error) throw new Error(error.message);
-  return (data && data[0]) || null;
-}
-
 function wantsLinkOut(spec) {
   if (spec.linkOut === false) return false;
   return Boolean(linkOutUrlFromSpec(spec));
 }
 
+async function enrichExistingListing(sb, existing, spec, useLinkOut) {
+  if (isWeakImageUrl(existing.image_url) && (spec.bookingUrl || spec.imageUrl)) {
+    await applyImageToEvent(sb, existing.id, spec.bookingUrl, spec.imageUrl);
+  }
+  if (
+    useLinkOut &&
+    (String(existing.checkout_mode || '') !== CHECKOUT_LINK_OUT ||
+      !String(existing.external_booking_url || '').trim() ||
+      !String(existing.external_price_label || '').trim())
+  ) {
+    await applyLinkOut(sb, existing.id, spec);
+  }
+}
+
 async function publishEvent(sb, organiserId, spec) {
   const useLinkOut = wantsLinkOut(spec);
-  const existing = await eventExists(sb, organiserId, spec.titleMatch || spec.title.slice(0, 24));
-  if (existing) {
-    console.log(`  · skip (already listed): ${existing.title} @ ${existing.starts_at}`);
-    if (isWeakImageUrl(existing.image_url) && (spec.bookingUrl || spec.imageUrl)) {
-      await applyImageToEvent(sb, existing.id, spec.bookingUrl, spec.imageUrl);
-    }
-    if (
-      useLinkOut &&
-      (String(existing.checkout_mode || '') !== CHECKOUT_LINK_OUT ||
-        !String(existing.external_booking_url || '').trim() ||
-        !String(existing.external_price_label || '').trim())
-    ) {
-      await applyLinkOut(sb, existing.id, spec);
-    }
+  const titlePrefix = spec.titleMatch || spec.title.slice(0, 24);
+  const occurrences = (spec.occurrences || [{ date: spec.date, endDate: spec.endDate }]).map(
+    (o) => ({
+      date: o.date,
+      endDate: o.endDate || o.date,
+    })
+  );
+
+  const plan = await planSeriesDateUpsert(sb, {
+    organiserId,
+    titlePrefix,
+    occurrences,
+    apply: APPLY,
+  });
+
+  if (plan.allDatesExist) {
+    const existing = plan.existingRows[0];
+    console.log(
+      `  · skip (all ${plan.existingRows.length} date(s) already listed): ${existing.title}`
+    );
+    await enrichExistingListing(sb, existing, spec, useLinkOut);
     return existing;
+  }
+
+  if (!plan.isNewSeries && plan.missing.length) {
+    console.log(
+      `  · series exists (${plan.existingRows.length} upcoming) — adding ${plan.missing.length} missing date(s) for ${spec.title}`
+    );
+    if (plan.existingRows[0]) {
+      await enrichExistingListing(sb, plan.existingRows[0], spec, useLinkOut);
+    }
   }
 
   const geo = await enrichGeo(spec);
@@ -472,11 +514,13 @@ async function publishEvent(sb, organiserId, spec) {
   };
   if (photoUrl) base.photoUrl = photoUrl;
 
+  const toCreate = plan.isNewSeries ? occurrences : plan.missing;
+
   if (!APPLY) {
     console.log(
-      `  · would publish: ${spec.title} | ${spec.date || (spec.occurrences || []).length + ' dates'} | ${geo.city} ${geo.postcode} | image=${photoUrl ? 'yes' : 'NO'} | linkOut=${useLinkOut ? priceLabelFromSpec(spec) : 'no'}`
+      `  · would ${plan.isNewSeries ? 'publish' : 'add dates'}: ${spec.title} | ${toCreate.length} date(s) | ${geo.city} ${geo.postcode} | image=${photoUrl ? 'yes' : 'NO'} | linkOut=${useLinkOut ? priceLabelFromSpec(spec) : 'no'}`
     );
-    return null;
+    return plan.existingRows[0] || null;
   }
 
   if (String(organiserId).startsWith('dry-run:')) {
@@ -484,29 +528,24 @@ async function publishEvent(sb, organiserId, spec) {
     return null;
   }
 
-  const occurrences = (spec.occurrences || [{ date: spec.date, endDate: spec.endDate }]).map(
-    (o) => ({
-      date: o.date,
-      endDate: o.endDate || o.date,
-    })
-  );
-  const seriesGroupId = resolveSeriesGroupId(null, occurrences.length);
+  const seriesGroupId =
+    plan.seriesGroupId || resolveSeriesGroupId(null, toCreate.length + plan.existingRows.length);
   let events;
-  if (occurrences.length === 1) {
+  if (toCreate.length === 1) {
     events = [
       await createEvent({
         ...base,
         seriesGroupId,
-        date: occurrences[0].date,
-        endDate: occurrences[0].endDate,
+        date: toCreate[0].date,
+        endDate: toCreate[0].endDate,
       }),
     ];
   } else {
     const result = await createEventsForOccurrences(
       { ...base, seriesGroupId },
-      occurrences,
+      toCreate,
       seriesGroupId,
-      null
+      plan.existingRows[0] ? plan.existingRows[0].id : null
     );
     events = result.events;
   }
@@ -521,6 +560,7 @@ async function publishEvent(sb, organiserId, spec) {
     region_slug: geo.regionSlug,
     status: 'published',
     approval_status: 'Approved',
+    series_group_id: seriesGroupId,
   };
   if (geo.lat != null) patch.latitude = geo.lat;
   if (geo.lng != null) patch.longitude = geo.lng;
@@ -533,9 +573,9 @@ async function publishEvent(sb, organiserId, spec) {
   }
 
   console.log(
-    `  · published ${events.length} date(s): ${spec.title}${photoUrl ? ' (with listing image)' : ' (no image found)'}${useLinkOut ? ' + Link Out' : ''}`
+    `  · ${plan.isNewSeries ? 'published' : 'added'} ${events.length} date(s): ${spec.title}${photoUrl ? ' (with listing image)' : ' (no image found)'}${useLinkOut ? ' + Link Out' : ''}`
   );
-  return events[0];
+  return events[0] || plan.existingRows[0] || null;
 }
 
 async function applyImageToEvent(sb, eventId, bookingUrl, explicitImage) {

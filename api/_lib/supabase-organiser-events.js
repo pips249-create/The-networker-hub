@@ -1243,22 +1243,12 @@ async function buildEventRow(payload, eventId, mode) {
   return row;
 }
 
-async function inheritGroupPhotoIfMissing(row, payload) {
-  if (row.image_url || payload.photoBase64) return row;
-  const hasUrlField = Object.prototype.hasOwnProperty.call(payload, 'photoUrl');
-  if (hasUrlField && String(payload.photoUrl || '').trim()) return row;
-  const organiserId = row.organiser_id || payload.groupId;
-  if (!organiserId) return row;
-
-  const sb = getSupabaseAdmin();
-  const { data: org, error } = await sb
-    .from('organisers')
-    .select('photo_url')
-    .eq('id', organiserId)
-    .maybeSingle();
-  if (error) throw new Error(error.message);
-  const logo = String(org?.photo_url || '').trim();
-  if (logo) row.image_url = eventImageDbValue(logo);
+/**
+ * Do not copy the organiser logo into events.image_url.
+ * Browse/detail already fall back to the live organiser logo when an event has
+ * no photo — freezing a logo copy here leaves stale images after logo updates.
+ */
+async function inheritGroupPhotoIfMissing(row, _payload) {
   return row;
 }
 

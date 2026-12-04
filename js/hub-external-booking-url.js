@@ -8,7 +8,52 @@
   }
 
   function isMailtoBookingUrl(raw) {
-    return /^mailto:/i.test(String(raw || '').trim());
+    var url = String(raw || '').trim();
+    if (!url) return false;
+    if (/^mailto:/i.test(url)) return true;
+    return looksLikeEmailAddress(url);
+  }
+
+  function emailFromBookingUrl(raw) {
+    var normalized = normalizeExternalBookingUrl(raw);
+    if (!normalized || !/^mailto:/i.test(normalized)) return '';
+    try {
+      var parsed = new URL(normalized);
+      return decodeURIComponent(
+        String(parsed.pathname || '')
+          .replace(/^\/*/, '')
+          .split('?')[0] || ''
+      )
+        .trim()
+        .toLowerCase();
+    } catch (e) {
+      return String(normalized)
+        .replace(/^mailto:/i, '')
+        .split('?')[0]
+        .trim()
+        .toLowerCase();
+    }
+  }
+
+  /** Human label for Option B ready summary — prefer the URL over a stale picker choice. */
+  function bookingProviderDisplayLabel(rawUrl, fallbackPlatformLabel) {
+    var url = String(rawUrl || '').trim();
+    if (!url) return String(fallbackPlatformLabel || 'Link Out').trim() || 'Link Out';
+    if (isMailtoBookingUrl(url)) return 'Email';
+    // Match on the raw string first so a stale Eventbrite picker choice cannot win
+    // when admin saved a mailto / non-Eventbrite Link Out URL.
+    if (/eventbrite/i.test(url)) return 'Eventbrite';
+    if (/tickettailor|ticket-tailor/i.test(url)) return 'Ticket Tailor';
+    if (/lu\.ma|luma\.com/i.test(url)) return 'Luma';
+    if (/meetup\.com/i.test(url)) return 'Meetup';
+    try {
+      var candidate = normalizeExternalBookingUrl(url) || url;
+      var host = new URL(candidate).hostname.replace(/^www\./i, '');
+      if (host) return host;
+    } catch (e) {
+      /* fall through */
+    }
+    return String(fallbackPlatformLabel || 'Link Out').trim() || 'Link Out';
   }
 
   /** Accept https pages or email / mailto: for Link Out “email to book”. */
@@ -116,12 +161,14 @@
   }
 
   global.HubExternalBookingUrl = {
+    looksLikeEmailAddress: looksLikeEmailAddress,
+    isMailtoBookingUrl: isMailtoBookingUrl,
+    emailFromBookingUrl: emailFromBookingUrl,
+    bookingProviderDisplayLabel: bookingProviderDisplayLabel,
     parseEventbriteEventIdFromUrl: parseEventbriteEventIdFromUrl,
     preferEventbriteCheckoutUrl: preferEventbriteCheckoutUrl,
     normalizeExternalBookingUrl: normalizeExternalBookingUrl,
     toAttendeeBookingUrl: toAttendeeBookingUrl,
-    isMailtoBookingUrl: isMailtoBookingUrl,
-    looksLikeEmailAddress: looksLikeEmailAddress,
     guessProviderExternalEventId: guessProviderExternalEventId,
     isTicketTailorWebhookEventId: isTicketTailorWebhookEventId,
     ticketTailorIdNeedsEvPrefix: ticketTailorIdNeedsEvPrefix,

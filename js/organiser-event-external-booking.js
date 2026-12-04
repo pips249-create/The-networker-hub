@@ -559,6 +559,13 @@
     bindChangePlatformDetails();
   }
 
+  function eventListingIsLive() {
+    var ev = loadedEvent;
+    if (!ev) return false;
+    var status = String(ev.status || ev.listingStatus || '').toLowerCase();
+    return status === 'published';
+  }
+
   function refreshCurrentBookingLinkUi() {
     var wrap = document.getElementById('ee-external-booking-current');
     var linkEl = document.getElementById('ee-external-booking-current-link');
@@ -569,13 +576,25 @@
     var price = String(
       (loadedEvent && (loadedEvent.externalPriceLabel || loadedEvent.external_price_label)) || ''
     ).trim();
+    var hubUrl = window.HubExternalBookingUrl;
+    var normalized =
+      hubUrl && typeof hubUrl.normalizeExternalBookingUrl === 'function'
+        ? hubUrl.normalizeExternalBookingUrl(url) || url
+        : url;
     var platform = selectedPlatform();
-    var label = providerLabel(platform) || 'External booking';
+    var label =
+      hubUrl && typeof hubUrl.bookingProviderDisplayLabel === 'function'
+        ? hubUrl.bookingProviderDisplayLabel(normalized || url, providerLabel(platform))
+        : providerLabel(platform) || 'Link Out';
+    var isMailto =
+      hubUrl && typeof hubUrl.isMailtoBookingUrl === 'function'
+        ? hubUrl.isMailtoBookingUrl(normalized || url)
+        : /^mailto:/i.test(normalized || url) || /@/.test(url);
 
     if (readySummaryEl) {
       readySummaryEl.textContent = price
         ? label + ' · ' + price
-        : label + ' connected';
+        : label + (isMailto ? ' to book' : ' connected');
     }
 
     if (!wrap || !linkEl) {
@@ -586,6 +605,7 @@
       wrap.hidden = true;
       linkEl.removeAttribute('href');
       linkEl.textContent = '';
+      linkEl.removeAttribute('target');
       if (priceEl) {
         priceEl.hidden = true;
         priceEl.textContent = '';
@@ -594,13 +614,27 @@
       return;
     }
     wrap.hidden = false;
-    linkEl.href = url;
-    try {
-      linkEl.textContent = 'Open ' + new URL(url).hostname.replace(/^www\./, '') + ' link';
-    } catch (e) {
-      linkEl.textContent = 'Open booking link';
+    linkEl.href = normalized || url;
+    if (isMailto) {
+      var email =
+        hubUrl && typeof hubUrl.emailFromBookingUrl === 'function'
+          ? hubUrl.emailFromBookingUrl(normalized || url)
+          : String(normalized || url)
+              .replace(/^mailto:/i, '')
+              .split('?')[0];
+      linkEl.textContent = email ? 'Email ' + email : 'Open email link';
+      linkEl.removeAttribute('target');
+    } else {
+      linkEl.target = '_blank';
+      linkEl.rel = 'noopener noreferrer';
+      try {
+        linkEl.textContent =
+          'Open ' + new URL(normalized || url).hostname.replace(/^www\./, '') + ' link';
+      } catch (e) {
+        linkEl.textContent = 'Open booking link';
+      }
     }
-    linkEl.title = url;
+    linkEl.title = normalized || url;
     // Price lives in the summary line — keep this slot empty to avoid a second grey row.
     if (priceEl) {
       priceEl.hidden = true;
@@ -653,9 +687,16 @@
         ).trim()
       );
       if (linkOutOnly) {
-        setupLink.textContent = hasBookingUrl
-          ? 'Edit price & booking link →'
-          : 'Continue to set booking URL →';
+        if (!hasBookingUrl) {
+          setupLink.textContent = 'Continue to set booking URL →';
+        } else if (!eventListingIsLive()) {
+          // Publish lives on Connected setup — surface that from the tickets ready card.
+          setupLink.textContent = 'Publish Link Out event →';
+        } else {
+          setupLink.textContent = 'Edit price & booking link →';
+        }
+      } else if (hasBookingUrl && !eventListingIsLive()) {
+        setupLink.textContent = 'Publish Connected event →';
       } else if (hasBookingUrl) {
         setupLink.textContent = 'Edit price & booking link →';
       } else {

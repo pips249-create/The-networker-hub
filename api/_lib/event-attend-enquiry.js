@@ -5,6 +5,7 @@ const { getSupabaseAdmin } = require('./supabase');
 const { sendTemplatedEmail } = require('./send-template-email');
 const { profileEmail } = require('./supabase-organiser-profile-email');
 const { publicEventSlug } = require('./event-slug');
+const { listGroupsForUser } = require('./supabase-organiser');
 const {
   isMailtoBookingUrl,
   normalizeExternalBookingUrl,
@@ -15,6 +16,12 @@ const {
   browseEventsUrl,
 } = require('./hub-email-urls');
 const { escapeHtml } = require('./event-refund-policy');
+
+function isUuid(value) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+    String(value || '').trim()
+  );
+}
 
 function normalizeEmail(raw) {
   return String(raw || '')
@@ -190,20 +197,47 @@ async function submitEventAttendEnquiry(body) {
     message ||
     'Hi — I found this event on The Networker UK and would like to attend. Please let me know how to book.';
 
-  const { data: inserted, error: insertErr } = await sb
-    .from('event_attend_enquiries')
-    .insert({
-      event_id: row.id,
-      organiser_id: row.organiser_id || null,
-      organiser_email: organiserEmail,
-      attendee_name: name,
-      attendee_email: email,
-      message: note,
-      source: 'link_out_email',
-    })
-    .select('id')
-    .maybeSingle();
-  if (insertErr) throw new Error(insertErr.message);
+  let inserted = null;
+  {
+    const firstInsert = await sb
+      .from('event_attend_enquiries')
+      .insert({
+        event_id: row.id,
+        organiser_id: row.organiser_id || null,
+        organiser_email: organiserEmail,
+        attendee_name: name,
+        attendee_email: email,
+        message: note,
+        source: 'link_out_email',
+        status: 'new',
+      })
+      .select('id')
+      .maybeSingle();
+    if (firstInsert.error) {
+      // Pre-migration environments: retry without status.
+      if (/status/i.test(firstInsert.error.message || '')) {
+        const retry = await sb
+          .from('event_attend_enquiries')
+          .insert({
+            event_id: row.id,
+            organiser_id: row.organiser_id || null,
+            organiser_email: organiserEmail,
+            attendee_name: name,
+            attendee_email: email,
+            message: note,
+            source: 'link_out_email',
+          })
+          .select('id')
+          .maybeSingle();
+        if (retry.error) throw new Error(retry.error.message);
+        inserted = retry.data;
+      } else {
+        throw new Error(firstInsert.error.message);
+      }
+    } else {
+      inserted = firstInsert.data;
+    }
+  }
 
   const siteUrl = emailSiteBase(process.env.SITE_URL);
   const eventName = String(row.title || 'your event').trim();
@@ -288,9 +322,92 @@ async function submitEventAttendEnquiry(body) {
   };
 }
 
+function attendEnquiryRowToDto(row, eventRow) {
+  const event = eventRow || row.events || null;
+  return {
+    id: row.id,
+    eventId: row.event_id,
+    organiserId: row.organiser_id || (event && event.organiser_id) || null,
+    organiserEmail: row.organiser_email || null,
+    attendeeName: row.attendee_name || '',
+    attendeeEmail: row.attendee_email || '',
+    message: row.message || '',
+    source: row.source || 'link_out_email',
+    status: String(row.status || 'new').toLowerCase(),
+    createdAt: row.created_at || null,
+    readAt: row.read_at || null,
+    respondedAt: row.responded_at || null,
+    eventTitle: (event && event.title) || 'Event',
+    eventStartsAt: (event && event.starts_at) || null,
+    eventSlug: (event && event.slug) || null,
+  };
+}
+
+async function ownedOrganiserIdsForSession(session) {
+  const groups = await listGroupsForUser(session?.sub || '', session?.email || '');
+  return [...new Set((groups || []).map((g) => g.id).filter(Boolean))];
+}
+
+async function listEventAttendEnquiriesForSession(session) {
+  const orgIds = await ownedOrganiserIdsForSession(session);
+  if (!orgIds.length) return [];
+
+  const sb = getSupabaseAdmin();
+  const { data, error } = await sb
+    .from('event_attend_enquiries')
+    .select('*, events(id, title, starts_at, slug, organiser_id)')
+    .in('organiser_id', orgIds)
+    .order('created_at', { ascending: false })
+    .limit(500);
+  if (error) throw new Error(error.message);
+  return (data || []).map((row) => attendEnquiryRowToDto(row, row.events));
+}
+
+async function updateEventAttendEnquiryStatus(enquiryId, session, status) {
+  const id = String(enquiryId || '').trim();
+  const nextStatus = String(status || '').toLowerCase();
+  if (!isUuid(id)) throw new Error('invalid_enquiry_id');
+  if (!['read', 'responded'].includes(nextStatus)) throw new Error('invalid_status');
+
+  const enquiries = await listEventAttendEnquiriesForSession(session);
+  const enquiry = enquiries.find((e) => e.id === id);
+  if (!enquiry) throw new Error('not_found');
+
+  const patch = { status: nextStatus };
+  const now = new Date().toISOString();
+  if (nextStatus === 'read' && enquiry.status === 'new') patch.read_at = now;
+  if (nextStatus === 'responded') {
+    patch.responded_at = now;
+    if (!enquiry.readAt) patch.read_at = now;
+  }
+
+  const sb = getSupabaseAdmin();
+  const { data, error } = await sb
+    .from('event_attend_enquiries')
+    .update(patch)
+    .eq('id', id)
+    .select('*, events(id, title, starts_at, slug, organiser_id)')
+    .single();
+  if (error) {
+    // Migration 367 adds status/read_at/responded_at — surface a clear ops message if missing.
+    if (/status|read_at|responded_at/i.test(error.message || '')) {
+      const e = new Error(
+        'Attend enquiry status columns are missing. Apply migration 367_event_attend_enquiry_status.sql.'
+      );
+      e.code = 'migration_required';
+      throw e;
+    }
+    throw new Error(error.message);
+  }
+  return attendEnquiryRowToDto(data, data.events);
+}
+
 module.exports = {
   submitEventAttendEnquiry,
   isLinkOutEmailEvent,
   emailFromMailtoUrl,
   resolveOrganiserInbox,
+  listEventAttendEnquiriesForSession,
+  updateEventAttendEnquiryStatus,
+  attendEnquiryRowToDto,
 };

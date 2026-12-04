@@ -139,6 +139,9 @@
     opportunityEnquiries: [],
     opportunityEnquiriesNewCount: 0,
     opportunityEnquiriesLoaded: false,
+    eventAttendEnquiries: [],
+    eventAttendEnquiriesNewCount: 0,
+    eventAttendEnquiriesLoaded: false,
     opportunityOpenDayInterests: [],
     opportunityOpenDayInterestsNewCount: 0,
     opportunityOpenDayInterestsLoaded: false,
@@ -4544,6 +4547,26 @@
       });
     }
 
+    const newAttendEnquiries = Number(state.eventAttendEnquiriesNewCount) || 0;
+    if (newAttendEnquiries > 0) {
+      notices.push({
+        id: 'event-attend-enquiries',
+        type: 'action',
+        title:
+          newAttendEnquiries === 1
+            ? 'Reply to 1 attend enquiry'
+            : 'Reply to ' + newAttendEnquiries + ' attend enquiries',
+        text:
+          newAttendEnquiries === 1
+            ? 'Someone asked to attend one of your events via The Networker UK.'
+            : 'People asked to attend your events via The Networker UK.',
+        actions:
+          '<button type="button" class="org-btn org-btn-gold org-btn-sm" data-org-route="events-attend-enquiries">' +
+          (newAttendEnquiries === 1 ? 'Open enquiry' : 'Open enquiries') +
+          '</button>',
+      });
+    }
+
     const groupsWithFreeUsed = new Set();
     (state.events || []).forEach(function (ev) {
       if (!ev || !ev.connectionsEmailSentAt) return;
@@ -4801,7 +4824,8 @@
     } catch (_) {
       /* ignore if payment helpers not ready */
     }
-    setOrgBottomCount('org-bottom-events-count', apps + reviews + payment);
+    const attendNew = Number(state.eventAttendEnquiriesNewCount) || 0;
+    setOrgBottomCount('org-bottom-events-count', apps + reviews + payment + attendNew);
   }
 
   function refreshOrgBottomBusinessCount() {
@@ -6255,6 +6279,10 @@
         'Attendees',
         'Registrations and Category Exclusivity applications — see who is new to your group vs returning, filter by event, and export a CSV.',
       ],
+      'events-attend-enquiries': [
+        'Attend enquiries',
+        'People who asked to attend via The Networker UK — reply by email and track how many leads the directory sent you.',
+      ],
       'events-cancellations': [
         'Cancellations',
         'Bookings attendees cancelled themselves — use the booking reference for Stripe or support, and check whether a refund may be due.',
@@ -6278,6 +6306,11 @@
     if (eventsSubRoute === 'events-attendees') {
       fillAttendeesEventFilter();
       return ensureAttendeesLoaded().then(() => renderAttendees());
+    }
+    if (eventsSubRoute === 'events-attend-enquiries') {
+      return loadEventAttendEnquiries().then(function () {
+        renderEventAttendEnquiries();
+      });
     }
     if (eventsSubRoute === 'events-cancellations') {
       fillCancellationsEventFilter();
@@ -6420,7 +6453,8 @@
     renderJoinLinkBanner();
     if (sub === 'events-list') renderEvents();
     else if (sub === 'events-tickets') renderTickets();
-    else if (sub === 'events-attendees') renderAttendees();
+    else     if (sub === 'events-attendees') renderAttendees();
+    else if (sub === 'events-attend-enquiries') renderEventAttendEnquiries();
     else if (sub === 'events-cancellations') renderCancellations();
     else if (sub === 'events-reviews') {
       loadAttendanceClaimPending().then(function () {
@@ -6445,7 +6479,156 @@
     set('tab-count-events', String(eventsVisibleCount()));
     set('tab-count-tickets', String(state.tickets.length));
     set('tab-count-reviews', String(state.reviews.length));
+    set(
+      'tab-count-attend-enquiries',
+      String((state.eventAttendEnquiries || []).length)
+    );
     updateReviewsReplyBadge();
+    updateAttendEnquiriesBadge();
+  }
+
+  function eventAttendEnquiryNewCount(enquiries) {
+    return (enquiries || []).filter(function (e) {
+      return String(e.status || '').toLowerCase() === 'new';
+    }).length;
+  }
+
+  function updateAttendEnquiriesBadge() {
+    const badge = document.getElementById('org-events-tab-attend-enquiries-badge');
+    const newCount = Number(state.eventAttendEnquiriesNewCount) || 0;
+    if (!badge) return;
+    badge.hidden = newCount < 1;
+    badge.textContent = newCount > 99 ? '99+' : newCount > 1 ? String(newCount) : 'New';
+  }
+
+  async function loadEventAttendEnquiries() {
+    const hint = document.getElementById('attend-enquiries-load-hint');
+    if (hint) hint.hidden = false;
+    try {
+      const { ok, data } = await api('/api/organiser/event-attend-enquiries');
+      if (!ok) throw new Error(data.message || data.error || 'load_failed');
+      state.eventAttendEnquiries = data.enquiries || [];
+      state.eventAttendEnquiriesNewCount =
+        typeof data.newCount === 'number'
+          ? data.newCount
+          : eventAttendEnquiryNewCount(state.eventAttendEnquiries);
+      state.eventAttendEnquiriesLoaded = true;
+    } catch (e) {
+      state.eventAttendEnquiries = [];
+      state.eventAttendEnquiriesNewCount = 0;
+      state.eventAttendEnquiriesLoaded = false;
+    } finally {
+      if (hint) hint.hidden = true;
+      renderEventAttendEnquiries();
+      updateMyEventsTabCounts();
+      refreshOrgBottomEventsCount();
+      renderOrganiserNotices();
+    }
+  }
+
+  async function markEventAttendEnquiryStatus(enquiryId, status) {
+    const { ok, data } = await api('/api/organiser/event-attend-enquiries', {
+      method: 'PATCH',
+      body: JSON.stringify({ id: enquiryId, status: status }),
+    });
+    if (!ok) throw new Error(data.message || data.error || 'enquiry_update_failed');
+    const enquiry = data.enquiry;
+    if (!enquiry) throw new Error('enquiry_update_failed');
+    const idx = state.eventAttendEnquiries.findIndex(function (e) {
+      return e.id === enquiry.id;
+    });
+    if (idx >= 0) state.eventAttendEnquiries[idx] = enquiry;
+    state.eventAttendEnquiriesNewCount = eventAttendEnquiryNewCount(state.eventAttendEnquiries);
+    renderEventAttendEnquiries();
+    updateMyEventsTabCounts();
+    refreshOrgBottomEventsCount();
+    renderOrganiserNotices();
+  }
+
+  function eventAttendEnquiryMailto(enquiry) {
+    const email = String(enquiry.attendeeEmail || '').trim();
+    if (!email) return '';
+    const eventName = String(enquiry.eventTitle || 'your event').trim();
+    const first = String(enquiry.attendeeName || '')
+      .trim()
+      .split(/\s+/)[0] || 'there';
+    const subject = encodeURIComponent('Re: Attending ' + eventName);
+    const body = encodeURIComponent(
+      'Hi ' + first + ',\n\nThanks for getting in touch about "' + eventName + '" on The Networker UK.\n\n'
+    );
+    return 'mailto:' + encodeURIComponent(email) + '?subject=' + subject + '&body=' + body;
+  }
+
+  function renderEventAttendEnquiries() {
+    const body = document.getElementById('attend-enquiries-body');
+    const empty = document.getElementById('attend-enquiries-empty');
+    const summary = document.getElementById('attend-enquiries-summary');
+    if (!body) return;
+
+    const list = state.eventAttendEnquiries || [];
+    const newCount = Number(state.eventAttendEnquiriesNewCount) || 0;
+    if (summary) {
+      summary.textContent =
+        list.length +
+        ' enquir' +
+        (list.length === 1 ? 'y' : 'ies') +
+        (newCount ? ' · ' + newCount + ' new' : '') +
+        ' from The Networker UK';
+    }
+
+    body.innerHTML = '';
+    if (!list.length) {
+      setOrgEmpty(empty, { show: true });
+      updateAttendEnquiriesBadge();
+      return;
+    }
+    setOrgEmpty(empty, { show: false });
+
+    list.forEach(function (enquiry) {
+      const tr = document.createElement('tr');
+      const status = String(enquiry.status || 'new').toLowerCase();
+      const statusKey =
+        status === 'responded' ? 'live' : status === 'read' ? 'archived' : 'upcoming';
+      const age = formatRelativeAge(enquiry.createdAt);
+      const ageMs = enquiry.createdAt ? Date.now() - new Date(enquiry.createdAt).getTime() : 0;
+      if (status === 'new' && ageMs > 86400000) tr.className = 'org-enquiry-row is-stale';
+      const when = enquiry.eventStartsAt ? formatDate(enquiry.eventStartsAt) : '';
+      tr.innerHTML =
+        '<td data-label="Received">' +
+        esc(formatDate(enquiry.createdAt)) +
+        (age ? '<br><span class="org-payout-muted">' + esc(age) + '</span>' : '') +
+        '</td><td class="org-td-name" data-label="Event">' +
+        esc(enquiry.eventTitle || 'Event') +
+        (when ? '<br><span class="org-payout-muted">' + esc(when) + '</span>' : '') +
+        '</td><td data-label="From">' +
+        esc(enquiry.attendeeName || '—') +
+        '<br><span class="org-payout-muted">' +
+        esc(enquiry.attendeeEmail || '') +
+        '</span></td><td class="org-enquiry-message" data-label="Message">' +
+        esc(enquiry.message || '') +
+        '</td><td data-label="Status">' +
+        statusBadgeHtml(statusKey, enquiryStatusLabel(status)) +
+        '</td><td class="org-td-actions org-td-actions--wrap" data-label="Actions">' +
+        (enquiry.attendeeEmail
+          ? '<a class="org-btn org-btn-gold org-btn-sm" data-attend-enquiry-reply="' +
+            esc(enquiry.id) +
+            '" href="' +
+            esc(eventAttendEnquiryMailto(enquiry)) +
+            '">Reply</a> '
+          : '') +
+        (status === 'new'
+          ? '<button type="button" class="org-btn org-btn-outline org-btn-sm" data-attend-enquiry-read="' +
+            esc(enquiry.id) +
+            '">Mark read</button>'
+          : status !== 'responded'
+            ? '<button type="button" class="org-btn org-btn-outline org-btn-sm" data-attend-enquiry-responded="' +
+              esc(enquiry.id) +
+              '">Mark responded</button>'
+            : '') +
+        '</td>';
+      body.appendChild(tr);
+    });
+    updateAttendEnquiriesBadge();
   }
 
   function archivedApplicationsList() {
@@ -11484,7 +11667,9 @@
       payment.renderInto(document.getElementById('org-payment-setup-overview'), setupState, group, {
         returnPath: '/organiser/#events-list',
         compact: true,
-        title: 'Add bank details before you sell paid tickets',
+        title: 'Bank details',
+        lead:
+          'Needed only for Networker UK paid tickets — not for Link Out or email bookings.',
       });
       const dashPay = document.getElementById('org-payment-setup-dashboard');
       if (
@@ -19272,6 +19457,7 @@
         }
       }
       ensureWorkspaceStatsLoaded();
+      Promise.resolve(loadEventAttendEnquiries()).catch(function () {});
       if (parseRoute().page === 'memberships' || parseRoute().page === 'member-lists') {
         maybeRedirectToSingleMemberList();
       }
@@ -20417,6 +20603,41 @@
               window.alert('Could not mark enquiry as read.');
             }
           );
+          return;
+        }
+
+        const attendEnquiryReply = e.target.closest('[data-attend-enquiry-reply]');
+        if (attendEnquiryReply) {
+          const enquiryId = attendEnquiryReply.getAttribute('data-attend-enquiry-reply');
+          if (enquiryId) {
+            markEventAttendEnquiryStatus(enquiryId, 'responded').catch(function () {
+              /* mailto still opens */
+            });
+          }
+          return;
+        }
+
+        const attendEnquiryReadBtn = e.target.closest('[data-attend-enquiry-read]');
+        if (attendEnquiryReadBtn) {
+          e.preventDefault();
+          markEventAttendEnquiryStatus(
+            attendEnquiryReadBtn.getAttribute('data-attend-enquiry-read'),
+            'read'
+          ).catch(function () {
+            window.alert('Could not mark enquiry as read.');
+          });
+          return;
+        }
+
+        const attendEnquiryRespondedBtn = e.target.closest('[data-attend-enquiry-responded]');
+        if (attendEnquiryRespondedBtn) {
+          e.preventDefault();
+          markEventAttendEnquiryStatus(
+            attendEnquiryRespondedBtn.getAttribute('data-attend-enquiry-responded'),
+            'responded'
+          ).catch(function () {
+            window.alert('Could not mark enquiry as responded.');
+          });
           return;
         }
 

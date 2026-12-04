@@ -9,9 +9,12 @@
  *  - Link Out to the real book URL (Meetup page and/or Eventbrite checkout)
  *
  * Missing organiser email:
- *  - Use hi@thenetworkeruk.com as a staff placeholder
+ *  - Leave contact email null (never hi@thenetworkeruk.com or other Hub inbox)
  *  - Create published with no claim/invite email (same as Glasgow / Brighton)
  *  - Do not invent personal organiser emails
+ * Dates:
+ *  - No duplicates for the same organiser + title + day
+ *  - If the series already exists, only add missing dates onto series_group_id
  *
  * Source tag (admin):
  *  - events.airtable_id = meetup-coverage:<group-slug>:<YYYY-MM-DD>
@@ -47,9 +50,12 @@ const {
   normalizeExternalBookingUrl,
   normalizeExternalPriceLabel,
 } = require('../api/_lib/connected-booking-util');
+const {
+  sanitizeOrganiserEmail,
+  planSeriesDateUpsert,
+} = require('./lib/coverage-event-upsert');
 
 const APPLY = process.argv.includes('--apply');
-const STAFF_PLACEHOLDER_EMAIL = 'hi@thenetworkeruk.com';
 const SOURCE_PREFIX = 'meetup-coverage';
 
 /** Criteria checklist — only curated rows that pass these go in NEW_GROUPS / buildEventSpecs. */
@@ -72,7 +78,7 @@ const NEW_GROUPS = [
   {
     key: 'entrepreneursInNorthLondon',
     name: 'Entrepreneurs in North London',
-    email: STAFF_PLACEHOLDER_EMAIL,
+    email: null,
     website: 'https://www.meetup.com/northlondonentrepreneurs/',
     description:
       'Monthly networking evenings for entrepreneurs, business owners, professionals and community leaders across Colindale and North / North West London — speed networking, short introductions, then open conversation.',
@@ -82,7 +88,7 @@ const NEW_GROUPS = [
   {
     key: 'techieBrunchClub',
     name: 'The Techie Brunch Club',
-    email: STAFF_PLACEHOLDER_EMAIL,
+    email: null,
     website: 'https://www.meetup.com/the-techie-brunch-club/',
     description:
       'In-person tech and founder networking across London — North London Tech Community Days bring developers, designers, engineers and entrepreneurs together to meet collaborators and mentors.',
@@ -250,9 +256,10 @@ async function enrichGeo({ venue, addressLine1, city, postcode }) {
 }
 
 async function ensureNewGroup(sb, spec, createdMap) {
+  const email = sanitizeOrganiserEmail(spec.email);
   const { data: byName } = await sb
     .from('organisers')
-    .select('id, name, listing_status, slug, email')
+    .select('id, name, listing_status, slug, email, contact_email')
     .ilike('name', spec.name)
     .limit(1)
     .maybeSingle();
@@ -263,23 +270,38 @@ async function ensureNewGroup(sb, spec, createdMap) {
       if (spec.website) patch.website = spec.website;
       if (spec.description) patch.description = spec.description;
       if (spec.photoUrl) patch.photo_url = spec.photoUrl;
+      const nextEmail = sanitizeOrganiserEmail(byName.email);
+      const nextContact = sanitizeOrganiserEmail(byName.contact_email);
+      const hadPlaceholder =
+        (String(byName.email || '').trim() && nextEmail === null) ||
+        (String(byName.contact_email || '').trim() && nextContact === null);
+      if (hadPlaceholder) {
+        patch.email = nextEmail;
+        patch.contact_email = nextContact;
+      }
       await sb.from('organisers').update(patch).eq('id', byName.id);
-      console.log('    published / refreshed (no invite email)');
+      console.log(
+        hadPlaceholder
+          ? '    published / refreshed + cleared staff placeholder email'
+          : '    published / refreshed (no invite email)'
+      );
     }
     createdMap[spec.key] = byName.id;
     return byName.id;
   }
 
   if (!APPLY) {
-    console.log(`  · would create published group (no invite): ${spec.name} <${spec.email}>`);
+    console.log(
+      `  · would create published group: ${spec.name}${email ? ' <' + email + '>' : ' (no contact email)'}`
+    );
     createdMap[spec.key] = `dry-run:${spec.key}`;
     return createdMap[spec.key];
   }
 
   const created = await createGroup({
     name: spec.name,
-    contactEmail: spec.email,
-    email: spec.email,
+    contactEmail: email,
+    email: email,
     description: spec.description,
     website: spec.website,
     listingStatus: 'published',
@@ -296,51 +318,69 @@ async function ensureNewGroup(sb, spec, createdMap) {
   return created.id;
 }
 
-async function eventExists(sb, organiserId, titlePrefix, sourceIdValue) {
-  if (String(organiserId).startsWith('dry-run:')) return false;
-  if (sourceIdValue) {
-    const bySource = await sb
-      .from('events')
-      .select('id, title, starts_at, image_url, checkout_mode, external_booking_url, external_price_label, airtable_id')
-      .eq('airtable_id', sourceIdValue)
-      .maybeSingle();
-    if (!bySource.error && bySource.data) return bySource.data;
-  }
-  const { data, error } = await sb
-    .from('events')
-    .select('id, title, starts_at, image_url, checkout_mode, external_booking_url, external_price_label, airtable_id')
-    .eq('organiser_id', organiserId)
-    .ilike('title', titlePrefix + '%')
-    .gte('starts_at', new Date().toISOString())
-    .limit(5);
-  if (error) throw new Error(error.message);
-  return (data && data[0]) || null;
-}
-
 function wantsLinkOut(spec) {
   return Boolean(linkOutUrlFromSpec(spec));
 }
 
+async function enrichExistingListing(sb, existing, spec, useLinkOut) {
+  if (
+    useLinkOut &&
+    (String(existing.checkout_mode || '') !== CHECKOUT_LINK_OUT ||
+      !String(existing.external_booking_url || '').trim() ||
+      !String(existing.external_price_label || '').trim() ||
+      (spec.sourceId && existing.airtable_id !== spec.sourceId))
+  ) {
+    await applyLinkOut(sb, existing.id, spec);
+  }
+}
+
 async function publishEvent(sb, organiserId, spec) {
   const useLinkOut = wantsLinkOut(spec);
-  const existing = await eventExists(
-    sb,
-    organiserId,
-    spec.titleMatch || spec.title.slice(0, 28),
-    spec.sourceId
-  );
-  if (existing) {
-    console.log(`  · skip (already listed): ${existing.title} @ ${existing.starts_at}`);
-    if (
-      useLinkOut &&
-      (String(existing.checkout_mode || '') !== CHECKOUT_LINK_OUT ||
-        !String(existing.external_booking_url || '').trim() ||
-        !String(existing.external_price_label || '').trim() ||
-        (spec.sourceId && existing.airtable_id !== spec.sourceId))
-    ) {
-      await applyLinkOut(sb, existing.id, spec);
+
+  if (spec.sourceId && !String(organiserId).startsWith('dry-run:')) {
+    const bySource = await sb
+      .from('events')
+      .select(
+        'id, title, starts_at, image_url, checkout_mode, external_booking_url, external_price_label, airtable_id, series_group_id'
+      )
+      .eq('airtable_id', spec.sourceId)
+      .maybeSingle();
+    if (!bySource.error && bySource.data) {
+      console.log(`  · skip (source tag exists): ${bySource.data.title} @ ${bySource.data.starts_at}`);
+      await enrichExistingListing(sb, bySource.data, spec, useLinkOut);
+      return bySource.data;
     }
+  }
+
+  const titlePrefix = spec.titleMatch || spec.title.slice(0, 28);
+  const occurrences = (spec.occurrences || [{ date: spec.date, endDate: spec.endDate }]).map((o) => ({
+    date: o.date,
+    endDate: o.endDate || o.date,
+  }));
+
+  const plan = await planSeriesDateUpsert(sb, {
+    organiserId,
+    titlePrefix,
+    occurrences,
+    apply: APPLY,
+  });
+
+  if (plan.allDatesExist) {
+    const existing = plan.existingRows[0];
+    console.log(
+      `  · skip (all ${plan.existingRows.length} date(s) already listed): ${existing.title}`
+    );
+    await enrichExistingListing(sb, existing, spec, useLinkOut);
     return existing;
+  }
+
+  if (!plan.isNewSeries && plan.missing.length) {
+    console.log(
+      `  · series exists (${plan.existingRows.length} upcoming) — adding ${plan.missing.length} missing date(s) for ${spec.title}`
+    );
+    if (plan.existingRows[0]) {
+      await enrichExistingListing(sb, plan.existingRows[0], spec, useLinkOut);
+    }
   }
 
   const geo = await enrichGeo(spec);
@@ -367,11 +407,13 @@ async function publishEvent(sb, organiserId, spec) {
   };
   if (photoUrl) base.photoUrl = photoUrl;
 
+  const toCreate = plan.isNewSeries ? occurrences : plan.missing;
+
   if (!APPLY) {
     console.log(
-      `  · would publish: ${spec.title} | ${spec.date || (spec.occurrences || []).length + ' dates'} | ${geo.city} ${geo.postcode} | ${spec.sourceId || 'no-source-tag'} | linkOut=${useLinkOut ? priceLabelFromSpec(spec) : 'no'}`
+      `  · would ${plan.isNewSeries ? 'publish' : 'add dates'}: ${spec.title} | ${toCreate.length} date(s) | ${geo.city} ${geo.postcode} | ${spec.sourceId || 'no-source-tag'} | linkOut=${useLinkOut ? priceLabelFromSpec(spec) : 'no'}`
     );
-    return null;
+    return plan.existingRows[0] || null;
   }
 
   if (String(organiserId).startsWith('dry-run:')) {
@@ -379,27 +421,24 @@ async function publishEvent(sb, organiserId, spec) {
     return null;
   }
 
-  const occurrences = (spec.occurrences || [{ date: spec.date, endDate: spec.endDate }]).map((o) => ({
-    date: o.date,
-    endDate: o.endDate || o.date,
-  }));
-  const seriesGroupId = resolveSeriesGroupId(null, occurrences.length);
+  const seriesGroupId =
+    plan.seriesGroupId || resolveSeriesGroupId(null, toCreate.length + plan.existingRows.length);
   let events;
-  if (occurrences.length === 1) {
+  if (toCreate.length === 1) {
     events = [
       await createEvent({
         ...base,
         seriesGroupId,
-        date: occurrences[0].date,
-        endDate: occurrences[0].endDate,
+        date: toCreate[0].date,
+        endDate: toCreate[0].endDate,
       }),
     ];
   } else {
     const result = await createEventsForOccurrences(
       { ...base, seriesGroupId },
-      occurrences,
+      toCreate,
       seriesGroupId,
-      null
+      plan.existingRows[0] ? plan.existingRows[0].id : null
     );
     events = result.events;
   }
@@ -414,6 +453,7 @@ async function publishEvent(sb, organiserId, spec) {
     region_slug: geo.regionSlug,
     status: 'published',
     approval_status: 'Approved',
+    series_group_id: seriesGroupId,
   };
   if (geo.lat != null) patch.latitude = geo.lat;
   if (geo.lng != null) patch.longitude = geo.lng;
@@ -427,9 +467,9 @@ async function publishEvent(sb, organiserId, spec) {
   }
 
   console.log(
-    `  · published ${events.length} date(s): ${spec.title}${photoUrl ? ' (with listing image)' : ' (no image found)'}${useLinkOut ? ' + Link Out' : ''}${spec.sourceId ? ' · ' + spec.sourceId : ''}`
+    `  · ${plan.isNewSeries ? 'published' : 'added'} ${events.length} date(s): ${spec.title}${photoUrl ? ' (with listing image)' : ' (no image found)'}${useLinkOut ? ' + Link Out' : ''}${spec.sourceId ? ' · ' + spec.sourceId : ''}`
   );
-  return events[0];
+  return events[0] || plan.existingRows[0] || null;
 }
 
 function buildEventSpecs(createdMap) {
@@ -510,7 +550,7 @@ async function main() {
   console.log('Region: North London Meetup coverage (curated; no scrape bot).');
   console.log('Criteria include:', CRITERIA.include.join('; '));
   console.log('Criteria exclude:', CRITERIA.exclude.join('; '));
-  console.log('Missing emails →', STAFF_PLACEHOLDER_EMAIL, '(no invite).');
+  console.log('Missing emails → leave blank (no Hub placeholder, no invite).');
   console.log('Source tag → airtable_id prefix', SOURCE_PREFIX + ':…');
 
   console.log('\n1) Ensure organiser pages first (published, no invite email)');
