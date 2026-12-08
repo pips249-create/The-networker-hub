@@ -22,6 +22,32 @@ const { publicOrganiserSlug } = require('./organiser-slug');
 const { publicOpportunitySlug } = require('./opportunity-slug');
 const { eventImageUrl } = require('./event-image');
 const { getNetworkingRegion } = require('./networking-regions');
+
+function formatEventDateLong(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  try {
+    return d.toLocaleDateString('en-GB', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+  } catch (e) {
+    return '';
+  }
+}
+
+function networkingPathForCity(city) {
+  const key = String(city || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-');
+  if (!key) return '';
+  const region = getNetworkingRegion(key);
+  return region ? region.path : '';
+}
 const { buildNetworkingRegionSsr } = require('./networking-region-ssr');
 const { buildCityEditorialBlocks } = require('./networking-city-editorial');
 const {
@@ -379,26 +405,53 @@ function buildSoftLandingEventMeta(row, organiser, origin) {
   const status = String(row.status || '').toLowerCase();
   const cancelled = status === 'cancelled' || status === 'canceled';
   const past = isEventPast(row) || status === 'archived';
+  const dateLabel = formatEventDateLong(row && row.starts_at);
+  const venue = String((row && (row.venue || row.location_label)) || '').trim();
+  const city = String((row && row.city) || '').trim();
+  const cityPath = networkingPathForCity(city);
+  const customTitle = String((row && row.seo_title) || '').trim();
+  const customDescription = String((row && row.seo_description) || '').trim();
   const endedTitle = cancelled
     ? 'This event was cancelled'
     : past
       ? 'This event has ended'
       : 'Event unavailable';
-  const description = cancelled
-    ? `${titleText} was cancelled. Browse upcoming networking events on The Networker UK.`
-    : `${titleText} has ended. Attendees can leave a review via their email link or Hub account. Browse upcoming events on The Networker UK.`;
+
+  let description = customDescription;
+  if (!description) {
+    if (cancelled) {
+      description = `${titleText} was cancelled. Browse upcoming networking events on The Networker UK.`;
+    } else if (dateLabel) {
+      description =
+        `${titleText} took place on ${dateLabel}` +
+        (venue ? ` at ${venue}` : city ? ` in ${city}` : '') +
+        '. Browse upcoming networking events on The Networker UK.';
+    } else {
+      description = `${titleText} has ended. Browse upcoming networking events on The Networker UK.`;
+    }
+  }
+
+  // Keep thin past series dates out of the index. Editorial seo_title marks
+  // one-off exhibitions (e.g. AgriScot) that should still answer date queries.
+  const allowIndex = Boolean(customTitle) && past && !cancelled;
+
   const orgName = organiser ? String(organiser.name || '').trim() : '';
   const orgSlug = organiser ? publicOrganiserSlug(organiser) : '';
   const canonical = absoluteUrl(origin, '/events/' + encodeURIComponent(eventSlug));
   const image = absoluteUrl(origin, OG_SHARE_IMAGE);
+  const pageTitle = customTitle
+    ? /the networker uk/i.test(customTitle)
+      ? customTitle
+      : `${customTitle} | The Networker UK`
+    : `${titleText} – The Networker UK`;
   const meta = {
-    title: `${titleText} – The Networker UK`,
+    title: pageTitle,
     description: trimText(description, 160),
     canonical,
     image,
     ogType: 'article',
-    robots: 'noindex, follow',
   };
+  if (!allowIndex) meta.robots = 'noindex, follow';
   const breadcrumbs = buildBreadcrumbListSchema(
     [
       { name: 'Home', path: '/' },
@@ -407,6 +460,13 @@ function buildSoftLandingEventMeta(row, organiser, origin) {
     ],
     origin
   );
+
+  const cityHubUrl = cityPath ? absoluteUrl(origin, cityPath) : '';
+  const endedText = cancelled
+    ? 'This listing is no longer bookable. Explore upcoming events from this organiser or across The Networker UK.'
+    : cityHubUrl
+      ? `Tickets are no longer available. Browse upcoming networking in ${city || 'this city'} or leave a review if you attended.`
+      : 'Tickets are no longer available. If you attended, use your review email link or sign in to leave feedback — otherwise browse upcoming events.';
 
   return {
     ok: true,
@@ -420,10 +480,10 @@ function buildSoftLandingEventMeta(row, organiser, origin) {
     detailSsr: {
       title: titleText,
       trail: titleText,
-      date: '',
+      date: dateLabel,
       time: '',
-      city: String((row && row.city) || '').trim(),
-      venue: String((row && (row.venue || row.location_label)) || '').trim(),
+      city,
+      venue,
       address: '',
       locationLine: String((row && (row.location_label || row.city)) || '').trim(),
       price: '',
@@ -437,10 +497,8 @@ function buildSoftLandingEventMeta(row, organiser, origin) {
       imageUrl: '',
       ended: true,
       endedTitle,
-      endedText: cancelled
-        ? 'This listing is no longer bookable. Explore upcoming events from this organiser or across The Networker UK.'
-        : 'Tickets are no longer available. If you attended, use your review email link or sign in to leave feedback — otherwise browse upcoming events.',
-      browseEventsUrl: absoluteUrl(origin, '/events/'),
+      endedText,
+      browseEventsUrl: cityHubUrl || absoluteUrl(origin, '/events/'),
       canonical,
     },
   };
@@ -546,7 +604,13 @@ async function buildEventMeta(slug, origin) {
   const eventSlug = ev.slug || publicEventSlug({ slug: row.slug, title: row.title });
   if (!eventSlug) return null;
 
-  const title = `${ev.title} – The Networker UK`;
+  const customTitle = String((row && row.seo_title) || '').trim();
+  const customDescription = String((row && row.seo_description) || '').trim();
+  const title = customTitle
+    ? /the networker uk/i.test(customTitle)
+      ? customTitle
+      : `${customTitle} | The Networker UK`
+    : `${ev.title} – The Networker UK`;
   const bits = [
     ev.dateLine || ev.date,
     ev.location || ev.city,
@@ -560,6 +624,7 @@ async function buildEventMeta(slug, origin) {
           : '',
   ].filter(Boolean);
   const description =
+    customDescription ||
     trimText(ev.description, 120) ||
     `Book ${ev.title} on The Networker UK. ${bits.join(' · ')}`.trim();
 
@@ -1161,6 +1226,7 @@ module.exports = {
   buildSeoMeta,
   buildEventMeta,
   buildEventSchema,
+  buildSoftLandingEventMeta,
   applySeriesSeoCanonical,
   buildOrganiserMeta,
   buildOpportunityMeta,

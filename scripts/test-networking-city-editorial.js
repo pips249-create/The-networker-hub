@@ -35,6 +35,21 @@ assert.ok(hubs.includes('Salford Quays'), 'hubs include Salford Quays');
 const heading = monthListingsHeading(new Date('2027-01-15T12:00:00Z'));
 assert.ok(/January 2027/.test(heading), 'month heading formats January 2027, got: ' + heading);
 
-assert.strictEqual(getCityEditorial('birmingham'), null, 'other cities stay empty for now');
+assert.strictEqual(getCityEditorial('birmingham'), null, 'birmingham stays without editorial for now');
+
+const glasgow = getCityEditorial('glasgow');
+assert.ok(glasgow, 'glasgow editorial exists');
+assert.ok(glasgow.scene.includes('Merchant City'), 'glasgow scene names Merchant City');
+assert.ok(glasgow.scene.includes('Finnieston'), 'glasgow scene names Finnieston');
+assert.ok(
+  glasgow.organisers.some((o) => o.slug === 'founders-coffee-club-glasgow'),
+  'glasgow lists Founders Coffee Club'
+);
+assert.ok(
+  glasgow.hubs.some((h) => /Clyde/.test(h.name)),
+  'glasgow hubs include Clyde / SEC'
+);
+const glasgowHubs = buildHubsHtml(glasgow.hubs, glasgow.hubsHeading);
+assert.ok(glasgowHubs.includes('Bellahouston'), 'glasgow hubs include Bellahouston');
 
 console.log('test-networking-city-editorial: ok');

@@ -67,6 +67,68 @@ const CITY_EDITORIAL = {
       },
     ],
   },
+  glasgow: {
+    scene:
+      'Glasgow’s calendar runs from Merchant City and the city centre to Finnieston, the West End and rooms along the Clyde (including the SEC). Weekly referral chapters sit next to founder coffees, chamber lunches and FSB mixers. Pick the format first — structured breakfast, open mixer, or sector room — then the neighbourhood.',
+    organisersHeading: 'Organisers who meet in Glasgow',
+    hubsHeading: 'Where groups meet',
+    organisers: [
+      {
+        name: 'Chamber of Commerce — Glasgow',
+        slug: 'chamber-of-trade-glasgow',
+        blurb:
+          'Independent membership body for Glasgow business. Lunches, forums and member sessions across the city.',
+      },
+      {
+        name: 'Founders Coffee Club Glasgow',
+        slug: 'founders-coffee-club-glasgow',
+        blurb:
+          'Monthly coffee meetup for founders, freelancers and small business owners — conversation-led, not pitch-heavy.',
+      },
+      {
+        name: 'BNI Nexus Glasgow',
+        slug: 'bni-nexus-glasgow',
+        blurb:
+          'Weekly BNI chapter in Bellahouston. Structured visitor mornings for local owners exchanging referrals.',
+      },
+      {
+        name: 'Scottish Women in Business (SWIB)',
+        slug: 'scottish-women-in-business-swib',
+        blurb:
+          'Scotland’s network for women in business — Glasgow socials, festive parties and collaborative sessions.',
+      },
+      {
+        name: 'Glasgow Business Club',
+        slug: 'glasgow-business-club',
+        blurb:
+          'Established Glasgow network with speaker lunches and guest-friendly sessions in city venues.',
+      },
+      {
+        name: 'FSB Scotland',
+        slug: 'fsb-federation-of-small-businesses-scotland',
+        blurb:
+          'Federation of Small Businesses Connect sessions in Glasgow and across Scotland for owners and the self-employed.',
+      },
+    ],
+    hubs: [
+      {
+        name: 'Merchant City / city centre',
+        blurb: 'Breakfast chapters, chamber lunches and after-work mixers.',
+      },
+      {
+        name: 'Finnieston / West End',
+        blurb: 'Founder coffees and evening rooms west of the centre.',
+      },
+      {
+        name: 'Clyde / SEC',
+        blurb: 'Larger conferences, exhibitions and waterfront networking.',
+      },
+      {
+        name: 'Southside / Bellahouston',
+        blurb: 'Weekly referral chapters and local owner breakfasts.',
+      },
+    ],
+  },
 };
 
 function getCityEditorial(slug) {

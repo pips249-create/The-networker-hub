@@ -20,6 +20,8 @@
     "test:browse-same-slot-dedupe": "node scripts/test-browse-same-slot-dedupe.js",
     "test:seo-api-timeout": "node scripts/test-seo-api-timeout.js",
     "test:series-seo-canonical": "node scripts/test-series-seo-canonical.js",
+    "test:soft-landing-seo": "node scripts/test-soft-landing-seo.js",
+    "test:networking-city-editorial": "node scripts/test-networking-city-editorial.js",
     "test:organiser-event-auto-claim": "node scripts/test-organiser-event-auto-claim.js",
     "test:organiser-claimed-no-event": "node scripts/test-organiser-claimed-no-event.js",
     "test:list-organiser-account-gate": "node scripts/test-list-organiser-account-gate.js",

@@ -190,17 +190,17 @@ const CITY_FAQS = {
     ],
   },
   glasgow: {
-    places: ['Clyde', 'city centre'],
+    places: ['Merchant City', 'Finnieston', 'West End', 'Clyde', 'SEC', 'city centre'],
     faqs: [
       {
         question: 'Where can I find business networking events in Glasgow?',
         answer:
-          'Business networking events in Glasgow are listed on this page. {inventory} Meetings are published across the city centre and along the Clyde. Open an event for the date and price, or an organiser page for that group’s next session.',
+          'Business networking events in Glasgow are listed on this page. {inventory} Coverage runs from Merchant City and the city centre to Finnieston, the West End and rooms along the Clyde (including the SEC). Open an event for the date and price, or an organiser page for that group’s next session.',
       },
       {
         question: 'Where do networking groups meet in Glasgow?',
         answer:
-          'Networking groups in Glasgow meet in the city centre and in rooms along the Clyde. The listing shows the venue, so you can tell a central breakfast from a waterfront evening event. Filter by date if you only want what is on this week.',
+          'Networking groups in Glasgow meet in Merchant City and the city centre, in Finnieston and the West End, and in rooms along the Clyde and at the SEC. Southside chapters (including Bellahouston) are on this page too. The listing shows the venue, so you can tell a central breakfast from a waterfront evening event.',
       },
       {
         question: 'What is the difference between a Glasgow networking group and a one-off event?',

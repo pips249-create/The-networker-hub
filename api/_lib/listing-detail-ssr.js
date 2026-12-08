@@ -5,6 +5,17 @@
 const { siteOrigin } = require('./hubert-seo');
 const { publicEventSlug } = require('./event-slug');
 const { isVenueTbcText, cityFromVenueTbcLabel } = require('./venue-tbc');
+const { getNetworkingRegion } = require('./networking-regions');
+
+function networkingBrowseUrlForCity(origin, city) {
+  const key = String(city || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-');
+  if (!key) return '';
+  const region = getNetworkingRegion(key);
+  return region ? absoluteUrl(origin, region.path) : '';
+}
 
 function escapeHtml(text) {
   return String(text || '')
@@ -107,13 +118,15 @@ function buildEventDetailSsr(ev, origin) {
   const hostUrl = organiserSlug
     ? absoluteUrl(origin, '/organisers/' + encodeURIComponent(organiserSlug))
     : '';
+  const cityForHub = city || String(ev.locationShort || '').trim();
+  const cityHubUrl = networkingBrowseUrlForCity(origin, cityForHub);
 
   return {
     title: String(ev.title || '').trim(),
     trail: String(ev.title || '').trim(),
     date: dateLine,
     time: timeLine,
-    city: city || String(ev.locationShort || '').trim(),
+    city: cityForHub,
     venue: venue,
     address: address,
     locationLine: locationLine,
@@ -131,9 +144,11 @@ function buildEventDetailSsr(ev, origin) {
     ended: ended,
     endedTitle: ended ? 'This event has ended' : '',
     endedText: ended
-      ? 'Tickets are no longer available. Browse upcoming events from this organiser or across The Networker UK.'
+      ? cityHubUrl
+        ? `Tickets are no longer available. Browse upcoming networking in ${cityForHub} or across The Networker UK.`
+        : 'Tickets are no longer available. Browse upcoming events from this organiser or across The Networker UK.'
       : '',
-    browseEventsUrl: absoluteUrl(origin, '/events/'),
+    browseEventsUrl: cityHubUrl || absoluteUrl(origin, '/events/'),
     canonical: slug
       ? absoluteUrl(origin, '/events/' + encodeURIComponent(slug))
       : absoluteUrl(origin, '/events/'),
