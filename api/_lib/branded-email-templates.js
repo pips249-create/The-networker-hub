@@ -415,7 +415,7 @@ const BRANDED_EMAIL_TEMPLATES = {
   organiser_post_event_checklist: {
     file: 'organiser-post-event-checklist.html',
     marker: 'hub-email-layout-v3-purple',
-    subject: 'After {{event_name}} — two quick steps',
+    subject: '{{checklist_subject}}',
   },
   event_removed_by_hub: {
     file: 'event-removed-by-hub.html',

@@ -9,6 +9,7 @@ const { publicOrganiserSlug } = require('./organiser-slug');
 const { publicOpportunitySlug } = require('./opportunity-slug');
 const { NETWORKING_REGION_SLUGS } = require('./networking-regions');
 const { OPPORTUNITY_INDUSTRY_SLUGS } = require('./opportunity-industries');
+const { selectSeriesSitemapRows } = require('./event-series-peers');
 
 const STATIC_PATHS = [
   '/',
@@ -99,7 +100,8 @@ async function buildSitemapXmlUncached(originOverride) {
   const [eventRows, opportunityRows] = await Promise.all([
     fetchPublishedEventRows(sb, {
       // events has created_at only (no updated_at column)
-      select: 'id, slug, title, organiser_id, starts_at, created_at, approval_status, status',
+      select:
+        'id, slug, title, organiser_id, starts_at, created_at, approval_status, status, series_group_id, recurrence_pattern, recurrence_end_date',
     }),
     sb
       .from('business_opportunities')
@@ -120,9 +122,11 @@ async function buildSitemapXmlUncached(originOverride) {
     return isPublicEvent(row, org);
   });
 
-  // One <loc> per public event slug (recurring series share a slug — duplicates upset GSC).
+  // One <loc> per series (soonest upcoming date). Numbered occurrence slugs used to
+  // flood GSC as near-duplicates; past-only series are omitted.
+  const sitemapEvents = selectSeriesSitemapRows(events);
   const eventSlugLastmod = new Map();
-  (events || []).forEach((row) => {
+  (sitemapEvents || []).forEach((row) => {
     const slug = publicEventSlug({ slug: row.slug, title: row.title });
     if (!slug) return;
     const lastmod = isoDate(row.starts_at || row.created_at);

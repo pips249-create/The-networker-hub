@@ -179,6 +179,18 @@ function basePreviewVars(siteUrl) {
     attendee_count: '12',
     attendees_url: organiserDashboardUrl(site, { panel: 'events-attendees' }),
     roundup_url: organiserDashboardUrl(site, { panel: 'communicate' }),
+    checklist_subject: 'After London Founders Breakfast — two quick steps',
+    hero_title: 'Two quick steps for London Founders Breakfast',
+    intro_text:
+      'Hi Alex, London Founders Breakfast on Tuesday 12 August 2026 has 12 confirmed bookings. A couple of minutes now keeps reviews honest and helps guests follow up.',
+    events_checklist_html: '',
+    cta_buttons_html:
+      '<a href="' +
+      organiserDashboardUrl(site, { panel: 'events-attendees' }) +
+      '" style="display:inline-block;text-align:center;padding:14px 32px;background:#1c2040;border-radius:999px;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none;margin:0 6px 10px;">Mark no-shows &rarr;</a>' +
+      '<a href="' +
+      organiserDashboardUrl(site, { panel: 'communicate' }) +
+      '" style="display:inline-block;text-align:center;padding:14px 32px;background:#4aa8f0;border-radius:999px;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none;margin:0 6px 10px;">Send round-up</a>',
     payment_summary_row: '',
     event_meta_rows: '',
     meeting_link_row: '',

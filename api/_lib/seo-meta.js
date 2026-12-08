@@ -42,6 +42,7 @@ const {
   buildOrganiserDetailSsr,
   buildOpportunityDetailSsr,
 } = require('./listing-detail-ssr');
+const eventSeriesPeers = require('./event-series-peers');
 
 function buildRankingBadgeImageUrl(origin, opts) {
   const o = opts || {};
@@ -445,6 +446,47 @@ function buildSoftLandingEventMeta(row, organiser, origin) {
   };
 }
 
+/**
+ * Recurring series: point every non-primary date at the soonest upcoming peer so
+ * Google stops treating numbered occurrence URLs as competing duplicates.
+ */
+async function applySeriesSeoCanonical(meta, row, origin) {
+  if (!meta || !row) return meta;
+  const seriesGroupId = String(row.series_group_id || '').trim();
+  if (!seriesGroupId) return meta;
+
+  try {
+    // Resolve through the module object so tests can stub getSupabaseAdmin.
+    const supabase = require('./supabase');
+    const sb = supabase.getSupabaseAdmin();
+    const peers = await eventSeriesPeers.fetchSeriesPeerRows(sb, row);
+    const primary = eventSeriesPeers.pickSeriesSeoPrimaryRow(peers);
+    if (!primary || primary.id === row.id) return meta;
+
+    const primarySlug = publicEventSlug({ slug: primary.slug, title: primary.title });
+    if (!primarySlug) return meta;
+
+    const canonical = absoluteUrl(origin, '/events/' + encodeURIComponent(primarySlug));
+    meta.canonical = canonical;
+    if (!meta.robots || !/\bnoindex\b/i.test(String(meta.robots))) {
+      meta.robots = 'noindex, follow';
+    }
+    if (meta.openGraph) {
+      meta.openGraph = Object.assign({}, meta.openGraph, { 'og:url': canonical });
+    }
+    if (meta.detailSsr && typeof meta.detailSsr === 'object') {
+      meta.detailSsr = Object.assign({}, meta.detailSsr, { canonical });
+    }
+    return meta;
+  } catch (err) {
+    console.error(
+      'series_seo_canonical_failed',
+      err && err.message ? err.message : err
+    );
+    return meta;
+  }
+}
+
 async function buildEventMeta(slug, origin) {
   if (!isSupabaseConfigured()) return null;
   const sb = getSupabaseAdmin();
@@ -481,11 +523,19 @@ async function buildEventMeta(slug, origin) {
 
   const organiser = orgRes.data || null;
   if (softLandingOnly) {
-    return buildSoftLandingEventMeta(row, organiser, origin);
+    return applySeriesSeoCanonical(
+      buildSoftLandingEventMeta(row, organiser, origin),
+      row,
+      origin
+    );
   }
   if (organiser && !isPublicEvent(row, organiser)) {
     if (canSoftLandEventRow(row)) {
-      return buildSoftLandingEventMeta(row, organiser, origin);
+      return applySeriesSeoCanonical(
+        buildSoftLandingEventMeta(row, organiser, origin),
+        row,
+        origin
+      );
     }
     return null;
   }
@@ -538,16 +588,20 @@ async function buildEventMeta(slug, origin) {
     origin
   );
 
-  return {
-    ok: true,
-    type: 'event',
-    slug: eventSlug,
-    ...meta,
-    openGraph: buildOpenGraphTags(meta),
-    schema: buildSchemaGraphFromParts([eventSchema, breadcrumbs], origin),
-    breadcrumbs: breadcrumbs.itemListElement,
-    detailSsr: buildEventDetailSsr(ev, origin),
-  };
+  return applySeriesSeoCanonical(
+    {
+      ok: true,
+      type: 'event',
+      slug: eventSlug,
+      ...meta,
+      openGraph: buildOpenGraphTags(meta),
+      schema: buildSchemaGraphFromParts([eventSchema, breadcrumbs], origin),
+      breadcrumbs: breadcrumbs.itemListElement,
+      detailSsr: buildEventDetailSsr(ev, origin),
+    },
+    row,
+    origin
+  );
 }
 
 const OPPORTUNITY_TYPE_LABELS = {
@@ -1107,6 +1161,7 @@ module.exports = {
   buildSeoMeta,
   buildEventMeta,
   buildEventSchema,
+  applySeriesSeoCanonical,
   buildOrganiserMeta,
   buildOpportunityMeta,
   buildStaticPageMeta,

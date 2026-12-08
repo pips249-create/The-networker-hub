@@ -6,7 +6,7 @@ const { isEventStarted } = require('./event-timezone');
 const ACTIVE_SERIES_STATUSES = ['draft', 'published', 'unpublished'];
 
 const SERIES_PEER_COLUMNS =
-  'id, series_group_id, duplicated_from_event_id, organiser_id, title, status, approval_status, starts_at, recurrence_pattern, recurrence_end_date, featured, featured_until, featured_plan, featured_paid_at, featured_amount_gbp';
+  'id, slug, series_group_id, duplicated_from_event_id, organiser_id, title, status, approval_status, starts_at, recurrence_pattern, recurrence_end_date, featured, featured_until, featured_plan, featured_paid_at, featured_amount_gbp';
 
 function seriesTitleKey(row) {
   return String(row?.title || '')
@@ -78,6 +78,47 @@ function upcomingBrowseRows(rows, at) {
   return (rows || []).filter(
     (row) => isPublishedApprovedRow(row) && row.starts_at && !isEventStarted(row, at)
   );
+}
+
+/**
+ * SEO primary for a recurring listing: soonest upcoming published date.
+ * Returns null when every peer is past (soft-land / noindex pages should not be the hub).
+ */
+function pickSeriesSeoPrimaryRow(rows, at) {
+  const upcoming = upcomingBrowseRows(rows, at)
+    .slice()
+    .sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
+  return upcoming[0] || null;
+}
+
+/**
+ * Sitemap: one row per series bucket. Prefer the soonest upcoming date; skip
+ * series that only have past dates so we do not advertise soft-land URLs.
+ * Standalone events (unique bucket) still emit when upcoming, or when past if
+ * they are the only row in that bucket and still public — callers filter past
+ * via isPublicEvent; we only collapse multi-date series here.
+ */
+function selectSeriesSitemapRows(rows, at) {
+  const list = rows || [];
+  if (list.length < 2) return list;
+
+  const byKey = new Map();
+  for (const row of list) {
+    const key = seriesBrowseBucketKey(row) || 'id:' + String(row?.id || byKey.size);
+    if (!byKey.has(key)) byKey.set(key, []);
+    byKey.get(key).push(row);
+  }
+
+  const out = [];
+  for (const group of byKey.values()) {
+    if (group.length === 1) {
+      out.push(group[0]);
+      continue;
+    }
+    const primary = pickSeriesSeoPrimaryRow(group, at);
+    if (primary) out.push(primary);
+  }
+  return out;
 }
 
 /** Last upcoming occurrence — featured placement runs until the series leaves browse. */
@@ -293,6 +334,8 @@ function attachBrowseSeriesCounts(events, idToSeriesCount) {
 module.exports = {
   fetchSeriesPeerRows,
   upcomingBrowseRows,
+  pickSeriesSeoPrimaryRow,
+  selectSeriesSitemapRows,
   seriesFeaturedStartCap,
   isSeriesLiveOnBrowse,
   seriesFeaturedUntil,

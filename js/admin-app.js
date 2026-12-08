@@ -17604,7 +17604,7 @@
       post_event_review_reminder:
         'Events directory sponsor. Cron: 5 days after the review request if they still have not left a review. Skips no-shows.',
       organiser_post_event_checklist:
-        'Organisers directory sponsor. Hourly cron after an event ends (48-hour window): mark no-shows before review emails, then send the attendee round-up.',
+        'Organisers directory sponsor. Hourly cron after an event ends (48-hour window): mark no-shows before review emails, then send the attendee round-up. Multiple events for the same organiser email are batched into one digest.',
       organiser_claimed_no_event:
         'One note, three days after a group claims their page, if they still have not added an event. Skips pages that already have an event. Window closes after 21 days. Sent with the directory invite cron.',
       password_reset:
