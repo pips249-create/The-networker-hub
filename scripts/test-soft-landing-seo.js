@@ -57,4 +57,16 @@ assert.strictEqual(
   'Glasgow soft land points at city hub'
 );
 
+const fs = require('fs');
+const path = require('path');
+const mw = fs.readFileSync(path.join(__dirname, '..', 'middleware.js'), 'utf8');
+assert.ok(
+  !/meta\.softLanding\s*\|\|/.test(mw) || !/X-Robots-Tag.*softLanding|softLanding.*X-Robots-Tag/.test(mw),
+  'middleware must not force X-Robots-Tag from softLanding alone'
+);
+assert.ok(
+  mw.includes("meta.robots && /noindex/i.test(String(meta.robots))"),
+  'middleware still noindexes when meta.robots says so'
+);
+
 console.log('ok — soft-landing SEO for AgriScot-style pages');

@@ -2004,7 +2004,9 @@ export default async function middleware(request) {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'public, max-age=300, s-maxage=300',
     };
-    if (siteGated || meta.softLanding || (meta.robots && /noindex/i.test(String(meta.robots)))) {
+    // Honour meta.robots only — do not blanket-noindex soft landings. Editorial
+    // past exhibitions (e.g. AgriScot with seo_title) intentionally stay indexable.
+    if (siteGated || (meta.robots && /noindex/i.test(String(meta.robots)))) {
       seoHeaders['X-Robots-Tag'] = NOINDEX_HEADER;
     }
 
