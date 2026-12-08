@@ -333,6 +333,153 @@
   border-top: 1px solid rgba(184, 174, 166, 0.35);
 }
 
+.intl-market-events-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.intl-market-events-head > div {
+  min-width: 0;
+}
+
+.intl-market-events-head h2 {
+  margin-bottom: 8px;
+}
+
+.intl-market-events-head p {
+  margin: 0;
+}
+
+.intl-market-events-add {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(58, 52, 56, 0.22);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--im-charcoal);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.intl-market-events-add:hover {
+  background: #fff;
+}
+
+.intl-market-events-status {
+  margin: 0 0 14px;
+  color: #5c5558;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.intl-market-events-status[hidden] {
+  display: none;
+}
+
+.intl-market-events-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.intl-market-event {
+  display: grid;
+  grid-template-columns: minmax(96px, 140px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(184, 174, 166, 0.32);
+}
+
+.intl-market-event-media {
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(58, 52, 56, 0.06);
+  min-height: 110px;
+}
+
+.intl-market-event-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.intl-market-event-media--empty {
+  display: grid;
+  place-items: center;
+  color: #8a8486;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.intl-market-event-body {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.intl-market-event-date {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--im-lavender);
+}
+
+.intl-market-event-title {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.25;
+  color: var(--im-charcoal);
+}
+
+.intl-market-event-place,
+.intl-market-event-desc,
+.intl-market-event-organiser {
+  margin: 0;
+  color: #5c5558;
+  line-height: 1.5;
+  font-size: 0.94rem;
+}
+
+.intl-market-event-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.intl-market-event-organiser a {
+  color: var(--im-charcoal);
+  font-weight: 600;
+}
+
+.intl-market-event-link {
+  margin-top: 4px;
+  color: var(--im-charcoal);
+  font-weight: 700;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.intl-market-event-link:hover {
+  text-decoration: underline;
+}
+
 .intl-market-section h2 {
   margin: 0 0 10px;
   font-family: 'DM Serif Display', Georgia, serif;
@@ -434,5 +581,22 @@
 
   .intl-market-grid {
     grid-template-columns: 1fr;
+  }
+
+  .intl-market-events-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .intl-market-events-add {
+    width: fit-content;
+  }
+
+  .intl-market-event {
+    grid-template-columns: 1fr;
+  }
+
+  .intl-market-event-media {
+    min-height: 160px;
   }
 }

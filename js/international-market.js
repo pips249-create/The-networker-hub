@@ -1,5 +1,5 @@
 /**
- * International country landing — Ireland / United States enquiry forms.
+ * International country landing — Ireland / United States enquiry forms + scoped events.
  */
 (function () {
   var MARKETS = {
@@ -7,11 +7,13 @@
       iso2: 'IE',
       name: 'Ireland',
       source: 'international_country_ie',
+      adjective: 'Irish',
     },
     US: {
       iso2: 'US',
       name: 'United States',
       source: 'international_country_us',
+      adjective: 'US',
     },
   };
 
@@ -20,6 +22,18 @@
 
   function byId(id) {
     return document.getElementById(id);
+  }
+
+  function escapeHtml(value) {
+    return String(value || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function escapeAttr(value) {
+    return escapeHtml(value).replace(/'/g, '&#39;');
   }
 
   function track(name, data) {
@@ -37,6 +51,148 @@
       .trim()
       .toUpperCase();
     return MARKETS[raw] || null;
+  }
+
+  function formatEventDate(iso) {
+    if (!iso) return '';
+    try {
+      var date = new Date(String(iso) + 'T12:00:00');
+      if (Number.isNaN(date.getTime())) return String(iso);
+      return date.toLocaleDateString('en-GB', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      });
+    } catch (e) {
+      return String(iso);
+    }
+  }
+
+  function formatEventLocalTime(raw) {
+    var value = String(raw || '').trim();
+    if (!value) return '';
+    var match = value.match(/^(\d{1,2}):(\d{2})/);
+    if (!match) return '';
+    var hours = Number(match[1]);
+    var minutes = Number(match[2]);
+    if (!Number.isFinite(hours) || !Number.isFinite(minutes)) return '';
+    var suffix = hours >= 12 ? 'pm' : 'am';
+    var hour12 = hours % 12;
+    if (hour12 === 0) hour12 = 12;
+    return hour12 + ':' + String(minutes).padStart(2, '0') + suffix;
+  }
+
+  function formatEventDateRange(row) {
+    var start = formatEventDate(row.startsOn);
+    var time = formatEventLocalTime(row.startsAtLocal);
+    if (time) start = start + ' · ' + time;
+    if (!row.endsOn || row.endsOn === row.startsOn) return start;
+    return start + ' – ' + formatEventDate(row.endsOn);
+  }
+
+  function formatEventPlace(row) {
+    var city = String((row && row.city) || '').trim();
+    var country = String((row && row.countryName) || '').trim();
+    if (city && country) return city + ', ' + country;
+    return city || country || '';
+  }
+
+  function isMailtoBookingUrl(raw) {
+    return /^mailto:/i.test(String(raw || '').trim());
+  }
+
+  function bookingCtaHtml(row) {
+    var url = String((row && row.externalUrl) || '').trim() || '#';
+    var mailto = isMailtoBookingUrl(url);
+    return (
+      '<a class="intl-market-event-link" href="' +
+      escapeAttr(url) +
+      '"' +
+      (mailto ? '' : ' target="_blank" rel="noopener noreferrer"') +
+      '>' +
+      (mailto ? 'Email to book →' : 'Open booking page →') +
+      '</a>'
+    );
+  }
+
+  function renderEventCard(row) {
+    var organiser = '';
+    if (row.organiserName) {
+      organiser = row.organiserWebsite
+        ? '<p class="intl-market-event-organiser"><a href="' +
+          escapeAttr(row.organiserWebsite) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(row.organiserName) +
+          '</a></p>'
+        : '<p class="intl-market-event-organiser">' +
+          escapeHtml(row.organiserName) +
+          '</p>';
+    }
+    var description = row.description
+      ? '<p class="intl-market-event-desc">' + escapeHtml(row.description) + '</p>'
+      : '';
+    var media = row.imageUrl
+      ? '<div class="intl-market-event-media"><img src="' +
+        escapeAttr(row.imageUrl) +
+        '" alt="" loading="lazy" decoding="async"></div>'
+      : '<div class="intl-market-event-media intl-market-event-media--empty" aria-hidden="true">Event</div>';
+    return (
+      '<li class="intl-market-event">' +
+      media +
+      '<div class="intl-market-event-body">' +
+      '<p class="intl-market-event-date">' +
+      escapeHtml(formatEventDateRange(row)) +
+      '</p>' +
+      '<h3 class="intl-market-event-title">' +
+      escapeHtml(row.title || 'Event') +
+      '</h3>' +
+      '<p class="intl-market-event-place">' +
+      escapeHtml(formatEventPlace(row)) +
+      '</p>' +
+      description +
+      organiser +
+      bookingCtaHtml(row) +
+      '</div></li>'
+    );
+  }
+
+  function loadEvents(market) {
+    var list = byId('intl-market-events-list');
+    var status = byId('intl-market-events-status');
+    if (!list || !status || !market) return;
+
+    status.hidden = false;
+    status.textContent = 'Loading ' + (market.adjective || market.name) + ' events…';
+    list.innerHTML = '';
+
+    fetch('/api/international-event-listings?countries=' + encodeURIComponent(market.iso2))
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function (data) {
+        var events = data && Array.isArray(data.events) ? data.events : [];
+        track('intl_market_events_loaded', {
+          country: market.iso2,
+          count: events.length,
+        });
+        if (!events.length) {
+          status.hidden = false;
+          status.textContent =
+            'No upcoming ' +
+            (market.adjective || market.name) +
+            ' link-out events yet — register interest above, or add one from the world map.';
+          list.innerHTML = '';
+          return;
+        }
+        status.hidden = true;
+        list.innerHTML = events.map(renderEventCard).join('');
+      })
+      .catch(function () {
+        status.hidden = false;
+        status.textContent = 'Could not load events right now. Please refresh and try again.';
+        list.innerHTML = '';
+      });
   }
 
   function setIntent(intent) {
@@ -256,6 +412,7 @@
       return;
     }
     loadDemand(market);
+    loadEvents(market);
     initForm(market);
   }
 

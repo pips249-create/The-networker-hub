@@ -98,6 +98,8 @@ assert.ok(
   })
 );
 assert.ok(ireland.includes('browse networking events while Ireland is building'));
+assert.ok(ireland.includes('id="intl-market-events-list"'), 'Ireland should list scoped events');
+assert.ok(ireland.includes('no need to filter the worldwide list'));
 
 const usaLd = extractJsonLd(usa);
 assert.ok(
@@ -107,5 +109,7 @@ assert.ok(
 );
 assert.ok(usa.includes('Canada and Mexico'));
 assert.ok(usa.includes('Are Canada and Mexico part of the US building market?'));
+assert.ok(usa.includes('id="intl-market-events-list"'), 'US should list scoped events');
+assert.ok(usa.includes('no need to filter the worldwide list'));
 
 console.log('test-intl-seo-aeo: ok');

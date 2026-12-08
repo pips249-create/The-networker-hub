@@ -19276,7 +19276,7 @@
       '<input type="checkbox" name="venue_tbc" class="event-venue-tbc mt-0.5" value="1"' +
       (venueTbc ? ' checked' : '') +
       '> <span><span class="font-semibold">Venue TBC</span>' +
-      '<span class="block text-[11px] text-slate-500">The public page shows the city only. The venue is sent to people who register. No map.</span></span></label>' +
+      '<span class="block text-[11px] text-slate-500">The public page shows the city only (or Venue TBC). No street address or map.</span></span></label>' +
       '<div class="event-venue-specific sm:col-span-2 grid sm:grid-cols-2 gap-3' +
       (venueTbc ? ' hidden' : '') +
       '">' +

@@ -1,0 +1,21 @@
+[
+  {
+    "organiserId": "d31c8bee-dc37-4eb7-aaa2-ad97189a4002",
+    "organiserName": "HR Technologies UK",
+    "eventType": "Conference",
+    "eventFormat": "In person",
+    "priceLabel": "Free for HR professionals",
+    "bookingUrl": "https://www.hrtechnologies.co.uk/visiting/register-interest",
+    "imageUrl": "https://cdn.asp.events/CLIENT_CloserSt_D86EA381_5056_B739_5482D50A1A831DDD/sites/HR-Technologies-UK-2022/media/HRTUK27-Open-Graph-Image.png/fit-in/1200x630/filters:no_upscale()",
+    "titleMatch": "HR Technologies UK 2027",
+    "title": "HR Technologies UK 2027",
+    "date": "2027-05-05T09:00:00",
+    "endDate": "2027-05-06T17:00:00",
+    "venue": "ExCeL London",
+    "addressLine1": "1 Western Gateway, Royal Victoria Dock",
+    "city": "London",
+    "postcode": "E16 1XL",
+    "locationLabel": "ExCeL London, 1 Western Gateway, Royal Victoria Dock, London E16 1XL",
+    "description": "HR Technologies UK brings together HR and people professionals for seminars, keynotes and networking across workplace technology. Free for HR & people professionals (vendor commercial pass required). Co-located with Learning Technologies. 09:00\u201317:00 each day."
+  }
+]

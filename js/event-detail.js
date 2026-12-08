@@ -1759,9 +1759,46 @@
     return parts[0] || '';
   }
 
+  function hasConcreteVenue(ev) {
+    if (!ev) return false;
+    const city = String(ev.city || '')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
+    const address = String(ev.address || ev.addressLine1 || '').trim();
+    if (address && !isPlaceholderLocationText(address)) {
+      const addressNorm = address.toLowerCase().replace(/\s+/g, ' ');
+      if (!city || addressNorm !== city) return true;
+    }
+    const venue = String(ev.venue || ev.venueName || '').trim();
+    if (!venue || isPlaceholderLocationText(venue) || isVenueTbcText(venue)) return false;
+    if (city && venue.toLowerCase().replace(/\s+/g, ' ') === city) return false;
+    return true;
+  }
+
+  function eventLooksOnline(ev) {
+    if (!ev) return false;
+    if (ev.venueTbc === true) return false;
+    const format = String(ev.format || ev.eventFormat || '')
+      .trim()
+      .toLowerCase();
+    if (format === 'online' || format === 'virtual') return true;
+    const meetingType = String(ev.meeting_type || ev.meetingType || '')
+      .trim()
+      .toLowerCase();
+    if (meetingType.includes('online') && !meetingType.includes('person')) return true;
+    return false;
+  }
+
   function eventVenueIsTbc(ev) {
     if (!ev) return false;
-    return [ev.venue, ev.venueName, ev.location, ev.locationShort, ev.location_label].some(isVenueTbcText);
+    if (ev.venueTbc === true) return true;
+    if (eventLooksOnline(ev)) return false;
+    if ([ev.venue, ev.venueName, ev.location, ev.locationShort, ev.location_label].some(isVenueTbcText)) {
+      return true;
+    }
+    // In-person with no building/address: still Venue TBC (city / Venue TBC only).
+    return !hasConcreteVenue(ev);
   }
 
   function firstRealLocationPart(parts) {
@@ -1857,7 +1894,7 @@
       return;
     }
 
-    // Venue TBC: show the city and say the building is sent after registration. No map.
+    // Venue TBC: show the city only. No map. Do not promise venue details after booking.
     if (eventVenueIsTbc(ev)) {
       const tbcCity =
         firstRealLocationPart([ev.city, ev.outcode]) ||
@@ -1867,7 +1904,7 @@
         cityFromVenueTbcLabel(ev.locationShort);
       setText('ev-meta-city', tbcCity || 'Location TBC');
       setText('ev-venue-name', tbcCity || 'Venue TBC');
-      setText('ev-venue-addr', 'Venue announced to people who register.');
+      setText('ev-venue-addr', 'Venue TBC');
       applyMapAndDirections(Object.assign({}, ev, { venueTbc: true }));
       if (window.HUB_applyDetailRegionCta) {
         window.HUB_applyDetailRegionCta(document.getElementById('ev-region-cta'), {

@@ -4,7 +4,7 @@
  */
 const { siteOrigin } = require('./hubert-seo');
 const { publicEventSlug } = require('./event-slug');
-const { isVenueTbcText, cityFromVenueTbcLabel } = require('./venue-tbc');
+const { isVenueTbcText, cityFromVenueTbcLabel, eventIsVenueTbc } = require('./venue-tbc');
 const { getNetworkingRegion } = require('./networking-regions');
 
 function networkingBrowseUrlForCity(origin, city) {
@@ -90,9 +90,10 @@ function buildEventDetailSsr(ev, origin) {
   const slug = ev.slug || publicEventSlug(ev);
   const organiserSlug = ev.organiserSlug || '';
   const about = trimText(ev.description, 600);
-  const venueTbc = [ev.venue, ev.venueName, ev.location, ev.locationShort, ev.location_label].some(
-    isVenueTbcText
-  );
+  const venueTbc =
+    ev.venueTbc === true ||
+    eventIsVenueTbc(ev) ||
+    [ev.venue, ev.venueName, ev.location, ev.locationShort, ev.location_label].some(isVenueTbcText);
   const city =
     firstRealLocationPart([ev.city, ev.outcode]) ||
     cityFromVenueTbcLabel(ev.venue) ||
@@ -102,7 +103,7 @@ function buildEventDetailSsr(ev, origin) {
     ? city || 'Venue TBC'
     : firstRealLocationPart([ev.venue, ev.venueName, ev.location, ev.locationShort, ev.city]);
   const address = venueTbc
-    ? 'Venue announced to people who register.'
+    ? 'Venue TBC'
     : firstRealLocationPart([
         [ev.address, ev.city, ev.postcode].filter(Boolean).join(', '),
         ev.venueAddress,

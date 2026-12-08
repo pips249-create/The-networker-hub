@@ -36,7 +36,14 @@ assert.strictEqual(isPlaceholderLocationText('Venue TBC'), true);
 assert.strictEqual(isPlaceholderLocationText('TBC'), true);
 assert.strictEqual(isPlaceholderLocationText('Convene 155 Bishopsgate'), false);
 
-const { isVenueTbcText, cityFromVenueTbcLabel, applyVenueTbcFields } = require('../api/_lib/venue-tbc');
+const {
+  isVenueTbcText,
+  cityFromVenueTbcLabel,
+  applyVenueTbcFields,
+  eventIsVenueTbc,
+  hasConcreteVenue,
+  formatVenueTbcLocationLabel,
+} = require('../api/_lib/venue-tbc');
 assert.strictEqual(isVenueTbcText('Milton Keynes (venue TBC – announced to registrants)'), true);
 assert.strictEqual(isVenueTbcText('The Exchange'), false);
 assert.strictEqual(
@@ -77,5 +84,39 @@ assert.strictEqual(
   firstRealLocationPart([onlyCoords.venue, onlyCoords.location, onlyCoords.city]),
   ''
 );
+
+// City-only / no address → Venue TBC (no promise that the building is emailed later).
+assert.strictEqual(hasConcreteVenue({ city: 'Portsmouth', venue: '', address: '' }), false);
+assert.strictEqual(hasConcreteVenue({ city: 'Portsmouth', venue: 'Portsmouth', address: '' }), false);
+assert.strictEqual(
+  hasConcreteVenue({ city: 'London', venue: 'The Exchange', address: '' }),
+  true
+);
+assert.strictEqual(
+  hasConcreteVenue({ city: 'London', venue: '', address: '1 Bishopsgate' }),
+  true
+);
+assert.strictEqual(
+  eventIsVenueTbc({ city: 'Portsmouth', venue: '', address: '', format: 'In-person' }),
+  true
+);
+assert.strictEqual(
+  eventIsVenueTbc({
+    city: 'London',
+    venue: 'The Exchange',
+    address: '1 Bishopsgate',
+    format: 'In-person',
+  }),
+  false
+);
+assert.strictEqual(
+  eventIsVenueTbc({ format: 'Online', meeting_type: 'online', venue: '', address: '' }),
+  false
+);
+assert.strictEqual(
+  formatVenueTbcLocationLabel({ city: 'Portsmouth' }),
+  'Portsmouth (Venue TBC)'
+);
+assert.strictEqual(formatVenueTbcLocationLabel({ city: '' }), 'Venue TBC');
 
 console.log('test-event-location-placeholder: ok');

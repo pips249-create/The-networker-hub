@@ -31,19 +31,19 @@
     'event-dates': {
       title: 'Dates',
       body:
-        'Select one date for a single event, or click multiple days on the calendar to create a series — the same UK start and end time apply to every date you pick (Europe/London), including dates either side of the clocks changing. Series work best for recurring meetings on different weeks (same time and venue each session).',
+        'Select one date for a single event, or click multiple days on the calendar to create a series. One UK start and end time applies to every date by default (Europe/London, including when the clocks change). If a few dates need a different tee or start time, open Different time on some dates — keep one listing.',
       hubertPrompt: 'How do I add multiple dates or create a recurring series?',
     },
     'event-series-planning': {
       title: 'Multi-date listings',
       body:
-        'Each calendar date becomes its own session with the same ticket tiers copied across the series. Attendees can book one date or use Book all remaining dates on the listing when every session shares the same price. For a small conference with one admission price covering every day, you can instead sell tickets on the first date only and state in the description that the ticket includes all days — you manage entry manually.',
+        'Each calendar date becomes its own session with the same ticket tiers copied across the series. Keep one listing even if a few dates need a different start time — use Different time on some dates. Attendees can book one date or use Book all remaining dates when every session shares the same price. For a small conference with one admission price covering every day, you can instead sell tickets on the first date only and state in the description that the ticket includes all days — you manage entry manually.',
       hubertPrompt: 'How should I list a multi-day conference or recurring series?',
     },
     'event-times': {
       title: 'Start and end time',
       body:
-        'Same UK start and end time for every selected date (Europe/London) — 10:15 stays 10:15 even after the clocks change. End time must be after start time. Pick the hour, then minutes in 15-minute steps. Different times per day? Create separate listings instead.',
+        'Set one UK start and end time for the series (Europe/London) — 10:15 stays 10:15 even after the clocks change. End time must be after start time; minutes are in 15-minute steps. Need a different time on a few dates? Open Different time on some dates and change only those rows — still one listing.',
       hubertPrompt: 'Can I set different times for different dates in a series?',
     },
     'event-venue': {

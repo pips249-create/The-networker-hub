@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="../css/hub.css?v=20261110guestnav1" />
     <link rel="stylesheet" href="../css/hub-dashboard-layout.css?v=20260614" />
     <link rel="stylesheet" href="../css/fact-loader.css?v=20260723" />
-    <link rel="stylesheet" href="../css/organiser-event-edit.css?v=20261202optAB2" />
+    <link rel="stylesheet" href="../css/organiser-event-edit.css?v=20261208pertimes1" />
     <link rel="stylesheet" href="../css/organiser-flow-tour.css?v=20260716layout" />
     <link rel="stylesheet" href="../css/hub-field-tip.css?v=20260716tips" />
     <link rel="stylesheet" href="../css/hub-mobile.css?v=20261016signin1" />
@@ -217,9 +217,11 @@
           <h2 data-hub-tip="event-dates">Dates</h2>
           <p class="ee-hint ee-dates-guidance" data-hub-tip="event-series-planning">
             <strong>Click every date this event runs</strong> — one click per meeting day. Recurring weekly
-            meetings: select each week on the calendar (same UK time and venue apply to all, including when
-            the clocks change). Multi-day conference? Select every day you meet, or sell on the first day
-            only and say in the description that the ticket covers every day.
+            meetings: select each week on the calendar (one UK time and venue by default, including when
+            the clocks change). A few dates need a different start time? Use
+            <em>Different time on some dates</em> below — keep one listing. Multi-day conference? Select
+            every day you meet, or sell on the first day only and say in the description that the ticket
+            covers every day.
           </p>
           <div class="ee-calendar" id="ee-calendar">
             <div class="ee-cal-header">
@@ -243,8 +245,15 @@
             </div>
           </div>
           <p class="ee-hint ee-uk-time-note" data-hub-tip="event-times">
-            Times are UK local (Europe/London) and stay the same on every selected date — including when the clocks change.
+            Times are UK local (Europe/London). This start and end apply to every selected date by default — including when the clocks change.
           </p>
+          <details class="ee-per-date-times" id="ee-per-date-times" hidden>
+            <summary data-hub-tip="event-times">Different time on some dates?</summary>
+            <p class="ee-hint">
+              Keep one listing. Most dates stay on the times above — only change the dates that differ.
+            </p>
+            <div class="ee-per-date-times-list" id="ee-per-date-times-list"></div>
+          </details>
           <div class="ee-selected-dates">
             <strong><span id="ee-date-count">0</span> date(s) selected</strong>
             <ul id="ee-date-list"></ul>
@@ -279,8 +288,8 @@
     <script src="../js/organiser-quarter-time.js?v=20260716endfix" defer></script>
     <script src="../js/organiser-image-upload.js?v=20260611" defer></script>
     <script src="../js/postcode-outcode.js?v=20260716loc" defer></script>
-    <script src="../js/organiser-field-tips.js?v=20260806dst" defer></script>
+    <script src="../js/organiser-field-tips.js?v=20261208times" defer></script>
     <script src="../js/hub-field-tip.js?v=20260716tips" defer></script>
-    <script src="../js/organiser-event-edit.js?v=20261203autosave1" defer></script>
+    <script src="../js/organiser-event-edit.js?v=20261208pertimes1" defer></script>
   </body>
 </html>

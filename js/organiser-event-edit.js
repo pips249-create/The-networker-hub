@@ -109,6 +109,8 @@
   let calYear = new Date().getFullYear();
   let calMonth = new Date().getMonth();
   const selectedDates = new Set();
+  /** Per-date start/end overrides (HH:MM). Missing key = use default series times. */
+  const dateTimeOverrides = new Map();
   let photoFile = null;
   let photoPosition = '';
   let groups = [];
@@ -211,6 +213,7 @@
       dates: getSelectedDateKeys(),
       startTime: fieldValue('ee-start-time'),
       endTime: fieldValue('ee-end-time'),
+      dateTimeOverrides: Object.fromEntries(dateTimeOverrides.entries()),
       venue: fieldValue('ee-venue'),
       address1: fieldValue('ee-address1'),
       city: fieldValue('ee-city'),
@@ -348,6 +351,7 @@
         })
       : [];
     selectedDates.clear();
+    dateTimeOverrides.clear();
     (Array.isArray(draft.dates) ? draft.dates : []).forEach((keyName) => {
       if (/^\d{4}-\d{2}-\d{2}$/.test(String(keyName))) selectedDates.add(String(keyName));
     });
@@ -365,6 +369,15 @@
     }
     if (QuarterTime && draft.startTime && draft.endTime && !options.skipTimes) {
       QuarterTime.setValues('ee-start-time', 'ee-end-time', draft.startTime, draft.endTime);
+    }
+    if (draft.dateTimeOverrides && typeof draft.dateTimeOverrides === 'object') {
+      Object.keys(draft.dateTimeOverrides).forEach(function (keyName) {
+        const row = draft.dateTimeOverrides[keyName];
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(keyName) || !row) return;
+        const start = String(row.start || '').trim();
+        const end = String(row.end || '').trim();
+        if (start && end) dateTimeOverrides.set(keyName, { start: start, end: end });
+      });
     }
     fillLocationFields(
       {
@@ -885,12 +898,12 @@
           seriesBanner.innerHTML =
             'This date is part of a <strong>' +
             scope.peerCount +
-            '-date series</strong>. You can add or remove dates on the calendar below. To change the title, location, times, or description, open <strong>Edit event</strong> on the main series row in My Events.';
+            '-date series</strong>. You can add or remove dates on the calendar below. To change the title, location, default times, or description, open <strong>Edit event</strong> on the main series row in My Events.';
         } else {
           seriesBanner.innerHTML =
             'This listing has <strong>' +
             scope.peerCount +
-            ' dates</strong>. Title, location, times, and description apply to <strong>every date</strong> in the series. Use matching ticket prices on each day if you want attendees to book all dates in one checkout.';
+            ' dates</strong>. Title, location, and description apply to every date. Set one default time for the series, and use <strong>Different time on some dates</strong> only for the dates that differ.';
         }
       }
     }
@@ -1226,15 +1239,55 @@
     return hour12 + ':' + pad2(m) + period;
   }
 
+  function getDefaultSeriesTimes() {
+    const startEl = document.getElementById('ee-start-time');
+    const endEl = document.getElementById('ee-end-time');
+    const start = startEl && startEl.value ? startEl.value : '10:00';
+    const end = endEl && endEl.value ? endEl.value : defaultEndFromStart(start);
+    return { start: start, end: end };
+  }
+
+  function getTimesForDate(key) {
+    const override = dateTimeOverrides.get(key);
+    if (override && override.start && override.end) {
+      return { start: override.start, end: override.end, custom: true };
+    }
+    const defaults = getDefaultSeriesTimes();
+    return { start: defaults.start, end: defaults.end, custom: false };
+  }
+
+  function setDateTimeOverride(key, start, end) {
+    const defaults = getDefaultSeriesTimes();
+    const nextStart = QuarterTime ? QuarterTime.roundToQuarterHour(start) : start;
+    const nextEnd = QuarterTime ? QuarterTime.roundToQuarterHour(end) : end;
+    if (nextStart === defaults.start && nextEnd === defaults.end) {
+      dateTimeOverrides.delete(key);
+      return;
+    }
+    dateTimeOverrides.set(key, { start: nextStart, end: nextEnd });
+  }
+
+  function pruneDateTimeOverrides(keys) {
+    const keep = new Set(keys);
+    [...dateTimeOverrides.keys()].forEach(function (key) {
+      if (!keep.has(key)) dateTimeOverrides.delete(key);
+    });
+  }
+
   function formatSelectedDateLine(key) {
     const d = parseDateKey(key);
     const datePart = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    const startEl = document.getElementById('ee-start-time');
-    const endEl = document.getElementById('ee-end-time');
-    const start = startEl ? formatTime12h(startEl.value) : '';
-    const end = endEl && endEl.value ? formatTime12h(endEl.value) : '';
+    const times = getTimesForDate(key);
+    const start = times.start ? formatTime12h(times.start) : '';
+    const end = times.end ? formatTime12h(times.end) : '';
     if (!start) return datePart;
-    return datePart + ' · ' + start + (end ? ' – ' + end : '');
+    return (
+      datePart +
+      ' · ' +
+      start +
+      (end ? ' – ' + end : '') +
+      (times.custom ? ' (custom)' : '')
+    );
   }
 
   function combineDateAndTime(dateKeyStr, timeStr) {
@@ -1264,21 +1317,103 @@
   }
 
   function buildOccurrences(keys, startTime, endTime) {
-    const start = startTime || '10:00';
-    const end = endTime || defaultEndFromStart(start);
-    return keys.map((key) => ({
-      date: combineDateAndTime(key, start),
-      endDate: combineDateAndTime(key, end),
-    }));
+    const fallbackStart = startTime || '10:00';
+    const fallbackEnd = endTime || defaultEndFromStart(fallbackStart);
+    return keys.map((key) => {
+      const times = getTimesForDate(key);
+      const start = times.start || fallbackStart;
+      const end = times.end || fallbackEnd;
+      return {
+        date: combineDateAndTime(key, start),
+        endDate: combineDateAndTime(key, end),
+      };
+    });
   }
 
-  function renderSelectedList() {
+  function syncPerDateTimesPanel(keys) {
+    const panel = document.getElementById('ee-per-date-times');
+    const list = document.getElementById('ee-per-date-times-list');
+    if (!panel || !list) return;
+    const show = keys.length > 1;
+    panel.hidden = !show;
+    if (!show) {
+      list.innerHTML = '';
+      return;
+    }
+    const defaults = getDefaultSeriesTimes();
+    list.innerHTML = keys
+      .map(function (key) {
+        const times = getTimesForDate(key);
+        const d = parseDateKey(key);
+        const datePart = d.toLocaleDateString('en-GB', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+        });
+        return (
+          '<div class="ee-per-date-row' +
+          (times.custom ? ' is-custom' : '') +
+          '" data-date-key="' +
+          esc(key) +
+          '">' +
+          '<div class="ee-per-date-label">' +
+          esc(datePart) +
+          '</div>' +
+          '<div class="ee-field"><label>Start</label>' +
+          '<select class="ee-per-date-start" data-date-key="' +
+          esc(key) +
+          '"></select></div>' +
+          '<div class="ee-field"><label>End</label>' +
+          '<select class="ee-per-date-end" data-date-key="' +
+          esc(key) +
+          '"></select></div>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    list.querySelectorAll('.ee-per-date-row').forEach(function (row) {
+      const key = row.getAttribute('data-date-key');
+      const startSel = row.querySelector('.ee-per-date-start');
+      const endSel = row.querySelector('.ee-per-date-end');
+      if (!key || !startSel || !endSel) return;
+      const times = getTimesForDate(key);
+      if (QuarterTime) {
+        QuarterTime.populateSelect(startSel, times.start || defaults.start);
+        QuarterTime.populateSelect(endSel, times.end || defaults.end);
+      } else {
+        startSel.value = times.start || defaults.start;
+        endSel.value = times.end || defaults.end;
+      }
+      function onChange() {
+        setDateTimeOverride(key, startSel.value, endSel.value);
+        row.classList.toggle('is-custom', dateTimeOverrides.has(key));
+        renderSelectedListSummaryOnly();
+        scheduleAutodraft();
+      }
+      startSel.addEventListener('change', onChange);
+      endSel.addEventListener('change', onChange);
+    });
+
+    if (dateTimeOverrides.size && !panel.open) {
+      panel.open = true;
+    }
+  }
+
+  function renderSelectedListSummaryOnly() {
     const list = document.getElementById('ee-date-list');
     const count = document.getElementById('ee-date-count');
     const keys = getSelectedDateKeys();
     if (count) count.textContent = String(keys.length);
     if (!list) return;
     list.innerHTML = keys.map((k) => '<li>' + esc(formatSelectedDateLine(k)) + '</li>').join('');
+  }
+
+  function renderSelectedList() {
+    const keys = getSelectedDateKeys();
+    pruneDateTimeOverrides(keys);
+    renderSelectedListSummaryOnly();
+    syncPerDateTimesPanel(keys);
   }
 
   function bindTimeListRefresh() {
@@ -1288,6 +1423,15 @@
       if (!el || el.dataset.dateListBound) return;
       el.dataset.dateListBound = '1';
       el.addEventListener('change', function () {
+        // Drop overrides that now match the new default.
+        const defaults = getDefaultSeriesTimes();
+        [...dateTimeOverrides.entries()].forEach(function (entry) {
+          const key = entry[0];
+          const row = entry[1];
+          if (row.start === defaults.start && row.end === defaults.end) {
+            dateTimeOverrides.delete(key);
+          }
+        });
         renderSelectedList();
         scheduleAutodraft();
       });
@@ -2280,26 +2424,46 @@
       updatePhotoCropHint();
     }
     selectedDates.clear();
+    dateTimeOverrides.clear();
     const datePeers = Array.isArray(rawEv._seriesPeers) && rawEv._seriesPeers.length ? rawEv._seriesPeers : [ev];
-    let timeSet = false;
+    const peerTimes = [];
     datePeers.forEach((peer) => {
       if (!peer.date) return;
       const dateParts = londonCalendarPartsFromIso(peer.date);
       if (!dateParts) return;
-      if (!timeSet) {
-        calYear = dateParts.year;
-        calMonth = dateParts.month - 1;
-        const t = eventWallTimeFromIso(peer.date);
-        const endIso = endIsoForPeer(peer);
-        const endT = endIso ? eventWallTimeFromIso(endIso) : defaultEndFromStart(t);
-        if (QuarterTime) {
-          QuarterTime.setValues('ee-start-time', 'ee-end-time', t, endT);
-        }
-        timeSet = true;
-      }
-      selectedDates.add(dateKey(dateParts.year, dateParts.month - 1, dateParts.day));
+      const key = dateKey(dateParts.year, dateParts.month - 1, dateParts.day);
+      const start = eventWallTimeFromIso(peer.date);
+      const endIso = endIsoForPeer(peer);
+      const end = endIso ? eventWallTimeFromIso(endIso) : defaultEndFromStart(start);
+      peerTimes.push({ key: key, start: start, end: end, year: dateParts.year, month: dateParts.month });
+      selectedDates.add(key);
     });
-    if (!timeSet && QuarterTime) {
+    if (peerTimes.length) {
+      calYear = peerTimes[0].year;
+      calMonth = peerTimes[0].month - 1;
+      const counts = new Map();
+      peerTimes.forEach(function (row) {
+        const stamp = row.start + '|' + row.end;
+        counts.set(stamp, (counts.get(stamp) || 0) + 1);
+      });
+      let bestStamp = peerTimes[0].start + '|' + peerTimes[0].end;
+      let bestCount = 0;
+      counts.forEach(function (count, stamp) {
+        if (count > bestCount) {
+          bestCount = count;
+          bestStamp = stamp;
+        }
+      });
+      const bestParts = bestStamp.split('|');
+      if (QuarterTime) {
+        QuarterTime.setValues('ee-start-time', 'ee-end-time', bestParts[0], bestParts[1]);
+      }
+      peerTimes.forEach(function (row) {
+        if (row.start !== bestParts[0] || row.end !== bestParts[1]) {
+          dateTimeOverrides.set(row.key, { start: row.start, end: row.end });
+        }
+      });
+    } else if (QuarterTime) {
       QuarterTime.setValues('ee-start-time', 'ee-end-time', '09:00', '11:00');
     }
     renderCalendar();
@@ -2628,6 +2792,21 @@
       if (!timeCheck.ok) {
         if (!quiet) return { ok: false, error: timeCheck.message };
       } else {
+        for (let i = 0; i < dateKeys.length; i++) {
+          const times = getTimesForDate(dateKeys[i]);
+          if (
+            QuarterTime &&
+            QuarterTime.timeToMinutes(times.end) <= QuarterTime.timeToMinutes(times.start)
+          ) {
+            if (!quiet) {
+              return {
+                ok: false,
+                error: 'End time must be after start time on every date (check custom times).',
+              };
+            }
+            break;
+          }
+        }
         occurrences = buildOccurrences(dateKeys, timeCheck.start, timeCheck.end);
       }
     }

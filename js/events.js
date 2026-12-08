@@ -424,13 +424,17 @@
   }
 
   function cardLocation(ev) {
+    if (ev && ev.venueTbc === true) {
+      const city = String(ev.city || '').trim();
+      return (city || 'Venue TBC').slice(0, 20);
+    }
     const city = String(ev.city || '').trim();
     if (city) return city.slice(0, 20);
     const outcode = String(ev.outcode || '').trim();
     if (outcode) return outcode.slice(0, 20);
     if (String(ev.format || '').toLowerCase().includes('online')) return 'Online';
     const loc = String(ev.locationShort || ev.location || '').trim();
-    if (!loc) return 'TBC';
+    if (!loc) return 'Venue TBC';
     const short = loc.split(',')[0].trim() || loc;
     return short.slice(0, 20);
   }

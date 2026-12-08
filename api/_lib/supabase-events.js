@@ -231,9 +231,53 @@ function cardLocationLabel(row) {
   if (outcode) return outcode.slice(0, 20);
   const tab = resolveFormatTab(row);
   if (tab === 'online') return 'Online';
+  const { eventIsVenueTbc } = require('./venue-tbc');
+  if (eventIsVenueTbc(row)) return 'Venue TBC';
   const venue = String(row.venue || '').trim();
   if (venue) return venue.slice(0, 20);
-  return '';
+  return 'Venue TBC';
+}
+
+/** Public location fields: city-only / missing address → Venue TBC. */
+function publicLocationFields(row, format) {
+  const { eventIsVenueTbc } = require('./venue-tbc');
+  const city = String(row.city || '').trim();
+  const online = format === 'Online' || resolveFormatTab(row) === 'online';
+  if (online) {
+    return {
+      city,
+      location: 'Online',
+      locationShort: 'Online',
+      postcode: '',
+      outcode: String(row.outcode || '').trim() || '',
+      address: '',
+      venue: '',
+      venueTbc: false,
+    };
+  }
+  const base = {
+    city,
+    location: String(row.location_label || row.city || row.venue || '').trim(),
+    locationShort: '',
+    postcode: String(row.postcode || '').trim(),
+    outcode: String(row.outcode || '').trim() || ukOutcode(row.postcode),
+    address: String(row.address || '').trim(),
+    venue: String(row.venue || '').trim(),
+    venueTbc: false,
+  };
+  base.locationShort = cardLocationLabel(row) || base.location.slice(0, 20);
+  if (!eventIsVenueTbc(row)) return base;
+  const label = city || 'Venue TBC';
+  return {
+    city,
+    location: label,
+    locationShort: label.slice(0, 20),
+    postcode: '',
+    outcode: String(row.outcode || '').trim() || '',
+    address: '',
+    venue: 'Venue TBC',
+    venueTbc: true,
+  };
 }
 
 function buildDateLine(location, parsedDate, time) {
@@ -370,11 +414,12 @@ function rowToEvent(row, organiser, ticketRows, organiserRanking) {
   const type = slugifyType(typeRaw);
   const format = inferMeetingType(row);
   const eventTypeLabel = resolvedEventType(row, typeRaw);
-  const location = String(row.location_label || row.city || row.venue || '').trim();
-  const city = String(row.city || '').trim();
-  const locationShort = cardLocationLabel(row) || location.slice(0, 20);
-  const postcode = String(row.postcode || '').trim();
-  const venue = String(row.venue || '').trim();
+  const loc = publicLocationFields(row, format);
+  const location = loc.location;
+  const city = loc.city;
+  const locationShort = loc.locationShort;
+  const postcode = loc.postcode;
+  const venue = loc.venue;
   const industry = Array.isArray(row.industries) ? row.industries[0] || '' : '';
   const nextDateRaw = row.next_date || row.starts_at;
   const parsedDate = formatDateParts(nextDateRaw);
@@ -415,15 +460,16 @@ function rowToEvent(row, organiser, ticketRows, organiserRanking) {
       city,
       locationShort,
       postcode,
-      outcode: String(row.outcode || '').trim() || ukOutcode(postcode),
+      outcode: loc.outcode,
       nextDate: nextDateRaw ? String(nextDateRaw) : '',
       nextDateTs: parsedDate.ts,
       eventType: eventTypeLabel,
       eventTypeCategory: eventTypeTabCategory(eventTypeLabel),
-      address: String(row.address || '').trim(),
+      address: loc.address,
       venue,
       venueName: venue,
-      venueAddress: [row.address, city, postcode].filter(Boolean).join(', '),
+      venueTbc: loc.venueTbc,
+      venueAddress: loc.venueTbc ? 'Venue TBC' : [loc.address, city, postcode].filter(Boolean).join(', '),
       organiserId: row.organiser_id || (organiser && organiser.id) || '',
       organiserSlug: organiser ? publicOrganiserSlug(organiser) || '' : '',
       organiserLogo: organiser ? String(organiser.photo_url || '') : '',
@@ -434,8 +480,8 @@ function rowToEvent(row, organiser, ticketRows, organiserRanking) {
       typeRaw: String(typeRaw),
       typeSlug: type,
       typeCategory,
-      lat: row.latitude != null ? Number(row.latitude) : null,
-      lng: row.longitude != null ? Number(row.longitude) : null,
+      lat: loc.venueTbc ? null : row.latitude != null ? Number(row.latitude) : null,
+      lng: loc.venueTbc ? null : row.longitude != null ? Number(row.longitude) : null,
       featured: isEventCurrentlyFeatured(row),
       featuredUntil: row.featured_until || null,
       price: priceParts.display,
@@ -670,15 +716,16 @@ function rowToEvent(row, organiser, ticketRows, organiserRanking) {
     city,
     locationShort,
     postcode,
-    outcode: String(row.outcode || '').trim() || ukOutcode(postcode),
+    outcode: loc.outcode,
     nextDate: nextDateRaw ? String(nextDateRaw) : '',
     nextDateTs: parsedDate.ts,
     eventType: eventTypeLabel,
     eventTypeCategory: eventTypeTabCategory(eventTypeLabel),
-    address: String(row.address || '').trim(),
+    address: loc.address,
     venue,
     venueName: venue,
-    venueAddress: [row.address, city, postcode].filter(Boolean).join(', '),
+    venueTbc: loc.venueTbc,
+    venueAddress: loc.venueTbc ? 'Venue TBC' : [loc.address, city, postcode].filter(Boolean).join(', '),
     organiserId: row.organiser_id || (organiser && organiser.id) || '',
     organiserSlug: organiser ? publicOrganiserSlug(organiser) || '' : '',
     organiserLogo: organiser ? String(organiser.photo_url || '') : '',
@@ -689,8 +736,8 @@ function rowToEvent(row, organiser, ticketRows, organiserRanking) {
     typeRaw: String(typeRaw),
     typeSlug: type,
     typeCategory,
-    lat: row.latitude != null ? Number(row.latitude) : null,
-    lng: row.longitude != null ? Number(row.longitude) : null,
+    lat: loc.venueTbc ? null : row.latitude != null ? Number(row.latitude) : null,
+    lng: loc.venueTbc ? null : row.longitude != null ? Number(row.longitude) : null,
     featured: isEventCurrentlyFeatured(row),
     featuredUntil: row.featured_until || null,
     price,
@@ -901,6 +948,7 @@ function seriesDatePayload(ev) {
     tickets: ev.tickets,
     venue: ev.venue,
     venueName: ev.venueName,
+    venueTbc: ev.venueTbc === true,
     venueAddress: ev.venueAddress,
     address: ev.address,
     city: ev.city,

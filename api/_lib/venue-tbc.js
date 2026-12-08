@@ -1,6 +1,8 @@
 /**
  * Venue TBC means we know the city and not the building.
- * The public page shows the city and does not embed a map.
+ * The public page shows the city (or “Venue TBC”) and does not embed a map.
+ * In-person listings with no street address / named venue also display as Venue TBC.
+ * Do not promise that registrants will be told the building — many organisers never send it.
  */
 
 function normalizeLocationText(raw) {
@@ -29,6 +31,19 @@ function isVenueTbcText(raw) {
   return /\bvenue\s+tbc\b/.test(s) || /\blocation\s+tbc\b/.test(s) || /announced to registrants/.test(s);
 }
 
+function isPlaceholderLocationText(raw) {
+  const s = normalizeLocationText(raw);
+  if (!s) return true;
+  return (
+    isVenueTbcText(raw) ||
+    s === 'coming soon' ||
+    s === 'online' ||
+    s === 'tbc' ||
+    s === 'tba' ||
+    s === 'tbd'
+  );
+}
+
 function cityFromVenueTbcLabel(raw) {
   const original = String(raw || '').trim();
   if (!original || !isVenueTbcText(original)) return '';
@@ -47,6 +62,66 @@ function venueTbcRequested(body) {
   if (flag === false || flag === 'false' || flag === 0 || flag === '0') return false;
   if (flag === true || flag === 'true' || flag === 1 || flag === '1') return true;
   return isVenueTbcText(body.venue);
+}
+
+function looksOnlineEvent(row) {
+  if (!row || typeof row !== 'object') return false;
+  if (row.venueTbc === true) return false;
+  const format = normalizeLocationText(row.format || row.eventFormat || '');
+  if (format === 'online' || format === 'virtual') return true;
+  const meetingType = normalizeLocationText(row.meeting_type || row.meetingType || '');
+  if (meetingType.includes('online') && !meetingType.includes('person')) return true;
+  const mode = normalizeLocationText(row.attendance_mode || row.attendanceMode || '');
+  if (mode === 'online' || mode === 'virtual') return true;
+  if (String(row.meeting_link || row.meetingLink || '').trim()) {
+    const venue = normalizeLocationText(row.venue || row.venueName || '');
+    const address = normalizeLocationText(row.address || row.addressLine1 || '');
+    if (!venue && !address) return true;
+  }
+  return false;
+}
+
+/**
+ * True when the listing has a real building name or street address.
+ * City / postcode alone is not enough — show Venue TBC instead.
+ */
+function hasConcreteVenue(row) {
+  if (!row || typeof row !== 'object') return false;
+  const city = normalizeLocationText(row.city);
+  const address = String(row.address || row.addressLine1 || '').trim();
+  if (address && !isPlaceholderLocationText(address)) {
+    // Address that is only the city name does not count as a street.
+    if (!city || normalizeLocationText(address) !== city) return true;
+  }
+  const venue = String(row.venue || row.venueName || '').trim();
+  if (!venue || isPlaceholderLocationText(venue) || isVenueTbcText(venue)) return false;
+  if (city && normalizeLocationText(venue) === city) return false;
+  return true;
+}
+
+/**
+ * In-person events without a building/address must read as Venue TBC publicly,
+ * including when tickets are already sold and the organiser form is locked.
+ * Copy is city / Venue TBC only — never claim the organiser will send the address.
+ */
+function eventIsVenueTbc(row) {
+  if (!row || typeof row !== 'object') return false;
+  if (row.venueTbc === true || row.venue_tbc === true) return true;
+  if (looksOnlineEvent(row)) return false;
+  const fields = [row.venue, row.venueName, row.location, row.locationShort, row.location_label];
+  if (fields.some(isVenueTbcText)) return true;
+  return !hasConcreteVenue(row);
+}
+
+/** Short location line for emails / tickets when the building is still TBC. */
+function formatVenueTbcLocationLabel(row) {
+  const city =
+    String((row && row.city) || '').trim() ||
+    cityFromVenueTbcLabel(row && row.venue) ||
+    cityFromVenueTbcLabel(row && row.location_label) ||
+    '';
+  if (city) return city + ' (Venue TBC)';
+  return 'Venue TBC';
 }
 
 /**
@@ -72,7 +147,12 @@ function applyVenueTbcFields(target, cityHint) {
 
 module.exports = {
   isVenueTbcText,
+  isPlaceholderLocationText,
   cityFromVenueTbcLabel,
   venueTbcRequested,
   applyVenueTbcFields,
+  looksOnlineEvent,
+  hasConcreteVenue,
+  eventIsVenueTbc,
+  formatVenueTbcLocationLabel,
 };

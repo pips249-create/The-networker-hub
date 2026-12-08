@@ -74,9 +74,10 @@ function buildAttendeeEmailVars({
   });
   const ev = booked.eventRow || eventRow || {};
   const { event_date: eventDate, event_time: eventTime } = formatEventDateTime(ev.starts_at);
-  const eventLocation =
-    String(ev.location_label || ev.venue || ev.city || '').trim() ||
-    'See event page';
+  const { eventIsVenueTbc, formatVenueTbcLocationLabel } = require('./venue-tbc');
+  const eventLocation = eventIsVenueTbc(ev)
+    ? formatVenueTbcLocationLabel(ev)
+    : String(ev.location_label || ev.venue || ev.city || '').trim() || 'See event page';
   const siteUrl = siteBase();
   const meetingLink = normalizeMeetingLink(registration.meeting_link || ev.meeting_link);
   const online = isOnlineEvent(ev, meetingLink);

@@ -11,7 +11,13 @@ const { findUserByEmail } = require('./supabase-auth');
 
 const sbOrg = require('./supabase-organiser');
 const { geocodeUkPostcode } = require('./postcode-geocode');
-const { isVenueTbcText, applyVenueTbcFields, cityFromVenueTbcLabel } = require('./venue-tbc');
+const {
+  isVenueTbcText,
+  applyVenueTbcFields,
+  cityFromVenueTbcLabel,
+  eventIsVenueTbc,
+  hasConcreteVenue,
+} = require('./venue-tbc');
 const { resolveOrganiserAccess, groupVisibleInOrganiserWorkspace, emailMatchedOrganiserIdsForSession, mergeEmailMatchedGroups } = require('./supabase-organiser-access');
 const {
   sanitizeWorkspaceForMarketing,
@@ -1005,7 +1011,19 @@ async function buildEventRow(payload, eventId, mode) {
       }
       row.location_label =
         [row.venue, row.address, row.city, row.postcode].filter(Boolean).join(', ') || null;
-      if (payload.venueTbc || isVenueTbcText(row.venue) || isVenueTbcText(payload.venue)) {
+      // Explicit TBC flag/text, or in-person with no building/address → Venue TBC.
+      if (
+        payload.venueTbc ||
+        isVenueTbcText(row.venue) ||
+        isVenueTbcText(payload.venue) ||
+        (!hasConcreteVenue(row) &&
+          eventIsVenueTbc({
+            ...row,
+            format: 'In-person',
+            meeting_type: row.meeting_type || payload.meetingType || 'in-person',
+            meeting_link: null,
+          }))
+      ) {
         const cityHint =
           String(row.city || payload.city || '').trim() ||
           cityFromVenueTbcLabel(payload.venue) ||
