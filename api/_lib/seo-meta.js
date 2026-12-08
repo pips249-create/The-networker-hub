@@ -942,22 +942,26 @@ async function buildNetworkingRegionMeta(slug, origin) {
       ? `${eventCount} upcoming ${eventCount === 1 ? 'listing' : 'listings'}`
       : '';
 
+  // Keep meta descriptions in the ~120–160 band Bing/GSC audits expect, while
+  // leading with the same city / “business networking events” phrasing as the title.
   let description = trimText(copy.answerText, 160);
   if (usesBusinessNetworkingEventsTitle(region.slug)) {
-    description = trimText(
+    const opener =
       eventCount > 0
-        ? `Business networking events in ${region.name}: browse ${countBit}. Book on The Networker UK.`
-        : `Business networking events in ${region.name}. Browse upcoming meetings and organiser groups on The Networker UK.`,
+        ? `Business networking events in ${region.name}: browse ${countBit}.`
+        : `Business networking events in ${region.name}.`;
+    description = trimText(
+      `${opener} Breakfasts, evening mixers, workshops and organiser groups — filter by date and price, then book on The Networker UK.`,
       160
     );
   } else if (eventCount > 0 && region.slug !== 'online') {
     description = trimText(
-      `Networking in ${region.name}: browse ${countBit}. Book on The Networker UK.`,
+      `Networking in ${region.name}: browse ${countBit}. Find breakfast meetings, mixers, workshops and local groups — filter by date and price, then book on The Networker UK.`,
       160
     );
   } else if (eventCount > 0 && region.slug === 'online') {
     description = trimText(
-      `Browse ${countBit} online. Book on The Networker UK.`,
+      `Browse ${countBit} of online networking — webinars, hybrid sessions and virtual meetings. Filter by date and price, then book on The Networker UK.`,
       160
     );
   }

@@ -58,7 +58,7 @@ window.HUB_SEO_STATIC = {
   },
   "for-organisers": {
     "path": "/for-organisers",
-    "title": "Your networking group deserves to be found – For organisers – The Networker UK",
+    "title": "For organisers: list events & sell tickets | The Networker UK",
     "description": "Claim your free Networker UK profile, list events, collect reviews, sell tickets, and promote it on your website, LinkedIn and email signature.",
     "image": "/assets/logo-networker-uk-og.png?v=20260908og",
     "ogType": "website"

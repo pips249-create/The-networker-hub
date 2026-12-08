@@ -758,16 +758,18 @@ function hideElementById(html, id) {
 }
 
 function setImgSrcById(html, id, src, alt) {
-  if (!src) return html;
+  if (!src && !alt) return html;
   const safeId = String(id || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const re = new RegExp('(<img[^>]*\\bid=["\']' + safeId + '["\'][^>]*)(>)', 'i');
   if (!re.test(html)) return html;
   return html.replace(re, function (_m, before, close) {
     let tag = before;
-    if (/\bsrc=["'][^"']*["']/i.test(tag)) {
-      tag = tag.replace(/\bsrc=["'][^"']*["']/i, 'src="' + escapeHtml(src) + '"');
-    } else {
-      tag += ' src="' + escapeHtml(src) + '"';
+    if (src) {
+      if (/\bsrc=["'][^"']*["']/i.test(tag)) {
+        tag = tag.replace(/\bsrc=["'][^"']*["']/i, 'src="' + escapeHtml(src) + '"');
+      } else {
+        tag += ' src="' + escapeHtml(src) + '"';
+      }
     }
     if (alt) {
       if (/\balt=["'][^"']*["']/i.test(tag)) {
@@ -828,6 +830,9 @@ function injectEventDetailContent(html, meta) {
   out = setElementTextById(out, 'ev-format', ssr.format);
   if (ssr.imageUrl) {
     out = setImgSrcById(out, 'ev-hero-img', ssr.imageUrl, ssr.title);
+  } else if (ssr.title) {
+    // Placeholder hero still needs a real alt (Bing flags empty alt="").
+    out = setImgSrcById(out, 'ev-hero-img', '', ssr.title);
   }
   if (ssr.hostUrl) {
     out = out.replace(
