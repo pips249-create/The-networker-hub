@@ -29,10 +29,10 @@
     webinar: 'Webinar',
     session: 'Masterclass',
     masterclass: 'Masterclass',
-    'sport & social': 'Meeting',
-    'sport and social': 'Meeting',
-    'sports & social': 'Meeting',
-    'sport networking': 'Meeting',
+    'sport & social': 'Events',
+    'sport and social': 'Events',
+    'sports & social': 'Events',
+    'sport networking': 'Events',
     exhibition: 'Exhibition',
     'awards ceremony': 'Meeting',
     awards: 'Meeting',
@@ -60,8 +60,10 @@
     if (/seminar/i.test(t)) return 'Seminar';
     if (/\bmasterclass\b/i.test(t) || /\bsession\b/i.test(t)) return 'Masterclass';
     if (/conference|summit/i.test(t)) return 'Conference';
-    if (/festival|award|netwalk|golf|padel|tennis|sport|social sport/i.test(t)) {
-      return 'Meeting';
+    if (/award/i.test(t)) return 'Meeting';
+    // Golf, padel, netwalk and other sport-led networking are Events, not Meetings.
+    if (/festival|netwalk|golf|padel|tennis|sport|social sport|paint\s*&\s*sip/i.test(t)) {
+      return 'Events';
     }
     if (/women/i.test(t) && /network|only|business/i.test(t)) return 'Meeting';
     if (/meeting|networking|breakfast|lunch/i.test(t)) return 'Meeting';

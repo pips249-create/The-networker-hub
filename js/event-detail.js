@@ -2876,6 +2876,37 @@
     }
   }
 
+  function isNetworkerBrandShareImage(url) {
+    return /logo-networker-uk-og|logo-networker-uk-on-dark|networker-uk-og|find.your.next.event/i.test(
+      String(url || '')
+    );
+  }
+
+  function isUsableSoftLandingHeroPhoto(url) {
+    const src = String(url || '').trim();
+    if (!src) return false;
+    if (isNetworkerBrandShareImage(src)) return false;
+    if (/event-placeholder|\/assets\/placeholders\//i.test(src)) return false;
+    return true;
+  }
+
+  function applySoftLandingHero(stub) {
+    const hero = document.getElementById('ev-hero-img');
+    if (!hero) return;
+    const photo = String((stub && (stub.photo || stub.imageUrl)) || '').trim();
+    hero.classList.remove('is-logo-cover');
+    if (isUsableSoftLandingHeroPhoto(photo)) {
+      hero.classList.remove('is-soft-landing-empty');
+      hero.style.display = '';
+      hero.src = photo;
+      hero.alt = (stub && stub.title) || 'Event';
+      return;
+    }
+    hero.removeAttribute('src');
+    hero.alt = '';
+    hero.classList.add('is-soft-landing-empty');
+  }
+
   function renderEndedNavLinks(ev, actionsEl) {
     if (!actionsEl) return;
     const links = [];
@@ -2907,6 +2938,42 @@
         }
       }
     }
+  }
+
+  function showTicketSoftLanding(ev, options) {
+    const opts = options || {};
+    const panel = document.getElementById('tickets');
+    const soft = document.getElementById('ticket-soft-landing');
+    const titleEl = document.getElementById('ticket-soft-landing-title');
+    const textEl = document.getElementById('ticket-soft-landing-text');
+    const actionsEl = document.getElementById('ticket-soft-landing-actions');
+    if (!panel || !soft) return;
+
+    const city = String((ev && (ev.city || ev.outcode)) || '').trim();
+    const orgName = String((ev && ev.organiser) || '').trim();
+    const title =
+      opts.title ||
+      (opts.cancelled ? 'This event was cancelled' : 'This event has ended');
+    const text =
+      opts.text ||
+      (opts.cancelled
+        ? 'It is no longer available to book. See upcoming events' +
+          (orgName ? ' from ' + orgName : '') +
+          (city ? ' or more in ' + city : '') +
+          '.'
+        : 'Tickets are no longer available. See upcoming events' +
+          (orgName ? ' from ' + orgName : '') +
+          (city ? ' or more networking in ' + city : '') +
+          '.');
+
+    if (titleEl) titleEl.textContent = title;
+    if (textEl) textEl.textContent = text;
+    renderEndedNavLinks(ev || {}, actionsEl);
+    soft.hidden = false;
+    panel.classList.add('is-soft-landing', 'is-unavailable');
+    document.documentElement.classList.add('is-soft-landing');
+    const page = document.querySelector('.event-detail-page');
+    if (page) page.classList.add('is-soft-landing');
   }
 
   function mountEndedReviewActions(ev, options) {
@@ -6921,7 +6988,7 @@
       window.hubEventPreview && window.hubEventPreview.readForRoute(route);
     if (!preview || !preview.image) {
       const seoImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
-      if (seoImage) {
+      if (seoImage && !isNetworkerBrandShareImage(seoImage)) {
         preview = {
           id: route && route.id,
           slug: route && route.slug,
@@ -6929,6 +6996,9 @@
           title: document.title.replace(/\s+[–-]\s+The Networker UK\s*$/i, ''),
         };
       }
+    }
+    if (preview && preview.image && isNetworkerBrandShareImage(preview.image)) {
+      preview = Object.assign({}, preview, { image: '' });
     }
     if (preview && preview.image) {
       window.hubEventPreview.applyToOverlay('event-detail-load-overlay', preview);
@@ -7017,6 +7087,7 @@
     document.title = title + ' – The Networker UK';
     setText('ev-title', title);
     setText('ev-trail-current', title);
+    applySoftLandingHero(stub);
     const aboutLead = document.getElementById('ev-about-lead');
     if (aboutLead) {
       aboutLead.textContent = data.message || 'This event is no longer available to book.';
@@ -7028,31 +7099,25 @@
         ? 'Attended? Use the review options above if you have a Hub ticket or a confirmation email — or explore upcoming networking from this organiser.'
         : 'Explore upcoming networking from this organiser or across the platform.';
     }
-    applyEndedEventBanner(stub, {
-      force: true,
+    const softTitle = cancelled
+      ? 'This event was cancelled'
+      : ended
+        ? 'This event has ended'
+        : 'Event unavailable';
+    const softText = data.message || '';
+    // Soft-landing notice belongs in the checkout panel (not under the title).
+    showTicketSoftLanding(stub, {
       cancelled: cancelled,
-      eventId: stub.id || '',
-      title: cancelled
-        ? 'This event was cancelled'
-        : ended
-          ? 'This event has ended'
-          : 'Event unavailable',
-      text: data.message || '',
+      title: softTitle,
+      text: softText,
     });
+    const underTitleBanner = document.getElementById('ev-ended-banner');
+    if (underTitleBanner) underTitleBanner.hidden = true;
     const buy = document.getElementById('buy-btn');
-    const panel = document.getElementById('tickets');
-    if (panel) panel.classList.add('is-unavailable');
     if (buy) {
       buy.disabled = true;
       buy.classList.add('cta-btn-disabled');
       buy.textContent = cancelled ? 'Cancelled' : ended ? 'Event ended' : 'Unavailable';
-    }
-    const tiersEl = document.getElementById('ticket-tiers');
-    if (tiersEl) {
-      tiersEl.innerHTML =
-        '<p class="ticket-load-hint">' +
-        escapeHtml(data.message || 'Tickets are not available.') +
-        '</p>';
     }
     setText(
       'ev-related-title',

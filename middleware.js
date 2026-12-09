@@ -757,6 +757,53 @@ function hideElementById(html, id) {
   });
 }
 
+function addClassToElementById(html, id, className) {
+  const safeId = String(id || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const safeClass = String(className || '').trim();
+  if (!safeClass) return html;
+  const re = new RegExp('(<[^>]*\\bid=["\']' + safeId + '["\'][^>]*)(>)', 'i');
+  if (!re.test(html)) return html;
+  return html.replace(re, function (_m, before, close) {
+    let tag = before;
+    let trailingSlash = '';
+    if (/\/\s*$/.test(tag)) {
+      tag = tag.replace(/\/\s*$/, '');
+      trailingSlash = ' /';
+    }
+    if (new RegExp('\\b' + safeClass.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(tag)) {
+      return tag + trailingSlash + close;
+    }
+    if (/\bclass=["'][^"']*["']/i.test(tag)) {
+      tag = tag.replace(/\bclass=["']([^"']*)["']/i, function (_cm, existing) {
+        return 'class="' + existing + ' ' + safeClass + '"';
+      });
+    } else {
+      tag += ' class="' + safeClass + '"';
+    }
+    return tag + trailingSlash + close;
+  });
+}
+
+function addClassToBody(html, className) {
+  const safeClass = String(className || '').trim();
+  if (!safeClass) return html;
+  return String(html || '').replace(/<body([^>]*)>/i, function (_m, attrs) {
+    if (new RegExp('\\b' + safeClass.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(attrs)) {
+      return '<body' + attrs + '>';
+    }
+    if (/\bclass=["'][^"']*["']/i.test(attrs)) {
+      return (
+        '<body' +
+        attrs.replace(/\bclass=["']([^"']*)["']/i, function (_cm, existing) {
+          return 'class="' + existing + ' ' + safeClass + '"';
+        }) +
+        '>'
+      );
+    }
+    return '<body' + attrs + ' class="' + safeClass + '">';
+  });
+}
+
 function setImgSrcById(html, id, src, alt) {
   if (!src && !alt) return html;
   const safeId = String(id || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -832,7 +879,11 @@ function injectEventDetailContent(html, meta) {
     out = setImgSrcById(out, 'ev-hero-img', ssr.imageUrl, ssr.title);
   } else if (ssr.title) {
     // Placeholder hero still needs a real alt (Bing flags empty alt="").
+    // Soft landings: leave the frame empty (gradient only) — never Hub brand OG.
     out = setImgSrcById(out, 'ev-hero-img', '', ssr.title);
+    if (ssr.softLandingCheckout) {
+      out = addClassToElementById(out, 'ev-hero-img', 'is-soft-landing-empty');
+    }
   }
   if (ssr.hostUrl) {
     out = out.replace(
@@ -850,9 +901,23 @@ function injectEventDetailContent(html, meta) {
     out = setElementTextById(out, 'ev-host-profile-link', 'View organiser page →');
   }
   if (ssr.ended) {
-    out = unhideElementById(out, 'ev-ended-banner');
-    out = setElementTextById(out, 'ev-ended-banner-title', ssr.endedTitle || 'This event has ended');
-    out = setElementTextById(out, 'ev-ended-banner-text', ssr.endedText || '');
+    if (ssr.softLandingCheckout) {
+      out = unhideElementById(out, 'ticket-soft-landing');
+      out = setElementTextById(
+        out,
+        'ticket-soft-landing-title',
+        ssr.endedTitle || 'This event has ended'
+      );
+      out = setElementTextById(out, 'ticket-soft-landing-text', ssr.endedText || '');
+      out = addClassToElementById(out, 'tickets', 'is-soft-landing');
+      out = addClassToElementById(out, 'tickets', 'is-unavailable');
+      out = addClassToBody(out, 'is-soft-landing');
+      out = hideElementById(out, 'ev-ended-banner');
+    } else {
+      out = unhideElementById(out, 'ev-ended-banner');
+      out = setElementTextById(out, 'ev-ended-banner-title', ssr.endedTitle || 'This event has ended');
+      out = setElementTextById(out, 'ev-ended-banner-text', ssr.endedText || '');
+    }
   }
 
   // Crawlers often ignore `hidden` and still read shell placeholders — clear them once SSR has real facts.

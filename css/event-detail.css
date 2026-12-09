@@ -232,6 +232,11 @@ a:hover {
   background: linear-gradient(145deg, #f6f1fa 0%, #e8eef6 55%, #dde7f2 100%);
 }
 
+/* Soft-landing / cancelled: keep the hero frame, never show Hub brand OG art */
+.hero img.is-soft-landing-empty {
+  display: none;
+}
+
 .hero-badges {
   position: absolute;
   top: 20px;
@@ -1882,12 +1887,87 @@ a:hover {
   cursor: not-allowed;
 }
 
+.ticket-soft-landing {
+  margin: 0 0 0.85rem;
+  padding: 0.95rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.ticket-soft-landing[hidden] {
+  display: none !important;
+}
+
+.ticket-soft-landing-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ticket-soft-landing-text {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.ticket-soft-landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.ticket-soft-landing-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.55rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #0f172a;
+}
+
+.ticket-soft-landing-actions a.ev-ended-primary {
+  border-color: #1e3a5f;
+  background: #1e3a5f;
+  color: #fff;
+}
+
+.ticket-panel.is-soft-landing .ticket-header,
+.ticket-panel.is-soft-landing #ticket-purchase-view,
+.ticket-panel.is-soft-landing #ev-series-dates,
+.ticket-panel.is-soft-landing #buy-btn,
+.ticket-panel.is-soft-landing .ticket-foot,
+.ticket-panel.is-soft-landing #ticket-sales-nudge,
+.ticket-panel.is-soft-landing #ticket-sales-scheduled,
+.ticket-panel.is-soft-landing #ticket-sales-alert,
+.ticket-panel.is-soft-landing #ev-urgency,
+.ticket-panel.is-soft-landing #ev-refund-badge,
+.ticket-panel.is-soft-landing #ev-refund-details,
+.ticket-panel.is-soft-landing .checkout-signin-gate,
+.ticket-panel.is-soft-landing .checkout-profile-gate,
+.ticket-panel.is-soft-landing #external-booking-signin-nudge {
+  display: none !important;
+}
+
 .ev-ended-banner {
   margin: 0.85rem 0 0;
   padding: 0.9rem 1rem;
   border-radius: 0.75rem;
   border: 1px solid #e2e8f0;
   background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+/* Soft landing: cancelled/ended notice lives in the checkout panel instead */
+.event-detail-page.is-soft-landing .ev-ended-banner {
+  display: none !important;
 }
 
 .ev-ended-banner-title {

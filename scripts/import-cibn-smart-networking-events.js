@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 /**
- * CIBN Connect — SMART Networking (online every Thursday from Jan 2027).
- * Source: https://cibnconnect.com/events
+ * CIBN Connect weekly online clubs (from https://cibnconnect.com/events).
+ * - SMART Networking — Thursdays 21:00 UK
+ * - Boss Club — Thursdays 14:30 UK
+ * - Positively Women's — Tuesdays 20:00 UK
+ * - Monday Multipliers — Mondays 14:30 UK
+ *
+ * Horizon: Jan 2027 → end of Jul 2027 (≥7 months).
  *
  * Usage:
  *   node scripts/import-cibn-smart-networking-events.js
@@ -25,51 +30,119 @@ const {
   normalizeExternalPriceLabel,
 } = require('../api/_lib/connected-booking-util');
 const { planSeriesDateUpsert } = require('./lib/coverage-event-upsert');
+const { parseEventDateInputToUtcIso } = require('../api/_lib/event-timezone');
 
 const APPLY = process.argv.includes('--apply');
-const SOURCE_PREFIX = 'cibn-smart';
 const ORGANISER_ID = '2f39e9b8-e10f-4682-8486-7fb56a70f6f9';
-const BOOKING_URL = 'https://cibnconnect.com/events';
-const IMAGE_URL =
-  'https://assets.cdn.filesafe.space/wumSnehZIFHPc1tM1nlP/media/6891402f90250339c77a37bc.png';
+const RANGE_END = '2027-07-31';
 
-const DESCRIPTION = `Ready to network like a pro? This club is your workshop for honing your skills and getting tangible results. We dive deep into best practices so you can stop guessing and start building a powerful network with confidence.
-
-SMART Networking meets online every Thursday — practical advice, tools, and strategies for every level of networker.
-
-Brought to you by CIBN Connect. Register on the CIBN events page.`;
-
-function thursdays(fromIso, count) {
+/** Weekdays: 0=Sun … 4=Thu */
+function weekdaysUntil(fromIso, weekday, endIso) {
   const out = [];
+  const end = new Date(endIso + 'T12:00:00');
   let d = new Date(fromIso + 'T12:00:00');
-  while (out.length < count) {
-    if (d.getDay() === 4) out.push(d.toISOString().slice(0, 10));
-    d.setDate(d.getDate() + 1);
+  while (d.getDay() !== weekday) d.setDate(d.getDate() + 1);
+  while (d <= end) {
+    out.push(d.toISOString().slice(0, 10));
+    d.setDate(d.getDate() + 7);
   }
   return out;
 }
 
-/** @type {Array<Record<string, string>>} */
-const EVENTS = [];
-
-// First Thursday of Jan 2027 → ~26 weeks through early July
-for (const day of thursdays('2027-01-07', 26)) {
-  EVENTS.push({
+const SERIES = [
+  {
+    key: 'smart',
     title: 'SMART Networking — Online Business Networking',
     titleMatch: 'SMART Networking',
-    eventType: 'Meeting',
-    eventFormat: 'Online',
-    date: `${day}T18:00:00`,
-    endDate: `${day}T19:00:00`,
-    venue: 'Online',
-    city: 'Online',
-    postcode: '',
-    description: DESCRIPTION,
+    weekday: 4,
+    firstDay: '2027-01-07',
+    startTime: '21:00:00',
+    endTime: '22:00:00',
+    bookingUrl: 'https://api.leadconnectorhq.com/widget/booking/MCI1dOYarlh7Ou0a1hlt',
+    imageUrl:
+      'https://assets.cdn.filesafe.space/wumSnehZIFHPc1tM1nlP/media/6891402f90250339c77a37bc.png',
     priceLabel: 'Register Now',
-    bookingUrl: BOOKING_URL,
-    imageUrl: IMAGE_URL,
-    sourceId: `${SOURCE_PREFIX}:${day}`,
-  });
+    description: `Ready to network like a pro? This club is your workshop for honing your skills and getting tangible results. We dive deep into best practices so you can stop guessing and start building a powerful network with confidence.
+
+SMART Networking meets online every Thursday at 9pm (UK) — practical advice, tools, and strategies for every level of networker.
+
+Brought to you by CIBN Connect.`,
+  },
+  {
+    key: 'boss',
+    title: 'Boss Club — Online Networking',
+    titleMatch: 'Boss Club',
+    weekday: 4,
+    firstDay: '2027-01-07',
+    startTime: '14:30:00',
+    endTime: '15:30:00',
+    bookingUrl: 'https://api.leadconnectorhq.com/widget/booking/8KMVimBbtF3X7vPZSnH3',
+    imageUrl:
+      'https://assets.cdn.filesafe.space/wumSnehZIFHPc1tM1nlP/media/68a3a3158a93406de513413c.webp',
+    priceLabel: 'Register Now',
+    description: `Join Chris Breen for this weekly online networking and strategy meeting.
+
+The BOSS networking club features new topics every week. These topics encourage healthy learning activities, and afford you the opportunity to share your industry specific advice.
+
+Structure includes an introduction round where attendees get 60 seconds to introduce themselves, share who they are, what they do, and what they're looking for.
+
+Online every Thursday at 2:30pm (UK). Brought to you by CIBN Connect.`,
+  },
+  {
+    key: 'positively-womens',
+    title: "Positively Women's — Online Networking",
+    titleMatch: "Positively Women's",
+    weekday: 2,
+    firstDay: '2027-01-05',
+    startTime: '20:00:00',
+    endTime: '21:00:00',
+    bookingUrl: 'https://api.leadconnectorhq.com/widget/booking/cwuS9PYWFCin0AjXOK8L',
+    imageUrl:
+      'https://assets.cdn.filesafe.space/wumSnehZIFHPc1tM1nlP/media/68a3a3358a93407ca41344a7.webp',
+    priceLabel: 'Register Now',
+    description: `Join this weekly women's networking group, where community and relationship building are top of mind. This fantastic group of business owners is famously friendly and supportive, and you will be able to book meetings on the spot.
+
+60-second introductions — share who you are, what you do, and what you're looking for.
+
+Online every Tuesday at 8pm (UK). Brought to you by CIBN Connect.`,
+  },
+  {
+    key: 'monday-multipliers',
+    title: 'Monday Multipliers — Online Networking',
+    titleMatch: 'Monday Multipliers',
+    weekday: 1,
+    firstDay: '2027-01-04',
+    startTime: '14:30:00',
+    endTime: '15:30:00',
+    bookingUrl: 'https://link.cibnconnect.com/widget/bookings/monday-multipliers',
+    imageUrl:
+      'https://assets.cdn.filesafe.space/wumSnehZIFHPc1tM1nlP/media/69cc63586ec6349381235beb.png',
+    priceLabel: 'Register Now',
+    description: `Join Michel Hancock for Monday Multipliers — a focused, high-energy environment where business owners come together before the week begins to:
+
+• Clarify top priorities
+• Strengthen strategic connections
+• Share opportunities and insights
+• Increase accountability
+• Build real momentum
+
+Online every Monday at 2:30pm (UK). Brought to you by CIBN Connect.`,
+  },
+];
+
+function buildEvents() {
+  const events = [];
+  for (const series of SERIES) {
+    for (const day of weekdaysUntil(series.firstDay, series.weekday, RANGE_END)) {
+      events.push({
+        ...series,
+        date: `${day}T${series.startTime}`,
+        endDate: `${day}T${series.endTime}`,
+        sourceId: `cibn-${series.key}:${day}`,
+      });
+    }
+  }
+  return events;
 }
 
 async function applyLinkOut(sb, eventId, spec) {
@@ -87,6 +160,43 @@ async function applyLinkOut(sb, eventId, spec) {
   if (error) console.warn('    Link Out failed', eventId, error.message);
 }
 
+async function syncExistingSmartTimes(sb) {
+  const { data: rows, error } = await sb
+    .from('events')
+    .select('id, starts_at, ends_at, title')
+    .eq('organiser_id', ORGANISER_ID)
+    .ilike('title', 'SMART Networking%');
+  if (error) throw error;
+  let updated = 0;
+  for (const row of rows || []) {
+    const start = String(row.starts_at || '');
+    const day = start.slice(0, 10);
+    if (!day) continue;
+    const nextStart = parseEventDateInputToUtcIso(`${day}T21:00:00`);
+    const nextEnd = parseEventDateInputToUtcIso(`${day}T22:00:00`);
+    if (row.starts_at === nextStart && row.ends_at === nextEnd) continue;
+    if (!APPLY) {
+      console.log(`  · would retime SMART ${day} → 21:00 UK`);
+      updated++;
+      continue;
+    }
+    const { error: upErr } = await sb
+      .from('events')
+      .update({
+        starts_at: nextStart,
+        ends_at: nextEnd,
+        external_booking_url: normalizeExternalBookingUrl(
+          'https://api.leadconnectorhq.com/widget/booking/MCI1dOYarlh7Ou0a1hlt'
+        ),
+        description: SERIES[0].description,
+      })
+      .eq('id', row.id);
+    if (upErr) console.warn('    retime failed', row.id, upErr.message);
+    else updated++;
+  }
+  console.log(`SMART retime: ${updated} row(s)`);
+}
+
 async function publishOne(sb, spec) {
   const occurrences = [{ date: spec.date, endDate: spec.endDate || spec.date }];
   const plan = await planSeriesDateUpsert(sb, {
@@ -98,14 +208,25 @@ async function publishOne(sb, spec) {
 
   if (plan.allDatesExist) {
     console.log(`  · skip (already listed): ${spec.title} (${String(spec.date).slice(0, 10)})`);
-    if (APPLY && plan.existingRows[0]) await applyLinkOut(sb, plan.existingRows[0].id, spec);
+    if (APPLY && plan.existingRows[0]) {
+      await applyLinkOut(sb, plan.existingRows[0].id, spec);
+      if (spec.imageUrl) {
+        await sb
+          .from('events')
+          .update({
+            image_url: eventImageDbValue(spec.imageUrl),
+            description: spec.description,
+          })
+          .eq('id', plan.existingRows[0].id);
+      }
+    }
     return plan.existingRows[0] || null;
   }
 
   const base = {
     title: spec.title,
     groupId: ORGANISER_ID,
-    type: spec.eventType || 'Meeting',
+    type: 'Meeting',
     eventFormat: 'Online',
     listingStatus: 'published',
     description: spec.description,
@@ -120,7 +241,7 @@ async function publishOne(sb, spec) {
   const toCreate = plan.isNewSeries ? occurrences : plan.missing;
   if (!APPLY) {
     console.log(
-      `  · would ${plan.isNewSeries ? 'publish' : 'add dates'}: ${spec.title} | ${String(spec.date).slice(0, 16)} | ${spec.priceLabel}`
+      `  · would ${plan.isNewSeries ? 'publish' : 'add dates'}: ${spec.title} | ${String(spec.date).slice(0, 16)}`
     );
     return null;
   }
@@ -184,27 +305,37 @@ async function main() {
   const sb = getSupabaseAdmin();
   const { data: org, error } = await sb
     .from('organisers')
-    .select('id, name, website')
+    .select('id, name')
     .eq('id', ORGANISER_ID)
     .maybeSingle();
   if (error) throw error;
   if (!org) {
-    console.error('CIBN Connect organiser not found:', ORGANISER_ID);
+    console.error('CIBN Connect organiser not found');
     process.exit(1);
   }
 
+  const events = buildEvents();
   console.log(APPLY ? 'APPLY mode' : 'DRY-RUN');
-  console.log(`Organiser: ${org.name} (${org.id})`);
-  console.log(`Dates: ${EVENTS.length} Thursdays from ${String(EVENTS[0].date).slice(0, 10)}`);
+  console.log(`Organiser: ${org.name}`);
+  for (const s of SERIES) {
+    const n = events.filter((e) => e.key === s.key).length;
+    console.log(
+      `  ${s.title}: ${n} dates · ${s.startTime.slice(0, 5)} UK · ${s.firstDay} → ${RANGE_END}`
+    );
+  }
 
+  console.log('\nRetiming existing SMART Networking rows to 21:00…');
+  await syncExistingSmartTimes(sb);
+
+  console.log('\nPublishing / extending series…');
   let published = 0;
   let skipped = 0;
-  for (const spec of EVENTS) {
+  for (const spec of events) {
     const result = await publishOne(sb, spec);
     if (result) published++;
     else skipped++;
   }
-  console.log(`Done. published/touched=${published} skipped/dry=${skipped} total=${EVENTS.length}`);
+  console.log(`Done. published/touched=${published} skipped/dry=${skipped} total=${events.length}`);
 }
 
 main().catch((e) => {

@@ -1511,6 +1511,7 @@ async function buildEventSoftLanding(sb, row, organiser) {
       organiser: orgName,
       organiserId: row.organiser_id || null,
       organiserSlug: orgSlug || null,
+      photo: String(row.image_url || row.photo_url || '').trim() || null,
     },
     related: publicRelated,
   };

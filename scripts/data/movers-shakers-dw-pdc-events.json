@@ -1,0 +1,143 @@
+{
+  "movers": [
+    {
+      "organiserId": "051cb4b1-d56c-433f-9787-362dc11d52e3",
+      "organiserName": "Movers & Shakers",
+      "eventType": "Networking",
+      "eventFormat": "In person",
+      "priceLabel": "£185 + VAT",
+      "bookingUrl": "https://www.moversandshakers.co.uk/events/book/2165",
+      "infoUrl": "https://www.moversandshakers.co.uk/events/the-year-ahead-2027",
+      "imageUrl": "https://www.moversandshakers.co.uk/images/uploads/images/_box-quarter/June_2020_Exterior_-_Damien_Hewetson_6.jpg",
+      "titleMatch": "UK Real Estate: The Year Ahead 2027",
+      "title": "UK Real Estate: The Year Ahead 2027",
+      "date": "2027-01-27T07:30:00",
+      "endDate": "2027-01-27T11:30:00",
+      "venue": "The Savoy",
+      "addressLine1": "Strand",
+      "city": "London",
+      "postcode": "WC2R 0EZ",
+      "locationLabel": "The Savoy, Strand, London WC2R 0EZ",
+      "description": "Movers & Shakers' annual flagship cross-sector breakfast forum at The Savoy Grand Ballroom — senior leaders, investors, developers, occupiers, advisers and public-sector decision-makers assessing prospects, opportunities and challenges shaping UK real estate in 2027. Early-bird networking from 7.30am, formal start 8.00am, speakers and panel through to 10.45am, with optional Networking Café until 11.30am."
+    },
+    {
+      "organiserId": "051cb4b1-d56c-433f-9787-362dc11d52e3",
+      "organiserName": "Movers & Shakers",
+      "eventType": "Networking",
+      "eventFormat": "In person",
+      "priceLabel": "£185 + VAT",
+      "bookingUrl": "https://www.moversandshakers.co.uk/events/book/2166",
+      "infoUrl": "https://www.moversandshakers.co.uk/events/property-networking-breakfast-2",
+      "imageUrl": "https://www.moversandshakers.co.uk/images/uploads/images/_box-quarter/June_2020_Exterior_-_Damien_Hewetson_6.jpg",
+      "titleMatch": "Property Networking Breakfast — Movers",
+      "title": "Property Networking Breakfast",
+      "date": "2027-03-23T07:30:00",
+      "endDate": "2027-03-23T11:30:00",
+      "venue": "The Savoy",
+      "addressLine1": "Strand",
+      "city": "London",
+      "postcode": "WC2R 0EZ",
+      "locationLabel": "The Savoy, Strand, London WC2R 0EZ",
+      "description": "Movers & Shakers Property Networking Breakfast at The Savoy — the industry's must-attend morning forum bringing together the Who's Who in UK real estate for early-bird networking from 7.30am, breakfast, keynotes and panel debate, then Networking Café until 11.30am."
+    },
+    {
+      "organiserId": "051cb4b1-d56c-433f-9787-362dc11d52e3",
+      "organiserName": "Movers & Shakers",
+      "eventType": "Networking",
+      "eventFormat": "In person",
+      "priceLabel": "£185 + VAT",
+      "bookingUrl": "https://www.moversandshakers.co.uk/events/book/2167",
+      "infoUrl": "https://www.moversandshakers.co.uk/events/annual-residential-breakfast-3",
+      "imageUrl": "https://www.moversandshakers.co.uk/images/uploads/images/_box-quarter/June_2020_Exterior_-_Damien_Hewetson_6.jpg",
+      "titleMatch": "Annual Residential Breakfast",
+      "title": "Annual Residential Breakfast",
+      "date": "2027-05-06T07:30:00",
+      "endDate": "2027-05-06T11:30:00",
+      "venue": "The Savoy",
+      "addressLine1": "Strand",
+      "city": "London",
+      "postcode": "WC2R 0EZ",
+      "locationLabel": "The Savoy, Strand, London WC2R 0EZ",
+      "description": "Movers & Shakers Annual Residential Breakfast at The Savoy Grand Ballroom — senior residential and living-sector leaders for networking from 7.30am, full English breakfast, keynotes and panel content through 10.45am, with optional Networking Café until 11.30am."
+    }
+  ],
+  "pdc": {
+    "createOrg": {
+      "name": "Property Directors Club",
+      "website": "https://propertydirectorsclub.co.uk/",
+      "description": "Monthly senior property networking in Hull for directors, investors, landlords, developers and industry specialists — market insights, collaboration workshops and high-level conversations at The Lexington Rooftop Bar.",
+      "photoDomain": "propertydirectorsclub.co.uk"
+    },
+    "series": {
+      "eventType": "Networking",
+      "eventFormat": "In person",
+      "priceLabel": "",
+      "bookingUrl": "https://propertydirectorsclub.co.uk/property-directors-club",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/682223996580df11260087bf/095d3c2e-6b5e-4951-afd0-d9f428514c17/Monthly+Meeting+-+April+2026.jpg",
+      "titleMatch": "Property Directors Club Monthly",
+      "title": "Property Directors Club Monthly",
+      "venue": "The Lexington Rooftop Bar, DoubleTree by Hilton Hull",
+      "addressLine1": "24-26 Paragon Street",
+      "city": "Hull",
+      "postcode": "HU1 3ND",
+      "locationLabel": "The Lexington Rooftop Bar, DoubleTree by Hilton Hull, 24-26 Paragon Street, Hull HU1 3ND",
+      "description": "Monthly Property Directors Club gathering for directors, investors and senior decision-makers across Hull & East Yorkshire property. Arrival and welcome drinks from 1.00pm, market insights and speakers, collaboration workshop, then high-level networking until 4.30pm. Held on the 3rd Thursday of every month at The Lexington Rooftop Bar.",
+      "startTime": "13:00",
+      "endTime": "16:30",
+      "dates": [
+        "2027-01-21",
+        "2027-02-18",
+        "2027-03-18",
+        "2027-04-15",
+        "2027-05-20",
+        "2027-06-17",
+        "2027-07-15",
+        "2027-08-19",
+        "2027-09-16",
+        "2027-10-21",
+        "2027-11-18",
+        "2027-12-16"
+      ]
+    }
+  },
+  "dwWebinars": {
+    "organiserId": "3f370f71-01f5-4abd-87a1-6a128f0ed781",
+    "bookingUrl": "https://vdkz5ibxhp.zite.so",
+    "imageUrl": "https://s3.thedelegatewranglers.com/images/Onboarding-Header-4.jpg",
+    "series": [
+      {
+        "title": "DW Onboarding Webinar (FREE)",
+        "titleMatch": "DW Onboarding Webinar (FREE)",
+        "eventType": "Webinar",
+        "eventFormat": "Online",
+        "priceLabel": "Free",
+        "description": "Free 30-minute Delegate Wranglers onboarding webinar with Diane Thompson. Ideal if you've just joined, haven't had time to explore the platform, or want a refresher on Supplier Hour, Event Hour and the other ways DW helps event professionals grow. Leave with a clearer map of the community and how to get started.",
+        "occurrences": [
+          { "date": "2027-01-19T10:00:00", "endDate": "2027-01-19T10:30:00" },
+          { "date": "2027-02-16T10:00:00", "endDate": "2027-02-16T10:30:00" },
+          { "date": "2027-03-16T10:00:00", "endDate": "2027-03-16T10:30:00" },
+          { "date": "2027-04-06T10:00:00", "endDate": "2027-04-06T10:30:00" },
+          { "date": "2027-05-18T10:00:00", "endDate": "2027-05-18T10:30:00" },
+          { "date": "2027-06-15T10:00:00", "endDate": "2027-06-15T10:30:00" }
+        ]
+      },
+      {
+        "title": "DW Superstars Membership Webinar (FREE)",
+        "titleMatch": "DW Superstars Membership Webinar",
+        "eventType": "Webinar",
+        "eventFormat": "Online",
+        "priceLabel": "Free",
+        "description": "Free 30-minute webinar on DW Superstars membership with Diane Thompson — testimonials, press releases, multi-seat community access, discounted job ads, calendar listings, early trade-show opportunities and how to make the membership work harder for your business.",
+        "occurrences": [
+          { "date": "2026-12-09T10:00:00", "endDate": "2026-12-09T10:30:00" },
+          { "date": "2027-01-20T10:00:00", "endDate": "2027-01-20T10:30:00" },
+          { "date": "2027-02-17T10:00:00", "endDate": "2027-02-17T10:30:00" },
+          { "date": "2027-03-17T10:00:00", "endDate": "2027-03-17T10:30:00" },
+          { "date": "2027-04-07T10:00:00", "endDate": "2027-04-07T10:30:00" },
+          { "date": "2027-05-19T10:00:00", "endDate": "2027-05-19T10:30:00" },
+          { "date": "2027-06-16T10:00:00", "endDate": "2027-06-16T10:30:00" }
+        ]
+      }
+    ]
+  }
+}

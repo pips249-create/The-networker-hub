@@ -468,6 +468,17 @@ function buildSoftLandingEventMeta(row, organiser, origin) {
       ? `Tickets are no longer available. Browse upcoming networking in ${city || 'this city'} or leave a review if you attended.`
       : 'Tickets are no longer available. If you attended, use your review email link or sign in to leave feedback — otherwise browse upcoming events.';
 
+  // Soft-landing hero: keep a real event photo when present — never Hub brand OG art.
+  const rawHero = String((row && (row.image_url || row.photo_url)) || '').trim();
+  const brandHero = /logo-networker-uk-og|logo-networker-uk-on-dark|networker-uk-og/i.test(rawHero);
+  const placeholderHero = /event-placeholder|\/assets\/placeholders\//i.test(rawHero);
+  let softLandingImageUrl = '';
+  if (rawHero && !brandHero && !placeholderHero) {
+    softLandingImageUrl = rawHero.startsWith('http')
+      ? rawHero
+      : absoluteUrl(origin, rawHero.startsWith('/') ? rawHero : '/' + rawHero);
+  }
+
   return {
     ok: true,
     type: 'event',
@@ -494,8 +505,10 @@ function buildSoftLandingEventMeta(row, organiser, origin) {
       hostUrl: orgSlug
         ? absoluteUrl(origin, '/organisers/' + encodeURIComponent(orgSlug))
         : '',
-      imageUrl: '',
+      imageUrl: softLandingImageUrl,
       ended: true,
+      softLandingCheckout: true,
+      cancelled: cancelled,
       endedTitle,
       endedText,
       browseEventsUrl: cityHubUrl || absoluteUrl(origin, '/events/'),

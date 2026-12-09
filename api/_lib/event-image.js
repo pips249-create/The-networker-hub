@@ -20,6 +20,25 @@ function normalizeEventPhotoUrl(raw) {
   const cdnMatch = s.match(/https?:\/\/cdn\.evbuc\.com\/[^\s"'<>]+/i);
   if (cdnMatch) return cdnMatch[0];
 
+  // Eventbrite often wraps CDN originals as img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2F...
+  const enc = s.match(/cdn\.evbuc\.com%2Fimages%2F[^?&"'\\\s]+/i);
+  if (enc) {
+    try {
+      return decodeURIComponent('https://' + enc[0].replace(/%2F/gi, '/')).split('?')[0];
+    } catch {
+      /* keep going */
+    }
+  }
+  if (/^https?:\/\/img\.evbuc\.com\//i.test(s)) {
+    const rest = s.replace(/^https?:\/\/img\.evbuc\.com\//i, '');
+    try {
+      const decoded = decodeURIComponent(rest);
+      if (/^https?:\/\/cdn\.evbuc\.com\//i.test(decoded)) return decoded.split('?')[0];
+    } catch {
+      /* keep original */
+    }
+  }
+
   if (/^https?:\/\//i.test(s)) return s;
   return s;
 }
