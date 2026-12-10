@@ -262,6 +262,7 @@
   var checkOnline = document.getElementById('check-online');
   var checkFreeOnly = document.getElementById('filter-free-only');
   var checkFiveStarsOnly = document.getElementById('filter-five-stars-only');
+  var nicheSelect = document.getElementById('filter-niche');
   var todMorning = null;
   var todLunch = null;
   var todEvening = null;
@@ -290,6 +291,63 @@
   var sortAutoNudged = false;
   var FILTER_STORAGE_KEY = 'hubEventBrowseFilters';
   var BROWSE_ALL_EVENTS_HREF = '/events/?browse=all';
+
+  function selectedNicheId() {
+    return nicheSelect ? String(nicheSelect.value || '').trim() : '';
+  }
+
+  function fillNicheSelect() {
+    if (!nicheSelect) return;
+    if (window.HubEventNicheTags && typeof window.HubEventNicheTags.fillNicheTagSelect === 'function') {
+      window.HubEventNicheTags.fillNicheTagSelect(nicheSelect, selectedNicheId());
+    }
+  }
+
+  function applyUrlNiche() {
+    if (!nicheSelect) return;
+    try {
+      var raw = String(new URLSearchParams(location.search).get('niche') || '')
+        .trim()
+        .toLowerCase();
+      if (!raw) return;
+      var tag =
+        window.HubEventNicheTags && typeof window.HubEventNicheTags.nicheTagById === 'function'
+          ? window.HubEventNicheTags.nicheTagById(raw)
+          : null;
+      var value = tag ? tag.id : raw;
+      for (var i = 0; i < nicheSelect.options.length; i++) {
+        if (nicheSelect.options[i].value === value) {
+          nicheSelect.value = value;
+          return;
+        }
+      }
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function eventMatchesNiche(ev) {
+    var id = selectedNicheId();
+    if (!id) return true;
+    var tag =
+      window.HubEventNicheTags && typeof window.HubEventNicheTags.nicheTagById === 'function'
+        ? window.HubEventNicheTags.nicheTagById(id)
+        : null;
+    var label = tag ? String(tag.label || '').toLowerCase() : id.toLowerCase();
+    var list = [];
+    if (ev && Array.isArray(ev.industries)) list = ev.industries;
+    else if (ev && Array.isArray(ev.niches)) list = ev.niches;
+    else if (ev && ev.industry) list = [ev.industry];
+    if (!list.length) return false;
+    for (var i = 0; i < list.length; i++) {
+      var item = String(list[i] || '').trim().toLowerCase();
+      if (item === label || item === id.toLowerCase()) return true;
+    }
+    return false;
+  }
+
+  fillNicheSelect();
+  applyUrlNiche();
 
   function activeTimeOfDayBuckets() {
     var buckets = [];
@@ -1130,6 +1188,8 @@
       return false;
     }
 
+    if (!window.hubServerBrowse && !eventMatchesNiche(ev)) return false;
+
     return true;
   }
 
@@ -1311,6 +1371,7 @@
           nearRadius: String(getLocationRadiusMiles()),
           freeOnly: !!(checkFreeOnly && checkFreeOnly.checked),
           fiveStarsOnly: !!(checkFiveStarsOnly && checkFiveStarsOnly.checked),
+          niche: selectedNicheId(),
           inPerson: !!(checkInPerson && checkInPerson.checked),
           online: !!(checkOnline && checkOnline.checked),
           timeOfDay: activeTimeOfDayBuckets(),
@@ -1459,6 +1520,7 @@
       var regional = window.hubRegionalLanding;
 
       if (regional && regional.location) {
+        applyUrlNiche();
         if (searchInput) searchInput.value = urlQ || '';
         if (postcodeInput) postcodeInput.value = regional.location;
         /* City landings are local in-person by default — including Online here
@@ -1480,14 +1542,18 @@
 
       if (urlQ) {
         if (searchInput) searchInput.value = urlQ;
+        applyUrlNiche();
         // Homepage / shared search links should not inherit stale session filters.
         return Promise.resolve();
       }
 
       if (getUrlFormatFilter() === 'online') {
         applyOnlineFormatFilter();
+        applyUrlNiche();
         return Promise.resolve();
       }
+
+      applyUrlNiche();
 
       var raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
       if (!raw) {
@@ -1565,6 +1631,7 @@
     if (activeTimeOfDayBuckets().length) return true;
     if (checkFreeOnly && checkFreeOnly.checked) return true;
     if (checkFiveStarsOnly && checkFiveStarsOnly.checked) return true;
+    if (selectedNicheId()) return true;
     if (priceMinInput && String(priceMinInput.value || '').trim()) return true;
     if (priceMaxInput && String(priceMaxInput.value || '').trim()) return true;
     if (activeTypeTabs && activeTypeTabs.length) return true;
@@ -1621,6 +1688,7 @@
     if (todEvening) todEvening.checked = false;
     if (checkFreeOnly) checkFreeOnly.checked = false;
     if (checkFiveStarsOnly) checkFiveStarsOnly.checked = false;
+    if (nicheSelect) nicheSelect.value = '';
     if (priceMinInput) priceMinInput.value = '';
     if (priceMaxInput) priceMaxInput.value = '';
     if (toggleNearMe) toggleNearMe.checked = false;
@@ -1772,7 +1840,7 @@
     applyFilters();
   }
 
-  [searchInput, checkFreeOnly, checkFiveStarsOnly].forEach(bindFilter);
+  [searchInput, checkFreeOnly, checkFiveStarsOnly, nicheSelect].forEach(bindFilter);
   [todMorning, todLunch, todEvening].forEach(bindFilter);
 
   if (sortSelect) {

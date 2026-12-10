@@ -71,6 +71,7 @@
     var checkOnline = el('check-online');
     var checkFreeOnly = el('filter-free-only');
     var checkFiveStarsOnly = el('filter-five-stars-only');
+    var nicheSelect = el('filter-niche');
     var priceMinInput = el('price-min-input');
     var priceMaxInput = el('price-max-input');
     var locationRadius = el('location-radius');
@@ -86,6 +87,7 @@
       online: checkOnline && checkOnline.checked ? '1' : '0',
       free: checkFreeOnly && checkFreeOnly.checked ? '1' : '0',
       fiveStars: checkFiveStarsOnly && checkFiveStarsOnly.checked ? '1' : '0',
+      niche: nicheSelect ? String(nicheSelect.value || '').trim() : '',
       location: postcodeInput ? postcodeInput.value.trim() : '',
     };
     if (sortValue === 'recommended' || sortValue === 'random') {
