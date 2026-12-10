@@ -22,7 +22,7 @@
       sub: 'Meetings, exhibitions, workshops &amp; more.<br>Filter by online/in person, date, location and price.',
       heading: 'All listings',
       filterTitle: 'Filter events',
-      searchPlaceholder: 'Search events, keywords, cities…',
+      searchPlaceholder: 'Search events, niches, cities…',
       searchLabel: 'Search events',
       filterLabel: 'Filter events',
     },

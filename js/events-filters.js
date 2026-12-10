@@ -262,7 +262,6 @@
   var checkOnline = document.getElementById('check-online');
   var checkFreeOnly = document.getElementById('filter-free-only');
   var checkFiveStarsOnly = document.getElementById('filter-five-stars-only');
-  var nicheSelect = document.getElementById('filter-niche');
   var todMorning = null;
   var todLunch = null;
   var todEvening = null;
@@ -292,62 +291,32 @@
   var FILTER_STORAGE_KEY = 'hubEventBrowseFilters';
   var BROWSE_ALL_EVENTS_HREF = '/events/?browse=all';
 
-  function selectedNicheId() {
-    return nicheSelect ? String(nicheSelect.value || '').trim() : '';
-  }
-
-  function fillNicheSelect() {
-    if (!nicheSelect) return;
-    if (window.HubEventNicheTags && typeof window.HubEventNicheTags.fillNicheTagSelect === 'function') {
-      window.HubEventNicheTags.fillNicheTagSelect(nicheSelect, selectedNicheId());
-    }
-  }
-
-  function applyUrlNiche() {
-    if (!nicheSelect) return;
+  function nicheSearchTextFromUrl() {
     try {
-      var raw = String(new URLSearchParams(location.search).get('niche') || '')
-        .trim()
-        .toLowerCase();
-      if (!raw) return;
-      var tag =
-        window.HubEventNicheTags && typeof window.HubEventNicheTags.nicheTagById === 'function'
-          ? window.HubEventNicheTags.nicheTagById(raw)
-          : null;
-      var value = tag ? tag.id : raw;
-      for (var i = 0; i < nicheSelect.options.length; i++) {
-        if (nicheSelect.options[i].value === value) {
-          nicheSelect.value = value;
-          return;
-        }
-      }
+      if (searchInput && String(searchInput.value || '').trim()) return '';
+      var raw = String(new URLSearchParams(location.search).get('niche') || '').trim();
+      if (!raw) return '';
+      var labels = {
+        marketing: 'Marketing',
+        tech: 'Tech',
+        property: 'Property',
+        hr: 'HR',
+        'finance-legal': 'Finance & Legal',
+        'women-only': 'Women only',
+      };
+      return labels[raw.toLowerCase()] || raw;
     } catch (e) {
-      /* ignore */
+      return '';
     }
   }
 
-  function eventMatchesNiche(ev) {
-    var id = selectedNicheId();
-    if (!id) return true;
-    var tag =
-      window.HubEventNicheTags && typeof window.HubEventNicheTags.nicheTagById === 'function'
-        ? window.HubEventNicheTags.nicheTagById(id)
-        : null;
-    var label = tag ? String(tag.label || '').toLowerCase() : id.toLowerCase();
-    var list = [];
-    if (ev && Array.isArray(ev.industries)) list = ev.industries;
-    else if (ev && Array.isArray(ev.niches)) list = ev.niches;
-    else if (ev && ev.industry) list = [ev.industry];
-    if (!list.length) return false;
-    for (var i = 0; i < list.length; i++) {
-      var item = String(list[i] || '').trim().toLowerCase();
-      if (item === label || item === id.toLowerCase()) return true;
-    }
-    return false;
+  function applyUrlNicheToSearch() {
+    if (!searchInput) return;
+    var text = nicheSearchTextFromUrl();
+    if (text) searchInput.value = text;
   }
 
-  fillNicheSelect();
-  applyUrlNiche();
+  applyUrlNicheToSearch();
 
   function activeTimeOfDayBuckets() {
     var buckets = [];
@@ -864,6 +833,8 @@
       ev.venue,
       ev.postcode,
       ev.format,
+      ev.industry,
+      Array.isArray(ev.industries) ? ev.industries.join(' ') : '',
     ]
       .filter(Boolean)
       .join(' ')
@@ -1188,8 +1159,6 @@
       return false;
     }
 
-    if (!window.hubServerBrowse && !eventMatchesNiche(ev)) return false;
-
     return true;
   }
 
@@ -1371,7 +1340,6 @@
           nearRadius: String(getLocationRadiusMiles()),
           freeOnly: !!(checkFreeOnly && checkFreeOnly.checked),
           fiveStarsOnly: !!(checkFiveStarsOnly && checkFiveStarsOnly.checked),
-          niche: selectedNicheId(),
           inPerson: !!(checkInPerson && checkInPerson.checked),
           online: !!(checkOnline && checkOnline.checked),
           timeOfDay: activeTimeOfDayBuckets(),
@@ -1520,8 +1488,8 @@
       var regional = window.hubRegionalLanding;
 
       if (regional && regional.location) {
-        applyUrlNiche();
         if (searchInput) searchInput.value = urlQ || '';
+        applyUrlNicheToSearch();
         if (postcodeInput) postcodeInput.value = regional.location;
         /* City landings are local in-person by default — including Online here
            flooded Bristol (etc.) with every nationwide online event. */
@@ -1542,18 +1510,17 @@
 
       if (urlQ) {
         if (searchInput) searchInput.value = urlQ;
-        applyUrlNiche();
         // Homepage / shared search links should not inherit stale session filters.
         return Promise.resolve();
       }
 
       if (getUrlFormatFilter() === 'online') {
         applyOnlineFormatFilter();
-        applyUrlNiche();
+        applyUrlNicheToSearch();
         return Promise.resolve();
       }
 
-      applyUrlNiche();
+      applyUrlNicheToSearch();
 
       var raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
       if (!raw) {
@@ -1631,7 +1598,6 @@
     if (activeTimeOfDayBuckets().length) return true;
     if (checkFreeOnly && checkFreeOnly.checked) return true;
     if (checkFiveStarsOnly && checkFiveStarsOnly.checked) return true;
-    if (selectedNicheId()) return true;
     if (priceMinInput && String(priceMinInput.value || '').trim()) return true;
     if (priceMaxInput && String(priceMaxInput.value || '').trim()) return true;
     if (activeTypeTabs && activeTypeTabs.length) return true;
@@ -1688,7 +1654,6 @@
     if (todEvening) todEvening.checked = false;
     if (checkFreeOnly) checkFreeOnly.checked = false;
     if (checkFiveStarsOnly) checkFiveStarsOnly.checked = false;
-    if (nicheSelect) nicheSelect.value = '';
     if (priceMinInput) priceMinInput.value = '';
     if (priceMaxInput) priceMaxInput.value = '';
     if (toggleNearMe) toggleNearMe.checked = false;
@@ -1840,7 +1805,7 @@
     applyFilters();
   }
 
-  [searchInput, checkFreeOnly, checkFiveStarsOnly, nicheSelect].forEach(bindFilter);
+  [searchInput, checkFreeOnly, checkFiveStarsOnly].forEach(bindFilter);
   [todMorning, todLunch, todEvening].forEach(bindFilter);
 
   if (sortSelect) {
@@ -1925,7 +1890,6 @@
         if (activeTimeOfDayBuckets().length) return true;
         if (checkFreeOnly && checkFreeOnly.checked) return true;
         if (checkFiveStarsOnly && checkFiveStarsOnly.checked) return true;
-        if (nicheSelect && String(nicheSelect.value || '').trim()) return true;
         if (window.hubRegionalLanding && window.hubRegionalLanding.location) {
           if (checkOnline && checkOnline.checked) return true;
           if (checkInPerson && !checkInPerson.checked) return true;
