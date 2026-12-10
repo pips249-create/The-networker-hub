@@ -25,6 +25,7 @@ const ALIASES = {
   technology: 'tech',
   'it & tech': 'tech',
   property: 'property',
+  prop: 'property',
   'real estate': 'property',
   construction: 'property',
   'property & construction': 'property',
@@ -86,8 +87,9 @@ function nicheTagMatchingSearchTerm(term) {
   if (BY_LABEL.has(t)) return BY_LABEL.get(t);
   if (BY_ID.has(t)) return BY_ID.get(t);
   if (ALIASES[t]) return BY_ID.get(ALIASES[t]) || null;
-  // Partial: "women" → Women only, "financ" skipped (too short ambiguity)
+  // Partial: "women" → Women only; "prop" → Property (alias); skip ambiguous stems
   if (t === 'women' || t === 'woman') return BY_ID.get('women-only');
+  if (t === 'prop' || t.indexOf('propert') === 0) return BY_ID.get('property');
   return null;
 }
 

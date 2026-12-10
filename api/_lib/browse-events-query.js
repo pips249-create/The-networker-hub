@@ -13,6 +13,7 @@ const {
   sanitizeSearchTerm,
   tokenizeSearchQuery,
   searchTermIlikePatterns,
+  formatIlikeFilter,
 } = require('./search-match');
 const {
   outcodeListForLocation,
@@ -353,20 +354,24 @@ function applySearchFilter(query, params) {
     const orParts = [];
     searchTermIlikePatterns(term, { fuzzy: false }).forEach((pattern) => {
       exactFields.forEach((field) => {
-        orParts.push(`${field}.ilike.${pattern}`);
+        const part = formatIlikeFilter(field, pattern);
+        if (part) orParts.push(part);
       });
     });
     searchTermIlikePatterns(term, { exact: false, substitutions: false }).forEach((pattern) => {
       fuzzyFields.forEach((field) => {
-        orParts.push(`${field}.ilike.${pattern}`);
+        const part = formatIlikeFilter(field, pattern);
+        if (part) orParts.push(part);
       });
     });
     searchTermIlikePatterns(term, { exact: false }).forEach((pattern) => {
       if (pattern.indexOf('_') === -1) return;
-      orParts.push(`title.ilike.${pattern}`);
+      const part = formatIlikeFilter('title', pattern);
+      if (part) orParts.push(part);
     });
     const nicheHit = nicheTagMatchingSearchTerm(term);
     if (nicheHit) {
+      // PostgREST cs (contains) on text[] — quote the array literal.
       orParts.push(`industries.cs.{"${nicheHit.label.replace(/"/g, '\\"')}"}`);
     }
     if (orParts.length) next = next.or(orParts.join(','));
@@ -427,9 +432,10 @@ function applyOutcodeFilter(query, params) {
     const patterns = searchTermIlikePatterns(term, { fuzzy: false });
     const orParts = [];
     patterns.forEach((pattern) => {
-      orParts.push(`city.ilike.${pattern}`);
-      orParts.push(`location_label.ilike.${pattern}`);
-      orParts.push(`venue.ilike.${pattern}`);
+      ['city', 'location_label', 'venue'].forEach((field) => {
+        const part = formatIlikeFilter(field, pattern);
+        if (part) orParts.push(part);
+      });
     });
     if (orParts.length) next = next.or(orParts.join(','));
   });
