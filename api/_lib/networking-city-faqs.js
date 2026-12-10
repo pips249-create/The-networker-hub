@@ -539,6 +539,31 @@ const CITY_FAQS = {
       },
     ],
   },
+  york: {
+    places: ['Minster', 'city walls', 'Yorkshire'],
+    faqs: [
+      {
+        question: 'Where can I find networking events in York?',
+        answer:
+          'Networking events in York are listed on this page. {inventory} The calendar covers the city centre and groups that draw the wider York and North Yorkshire business community. Open a listing for the format, date and price.',
+      },
+      {
+        question: 'Where do York networking meetings run?',
+        answer:
+          'York networking meetings run inside the city walls and around the Minster quarter, and at venues across the wider YO postcode area when organisers publish them. The venue line on each event is the check.',
+      },
+      {
+        question: 'Does York networking include the rest of Yorkshire?',
+        answer:
+          'This page is York. Groups that meet in the city and welcome people from across Yorkshire can appear here. Meetings based in Leeds, Sheffield or another Yorkshire town belong on those city or county pages unless York is the city on the listing.',
+      },
+      {
+        question: 'Are there free networking events in York?',
+        answer:
+          'Free networking events in York are listed when a ticket is free or a guest visit is open. Use the price filter so paid meetings drop out, then confirm on the event page.',
+      },
+    ],
+  },
   'central-london': {
     places: ['the City', 'Westminster', 'West End'],
     faqs: [

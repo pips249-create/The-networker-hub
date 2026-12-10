@@ -1,0 +1,97 @@
+{
+  "organiserName": "First Thursday",
+  "website": "https://www.eventbrite.co.uk/o/first-thursday-7629355247",
+  "description": "First Thursday is an informal, friendly networking group at Impossible York on the first Thursday of the month, 12\u20132pm. No pitches or presentations \u2014 grab a drink and mingle. Free; please book responsibly and cancel if you cannot attend.",
+  "logoUrl": "https://cdn.evbuc.com/images/1066651853/103886008027/1/original.20250704-114331",
+  "industries": [],
+  "events": [
+    {
+      "title": "First Thursday",
+      "titleMatch": "First Thursday",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1066651853/103886008027/1/original.20250704-114331",
+      "description": "First Thursday takes place at Impossible York on the first Thursday of the month between 12 and 2pm.\n\nThis is a free, informal networking group with no pitches or presentations \u2014 grab a drink at the bar and mingle. Mixed business network across legal, HR, retail, hospitality, communications, banking, charities and more.\n\nPlease book responsibly and cancel your ticket if you can no longer attend. Tickets via Eventbrite.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/january-first-thursday-tickets-2006249760039",
+      "venue": "Impossible York",
+      "addressLine1": "3 St Helen's Square",
+      "city": "York",
+      "postcode": "YO1 8QN",
+      "dates": [
+        {
+          "day": "2027-01-07",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/e/january-first-thursday-tickets-2006249760039"
+        },
+        {
+          "day": "2027-02-04",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/o/first-thursday-7629355247"
+        },
+        {
+          "day": "2027-03-04",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/o/first-thursday-7629355247"
+        },
+        {
+          "day": "2027-04-01",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/o/first-thursday-7629355247"
+        },
+        {
+          "day": "2027-05-06",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/o/first-thursday-7629355247"
+        },
+        {
+          "day": "2027-06-03",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/o/first-thursday-7629355247"
+        },
+        {
+          "day": "2027-07-01",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/o/first-thursday-7629355247"
+        },
+        {
+          "day": "2027-08-05",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/o/first-thursday-7629355247"
+        },
+        {
+          "day": "2027-09-02",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/o/first-thursday-7629355247"
+        },
+        {
+          "day": "2027-10-07",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/o/first-thursday-7629355247"
+        },
+        {
+          "day": "2027-11-04",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/o/first-thursday-7629355247"
+        },
+        {
+          "day": "2027-12-02",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://www.eventbrite.co.uk/o/first-thursday-7629355247"
+        }
+      ]
+    }
+  ]
+}

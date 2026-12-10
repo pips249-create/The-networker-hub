@@ -85,6 +85,7 @@
     reading: ['RG1', 'RG2', 'RG4', 'RG5', 'RG6', 'RG7', 'RG8', 'RG10', 'RG30', 'RG31', 'RG40', 'RG41', 'RG42'],
     leicester: ['LE1', 'LE2', 'LE3', 'LE4', 'LE5', 'LE7', 'LE8', 'LE9', 'LE19'],
     bournemouth: ['BH1', 'BH2', 'BH3', 'BH4', 'BH5', 'BH6', 'BH7', 'BH8', 'BH9', 'BH10', 'BH11', 'BH12', 'BH23'],
+    york: ['YO1', 'YO10', 'YO19', 'YO23', 'YO24', 'YO26', 'YO30', 'YO31', 'YO32'],
     cheshire: [
       'CH1', 'CH2', 'CH3', 'CH4', 'CH5', 'CH6', 'CH7', 'CH8',
       'CW1', 'CW2', 'CW3', 'CW4', 'CW5', 'CW6', 'CW7', 'CW8', 'CW9', 'CW10', 'CW11', 'CW12',
@@ -377,6 +378,7 @@
     reading: 'reading',
     leicester: 'leicester',
     bournemouth: 'bournemouth',
+    york: 'york',
     cheshire: 'cheshire',
     surrey: 'surrey',
     kent: 'kent',

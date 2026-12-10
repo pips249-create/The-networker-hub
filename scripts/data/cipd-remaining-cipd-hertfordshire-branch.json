@@ -1,0 +1,36 @@
+{
+  "organiserName": "CIPD Hertfordshire Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-hertfordshire-branch-7903009511",
+  "description": "CIPD Hertfordshire Branch connects people professionals through local networking and learning events.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198743939%2F3011327036939%2F1%2Foriginal.20261126-142542",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Coffee and Connections",
+      "titleMatch": "Coffee and Connections",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198743939%2F3011327036939%2F1%2Foriginal.20261126-142542",
+      "description": "Guest speakers\nSome events may include external speakers. Any views or opinions expressed are those of the speaker and do not necessarily reflect the views of the CIPD.\n\nJoining instructions\nYou'll receive your joining instructions again before the event, along with a reminder shortly before the session starts.\n\nRecording\nSome sessions may be recorded so that they can be shared with members who are unable to attend live. If a session is being recorded, we'll let you know at the start of the event.\n\nAccessibility and reasonable adjustments\nIf you require any reasonable adjustments to support your participation, please contact us and we'll do our best to accommodate your needs.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/coffee-and-connections-tickets-2005506130824",
+      "venue": "The Comet Hotel",
+      "addressLine1": "Saint Albans Road West",
+      "city": "Hatfield",
+      "postcode": "AL10 9RH",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-22",
+          "start": "10:00:00",
+          "end": "12:00:00",
+          "url": "https://www.eventbrite.co.uk/e/coffee-and-connections-tickets-2005506130824"
+        }
+      ]
+    }
+  ]
+}

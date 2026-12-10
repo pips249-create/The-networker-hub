@@ -1,0 +1,36 @@
+{
+  "organiserName": "CIPD West Yorkshire Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-west-yorkshire-branch-7903247163",
+  "description": "CIPD West Yorkshire Branch connects people professionals through local networking and learning events.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1190900660%2F2943284032841%2F1%2Foriginal.20260812-155441",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "From Prison to Purpose",
+      "titleMatch": "From Prison to Purpose",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1190900660%2F2943284032841%2F1%2Foriginal.20260812-155441",
+      "description": "Join the CIPD Branch in West Yorkshire for an online event with Offploy, exploring how employers and HR professionals can create more inclusive recruitment practices and support people with convictions into meaningful and sustainable employment.\n\nThe session will provide insight into the barriers that people with convictions can face when looking for work, alongside the important role that employers can play in creating fairer opportunities and accessing an often-overlooked pool of talent.\n\nAttendees will hear from Offploy about their work with individuals and employers, the benefits of inclusive recruitment and the practical steps organisations can take to develop more confident and effective approaches to recruiting people with convictions.\n\nThe session will explore topics including:\n\n• Understanding the barriers faced by people with convictions when entering or returning to the workplace\n• The business case for more inclusive recruitment practices\n• Challenging misconceptions and reducing stigma\n• Practical considerations for employers and HR teams\n• Creating supportive recruitment and onboarding processes\n• How organisations can balance inclusive recruitment with appropriate risk management\n• Examples of good practice and the support available to employers\nAttendees will leave with a greater understanding of how inclusive employment can support both individuals and organisations, as well as practical ideas they can take back to their own workplaces.\n\nThere will also be an opportunity to ask questions, share experiences and learn more about how Offploy works with employers to help unlock opportunities for people with convictions.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/from-prison-to-purpose-tickets-1997717204937",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-04-13",
+          "start": "12:00:00",
+          "end": "13:00:00",
+          "url": "https://www.eventbrite.co.uk/e/from-prison-to-purpose-tickets-1997717204937"
+        }
+      ]
+    }
+  ]
+}

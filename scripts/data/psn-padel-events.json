@@ -1,0 +1,111 @@
+{
+  "organiserName": "PSN Padel",
+  "organiserId": "a042d28b-f1d2-4aa1-8416-5b3d51a2204d",
+  "website": "https://www.psnpadel.com/",
+  "email": "psnpadel@propertysportsnetwork.com",
+  "description": "PSN Padel — from the team behind Property Sports Network — builds the UK’s property padel community through social games, breakfast and networking.",
+  "logoUrl": "https://www.psnpadel.com/media/1654/4l7a0518.jpg",
+  "listingStatus": "published",
+  "industries": [],
+  "events": [
+    {
+      "title": "Padel Networking Breakfast — Paddington",
+      "titleMatch": "Padel Networking Breakfast — Pad",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1199004421/3009502574479/1/original.20261201-181037",
+      "description": "Meet colleagues from across property and construction on court in Paddington. Rotate partners for social games, then catch up over breakfast. All playing abilities welcome.\n\n08:40–10:45 at Padel Social Club Paddington. £55 including breakfast and equipment hire. Book via Eventbrite.",
+      "priceLabel": "£55",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/psn-padel-property-padel-networking-breakfast-paddington-tickets-2005709014655",
+      "venue": "Padel Social Club Paddington",
+      "city": "London",
+      "postcode": "W2 1HQ",
+      "dates": [
+        { "day": "2027-01-20", "start": "08:40:00", "end": "10:45:00", "url": "https://www.eventbrite.co.uk/e/psn-padel-property-padel-networking-breakfast-paddington-tickets-2005709014655" }
+      ]
+    },
+    {
+      "title": "Padel Networking Breakfast — Manchester",
+      "titleMatch": "Padel Networking Breakfast — Man",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1199000727/3009502574479/1/original.20261201-172126",
+      "description": "Join the property community at Pure Padel Manchester for rotating social games and breakfast. Come on your own or with colleagues. All playing abilities welcome.\n\n08:40–10:45 at Pure Padel Manchester, 24 Dutton Street, Cheetham Hill, M3 1LE. £45 including breakfast and equipment hire.",
+      "priceLabel": "£45",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/psn-padel-property-padel-networking-breakfast-manchester-tickets-2005710271414",
+      "venue": "Pure Padel Manchester",
+      "addressLine1": "24 Dutton Street, Cheetham Hill",
+      "city": "Manchester",
+      "postcode": "M3 1LE",
+      "dates": [
+        { "day": "2027-02-03", "start": "08:40:00", "end": "10:45:00", "url": "https://www.eventbrite.co.uk/e/psn-padel-property-padel-networking-breakfast-manchester-tickets-2005710271414" }
+      ]
+    },
+    {
+      "title": "Women-only Padel Networking Breakfast — Paddington",
+      "titleMatch": "Women-only Padel Networking Break",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1193628246/278100604024/1/original.20260916-061720",
+      "description": "Meet women from across property and construction over padel and breakfast at Padel Social Club Paddington. Rotating partners make it easy to meet new people, whether it’s your first game or you play every week.\n\n08:40–10:45. £55 including breakfast and equipment hire.",
+      "priceLabel": "£55",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/2005710276429",
+      "venue": "Padel Social Club Paddington",
+      "city": "London",
+      "postcode": "W2 1HQ",
+      "industries": ["Women only"],
+      "dates": [
+        { "day": "2027-02-10", "start": "08:40:00", "end": "10:45:00", "url": "https://www.eventbrite.co.uk/e/2005710276429" }
+      ]
+    },
+    {
+      "title": "Padel Networking Breakfast — Birmingham",
+      "titleMatch": "Padel Networking Breakfast — Bir",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1199001142/3009502574479/1/original.20261201-172637",
+      "description": "Meet fellow property professionals over breakfast and social padel at Dynamic Padel. Players of all abilities welcome, with free parking at the venue.\n\n08:40–10:45 at Dynamic Padel, 131–148 High Street, Bordesley, Birmingham B12 0JU. £45 including breakfast and equipment hire.",
+      "priceLabel": "£45",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/2005710181144",
+      "venue": "Dynamic Padel",
+      "addressLine1": "131–148 High Street, Bordesley",
+      "city": "Birmingham",
+      "postcode": "B12 0JU",
+      "dates": [
+        { "day": "2027-02-17", "start": "08:40:00", "end": "10:45:00", "url": "https://www.eventbrite.co.uk/e/2005710181144" }
+      ]
+    },
+    {
+      "title": "Beginner Coaching & Intermediate Matches — Paddington",
+      "titleMatch": "Beginner Coaching & Intermediate",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1195062659/3009502574479/1/original.20261005-105707",
+      "description": "Choose one of two groups at Padel Social Club Paddington. Twelve places for first-time players and beginners in a structured coaching session; twelve for intermediate and competitive players in uncoached social matches. Everyone joins the networking breakfast.\n\n08:40–10:45. £67.50 coaching or £55 match play — breakfast and equipment hire included.",
+      "priceLabel": "From £55",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/2005710275426",
+      "venue": "Padel Social Club Paddington",
+      "city": "London",
+      "postcode": "W2 1HQ",
+      "dates": [
+        { "day": "2027-02-24", "start": "08:40:00", "end": "10:45:00", "url": "https://www.eventbrite.co.uk/e/2005710275426" }
+      ]
+    },
+    {
+      "title": "Padel Networking Breakfast — Leeds (DB3)",
+      "titleMatch": "Padel Networking Breakfast — Lee",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1196491720/278100604024/1/original.20261024-082134",
+      "description": "Join PSN Padel and sponsor DB3 in Leeds for a morning of social padel and property networking over breakfast. Players of all abilities welcome.\n\n08:40–10:45. Venue TBC. £45 including breakfast and equipment hire. Book via Eventbrite.",
+      "priceLabel": "£45",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/2005526386409",
+      "venue": "Venue TBC",
+      "city": "Leeds",
+      "postcode": "LS1 4DY",
+      "dates": [
+        { "day": "2027-03-04", "start": "08:40:00", "end": "10:45:00", "url": "https://www.eventbrite.co.uk/e/2005526386409" }
+      ]
+    }
+  ]
+}

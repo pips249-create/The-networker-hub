@@ -1,0 +1,36 @@
+{
+  "organiserName": "CIPD Wales",
+  "website": "https://www.eventbrite.co.uk/o/cipd-wales-9750886735",
+  "description": "CIPD Wales connects people professionals through local networking and learning events.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199317999%2F2943284032841%2F1%2Foriginal.20261207-080601",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Navigating organisational politics: Building courage and influence",
+      "titleMatch": "Navigating organisational po",
+      "eventType": "Workshop",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199317999%2F2943284032841%2F1%2Foriginal.20261207-080601",
+      "description": "This interactive and informative 3 hour workshop, facilitated by Nicola Davis-Job, Leadership Programmes Training Manager at Arwain (formerly Academi Wales) will enhance your understanding and ability to become more politically 'savvy' whilst developing the CIPD core behaviour of professional courage and influence. Insights gained will also assist you to think and act in ways to help you achieve personal, team and organisational objectives.\n\nKey areas for exploration and application will include:\n\n• Personal and interpersonal skills,\n• Reading people and situations,\n• Building alignment and alliances, and\n• Strategic direction and scanning.\n\nBenefits to you\n\nYou will:\n\n• Examine what it means to be politically skilled & astute.\n• Explore a political astuteness framework that will enhance your personal and professional development.\n• Obtain access to online resources for further study & application.\n\nA session not to be missed!\n\nThis event is suitable for HR practitioners at all levels in an organisation, including HR business partners and HR leaders and those aspiring to move into such positions.\n\nSpeakers bio;",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/navigating-organisational-politics-building-courage-and-influence-tickets-2006053977448",
+      "venue": "UWTSD SA1 Waterfront Campus, IQ Building",
+      "addressLine1": "Trinity Waterfront",
+      "city": "Swansea",
+      "postcode": "SA1 8EW",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "14:00:00",
+          "end": "17:00:00",
+          "url": "https://www.eventbrite.co.uk/e/navigating-organisational-politics-building-courage-and-influence-tickets-2006053977448"
+        }
+      ]
+    }
+  ]
+}

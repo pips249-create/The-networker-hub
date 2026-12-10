@@ -1,0 +1,57 @@
+{
+  "organiserName": "Lithuanian Chamber of Commerce in the UK",
+  "website": "https://lccuk.uk/lccuk-events/",
+  "description": "Lithuanian Chamber of Commerce in the UK — business networking, forums and member events connecting Lithuania and the UK.",
+  "logoUrl": "https://lccuk.uk/wp-content/uploads/2026/12/939708327_1677172647539850_4645319951870791862_n.jpeg",
+  "industries": [],
+  "events": [
+    {
+      "title": "BACK TO BUSINESS 2027 | Metinis LCCUK narių susitikimas",
+      "titleMatch": "BACK TO BUSINESS 2027",
+      "eventType": "Meeting",
+      "eventFormat": "Online",
+      "imageUrl": "https://lccuk.uk/wp-content/uploads/2026/12/939708327_1677172647539850_4645319951870791862_n.jpeg",
+      "description": "LCCUK annual Back to Business 2027 members’ meeting. Online session for Lithuanian Chamber members and partners to reconnect and look ahead to the year.\n\nDetails and registration via the LCCUK events page.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://lccuk.uk/event/back-to-business-2027-metinis-lccuk-nariu-susitikimas/",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-21",
+          "start": "10:00:00",
+          "end": "12:00:00",
+          "url": "https://lccuk.uk/event/back-to-business-2027-metinis-lccuk-nariu-susitikimas/"
+        }
+      ]
+    },
+    {
+      "title": "Ko nori moterys? Verslių moterų konferencija ir verslo nominacijos Londone",
+      "titleMatch": "Ko nori moterys? Verslių mo",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://lccuk.uk/wp-content/uploads/2026/12/939671101_1671843821406066_6337527605137213157_n.jpeg",
+      "description": "Third women in business conference in London marking International Women’s Day — talks, networking and business nominations.\n\nCrowne Plaza London – King’s Cross. Super Early Bird from £99 (until 1 January).",
+      "priceLabel": "From £99",
+      "bookingUrl": "https://buy.stripe.com/3cIeV5gH0g6g26j6tGbfO1f",
+      "venue": "Crowne Plaza London – King's Cross",
+      "addressLine1": "1 King's Cross Road",
+      "city": "London",
+      "postcode": "WC1X 9HX",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-06",
+          "start": "10:00:00",
+          "end": "17:00:00",
+          "url": "https://buy.stripe.com/3cIeV5gH0g6g26j6tGbfO1f"
+        }
+      ]
+    }
+  ]
+}

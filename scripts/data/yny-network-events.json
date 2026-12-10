@@ -1,0 +1,104 @@
+{
+  "organiserName": "YNY Network",
+  "organiserId": "878b53de-91c5-4305-a798-12c168c72e65",
+  "website": "https://www.ynynetwork.co.uk/",
+  "email": "tracy.burleigh@yorknorthyorks-ca.gov.uk",
+  "description": "YNY Network runs free, friendly meet-ups across North Yorkshire \u2014 open networking, 60-second introductions and guest speakers, with support from North Yorkshire Council and York & North Yorkshire Combined Authority.",
+  "logoUrl": "https://cdn.evbuc.com/images/1073724243/175706650778/1/original.20250715-082841",
+  "industries": [],
+  "events": [
+    {
+      "title": "YNY Networking \u2014 Scarborough (Stephen Joseph Theatre)",
+      "titleMatch": "YNY Networking \u2014 Scarborough",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1073719523/175706650778/1/original.20250715-081429",
+      "description": "Morning YNY Network business networking at Scarborough\u2019s Stephen Joseph Theatre \u2014 open networking, 60-second introductions and insights from guest speakers. Free and open to every sector and stage.\n\nSupported by North Yorkshire Council & York & North Yorkshire Combined Authority. Book via Eventbrite.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/yny-networking-scarborough-stephen-joseph-theatre-tickets-2004886796378",
+      "venue": "Stephen Joseph Theatre",
+      "addressLine1": "Westborough",
+      "city": "Scarborough",
+      "postcode": "YO11 1JW",
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://www.eventbrite.co.uk/e/yny-networking-scarborough-stephen-joseph-theatre-tickets-2004886796378"
+        }
+      ]
+    },
+    {
+      "title": "YNY Networking \u2014 Malton",
+      "titleMatch": "YNY Networking \u2014 Malton",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1073719523/175706650778/1/original.20250715-081429",
+      "description": "YNY Network Malton \u2014 free meet-ups every few weeks connecting local businesses, sole traders and the council. Relaxed networking, introductions and guest speakers.\n\nBook via Eventbrite.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/yny-networking-malton-tickets-2005861433544",
+      "venue": "McClarrons",
+      "addressLine1": "York Road, Unit 1",
+      "city": "Malton",
+      "postcode": "YO17 6TB",
+      "dates": [
+        {
+          "day": "2027-01-14",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://www.eventbrite.co.uk/e/yny-networking-malton-tickets-2005861433544"
+        },
+        {
+          "day": "2027-03-17",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://www.eventbrite.co.uk/e/yny-networking-malton-tickets-2005862404448"
+        }
+      ]
+    },
+    {
+      "title": "YNY Networking \u2014 Malton (Castlegate)",
+      "titleMatch": "YNY Networking \u2014 Malton (Cast",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1073719523/175706650778/1/original.20250715-081429",
+      "description": "YNY Network Malton at 32 Castlegate \u2014 free meet-up connecting local businesses, sole traders and the council. Relaxed networking and guest speakers.\n\nBook via Eventbrite.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/yny-networking-malton-tickets-2005861584997",
+      "venue": "32 Castlegate",
+      "city": "Malton",
+      "postcode": "YO17 7DT",
+      "dates": [
+        {
+          "day": "2027-02-25",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://www.eventbrite.co.uk/e/yny-networking-malton-tickets-2005861584997"
+        }
+      ]
+    },
+    {
+      "title": "YNY Networking \u2014 Pickering",
+      "titleMatch": "YNY Networking \u2014 Pickering",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1073719523/175706650778/1/original.20250715-081429",
+      "description": "Inaugural YNY Network event in Pickering at the Katherine Bray Fitness & Wellness Centre, The Galtres Retreat & Lodge Park (A169 between Malton and Pickering).\n\nFree \u2014 book via Eventbrite.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/yny-networking-pickering-tickets-2006369731878",
+      "venue": "Katherine Bray Fitness & Wellness Centre",
+      "addressLine1": "Malton Road",
+      "city": "Pickering",
+      "postcode": "YO18 8EA",
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "12:00:00",
+          "end": "13:30:00",
+          "url": "https://www.eventbrite.co.uk/e/yny-networking-pickering-tickets-2006369731878"
+        }
+      ]
+    }
+  ]
+}

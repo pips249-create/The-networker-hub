@@ -1,0 +1,50 @@
+{
+  "organiserName": "M4 Business Network",
+  "organiserId": "45c195ef-287c-40f3-b89f-892a5f0bfd47",
+  "website": "https://m4businessnetwork.co.uk/",
+  "email": "H.Hambleton@uhy-uk.com",
+  "description": "M4 Business Network is a members-only business club for South Wales and the West — informal breakfast networking plus top-class speakers, chaired by Paul Byett of UHY Hacker Young.",
+  "industries": [],
+  "events": [
+    {
+      "title": "M4 Business Network Breakfast — Celtic Manor",
+      "titleMatch": "M4 Business Network Breakfast",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.celtic-manor.com/propeller/uploads/2023/03/Caernarfon-Conference-Caberet-_103_-1200x800.jpg",
+      "description": "M4 Business Network breakfast at Celtic Manor Resort — informal networking with like-minded business people and a guest speaker.\n\nMembers only (annual membership £195 includes four breakfasts). Individual places are not sold. Join or enquire via m4businessnetwork.co.uk or H.Hambleton@uhy-uk.com.",
+      "priceLabel": "Members only",
+      "bookingUrl": "https://m4businessnetwork.co.uk/",
+      "venue": "Celtic Manor Resort",
+      "addressLine1": "Coldra Woods",
+      "city": "Newport",
+      "postcode": "NP18 1HQ",
+      "dates": [
+        {
+          "day": "2027-03-09",
+          "start": "07:30:00",
+          "end": "10:00:00",
+          "url": "https://m4businessnetwork.co.uk/"
+        },
+        {
+          "day": "2027-05-18",
+          "start": "07:30:00",
+          "end": "10:00:00",
+          "url": "https://m4businessnetwork.co.uk/"
+        },
+        {
+          "day": "2027-09-14",
+          "start": "07:30:00",
+          "end": "10:00:00",
+          "url": "https://m4businessnetwork.co.uk/"
+        },
+        {
+          "day": "2027-11-09",
+          "start": "07:30:00",
+          "end": "10:00:00",
+          "url": "https://m4businessnetwork.co.uk/"
+        }
+      ]
+    }
+  ]
+}

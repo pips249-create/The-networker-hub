@@ -1,0 +1,208 @@
+{
+  "organiserName": "York Professionals",
+  "organiserId": "9b1a518a-8b63-40aa-9edc-85fd94faa385",
+  "website": "https://www.york-professionals.co.uk/",
+  "email": "admin@york-professionals.co.uk",
+  "phone": "07977636038",
+  "description": "York Professionals runs relaxed, informal networking breakfasts, venue tours and socials for like-minded professionals across York.",
+  "logoUrl": "https://www.york-professionals.co.uk/images/social-sharing.jpg",
+  "industries": [],
+  "events": [
+    {
+      "title": "Breakfast at The Waterfront Cafe, York Marina",
+      "titleMatch": "Breakfast at The Waterfront Cafe",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.york-professionals.co.uk/images/uploads/img-original-620.png",
+      "description": "Sponsors VisionCare Development invite you to enjoy the spectacular view of York Marina over breakfast at The Waterfront Cafe. Hearty full English breakfast with plenty of networking.\n\n\u00a320. Book via Eventbrite or york-professionals.co.uk.",
+      "priceLabel": "\u00a320",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/breakfast-at-the-waterfront-cafe-york-marina-tickets-2003665154414",
+      "venue": "The Waterfront Cafe, York Marina",
+      "addressLine1": "",
+      "city": "York",
+      "postcode": "YO19 4XA",
+      "dates": [
+        {
+          "day": "2027-01-07",
+          "start": "08:00:00",
+          "end": "09:30:00",
+          "url": "https://www.eventbrite.co.uk/e/breakfast-at-the-waterfront-cafe-york-marina-tickets-2003665154414"
+        },
+        {
+          "day": "2027-03-02",
+          "start": "08:00:00",
+          "end": "09:30:00",
+          "url": "https://www.eventbrite.co.uk/e/breakfast-at-the-waterfront-cafe-york-marina-tickets-2003667779265"
+        },
+        {
+          "day": "2027-04-07",
+          "start": "08:00:00",
+          "end": "09:30:00",
+          "url": "https://www.eventbrite.co.uk/e/breakfast-at-the-waterfront-cafe-york-marina-tickets-2003667998922"
+        },
+        {
+          "day": "2027-07-06",
+          "start": "08:00:00",
+          "end": "09:30:00",
+          "url": "https://www.eventbrite.co.uk/e/breakfast-at-the-waterfront-cafe-york-marina-tickets-2003669055081"
+        },
+        {
+          "day": "2027-11-03",
+          "start": "08:00:00",
+          "end": "09:30:00",
+          "url": "https://www.york-professionals.co.uk/events/breakfast-at-the-waterfront-cafe-york-marina5/"
+        }
+      ]
+    },
+    {
+      "title": "Pure Networking Breakfast at Delta Hotels by Marriott (York)",
+      "titleMatch": "Pure Networking Breakfast at Delta",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.york-professionals.co.uk/images/uploads/img-original-612.png",
+      "description": "Sponsors York St John University invite you for pure networking over a traditional full English breakfast in The County Suite. Free car parking included.\n\n\u00a320. Book via Eventbrite or york-professionals.co.uk.",
+      "priceLabel": "\u00a320",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/pure-networking-breakfast-at-delta-hotels-by-marriott-york-tickets-2003665851499",
+      "venue": "Delta Hotels by Marriott (York)",
+      "addressLine1": "The County Suite",
+      "city": "York",
+      "postcode": "YO24 1QQ",
+      "dates": [
+        {
+          "day": "2027-02-03",
+          "start": "08:00:00",
+          "end": "09:30:00",
+          "url": "https://www.eventbrite.co.uk/e/pure-networking-breakfast-at-delta-hotels-by-marriott-york-tickets-2003665851499"
+        },
+        {
+          "day": "2027-05-04",
+          "start": "08:00:00",
+          "end": "09:30:00",
+          "url": "https://www.eventbrite.co.uk/e/2003668158399"
+        },
+        {
+          "day": "2027-06-01",
+          "start": "08:00:00",
+          "end": "09:30:00",
+          "url": "https://www.eventbrite.co.uk/e/pure-networking-breakfast-at-delta-hotels-by-marriott-york-tickets-2003668794301"
+        },
+        {
+          "day": "2027-09-01",
+          "start": "08:00:00",
+          "end": "09:30:00",
+          "url": "https://www.eventbrite.co.uk/e/pure-networking-breakfast-at-delta-hotels-by-marriott-york-tickets-2003670493383"
+        }
+      ]
+    },
+    {
+      "title": "Chocolate & Gin Tour at York Chocolate Story",
+      "titleMatch": "Chocolate & Gin Tour at York",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.york-professionals.co.uk/images/uploads/img-original-614.png",
+      "description": "Guided tasting experience through the histories of chocolate and gin \u2014 two indulgences deeply connected to York\u2019s heritage. Members from \u00a325; guests from \u00a345.\n\nFrom \u00a325. Book via Eventbrite or york-professionals.co.uk.",
+      "priceLabel": "From \u00a325",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/chocolate-gin-tour-at-york-chocolate-story-tickets-2003666617791",
+      "venue": "York's Chocolate Story",
+      "addressLine1": "",
+      "city": "York",
+      "postcode": "YO1 7LD",
+      "dates": [
+        {
+          "day": "2027-02-24",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://www.eventbrite.co.uk/e/chocolate-gin-tour-at-york-chocolate-story-tickets-2003666617791"
+        }
+      ]
+    },
+    {
+      "title": "A Day at the Races with York Professionals",
+      "titleMatch": "A Day at the Races with York",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.york-professionals.co.uk/images/uploads/img-original-603.png",
+      "description": "Half-price County Stand tickets for the first day of The Dante Festival, exclusively for York Professionals members.\n\n\u00a355. Book via Eventbrite or york-professionals.co.uk.",
+      "priceLabel": "\u00a355",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/2003668448266",
+      "venue": "York Racecourse",
+      "addressLine1": "The County Stand",
+      "city": "York",
+      "postcode": "YO23 1EX",
+      "dates": [
+        {
+          "day": "2027-05-12",
+          "start": "11:30:00",
+          "end": "18:00:00",
+          "url": "https://www.eventbrite.co.uk/e/2003668448266"
+        }
+      ]
+    },
+    {
+      "title": "Summer Social on board City Cruises York",
+      "titleMatch": "Summer Social on board City",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.york-professionals.co.uk/images/uploads/img-original-556.jpg",
+      "description": "Cruise the River Ouse with fish and chips, drinks and networking on board the Captain James Cook.\n\n\u00a325. Book via Eventbrite or york-professionals.co.uk.",
+      "priceLabel": "\u00a325",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/2003669720070",
+      "venue": "City Cruises York \u2014 Captain James Cook",
+      "addressLine1": "",
+      "city": "York",
+      "postcode": "YO1 7DP",
+      "dates": [
+        {
+          "day": "2027-08-19",
+          "start": "19:00:00",
+          "end": "21:00:00",
+          "url": "https://www.eventbrite.co.uk/e/2003669720070"
+        }
+      ]
+    },
+    {
+      "title": "The York Professionals Annual Ball 2027",
+      "titleMatch": "The York Professionals Annual Ball",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.york-professionals.co.uk/images/uploads/img-original-572.jpg",
+      "description": "The sell-out annual ball \u2014 dress to the nines for a fabulous evening in The Ebor Suite at York Racecourse.\n\nSee website. Book via Eventbrite or york-professionals.co.uk.",
+      "priceLabel": "See website",
+      "bookingUrl": "https://www.york-professionals.co.uk/events/the-york-professionals-annual-ball-2027/",
+      "venue": "York Racecourse",
+      "addressLine1": "The Ebor Suite",
+      "city": "York",
+      "postcode": "YO23 1EX",
+      "dates": [
+        {
+          "day": "2027-10-14",
+          "start": "19:00:00",
+          "end": "23:59:00",
+          "url": "https://www.york-professionals.co.uk/events/the-york-professionals-annual-ball-2027/"
+        }
+      ]
+    },
+    {
+      "title": "Christmas Quiz and Social at Revolution, York",
+      "titleMatch": "Christmas Quiz and Social at Revol",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.york-professionals.co.uk/images/uploads/img-original-550.png",
+      "description": "Christmas quiz and social at Revolution York. Members from \u00a330; guests from \u00a350.\n\nFrom \u00a330. Book via Eventbrite or york-professionals.co.uk.",
+      "priceLabel": "From \u00a330",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/christmas-quiz-and-social-at-revolution-york-tickets-2006243420076",
+      "venue": "Revolution York",
+      "addressLine1": "1 Coney Street",
+      "city": "York",
+      "postcode": "YO1 9QL",
+      "dates": [
+        {
+          "day": "2027-11-24",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://www.eventbrite.co.uk/e/christmas-quiz-and-social-at-revolution-york-tickets-2006243420076"
+        }
+      ]
+    }
+  ]
+}

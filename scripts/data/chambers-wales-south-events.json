@@ -1,0 +1,32 @@
+{
+  "organiserName": "Chambers Wales South",
+  "website": "https://cw-seswm.com/events/",
+  "description": "Chambers Wales South (South Wales Chamber of Commerce) connects Welsh businesses through networking, trade support, training and the Wales Business Awards.",
+  "logoUrl": "https://cw-seswm.com/wp-content/uploads/2022/02/social-logo.jpg",
+  "industries": [],
+  "events": [
+    {
+      "title": "Wales Business Awards 2027",
+      "titleMatch": "Wales Business Awards 2027",
+      "eventType": "Awards",
+      "eventFormat": "In person",
+      "imageUrl": "https://cw-seswm.com/wp-content/uploads/2019/09/south_wales_chamber_commerce_awards_2018-8260.jpg",
+      "description": "The Wales Business Awards are back for their 24th year, shining a spotlight on the very best of Welsh business and the organisations and individuals driving Wales forward.\n\nOrganised by Chambers Wales South, the awards reflect the resilience, ambition and innovation of businesses across Wales, recognising those making a meaningful contribution to our economy, communities and future prosperity.\n\nWith 16 award categories, including five new categories for 2027, the Wales Business Awards offer even more opportunities to showcase your achievements, celebrate your people and gain recognition for the impact you’re making.\n\nThe Wales Business Awards 2027 will culminate in a prestigious awards ceremony at the Holland House Hotel, Cardiff, on 13 May 2027, bringing together finalists, business leaders and guests from across Wales as this year’s winners are revealed.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://cw-seswm.com/wales-business-awards-2027/wales-business-awards-2027-enter-now/",
+      "venue": "Holland House Hotel",
+      "addressLine1": "",
+      "city": "Cardiff",
+      "postcode": "CF10 1ST",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-05-13",
+          "start": "18:00:00",
+          "end": "23:00:00",
+          "url": "https://cw-seswm.com/wales-business-awards-2027/wales-business-awards-2027-enter-now/"
+        }
+      ]
+    }
+  ]
+}

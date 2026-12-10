@@ -1,0 +1,61 @@
+{
+  "organiserName": "CIPD Humber Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-humber-branch-7903094099",
+  "description": "CIPD Humber Branch runs networking and learning events for people professionals across the Humber region.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198226105%2F2943284032841%2F1%2Foriginal.20261118-090105",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Performance and productivity: Leadership starts it, everyone contributes",
+      "titleMatch": "Performance and productivity",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198226105%2F2943284032841%2F1%2Foriginal.20261118-090105",
+      "description": "Joining instructions\n\nGuest speakers\nSome events may include external speakers. Any views or opinions expressed are those of the speaker and do not necessarily reflect the views of the CIPD.\n\nJoining instructions\nYou'll receive your joining instructions again before the event, along with a reminder shortly before the session starts.\n\nRecording\nSome sessions may be recorded so that they can be shared with members who are unable to attend live. If a session is being recorded, we'll let you know at the start of the event.\n\nParticipating in the session\nWe encourage attendees to make the most of the discussion by using the chat, Q&A and other interactive features during the event. We ask that attendees participate directly and do not use AI bots or automated tools during the session as these will be removed.\n\nJoining the event\nTo help us start on time and ensure a smooth check-in process, please join a few minutes before the scheduled start time. Where possible, use the name you registered with on Eventbrite.\n\nAccessibility and reasonable adjustments\nIf you require any reasonable adjustments to support your participation, please contact us and we'll do our best to accommodate your needs.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/performance-and-productivity-leadership-starts-it-everyone-contributes-tickets-2004963405518",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-13",
+          "start": "12:00:00",
+          "end": "13:30:00",
+          "url": "https://www.eventbrite.co.uk/e/performance-and-productivity-leadership-starts-it-everyone-contributes-tickets-2004963405518"
+        }
+      ]
+    },
+    {
+      "title": "Annual meeting and ‘The Employment rights Act 2025 in practice’",
+      "titleMatch": "Annual meeting and ‘The Empl",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196933363%2F2943284032841%2F1%2Foriginal.20261030-151326",
+      "description": "The CIPD Branch in Humber is pleased to announce its forthcoming Annual Meeting in May 2027, combined with a topical event exploring the Employment Rights Act and its practical implications for employers, HR professionals and employees.\n\nThis will be an interactive session aimed at exploring how organisations are embedding the changes and looking ahead at what is coming next! Our guest speakers are Nicola Barrass and Lee Whiting from Barrass Whiting LLP. Nicola and Lee specialize in employment law and will share expert insights into the key legislative developments and discuss what they mean for organisations in practice.\n\nThe session will explore the implications of the Employment Rights Act for HR policies, workplace procedures and employment practices, helping attendees understand the impact and consider how best to prepare for future employment law changes. Alongside the topical discussion, the Annual Meeting will provide an opportunity to reflect on the branch’s activities, consider priorities for the year ahead and connect with fellow people professionals across the Humber region.\n\nThis combined event promises to be a valuable opportunity to gain practical employment law insights, share experiences and network with colleagues from your local HR community. We look forward to welcoming CIPD members and HR professionals for an informative and engaging session.\n\nSpeakers bio:",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/annual-meeting-and-the-employment-rights-act-2025-in-practice-tickets-2004126509339",
+      "venue": "Village Hotel Hull",
+      "addressLine1": "Henry Boot Way",
+      "city": "Kingston upon Hull",
+      "postcode": "HU4 7DY",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-05-25",
+          "start": "09:30:00",
+          "end": "12:30:00",
+          "url": "https://www.eventbrite.co.uk/e/annual-meeting-and-the-employment-rights-act-2025-in-practice-tickets-2004126509339"
+        }
+      ]
+    }
+  ]
+}

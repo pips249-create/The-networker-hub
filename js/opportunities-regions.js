@@ -27,7 +27,8 @@
   var themes = window.HUB_NETWORKING_REGION_THEMES || {};
   var theme = themes[slug] || {};
   var applyAccent = window.HUB_applyRegionAccentVars;
-  var year = new Date().getFullYear();
+  var _now = new Date();
+  var year = _now.getMonth() >= 11 ? _now.getFullYear() + 1 : _now.getFullYear();
   var isCounty = region.areaType === 'county';
   var countySponsorSlot = 'opportunity_county_sponsor_' + slug;
 
@@ -60,7 +61,7 @@
       'The best business opportunities in <span class="accent"></span>';
     var accent = heading.querySelector('.accent');
     if (accent) {
-      accent.textContent = region.name + ' ' + year;
+      accent.textContent = region.name;
       if (theme.accentHero) accent.style.color = theme.accentHero;
     }
   }

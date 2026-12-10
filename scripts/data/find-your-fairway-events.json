@@ -1,0 +1,56 @@
+{
+  "organiserName": "Find Your Fairway",
+  "website": "https://findyourfairway.co.uk/",
+  "email": "info@findyourfairway.co.uk",
+  "description": "Find Your Fairway creates welcoming women’s golf experiences — beginner-friendly coaching, on-course play, business networking and charity golf days.",
+  "logoUrl": "https://findyourfairway.co.uk/assets/img/logo-wordmark.png",
+  "industries": ["Women only"],
+  "events": [
+    {
+      "title": "Women in Security Golf Day 2027",
+      "titleMatch": "Women in Security Golf Day",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://findyourfairway.co.uk/assets/img/gallery/wisn-party.webp",
+      "description": "Not-for-profit charity golf day at The Belfry. Arrival from 9am with breakfast, two hours of coaching at the PGA Academy, 9 or 18 holes, then an evening of entertainment, fizz, presentations, guest speakers and a BBQ.\\n\\nAny funds left after costs go to charity.",
+      "priceLabel": "£89",
+      "bookingUrl": "https://findyourfairway.co.uk/events/book/?e=women-in-security-golf-day-2027",
+      "venue": "The Belfry",
+      "addressLine1": "Lichfield Road, Wishaw",
+      "city": "Sutton Coldfield",
+      "postcode": "B76 9PR",
+      "industries": ["Women only"],
+      "dates": [
+        {
+          "day": "2027-06-03",
+          "start": "09:00:00",
+          "end": "22:00:00",
+          "url": "https://findyourfairway.co.uk/events/book/?e=women-in-security-golf-day-2027"
+        }
+      ]
+    },
+    {
+      "title": "Women in Security Golf Day Evening Event",
+      "titleMatch": "Women in Security Golf Day Eve",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://findyourfairway.co.uk/assets/img/gallery/wisn-party.webp",
+      "description": "After-golf party at The Belfry (Lichfield Suite) — BBQ buffet, drinks and entertainment. Arrive from 7pm.\\n\\nJoin the Women in Security Golf Day evening without needing a daytime golf place.",
+      "priceLabel": "£55",
+      "bookingUrl": "https://findyourfairway.co.uk/events/book/?e=women-in-security-golf-day-evening-event",
+      "venue": "The Belfry Hotel and Resort – Lichfield Suite",
+      "addressLine1": "Lichfield Road, Wishaw",
+      "city": "Sutton Coldfield",
+      "postcode": "B76 9PR",
+      "industries": ["Women only"],
+      "dates": [
+        {
+          "day": "2027-06-03",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://findyourfairway.co.uk/events/book/?e=women-in-security-golf-day-evening-event"
+        }
+      ]
+    }
+  ]
+}

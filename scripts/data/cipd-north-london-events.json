@@ -1,0 +1,36 @@
+{
+  "organiserName": "CIPD North London Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-north-london-branch-7903177680",
+  "description": "CIPD North London Branch runs networking and learning events for people professionals.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198527132%2F3011327036939%2F1%2Foriginal.20261123-122917",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Managing your own Career",
+      "titleMatch": "Managing your own Career",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198527132%2F3011327036939%2F1%2Foriginal.20261123-122917",
+      "description": "About the speaker - Alistair Stirling, Stirling Careers Consultancy\n\nAlistair Stirling, the owner of Stirling Careers Consultancy, will run the workshop. He currently works with a whole range of clients of varying ages and at different stages of their career to help them plan their career and in some cases change career. He has previously worked with health professionals helping them to plan and manage their careers within the NHS. Last year he delivered a session for North London CIPD for HR professionals wanting help with planning their career going forward and received very positive feedback. Alistair has previously mentored HR professionals some of whom have now moved into Senior HR positions.\n\nAlistair recently collaborated with a law firm in the City of London on a podcast on how to master \"Courageous Career Conversations\" in the Workplace (and Why They Matter). In the podcast he offers tips and techniques to help line managers prepare for these conversations as they can feel quite daunting.\n\nDuring the pandemic he worked with staff at all levels to help them plan their career with Bromley Council. Also, he worked with managers at Bromley Council to help them prepare and apply for senior management positions within the council. Helping them to think about the role of being a senior leader and what it would entail doing. This workshop is aimed at those aspiring to move into a leadership position.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/managing-your-own-career-tickets-2005272060714",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-25",
+          "start": "18:30:00",
+          "end": "20:00:00",
+          "url": "https://www.eventbrite.co.uk/e/managing-your-own-career-tickets-2005272060714"
+        }
+      ]
+    }
+  ]
+}

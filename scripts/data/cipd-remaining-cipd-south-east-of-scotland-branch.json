@@ -1,0 +1,36 @@
+{
+  "organiserName": "CIPD South East of Scotland Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-south-east-scotland-branch-7903189764",
+  "description": "CIPD South East of Scotland Branch connects people professionals through local networking and learning events.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198736092%2F134144544420%2F1%2Foriginal.20261126-111710",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "The CIPD branch in South East Scotland West Lothian SIG – West Lothian",
+      "titleMatch": "The CIPD branch in South Eas",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198736092%2F134144544420%2F1%2Foriginal.20261126-111710",
+      "description": "“Navigating employment law in practice”\n\nA roundtable discussion focusing on how companies and HR professionals in West Lothian are navigating the recent changes to employment law. Attendees will be encouraged to share insights, practical advice and ask questions of the group. Light bites and refreshments will be available for attendees.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/the-cipd-branch-in-south-east-scotland-west-lothian-sig-west-lothian-tickets-2005501076707",
+      "venue": "West Lothian College,",
+      "addressLine1": "Almondvale Crescent",
+      "city": "Livingston",
+      "postcode": "EH54 7EP",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-20",
+          "start": "18:00:00",
+          "end": "20:00:00",
+          "url": "https://www.eventbrite.co.uk/e/the-cipd-branch-in-south-east-scotland-west-lothian-sig-west-lothian-tickets-2005501076707"
+        }
+      ]
+    }
+  ]
+}

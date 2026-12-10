@@ -1,0 +1,124 @@
+{
+  "organiserName": "New Forest Business Partnership",
+  "website": "https://nfbp.whitefuse.net/pages/events",
+  "description": "New Forest Business Partnership (NFBP) connects and supports businesses across the New Forest with networking, events and practical business support.",
+  "logoUrl": "https://hubble-live-assets.s3.eu-west-1.amazonaws.com/nfbp/theme/logo/1/logo_NFBP_Logo_2024.jpg",
+  "industries": [],
+  "events": [
+    {
+      "title": "Christmas Coffee & Connect",
+      "titleMatch": "Christmas Coffee & Connect",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://hubble-live-assets.s3.eu-west-1.amazonaws.com/nfbp/image_asset/file/618/content_shutterstock_2574473083.jpg",
+      "description": "Join us for our popular informal Christmas Coffee & Connect for New Forest businesses. There are no pitches and no presentations: just relaxed networking as you meet local business contacts at The Nici New Forest in Lymington. Includes tea/coffee and Christmas cake.",
+      "priceLabel": "From £12",
+      "bookingUrl": "https://nfbp.whitefuse.net/events/coffee-morning-december-10-2026",
+      "venue": "The Nici New Forest",
+      "addressLine1": "South Baddesley Road",
+      "city": "Lymington",
+      "postcode": "SO41 5ZB",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2026-12-10",
+          "start": "10:30:00",
+          "end": "11:30:00",
+          "url": "https://nfbp.whitefuse.net/events/coffee-morning-december-10-2026"
+        }
+      ]
+    },
+    {
+      "title": "Christmas Lunch",
+      "titleMatch": "Christmas Lunch",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://hubble-live-assets.s3.eu-west-1.amazonaws.com/nfbp/image_asset/file/456/content_cgh-christmas-shoots-day1-391.jpg",
+      "description": "Popular New Forest business networking Christmas lunch at award-winning Chewton Glen — networking reception with a glass of fizz, then a festive three-course lunch. A welcoming space for conversation and connections with local businesses.",
+      "priceLabel": "From £69",
+      "bookingUrl": "https://nfbp.whitefuse.net/events/christmas-lunch-2026",
+      "venue": "Chewton Glen Hotel",
+      "addressLine1": "Christchurch Road",
+      "city": "New Milton",
+      "postcode": "BH25 6QS",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2026-12-17",
+          "start": "12:00:00",
+          "end": "14:30:00",
+          "url": "https://nfbp.whitefuse.net/events/christmas-lunch-2026"
+        }
+      ]
+    },
+    {
+      "title": "New Forest Business Support Hour",
+      "titleMatch": "New Forest Business Support",
+      "eventType": "Meeting",
+      "eventFormat": "Online",
+      "imageUrl": "https://hubble-live-assets.s3.eu-west-1.amazonaws.com/nfbp/image_asset/file/695/content_shutterstock_2653155759.jpg",
+      "description": "Weekly informal one-hour online networking for New Forest businesses — update each other on progress, meet new people and ask questions in a relaxed setting. Free; book by 3pm on the day for Zoom details.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://nfbp.whitefuse.net/events/copy-of-new-forest-business-support-hour-",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-05",
+          "start": "16:00:00",
+          "end": "17:00:00",
+          "url": "https://nfbp.whitefuse.net/events/copy-of-new-forest-business-support-hour-"
+        }
+      ]
+    },
+    {
+      "title": "International Women's Day Business Lunch",
+      "titleMatch": "International Women's Day Bus",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://hubble-live-assets.s3.eu-west-1.amazonaws.com/nfbp/image_asset/file/654/content_IMG_8959.jpeg",
+      "description": "NFBP’s annual New Forest business lunch celebrating women in business on International Women’s Day. Over 150 women in business for networking and an inspirational speaker (men welcome). Includes welcome drink, canapés, main course and coffee/tea at Hoburne Bashley.",
+      "priceLabel": "From £39",
+      "bookingUrl": "https://nfbp.whitefuse.net/events/international-womens-day-2027",
+      "venue": "Hoburne Bashley",
+      "addressLine1": "Bashley Drive",
+      "city": "New Milton",
+      "postcode": "BH25 5QR",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-03-08",
+          "start": "11:30:00",
+          "end": "14:30:00",
+          "url": "https://nfbp.whitefuse.net/events/international-womens-day-2027"
+        }
+      ]
+    },
+    {
+      "title": "New Forest Business Show",
+      "titleMatch": "New Forest Business Show",
+      "eventType": "Exhibition",
+      "eventFormat": "In person",
+      "imageUrl": "https://hubble-live-assets.s3.eu-west-1.amazonaws.com/nfbp/image_asset/file/608/content_CBP05245.jpg",
+      "description": "A free one-day exhibition bringing together New Forest businesses, innovators and decision-makers. Discover 100+ exhibitors across sectors, expand your network and find new suppliers — at the New Forest Showground, Brockenhurst. Free for visitors; pre-register online.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://nfbp.whitefuse.net/events/new-forest-business-show-2027",
+      "venue": "New Forest Showground",
+      "addressLine1": "New Park",
+      "city": "Brockenhurst",
+      "postcode": "SO42 7QH",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-06-24",
+          "start": "10:00:00",
+          "end": "15:00:00",
+          "url": "https://nfbp.whitefuse.net/events/new-forest-business-show-2027"
+        }
+      ]
+    }
+  ]
+}

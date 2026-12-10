@@ -126,6 +126,7 @@
         { slug: 'oxford', label: 'Oxford' },
         { slug: 'reading', label: 'Reading' },
         { slug: 'sheffield', label: 'Sheffield' },
+        { slug: 'york', label: 'York' },
       ],
     },
   ];

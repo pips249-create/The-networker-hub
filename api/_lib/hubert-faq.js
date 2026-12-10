@@ -15,7 +15,7 @@ const FAQ_AEO_ENTRIES = [
   {
     question: 'How do I find events on The Networker UK?',
     answer:
-      'Use Browse events in the top navigation or visit the events listing at /events/. You can filter by type, date, industry, and location, and use map view on supported pages.',
+      'Use Browse events in the top navigation or visit the events listing at /events/. You can filter by type, date and location, search for niches like marketing or property, and use map view on supported pages.',
     category: 'general',
     icon: '🔍',
   },

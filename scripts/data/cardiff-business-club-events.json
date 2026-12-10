@@ -1,0 +1,55 @@
+{
+  "organiserName": "Cardiff Business Club",
+  "website": "https://cardiffbusinessclub.org/events/",
+  "description": "Cardiff Business Club hosts networking lunches with high-profile speakers for the Welsh business community.",
+  "logoUrl": "https://cardiffbusinessclub.org/wp-content/uploads/Heather-Stevens-e1789398986722.jpg",
+  "industries": [],
+  "events": [
+    {
+      "title": "Networking Lunch with Professor Dame Heather Stevens",
+      "titleMatch": "Networking Lunch with Profess",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cardiffbusinessclub.org/wp-content/uploads/Heather-Stevens-e1789398986722.jpg",
+      "description": "Cardiff Business Club presents dinner and a talk by Professor Dame Heather Stevens, philanthropist and Co-Founder & Chair of The Waterloo Foundation.\n\nThe event will commence at 12:00 with a networking drinks reception, offering the perfect opportunity to connect with fellow professionals. Heather will then deliver an insightful keynote speech, followed by an engaging Q&A session.\n\nGuests will also enjoy a delicious 2-course lunch.\n\nPlease note, this is a ticket-only event. Cardiff Business Club members will receive an exclusive discount.",
+      "priceLabel": "From £49",
+      "bookingUrl": "https://cardiffbusinessclub.org/event/professor-dame-heather-stevens/",
+      "venue": "Glamorgan County Cricket Club",
+      "addressLine1": "Sophia Gardens, Stadium Close, Pontcanna",
+      "city": "Cardiff",
+      "postcode": "CF11 9XR",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-02-03",
+          "start": "12:00:00",
+          "end": "15:00:00",
+          "url": "https://cardiffbusinessclub.org/event/professor-dame-heather-stevens/"
+        }
+      ]
+    },
+    {
+      "title": "Networking Lunch with Nick Payne, Managing Director of SA Brain & Co",
+      "titleMatch": "Networking Lunch with Nick Pa",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cardiffbusinessclub.org/wp-content/uploads/NP-Brains-e1793095262132.jpg",
+      "description": "A networking lunch with Nick Payne, Managing Director of SA Brain & Co – one of Wales’ most iconic brands and businesses.\n\nThe event will commence at 12:00 with a networking drinks reception, offering the perfect opportunity to connect with fellow professionals, before sitting for a 2-course lunch followed by tea/coffee and petit fours.\n\nNick will then deliver an insightful conversation covering leadership, resilience, Welsh business, brand building and the future of one of Wales’ best-known companies. This will be followed by a Q&A session taking questions from the floor.\n\nPlease note, this is a ticket-only event. Cardiff Business Club members will receive an exclusive discounted rate.",
+      "priceLabel": "From £49",
+      "bookingUrl": "https://cardiffbusinessclub.org/event/nick-payne/",
+      "venue": "Cardiff Marriott Hotel",
+      "addressLine1": "Mill Lane",
+      "city": "Cardiff",
+      "postcode": "CF10 1EZ",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-03-18",
+          "start": "12:00:00",
+          "end": "15:00:00",
+          "url": "https://cardiffbusinessclub.org/event/nick-payne/"
+        }
+      ]
+    }
+  ]
+}

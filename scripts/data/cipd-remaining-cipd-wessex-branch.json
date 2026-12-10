@@ -1,0 +1,61 @@
+{
+  "organiserName": "CIPD Wessex Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-wessex-branch-7903232058",
+  "description": "CIPD Wessex Branch connects people professionals through local networking and learning events.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1194173835%2F134144544420%2F1%2Foriginal.20260923-084020",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "The hidden taxes of working in People",
+      "titleMatch": "The hidden taxes of working ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1194173835%2F134144544420%2F1%2Foriginal.20260923-084020",
+      "description": "Every wellbeing session HR professionals attend is aimed at other people's wellbeing. This one is aimed at them.\n\nJoin us for an interactive winter wellbeing session designed specifically for HR, L&D and people professionals, led by Juliet Morris, executive coach, private adviser to C-suite leaders and former Chief People Officer.\n\nWhat to expect\n\n• Interactive activities from the moment you arrive\n• Insightful discussion on the hidden costs of people-focused work\n• Practical techniques for managing tension and stress\n• Guided journaling and personal reflection\n• Coaching-style conversations with peers\n• A personal commitment to support your wellbeing moving forward\n\nThe seasonal anchor\n\nJanuary is the deepest point of the year for human reserves in Five Element tradition, the Water season. It's precisely when calendars fill up and reserves run lowest. This session works with that reality rather than pretending it away.\n\nTogether we'll explore the Hidden Taxes framework - the invisible pressures people professionals carry when supporting others through change, challenge and growth - and learn how stress shows up physically. You'll leave with simple, practical strategies for maintaining energy and resilience through one of the busiest times of the year.\n\nNo prior preparation required and there is no expectation to share personal experiences with the wider group. Participation is designed to be safe, supportive and entirely voluntary. No phones - full participation, zero forced disclosure.\n\nJoin us to pause, reflect, connect with fellow people professionals, and leave with practical tools to keep supporting others while looking after yourself.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/the-hidden-taxes-of-working-in-people-tickets-2002083176676",
+      "venue": "Norton Park Hotel, Spa & Manor House",
+      "addressLine1": "Norton Park",
+      "city": "Sutton Scotney",
+      "postcode": "SO21 3NB",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://www.eventbrite.co.uk/e/the-hidden-taxes-of-working-in-people-tickets-2002083176676"
+        }
+      ]
+    },
+    {
+      "title": "Employment law update",
+      "titleMatch": "Employment law update",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199332817%2F134144544420%2F1%2Foriginal.20261207-135602",
+      "description": "Employment Law Update: What's Changed and What's Coming Next?\n\nEmployment law continues to evolve, and keeping up with the changes can feel like a challenge in itself.\n\nThis session will provide a practical update on the latest developments in UK employment law, with a particular focus on the Employment Rights Act and what the changes mean for employers, HR professionals and people managers.\n\nWe'll explore the key changes already in effect, what's coming next and the practical steps organisations should be considering. We'll also look at relevant employment tribunal cases and recent decisions, exploring what we can learn from them and how they might influence everyday people management.\n\nThe content will be tailored to reflect the most relevant legal developments at the time of the event, ensuring attendees leave with up-to-date insights, practical considerations and a clearer understanding of what to prioritise within their organisations.\n\nWhat will attendees gain from this session?\n\nBy attending this session, participants will:\n\n• Understand the latest employment law developments, including key changes under the Employment Rights Act and what's still to come.\n• Recognise the practical implications for employers, including where existing policies, procedures and management practices may need reviewing.\n• Learn from real employment tribunal cases, exploring the lessons they offer and how these can be applied in the workplace.\n• Identify potential risks and areas for improvement within their own organisations.\n• Leave with practical actions and priorities to help their organisation prepare for upcoming changes and manage employment matters with greater confidence.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/employment-law-update-tickets-2006062214084",
+      "venue": "Holiday Inn Eastleigh",
+      "addressLine1": "Eastleigh  Leigh Road",
+      "city": "Hampshire",
+      "postcode": "SO50 9PG",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-10",
+          "start": "09:00:00",
+          "end": "11:00:00",
+          "url": "https://www.eventbrite.co.uk/e/employment-law-update-tickets-2006062214084"
+        }
+      ]
+    }
+  ]
+}

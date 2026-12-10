@@ -1,0 +1,36 @@
+{
+  "organiserName": "CIPD Manchester Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-manchester-branch-7903156533",
+  "description": "CIPD Manchester Branch runs networking and learning events for people professionals across Greater Manchester.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199205551%2F2943284032841%2F1%2Foriginal.20261204-161517",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Menopause at work: From awareness to action under the Employment Rights Act",
+      "titleMatch": "Menopause at work: From awar",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199205551%2F2943284032841%2F1%2Foriginal.20261204-161517",
+      "description": "Joining instructions\n\nGuest speakers\nSome events may include external speakers. Any views or opinions expressed are those of the speaker and do not necessarily reflect the views of the CIPD.\n\nJoining instructions\nYou'll receive your joining instructions again before the event, along with a reminder shortly before the session starts.\n\nRecording\nSome sessions may be recorded so that they can be shared with members who are unable to attend live. If a session is being recorded, we'll let you know at the start of the event.\n\nParticipating in the session\nWe encourage attendees to make the most of the discussion by using the chat, Q&A and other interactive features during the event. We ask that attendees participate directly and do not use AI bots or automated tools during the session as these will be removed.\n\nJoining the event\nTo help us start on time and ensure a smooth check-in process, please join a few minutes before the scheduled start time. Where possible, use the name you registered with on Eventbrite.\n\nAccessibility and reasonable adjustments\nIf you require any reasonable adjustments to support your participation, please contact us and we'll do our best to accommodate your needs.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/menopause-at-work-from-awareness-to-action-under-the-employment-rights-act-tickets-2005973880877",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-28",
+          "start": "18:00:00",
+          "end": "19:00:00",
+          "url": "https://www.eventbrite.co.uk/e/menopause-at-work-from-awareness-to-action-under-the-employment-rights-act-tickets-2005973880877"
+        }
+      ]
+    }
+  ]
+}

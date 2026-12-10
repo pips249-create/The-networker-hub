@@ -1,0 +1,161 @@
+{
+  "organiserName": "Inspired Business Media",
+  "website": "https://www.inspiredbusinessmedia.com/events-calendar",
+  "description": "Inspired Business Media hosts executive summits and peer networking for CIO, CISO, CMO, CDO and CAIO leaders across the UK and internationally.",
+  "logoUrl": "https://cdn.prod.website-files.com/6641b51e0b1a6f2c2eced559/6af712c647620e6945dbe8f3_6936d4b088147ece4480f2bd_Untitled%2520design%2520(21).png",
+  "industries": [
+    "Tech"
+  ],
+  "events": [
+    {
+      "title": "CAIO Inspired Summit London",
+      "titleMatch": "CAIO Inspired Summit London",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.prod.website-files.com/6641b51e0b1a6f2c2eced559/6af712c647620e6945dbe8f3_6936d4b088147ece4480f2bd_Untitled%2520design%2520(21).png",
+      "description": "Join senior leaders at the CAIO Inspired Summit London for peer networking, keynotes and practical insight.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://www.inspiredbusinessmedia.com/summit/caio-inspired-summit-london-mar-2027",
+      "venue": "",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-23",
+          "start": "09:00:00",
+          "end": "17:00:00",
+          "url": "https://www.inspiredbusinessmedia.com/summit/caio-inspired-summit-london-mar-2027"
+        }
+      ]
+    },
+    {
+      "title": "CMO Inspired Summit London",
+      "titleMatch": "CMO Inspired Summit London",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.prod.website-files.com/6641b51e0b1a6f2c2eced559/68fa12eb2f361f71f5778aa3_53677738700_fd52dcc11c_k.jpeg",
+      "description": "Join us at the CMO Inspired Summit UK 2027 in March, where marketing leaders come together to share what is working, explore new approaches to customer engagement and learn from their peers. Lead your brand’s next chapter with confidence.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://www.inspiredbusinessmedia.com/summit/cmo-inspired-summit-london-mar-2027",
+      "venue": "",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-23",
+          "start": "09:00:00",
+          "end": "17:00:00",
+          "url": "https://www.inspiredbusinessmedia.com/summit/cmo-inspired-summit-london-mar-2027"
+        }
+      ]
+    },
+    {
+      "title": "CIO Inspired Summit UK North",
+      "titleMatch": "CIO Inspired Summit UK North",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.prod.website-files.com/6641b51e0b1a6f2c2eced559/6ae075aef8d92c4c0edfe765_691b2f01dcba13ef58e59f95_54518966676_faa698ffb5_c.jpeg",
+      "description": "Join us at the CIO Inspired Summit UK North 2027 in Manchester this April, where technology leaders meet to explore practical strategies, share experiences of digital transformation and build connections with peers across the North.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://www.inspiredbusinessmedia.com/summit/cio-inspired-summit-uk-north-apr-2027",
+      "venue": "",
+      "addressLine1": "",
+      "city": "Manchester",
+      "postcode": "",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-04-22",
+          "start": "09:00:00",
+          "end": "17:00:00",
+          "url": "https://www.inspiredbusinessmedia.com/summit/cio-inspired-summit-uk-north-apr-2027"
+        }
+      ]
+    },
+    {
+      "title": "CISO Inspired Summit UK North",
+      "titleMatch": "CISO Inspired Summit UK Nort",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.prod.website-files.com/6641b51e0b1a6f2c2eced559/6ae075aef8d92c4c0edfe780_691b2f61dc566eb8cd861e53_54518966601_84a036098a_c.jpeg",
+      "description": "Join us at the CISO Inspired Summit UK North 2027 in Manchester this April, where cybersecurity leaders come together to tackle emerging threats, strengthen defences and share what is working. Lead with resilience in a fast-changing threat landscape.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://www.inspiredbusinessmedia.com/summit/ciso-inspired-summit-uk-north-apr-2027",
+      "venue": "",
+      "addressLine1": "",
+      "city": "Manchester",
+      "postcode": "",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-04-22",
+          "start": "09:00:00",
+          "end": "17:00:00",
+          "url": "https://www.inspiredbusinessmedia.com/summit/ciso-inspired-summit-uk-north-apr-2027"
+        }
+      ]
+    },
+    {
+      "title": "CIO Inspired Summit UK London",
+      "titleMatch": "CIO Inspired Summit UK Londo",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.prod.website-files.com/6641b51e0b1a6f2c2eced559/6af72c735e5c04a4ff9eddd3_6af72bad7111b9724b6636a2_cio-inspired-summit-uk-london-may-2027__55285159147.jpeg",
+      "description": "Join us at the CIO Inspired Summit UK 2027 in May, where technology leaders gather to explore new possibilities, accelerate digital transformation and drive strategic growth. Lead your organisation forward with practical insight and support from your peers.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://www.inspiredbusinessmedia.com/summit/cio-inspired-summit-uk-london-may-2027",
+      "venue": "",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-05-25",
+          "start": "09:00:00",
+          "end": "17:00:00",
+          "url": "https://www.inspiredbusinessmedia.com/summit/cio-inspired-summit-uk-london-may-2027"
+        }
+      ]
+    },
+    {
+      "title": "CISO Inspired Summit UK London",
+      "titleMatch": "CISO Inspired Summit UK Lond",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.prod.website-files.com/6641b51e0b1a6f2c2eced559/6af72c735e5c04a4ff9eddd6_6af72bad3aa47bbeafcfb9f1_ciso-inspired-summit-uk-london-may-2027__54965264719.jpeg",
+      "description": "Join us at the CISO Inspired Summit UK 2027 in May, where cybersecurity leaders meet to counter rising threats, strengthen digital defences and protect business resilience. Lead your organisation with robust security strategies in a fast-moving cyber landscape.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://www.inspiredbusinessmedia.com/summit/ciso-inspired-summit-uk-london-may-2027",
+      "venue": "",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-05-25",
+          "start": "09:00:00",
+          "end": "17:00:00",
+          "url": "https://www.inspiredbusinessmedia.com/summit/ciso-inspired-summit-uk-london-may-2027"
+        }
+      ]
+    }
+  ]
+}

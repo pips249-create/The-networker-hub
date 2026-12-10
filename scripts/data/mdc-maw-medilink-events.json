@@ -1,0 +1,379 @@
+{
+  "organisers": [
+    {
+      "organiserName": "Manchester Dinner Club",
+      "organiserId": "d51fefa5-3aca-43df-bff6-4a9ff4dd99b2",
+      "website": "https://manchesterdinnerclub.com/",
+      "email": "hello@dinnerclubnetwork.com",
+      "phone": "07725042420",
+      "description": "Manchester Dinner Club runs limited-seat dinner nights for networking, fun and meaningful connections across Manchester’s best venues — part of Dinner Club Network, with a contribution from memberships and tickets going to charity.",
+      "logoUrl": "https://manchesterdinnerclub.com/wp-content/uploads/2025/12/manchester_dcn_logo.png",
+      "events": [
+        {
+          "title": "Manchester Dinner Club — Fenix",
+          "titleMatch": "Manchester Dinner Club — Fenix",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://assets.cdn.filesafe.space/wo8bqIu8nXadC4e34am9/media/69580cca4478a25bf4c39875.webp",
+          "description": "Dinner Club networking night at Fenix, Manchester — sensational food and a thoughtful mix of professionals for high-quality conversations.\n\nThursday evening dinner, 5:30–9:00pm. Limited seats. £125. Book via checkout.manchesterdinnerclub.com.",
+          "priceLabel": "£125",
+          "bookingUrl": "https://checkout.manchesterdinnerclub.com/manchester-dinner-club-fenix-21st-january-2027",
+          "venue": "Fenix",
+          "addressLine1": "The Goods Yard Building, Goods Yard Street",
+          "city": "Manchester",
+          "postcode": "M3 3BG",
+          "dates": [
+            {
+              "day": "2027-01-21",
+              "start": "17:30:00",
+              "end": "21:00:00"
+            }
+          ]
+        },
+        {
+          "title": "Manchester Dinner Club — Chotto Matte",
+          "titleMatch": "Manchester Dinner Club — Chotto Matte",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://assets.cdn.filesafe.space/wo8bqIu8nXadC4e34am9/media/69580cca4478a25bf4c39875.webp",
+          "description": "Dinner Club networking afternoon at Chotto Matte, Manchester — great food and meaningful connections with key stakeholders.\n\nWednesday afternoon, 1:30–5:00pm. Limited seats. £125. Book via checkout.manchesterdinnerclub.com.",
+          "priceLabel": "£125",
+          "bookingUrl": "https://checkout.manchesterdinnerclub.com/manchester-dinner-club-chotto-matte-17th-march-2027",
+          "venue": "Chotto Matte",
+          "addressLine1": "3 Hardman Square, Spinningfields",
+          "city": "Manchester",
+          "postcode": "M3 3EB",
+          "dates": [
+            {
+              "day": "2027-03-17",
+              "start": "13:30:00",
+              "end": "17:00:00"
+            }
+          ]
+        },
+        {
+          "title": "Manchester Dinner Club — Gino D'Acampo at INNSiDE",
+          "titleMatch": "Manchester Dinner Club — Gino",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://assets.cdn.filesafe.space/wo8bqIu8nXadC4e34am9/media/69580cca4478a25bf4c39875.webp",
+          "description": "Dinner Club networking night at Gino D'Acampo, INNSiDE by Meliá Manchester — food, fun and high-quality networking.\n\nThursday evening, 5:30–9:00pm. Limited seats. £125. Book via checkout.manchesterdinnerclub.com.",
+          "priceLabel": "£125",
+          "bookingUrl": "https://checkout.manchesterdinnerclub.com/manchester-dinner-club-gino-d-acampo-at-innside-by-melia-20th-may-2027",
+          "venue": "Gino D'Acampo at INNSiDE by Meliá",
+          "addressLine1": "1 First Street",
+          "city": "Manchester",
+          "postcode": "M15 4RP",
+          "dates": [
+            {
+              "day": "2027-05-20",
+              "start": "17:30:00",
+              "end": "21:00:00"
+            }
+          ]
+        },
+        {
+          "title": "Manchester Dinner Club — The Rex",
+          "titleMatch": "Manchester Dinner Club — The Rex",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://assets.cdn.filesafe.space/wo8bqIu8nXadC4e34am9/media/69580cca4478a25bf4c39875.webp",
+          "description": "Dinner Club networking afternoon at The Rex, King Street — elevated dining and meaningful connections in the city centre.\n\nWednesday afternoon, 1:30–5:00pm. Limited seats. £125. Book via checkout.manchesterdinnerclub.com.",
+          "priceLabel": "£125",
+          "bookingUrl": "https://checkout.manchesterdinnerclub.com/manchester-dinner-club-the-rex-7th-july-2027",
+          "venue": "The Rex",
+          "addressLine1": "100 King Street",
+          "city": "Manchester",
+          "postcode": "M2 4WU",
+          "dates": [
+            {
+              "day": "2027-07-07",
+              "start": "13:30:00",
+              "end": "17:00:00"
+            }
+          ]
+        },
+        {
+          "title": "Manchester Dinner Club — Piccolino Caffè Grande",
+          "titleMatch": "Manchester Dinner Club — Piccolino",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://assets.cdn.filesafe.space/wo8bqIu8nXadC4e34am9/media/69580cca4478a25bf4c39875.webp",
+          "description": "Dinner Club networking night at Piccolino Caffè Grande, Manchester — relaxed atmosphere, great food and genuine connections.\n\nThursday evening, 5:30–9:00pm. Limited seats. £125. Book via checkout.manchesterdinnerclub.com.",
+          "priceLabel": "£125",
+          "bookingUrl": "https://checkout.manchesterdinnerclub.com/manchester-dinner-club-piccolino-caffe-grande-7th-october-2027",
+          "venue": "Piccolino Caffè Grande",
+          "addressLine1": "Spinningfields",
+          "city": "Manchester",
+          "postcode": "M3 3EB",
+          "dates": [
+            {
+              "day": "2027-10-07",
+              "start": "17:30:00",
+              "end": "21:00:00"
+            }
+          ]
+        },
+        {
+          "title": "Manchester Dinner Club — Fogo de Chão",
+          "titleMatch": "Manchester Dinner Club — Fogo",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://assets.cdn.filesafe.space/wo8bqIu8nXadC4e34am9/media/69580cca4478a25bf4c39875.webp",
+          "description": "Dinner Club networking afternoon at Fogo de Chão, Manchester — Brazilian steakhouse dining with high-quality professional networking.\n\nWednesday afternoon, 1:30–5:00pm. Limited seats. £125. Book via checkout.manchesterdinnerclub.com.",
+          "priceLabel": "£125",
+          "bookingUrl": "https://checkout.manchesterdinnerclub.com/manchester-dinner-club-fogo-de-chao-1st-december-2027",
+          "venue": "Fogo de Chão",
+          "addressLine1": "Unit G2b, The Avenue, Spinningfields",
+          "city": "Manchester",
+          "postcode": "M3 3HF",
+          "dates": [
+            {
+              "day": "2027-12-01",
+              "start": "13:30:00",
+              "end": "17:00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "MAW (Mums at Work Network)",
+      "organiserId": "d9a97cb4-ae3a-488e-b5ca-d6c825d3d3ee",
+      "website": "https://www.eventbrite.co.uk/o/mums-at-work-network-16550008748",
+      "email": "mumsatworkni@gmail.com",
+      "description": "Mums at Work Network (MAW) is a community for busy women founded by Sinead Norton — supporting women who work in the community, in business or from home, with Coffee & Connect networking across Northern Ireland.",
+      "logoUrl": "https://cdn.evbuc.com/images/932382133/235837857276/1/original.20250110-133840",
+      "industries": [
+        "Women"
+      ],
+      "events": [
+        {
+          "title": "Coffee & Connect — Enniskillen",
+          "titleMatch": "Coffee & Connect Networking Meeting Enniskillen",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/1181031243/235837857276/1/original.20260330-195644",
+          "description": "MAW Coffee & Connect networking meeting in Enniskillen — a friendly morning for women to learn from, support and help each other in business, career and work-life balance.\n\nThursday 11 December 2026, 10:00–12:00 at The Westville Hotel. Free — book via Eventbrite.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://www.eventbrite.co.uk/e/coffee-connect-networking-meeting-enniskillen-tickets-2005136038869",
+          "venue": "The Westville Hotel",
+          "addressLine1": "14-20 Tempo Road",
+          "city": "Enniskillen",
+          "postcode": "BT74 6HR",
+          "industries": [
+            "Women"
+          ],
+          "dates": [
+            {
+              "day": "2026-12-11",
+              "start": "10:00:00",
+              "end": "12:00:00"
+            }
+          ]
+        },
+        {
+          "title": "Coffee & Connect — Armagh",
+          "titleMatch": "Coffee & Connect Networking Meeting Armagh",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/1181030854/235837857276/1/original.20260330-195257",
+          "description": "MAW Coffee & Connect networking meeting in Armagh — a welcoming morning for women building careers and businesses, founded by Sinead Norton.\n\nMonday 14 December 2026, 10:00–12:00 at 4C Coffee House & Kitchen. Free — book via Eventbrite.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://www.eventbrite.co.uk/e/coffee-connect-networking-meeting-armagh-tickets-2005136612585",
+          "venue": "4C Coffee House & Kitchen",
+          "addressLine1": "2 College Hill",
+          "city": "Armagh",
+          "postcode": "BT61 9DF",
+          "industries": [
+            "Women"
+          ],
+          "dates": [
+            {
+              "day": "2026-12-14",
+              "start": "10:00:00",
+              "end": "12:00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Medilink Midlands",
+      "organiserId": "e2e1da1a-1b28-4f4e-80cb-6ce409780be5",
+      "website": "https://www.medilinkmidlands.com/",
+      "email": "events@medilinkmidlands.com",
+      "phone": "01159932361",
+      "description": "Medilink Midlands connects the region’s life sciences and MedTech community through innovation days, careers events, partner conferences and expert webinars across the East and West Midlands.",
+      "logoUrl": "https://www.medilinkmidlands.com/wp-content/uploads/2022/03/Medilink-Midlands-Logo-white-final.png",
+      "events": [
+        {
+          "title": "MTIF Diagnostics & Therapeutics Conference — Nottingham",
+          "titleMatch": "MTIF: The Development of Diagnostics",
+          "eventType": "Conference",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.medilinkmidlands.com/wp-content/uploads/2026/11/1EAD-2370-43DD-BA1A-534A.png",
+          "description": "Medilink partner conference at Nottingham Trent University Clifton Campus — the development of diagnostics and therapeutics using cutting-edge analytical approaches, with conference sessions and networking dinner.\n\n5–6 January 2027. From £155. Details via Medilink Midlands.",
+          "priceLabel": "From £155",
+          "bookingUrl": "https://www.medilinkmidlands.com/event/in-person-mtif-the-development-of-diagnostics-and-therapeutics-using-cutting-edge-analytical-approaches/",
+          "venue": "Nottingham Trent University, Clifton Campus",
+          "addressLine1": "Clifton Lane",
+          "city": "Nottingham",
+          "postcode": "NG11 8NS",
+          "dates": [
+            {
+              "day": "2027-01-05",
+              "start": "10:00:00",
+              "end": "2027-01-06T16:00:00"
+            }
+          ]
+        },
+        {
+          "title": "Medilink Midlands Innovation Day Roadshow — East Midlands",
+          "titleMatch": "Medilink Midlands Innovation Day Roadshow",
+          "eventType": "Conference",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/1191596372/1218382621603/1/original.20260821-143311",
+          "description": "Start 2027 with the East Midlands leg of the Medilink Midlands Innovation Roadshow at Derby County Football Club — keynotes, case studies, innovators to watch and a winter networking reception.\n\nThursday 21 January 2027, 9:00am–5:30pm. Free — book via Eventbrite.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://www.eventbrite.co.uk/e/innovation-day-roadshow-east-midlands-tickets-2004370717773",
+          "venue": "Derby County Football Club",
+          "addressLine1": "Royal Way",
+          "city": "Derby",
+          "postcode": "DE24 8XL",
+          "dates": [
+            {
+              "day": "2027-01-21",
+              "start": "09:00:00",
+              "end": "17:30:00"
+            }
+          ]
+        },
+        {
+          "title": "Ask The Expert — Getting Your Device to Market",
+          "titleMatch": "Ask The Expert – What you actually need",
+          "eventType": "Webinar",
+          "eventFormat": "Online",
+          "imageUrl": "https://www.medilinkmidlands.com/wp-content/uploads/2026/11/Karendeep.jpg",
+          "description": "Online Ask the Expert with Karandeep Singh Badwal (QRA Medical) — what you actually need to get your medical device or SaMD to market, and what you don’t. Informal Q&A throughout.\n\nThursday 4 February 2027, 12:00–1:00pm via Teams. Details and registration via Medilink Midlands.",
+          "priceLabel": "See website",
+          "bookingUrl": "https://www.medilinkmidlands.com/event/online-ask-the-expert-what-you-actually-need-to-get-your-device-to-market-and-what-you-dont/",
+          "venue": "Online",
+          "city": "Online",
+          "postcode": "",
+          "dates": [
+            {
+              "day": "2027-02-04",
+              "start": "12:00:00",
+              "end": "13:00:00"
+            }
+          ]
+        },
+        {
+          "title": "Teacher Encounters Day — Birmingham",
+          "titleMatch": "Teacher Encounters Day",
+          "eventType": "Workshop",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/1198669109/1218382621603/1/original.20261125-093202",
+          "description": "Medilink Midlands Teacher Encounters Day at PHTA Birmingham — help educators understand the life sciences and MedTech sector, try classroom-ready activities and build links with local employers.\n\nTuesday 9 February 2027, 9:30am–2:30pm. Free — book via Eventbrite.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://www.eventbrite.com/e/teacher-encounters-day-tickets-2005291406578",
+          "venue": "PHTA No1 BHIC",
+          "addressLine1": "2 Bournebrook Way",
+          "city": "Birmingham",
+          "postcode": "B29 6TH",
+          "dates": [
+            {
+              "day": "2027-02-09",
+              "start": "09:30:00",
+              "end": "14:30:00"
+            }
+          ]
+        },
+        {
+          "title": "Insurance by Design — SaMD Law & Underwriting",
+          "titleMatch": "Insurance by Design",
+          "eventType": "Webinar",
+          "eventFormat": "Online",
+          "imageUrl": "https://www.medilinkmidlands.com/wp-content/uploads/2026/10/Clear-Management-Insurance.png",
+          "description": "Online panel on law and underwriting considerations for Software as a Medical Device (SaMD) delivery — with Clear Group, CFC Underwriting, CMS and Plus8Soft.\n\nTuesday 23 February 2027, 4:00–5:00pm via Microsoft Teams. Register via the Teams event link on Medilink Midlands.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://events.teams.microsoft.com/event/ce71164d-1613-4c91-927a-45b5a9b02efa@837ff319-442c-4e3a-865a-dc65075d2dc5",
+          "venue": "Online",
+          "city": "Online",
+          "postcode": "",
+          "dates": [
+            {
+              "day": "2027-02-23",
+              "start": "16:00:00",
+              "end": "17:00:00"
+            }
+          ]
+        },
+        {
+          "title": "Industry Ready — Health, MedTech & Life Sciences",
+          "titleMatch": "Industry Ready – Your Future",
+          "eventType": "Workshop",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/1198689974/1218382621603/1/original.20261125-162343",
+          "description": "Interactive careers experience for further education students across Birmingham and the West Midlands — practical career zones in health, MedTech and life sciences at PHTA.\n\nThursday 11 March 2027, 9:30am–4:15pm. Free — book via Eventbrite.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://www.eventbrite.com/e/industry-ready-your-future-in-health-medtech-life-sciences-tickets-2005462021893",
+          "venue": "PHTA No1 BHIC",
+          "addressLine1": "2 Bournebrook Way",
+          "city": "Birmingham",
+          "postcode": "B29 6TH",
+          "dates": [
+            {
+              "day": "2027-03-11",
+              "start": "09:30:00",
+              "end": "16:15:00"
+            }
+          ]
+        },
+        {
+          "title": "Warrior Care Conference — Invictus Games Birmingham",
+          "titleMatch": "Warrior Care Conference",
+          "eventType": "Conference",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.medilinkmidlands.com/wp-content/uploads/2026/09/Invictus-Games-Birmingham-2027-1536x864.jpg",
+          "description": "Warrior Care Conference at The Vox, Resort World Birmingham (12–13 July 2027), alongside Invictus Games Birmingham 2027 — defence, healthcare, rehabilitation, research and innovation.\n\nDetails via Medilink Midlands.",
+          "priceLabel": "See website",
+          "bookingUrl": "https://www.medilinkmidlands.com/event/warrior-care-conference-part-of-invictus-games-birmingham-2027/",
+          "venue": "The Vox Conference Centre, Resort World",
+          "addressLine1": "Marston Green",
+          "city": "Birmingham",
+          "postcode": "B40 1PU",
+          "dates": [
+            {
+              "day": "2027-07-12",
+              "start": "09:00:00",
+              "end": "2027-07-13T17:00:00"
+            }
+          ]
+        },
+        {
+          "title": "BioMedEng Annual Conference — Leicester 2027",
+          "titleMatch": "BioMedEng Annual Conference",
+          "eventType": "Conference",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.medilinkmidlands.com/wp-content/uploads/2026/12/BioMedEng.jpg",
+          "description": "BioMedEng27 at the University of Leicester — the UK’s largest biomedical engineering conference (2–3 September 2027).\n\nFrom £250. Details via Medilink Midlands / University of Leicester.",
+          "priceLabel": "From £250",
+          "bookingUrl": "https://www.medilinkmidlands.com/event/biomedeng-annual-conference-leicester-2027/",
+          "venue": "University of Leicester",
+          "addressLine1": "University Road",
+          "city": "Leicester",
+          "postcode": "LE1 7RH",
+          "dates": [
+            {
+              "day": "2027-09-02",
+              "start": "08:00:00",
+              "end": "2027-09-03T17:00:00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

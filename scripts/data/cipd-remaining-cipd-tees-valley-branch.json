@@ -1,0 +1,36 @@
+{
+  "organiserName": "CIPD Tees Valley Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-tees-valley-branch-7903220981",
+  "description": "CIPD Tees Valley Branch connects people professionals through local networking and learning events.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198791479%2F2943284032841%2F1%2Foriginal.20261127-161028",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Building the L&D business case: From training request to business solution",
+      "titleMatch": "Building the L&D business ca",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198791479%2F2943284032841%2F1%2Foriginal.20261127-161028",
+      "description": "Sarah Bullock is a senior HR and Learning & Organisational Development leader with extensive experience across adult social care, education, housing, aviation and the private sector. She has led enterprise-wide L&D and organisational development strategies, transformational change, leadership development and capability programmes across complex organisations.\n\nSarah’s current work focuses on building organisational capability, strengthening leadership and embedding learning that delivers measurable business impact. She has particular expertise in translating business and regulatory priorities into practical learning solutions, influencing senior stakeholders and creating L&D approaches that support performance, culture and sustainable change. She is also an experienced consultant, coach and academic, with a CIPD Level 7 qualification in HRM and extensive experience designing and delivering leadership and organisational development programmes.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/building-the-ld-business-case-from-training-request-to-business-solution-tickets-2005538733339",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-18",
+          "start": "18:00:00",
+          "end": "19:30:00",
+          "url": "https://www.eventbrite.co.uk/e/building-the-ld-business-case-from-training-request-to-business-solution-tickets-2005538733339"
+        }
+      ]
+    }
+  ]
+}

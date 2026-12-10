@@ -1,0 +1,61 @@
+{
+  "organiserName": "CIPD Surrey and North Hampshire Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-surrey-and-north-hampshire-branch-7902959161",
+  "description": "CIPD Surrey and North Hampshire Branch connects people professionals through local networking and learning events.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197921245%2F3011327036939%2F1%2Foriginal.20261113-145831",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "The science of influence and its impact on company culture",
+      "titleMatch": "The science of influence and",
+      "eventType": "Workshop",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197921245%2F3011327036939%2F1%2Foriginal.20261113-145831",
+      "description": "This session will explore how an understanding of power dynamics changes the way people work together, and how people professionals can equip employees with the science and the tools behind it. It opens with a 30-minute interactive workshop so you can experience the concepts and put them into practice yourself. A panel discussion follows, unpacking what it takes to bring a programme like this into an organisation and where it fits within your L&D offer.\n\nDelivered by Christina Brugger, Chartered Engineer, founder of Keys To Impact and author of The 5 Keys To Your Potential – an actionable guide for women in STEM. Christina will be joined by a panel of experts from various background and experience.\n\nLearning outcomes:\n\n• Understand how power changes the brain and why it determines who gets heard\n• Identify the three sources of power and how they show up in your organisation\n• Explore how power structures and perceptions shape company culture, and why the Power key applies regardless of gender\n• Leave with a view on what it would take to bring a programme like this into your L&D offer\n\nTimings\n\n18:30–19:00 – Arrival, registration, refreshments and networking\n19:00–19:30 – Interactive workshop: the science of power and influence\n19:30–20:00 – Panel discussion\n20:00–20:30 – Audience discussion and Q&A\n20:30 – Event ends",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/the-science-of-influence-and-its-impact-on-company-culture-tickets-2004815302538",
+      "venue": "Mandolay Hotel",
+      "addressLine1": "36-40 London Road",
+      "city": "Guildford",
+      "postcode": "GU1 2AE",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-19",
+          "start": "18:30:00",
+          "end": "20:30:00",
+          "url": "https://www.eventbrite.co.uk/e/the-science-of-influence-and-its-impact-on-company-culture-tickets-2004815302538"
+        }
+      ]
+    },
+    {
+      "title": "Returning to work: How to support, retain and develop talent",
+      "titleMatch": "Returning to work: How to su",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199540585%2F3011327036939%2F1%2Foriginal.20261210-100718",
+      "description": "How can organisations better support individuals returning from parental leave, long-term sickness absence or extended career breaks, whilst retaining valuable talent and enabling ongoing career development?\n\nThis interactive online session will explore the experiences, challenges and opportunities associated with returning to work, including changes in confidence, professional identity, priorities and career aspirations. We will consider how HR and L&D professionals can both equip managers and provide support to individuals before, during and after a period of absence, challenge assumptions and facilitate meaningful conversations.\n\nDrawing on her experience in HR, career, maternity and returner coaching as well as training managers in how to have career conversations, Rachel will share practical approaches to supporting successful and sustainable returns, attracting experienced professionals back into the workforce, and exploring the role that coaching and ongoing career conversations can play.\n\nLearning Outcomes:\n\n• Understand the different experiences and support needs of individuals returning to work and the implications for employee engagement and talent retention.\n• Identify practical approaches HR and L & D can take to support individuals before, during and after a return to work, and beyond.\n• Explore how HR and L & D can equip managers with the skills, guidance and tools to hold meaningful return to work and ongoing career conversations.\n• Understand how coaching and development opportunities can help returners thrive and take ownership of their ongoing careers.\n\nParticipants will leave with greater insights, practical ideas, coaching style questions, return to work and career conversation tools to use within their organisations.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/returning-to-work-how-to-support-retain-and-develop-talent-tickets-2006369312624",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-09",
+          "start": "12:00:00",
+          "end": "13:00:00",
+          "url": "https://www.eventbrite.co.uk/e/returning-to-work-how-to-support-retain-and-develop-talent-tickets-2006369312624"
+        }
+      ]
+    }
+  ]
+}

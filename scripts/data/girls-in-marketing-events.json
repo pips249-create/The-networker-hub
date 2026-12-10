@@ -1,0 +1,78 @@
+{
+  "organiserName": "Girls in Marketing",
+  "website": "https://www.girlsinmarketing.com/",
+  "logoUrl": "https://static.wixstatic.com/media/0b6f51_95e0e268af694e64bea2faade36746fd~mv2.png",
+  "description": "Girls in Marketing is a community for women in marketing — workshops, masterclasses and events online and in person.",
+  "industries": [
+    "Marketing",
+    "Women only"
+  ],
+  "events": [
+    {
+      "title": "More Than a Search Bar: Your 2027 Visibility Strategy with Nofisat Balogun-Dopemu",
+      "titleMatch": "More Than a Search Bar: Your 2027 Visibi",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "imageUrl": "https://static.wixstatic.com/media/0b6f51_95e0e268af694e64bea2faade36746fd~mv2.png/0b6f51_95e0e268af694e64bea2faade36746fd~mv2.png",
+      "description": "Search has spread well beyond the website and a single search engine, and that changes what “being visible” actually means. We’ll look at how marketers can use search insights to build a connected visibility strategy across channels, while still letting each channel play its own role.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.girlsinmarketing.com/event-details/more-than-a-search-bar-your-2027-visibility-strategy-with-nofisat-balogun-dopemu",
+      "industries": [
+        "Marketing",
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2026-12-10",
+          "start": "12:00:00",
+          "end": "12:45:00",
+          "url": "https://www.girlsinmarketing.com/event-details/more-than-a-search-bar-your-2027-visibility-strategy-with-nofisat-balogun-dopemu"
+        }
+      ]
+    },
+    {
+      "title": "Scale → Spend Smarter in 2027: Growing Paid Social Without Waste with Ellie McGuigan",
+      "titleMatch": "Scale → Spend Smarter in 2027: Growing P",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "imageUrl": "https://static.wixstatic.com/media/0b6f51_2e3723bc66684809becc6beea32af925~mv2.png/0b6f51_2e3723bc66684809becc6beea32af925~mv2.png",
+      "description": "This final session lands right as you're planning 2027 spend. Ellie covers how to set and defend a budget, how to read your metrics without reacting to every daily wobble, and how to grow what's working in a way the account can actually handle.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.girlsinmarketing.com/event-details/scale-spend-smarter-in-2027-growing-paid-social-without-waste-with-ellie-mcguigan",
+      "industries": [
+        "Marketing",
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2026-12-14",
+          "start": "12:00:00",
+          "end": "12:45:00",
+          "url": "https://www.girlsinmarketing.com/event-details/scale-spend-smarter-in-2027-growing-paid-social-without-waste-with-ellie-mcguigan"
+        }
+      ]
+    },
+    {
+      "title": "2026 Marketing Round Up",
+      "titleMatch": "2026 Marketing Round Up",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "imageUrl": "https://static.wixstatic.com/media/0b6f51_65f581c1c2e24df1ae556b8c3c37838d~mv2.png/0b6f51_65f581c1c2e24df1ae556b8c3c37838d~mv2.png",
+      "description": "In our final marketing updates session of 2026, Olivia and Keira are looking back at the moments that shaped the year, the campaigns that got everyone talking, and what it all means for how we work.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.girlsinmarketing.com/event-details/2026-marketing-round-up",
+      "industries": [
+        "Marketing",
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2026-12-16",
+          "start": "12:00:00",
+          "end": "12:45:00",
+          "url": "https://www.girlsinmarketing.com/event-details/2026-marketing-round-up"
+        }
+      ]
+    }
+  ]
+}

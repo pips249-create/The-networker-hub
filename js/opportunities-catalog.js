@@ -161,6 +161,7 @@
     bournemouth: 'bournemouth',
     belfast: 'belfast',
     leicester: 'leicester',
+    york: 'york',
     // County directory slugs — keep in sync with api/_lib/networking-county-sectors.js
     berkshire: 'berkshire',
     buckinghamshire: 'buckinghamshire',
@@ -195,7 +196,7 @@
     dorset: ['bournemouth'],
     oxfordshire: ['oxford'],
     sussex: ['brighton'],
-    yorkshire: ['leeds', 'sheffield'],
+    yorkshire: ['leeds', 'sheffield', 'york'],
   };
 
   /**
@@ -304,7 +305,7 @@
       'reading',
       'sheffield',
     ],
-    yorkshire: ['leeds', 'sheffield'],
+    yorkshire: ['leeds', 'sheffield', 'york'],
     'north yorkshire': ['yorkshire', 'leeds'],
     'south yorkshire': ['yorkshire', 'sheffield'],
     'west yorkshire': ['yorkshire', 'leeds'],

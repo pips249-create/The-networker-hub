@@ -1,0 +1,61 @@
+{
+  "organiserName": "Bloom UK",
+  "website": "https://www.tickettailor.com/events/bloom",
+  "description": "Bloom is a community for women in advertising and communications — networking, awards and events that celebrate connection and impact.",
+  "logoUrl": "https://uploads.tickettailorassets.com/c_scale,w_800/v1/production/userfiles/j12kcs00xd5qs9q5d2nf.jpg",
+  "industries": [
+    "Marketing"
+  ],
+  "events": [
+    {
+      "title": "Bloom & BelEve — Galentine’s Girls’ Night In Fundraiser",
+      "titleMatch": "Bloom & BelEve — Galentine’s",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://uploads.tickettailorassets.com/c_scale,w_800/v1/production/userfiles/j12kcs00xd5qs9q5d2nf.jpg",
+      "description": "Join Bloom for a Galentine’s Girls’ Night In in support of regional charity partner BelEve. An evening of connection, creativity and community — vision boards, mingling, conversations with like-minded women, and coaching led by Bloom members. Open to Bloom members and non-member guests (members book guest tickets). Tickets include food and drinks.",
+      "priceLabel": "From £10",
+      "bookingUrl": "https://www.tickettailor.com/events/bloom/2553975",
+      "venue": "the7stars UK Ltd",
+      "addressLine1": "90 Long Acre",
+      "city": "London",
+      "postcode": "WC2E 9RA",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://www.tickettailor.com/events/bloom/2553975"
+        }
+      ]
+    },
+    {
+      "title": "Bloom Awards 2027",
+      "titleMatch": "Bloom Awards 2027",
+      "eventType": "Awards",
+      "eventFormat": "In person",
+      "imageUrl": "https://uploads.tickettailorassets.com/c_scale,w_800/v1/production/userfiles/ivsahabrd4vwr0yfdi6c.jpg",
+      "description": "The Bloom Awards return for a third year, celebrating women in the Bloom community making an impact across advertising and communications. Member mixer and networking from 5:30pm, then keynotes, entertainment and the awards ceremony, followed by celebrating and mingling. Drinks and food included.",
+      "priceLabel": "From £35",
+      "bookingUrl": "https://www.tickettailor.com/events/bloom/2540017",
+      "venue": "Curzon Soho",
+      "addressLine1": "99 Shaftesbury Ave",
+      "city": "London",
+      "postcode": "W1D 5DY",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-10",
+          "start": "18:30:00",
+          "end": "22:00:00",
+          "url": "https://www.tickettailor.com/events/bloom/2540017"
+        }
+      ]
+    }
+  ]
+}

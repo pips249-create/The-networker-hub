@@ -1,0 +1,284 @@
+{
+  "organiserName": "PIN (Property Investors Network)",
+  "organiserId": "3c700aea-1f06-4048-ba84-c2fae9874978",
+  "website": "https://pin.co.uk/",
+  "email": "hello@pin.co.uk",
+  "phone": "01212282223",
+  "description": "The property investors network (pin) runs 30+ local monthly meetings across the UK plus national events — connecting property investors with knowledge, support and opportunities.",
+  "logoUrl": "https://pin.co.uk/wp-content/uploads/2025/03/pin-Meetings-SEO-GFX.png",
+  "industries": [
+    "Property"
+  ],
+  "events": [
+    {
+      "title": "pin Meeting — Edinburgh",
+      "titleMatch": "pin Meeting — Edinburgh",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-edinburgh.jpg",
+      "description": "Welcome to the pin Edinburgh Meeting — hosted by Lyndsay Yuill on the 3rd Thursday of every month. First-class speakers, local property investors and great networking.\n\nRegistration and networking from 6:00pm; meeting 6:45–9:00pm. £30 (inc. VAT) per person. Book via https://pin.co.uk/meetings/edinburgh/",
+      "priceLabel": "£30",
+      "bookingUrl": "https://pin.co.uk/meetings/edinburgh/",
+      "venue": "The Village hotel Edinburgh 140 Crewe Rd S Edinburgh",
+      "city": "Edinburgh",
+      "postcode": "EH4 2NY",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        },
+        {
+          "day": "2027-02-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        },
+        {
+          "day": "2027-03-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        },
+        {
+          "day": "2027-04-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        },
+        {
+          "day": "2027-05-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        },
+        {
+          "day": "2027-06-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        },
+        {
+          "day": "2027-07-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        },
+        {
+          "day": "2027-08-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        },
+        {
+          "day": "2027-09-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        },
+        {
+          "day": "2027-10-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        },
+        {
+          "day": "2027-11-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        },
+        {
+          "day": "2027-12-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting — Glasgow",
+      "titleMatch": "pin Meeting — Glasgow",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-glasgow.jpg",
+      "description": "Welcome to the pin Glasgow Meeting — hosted by David McGinty on the 2nd Tuesday of every month. First-class speakers, local property investors and great networking.\n\nRegistration and networking from 6:00pm; meeting 6:45–9:00pm. £30 (inc. VAT) per person. Book via https://pin.co.uk/meetings/glasgow/",
+      "priceLabel": "£30",
+      "bookingUrl": "https://pin.co.uk/meetings/glasgow/",
+      "venue": "Leonardo Inn Hotel (formerly Jurys Inn) 80 Jamaica Street Glasgow",
+      "city": "Glasgow",
+      "postcode": "G1 4QG",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        },
+        {
+          "day": "2027-02-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        },
+        {
+          "day": "2027-03-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        },
+        {
+          "day": "2027-04-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        },
+        {
+          "day": "2027-05-11",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        },
+        {
+          "day": "2027-06-08",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        },
+        {
+          "day": "2027-07-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        },
+        {
+          "day": "2027-08-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        },
+        {
+          "day": "2027-09-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        },
+        {
+          "day": "2027-10-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        },
+        {
+          "day": "2027-11-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        },
+        {
+          "day": "2027-12-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting — Cardiff and The Vale",
+      "titleMatch": "pin Meeting — Cardiff",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-cardiff.jpg",
+      "description": "Welcome to the pin Cardiff and The Vale Meeting — hosted by Morgan Stewart & Liam Davies on the 2nd Wednesday of every month. First-class speakers, local property investors and great networking.\n\nRegistration and networking from 6:00pm; meeting 6:45–9:00pm. £30 (inc. VAT) per person. Book via https://pin.co.uk/meetings/cardiff/",
+      "priceLabel": "£30",
+      "bookingUrl": "https://pin.co.uk/meetings/cardiff/",
+      "venue": "Penarth Yacht Club The Esplanade Penarth",
+      "city": "Cardiff",
+      "postcode": "CF64 3AU",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        },
+        {
+          "day": "2027-02-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        },
+        {
+          "day": "2027-03-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        },
+        {
+          "day": "2027-04-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        },
+        {
+          "day": "2027-05-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        },
+        {
+          "day": "2027-06-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        },
+        {
+          "day": "2027-07-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        },
+        {
+          "day": "2027-08-11",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        },
+        {
+          "day": "2027-09-08",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        },
+        {
+          "day": "2027-10-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        },
+        {
+          "day": "2027-11-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        },
+        {
+          "day": "2027-12-08",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        }
+      ]
+    }
+  ]
+}

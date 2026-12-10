@@ -1,0 +1,711 @@
+{
+  "organiserName": "London Women's Forum",
+  "website": "https://londonwomensforum.org/",
+  "description": "London Women’s Forum supports senior women leaders through an exclusive events programme — thought leadership, board development and networking with corporate partners.",
+  "logoUrl": "https://londonwomensforum.org/wp-content/uploads/2023/10/London-Womens-Forum-Logo.png",
+  "industries": [
+    "Women only"
+  ],
+  "events": [
+    {
+      "title": "RAD – Fonteyn Awards VIP Launch with Dame Darcey Bussell",
+      "titleMatch": "RAD – Fonteyn Awards VIP Lau",
+      "eventType": "Events",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/03/RADDSC00525-scaled.jpg",
+      "description": "London Women’s Forum VIP launch evening with the Royal Academy of Dance for the Fonteyn Awards, featuring Dame Darcey Bussell. A flagship LWF partnership night for members.\n\nPart of the LWF 2027 programme. Membership required — apply via London Women’s Forum.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "Royal Academy of Dance",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-05",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Bloomberg’s The Art of the Possible",
+      "titleMatch": "Bloomberg’s The Art of the P",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "LWF breakfast hosted with Bloomberg — The Art of the Possible. Senior women leaders explore practical ideas and peer insight.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "Bloomberg",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-27",
+          "start": "08:30:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "International Women’s Day 2027",
+      "titleMatch": "International Women’s Day 20",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "London Women’s Forum International Women’s Day gathering for members — celebration, connection and conversation with senior women leaders.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-08",
+          "start": "08:30:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Economic Outlook and the Future of Tech – Deutsche Bank",
+      "titleMatch": "Economic Outlook and the Fut",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "LWF members’ briefing with Deutsche Bank on the economic outlook and the future of tech. Thought leadership breakfast for senior women leaders.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "Deutsche Bank",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-13",
+          "start": "08:30:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "C-Suite Breakfast: Abigail Foster, Founder Elent with Informa",
+      "titleMatch": "C-Suite Breakfast: Abigail F",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "LWF C-Suite breakfast with Abigail Foster, Founder of Elent, hosted with Informa. Peer conversation for senior women leaders.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "Informa",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-04-02",
+          "start": "08:00:00",
+          "end": "10:00:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Women on Boards: Lifting the Lid on Becoming a Board Member",
+      "titleMatch": "Women on Boards: Lifting the",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards session with London Women’s Forum — lifting the lid on becoming a board member. Practical insight for women exploring NED and board careers.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-04-04",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Women on Boards: Serving on a Listed Board",
+      "titleMatch": "Women on Boards: Serving on ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards with LWF — serving on a listed board. Guidance and peer discussion for women building board portfolios.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-04-23",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "C-Suite Breakfast: Holly McKay & Phil Middleton, Schroders",
+      "titleMatch": "C-Suite Breakfast: Holly McK",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "LWF C-Suite breakfast with Holly McKay, CEO, and Phil Middleton, Head of UK, Schroders. Senior peer networking and discussion.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "Schroders",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-05-15",
+          "start": "08:00:00",
+          "end": "10:00:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Charity Board Circle: Board Committees and Governance Structures",
+      "titleMatch": "Charity Board Circle: Board ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "LWF Charity Board Circle on board committees and governance structures — for members engaged in charity and non-profit boards.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-05-21",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Women on Boards: Unlocking Team Intelligence",
+      "titleMatch": "Women on Boards: Unlocking T",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards with LWF — Unlocking Team Intelligence. Development session for women on boards and those preparing for board roles.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-05-22",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Transition Economies Event – NatWest",
+      "titleMatch": "Transition Economies Event –",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "LWF Transition Economies event hosted with NatWest. Thought leadership and networking for senior women leaders.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "NatWest",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-06-03",
+          "start": "08:30:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Women on Boards: Explore Your Board Potential",
+      "titleMatch": "Women on Boards: Explore You",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards with LWF — explore your board potential. A practical session for women considering NED and board pathways.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-06-05",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "CEO event: Meet Javier Perez-Tasso (Swift)",
+      "titleMatch": "CEO event: Meet Javier Perez",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "LWF CEO event — meet Javier Perez-Tasso of Swift. Exclusive member conversation with a global payments leader.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "Swift",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-06-16",
+          "start": "18:00:00",
+          "end": "20:00:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Charity Board Circle",
+      "titleMatch": "Charity Board Circle",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "London Women’s Forum Charity Board Circle — peer learning for members serving on charity boards.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-06-30",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Women on Boards: Career Skills, Navigating Uncertainty",
+      "titleMatch": "Women on Boards: Career Skil",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards with LWF — career skills for navigating uncertainty. Development session for board-aspiring and serving women.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-07-23",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "LWF Fund Forum Panel – Financial Literacy",
+      "titleMatch": "LWF Fund Forum Panel – Finan",
+      "eventType": "Seminar",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "LWF Fund Forum panel on financial literacy. Member thought-leadership and networking.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-07-25",
+          "start": "09:00:00",
+          "end": "11:00:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "WOB: Board Search Clinic (Virtual)",
+      "titleMatch": "WOB: Board Search Clinic (Vi",
+      "eventType": "Meeting",
+      "eventFormat": "Online",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards virtual Board Search Clinic with LWF — find the NED roles you are looking for.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-08-12",
+          "start": "12:00:00",
+          "end": "13:00:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "WOB Networking Event – Blackfriars",
+      "titleMatch": "WOB Networking Event – Black",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards networking evening in Blackfriars with London Women’s Forum members.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "Blackfriars, London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-08-13",
+          "start": "18:00:00",
+          "end": "20:00:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "LWF & WOB Charity Circle Networking",
+      "titleMatch": "LWF & WOB Charity Circle Net",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Joint LWF and Women on Boards Charity Circle networking for members.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-09-09",
+          "start": "18:00:00",
+          "end": "20:00:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Autumn Networking at the Guildhall",
+      "titleMatch": "Autumn Networking at the Gui",
+      "eventType": "Events",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2025/10/LWF-Guildhall-1.jpg",
+      "description": "London Women’s Forum autumn networking at the historic Guildhall — connection and conversation for senior women leaders.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "Guildhall",
+      "addressLine1": "Guildhall Yard",
+      "city": "London",
+      "postcode": "EC2V 7HH",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-10-15",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "WOB: How to be on a Board – Northern Trust breakfast",
+      "titleMatch": "WOB: How to be on a Board – ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards membership breakfast hosted by Northern Trust — how to be on a board. LWF 2027 programme.\n\nMembership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "Northern Trust",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-11-12",
+          "start": "08:30:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "WOB: Board Search Clinic",
+      "titleMatch": "WOB: Board Search Clinic",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards Board Search Clinic with LWF — practical support finding NED opportunities.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-11-19",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "WOB: Navigating the NED Journey, from Appointment to Portfolio",
+      "titleMatch": "WOB: Navigating the NED Jour",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards with LWF — navigating the NED journey from appointment to portfolio.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-11-20",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "Société Générale: Unlocking the Power of Diverse Thinking & Inclusion",
+      "titleMatch": "Société Générale: Unlocking ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "LWF event with Société Générale on unlocking the power of diverse thinking and inclusion.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "Société Générale",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-11-25",
+          "start": "08:30:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "WOB: Regulation & Risk with Deloitte",
+      "titleMatch": "WOB: Regulation & Risk with ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards session with Deloitte on regulation and risk — for LWF members building board careers.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "Deloitte",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-12-02",
+          "start": "09:00:00",
+          "end": "10:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "WOB: Festive Networking (Board only)",
+      "titleMatch": "WOB: Festive Networking (Boa",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards festive networking for board members, with London Women’s Forum.\n\nBoard-only session. Part of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-12-09",
+          "start": "18:00:00",
+          "end": "20:00:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "WOB: Membership Virtual Networking",
+      "titleMatch": "WOB: Membership Virtual Netw",
+      "eventType": "Meeting",
+      "eventFormat": "Online",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "Women on Boards virtual membership networking with LWF.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-12-16",
+          "start": "12:00:00",
+          "end": "13:00:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    },
+    {
+      "title": "LWF Xmas Drinks",
+      "titleMatch": "LWF Xmas Drinks",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonwomensforum.org/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-14.20.12.png",
+      "description": "London Women’s Forum Christmas drinks — festive end-of-year networking for members.\n\nPart of the LWF 2027 programme. Membership required.",
+      "priceLabel": "Members",
+      "bookingUrl": "https://londonwomensforum.org/individual-membership-of-lwf/",
+      "venue": "London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "",
+      "industries": [
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-12-16",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://londonwomensforum.org/individual-membership-of-lwf/"
+        }
+      ]
+    }
+  ]
+}

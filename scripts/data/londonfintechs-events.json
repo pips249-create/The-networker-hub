@@ -1,0 +1,261 @@
+{
+  "organiserName": "LondonFintechs",
+  "website": "https://www.londonfintechs.com/",
+  "description": "London FinTech networking — breakfasts, lunches and after-work drinks for founders, operators and investors across Mayfair and the City.",
+  "logoUrl": "https://cdn.evbuc.com/images/1185376991/27591438487/1/original.20260525-180516",
+  "industries": [
+    "Tech"
+  ],
+  "events": [
+    {
+      "title": "London FinTechs Jan 2027 Mayfair Networking Drinks",
+      "titleMatch": "London FinTechs Jan 2027 May",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1185376991/27591438487/1/original.20260525-180516",
+      "description": "After-work drinks and canapés for FinTech founders, operators and investors at The Burlington Arms in Mayfair. Talk startups, partnerships and product over informal networking.",
+      "priceLabel": "From £33",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/london-fintechs-jan-2027-mayfair-networking-drinks-make-connections-tickets-1999680168213",
+      "venue": "The Burlington Arms",
+      "addressLine1": "21 Old Burlington Street",
+      "city": "London",
+      "postcode": "W1S 2JL",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://www.eventbrite.co.uk/e/london-fintechs-jan-2027-mayfair-networking-drinks-make-connections-tickets-1999680168213"
+        }
+      ]
+    },
+    {
+      "title": "London FinTechs Network January Tech Toast",
+      "titleMatch": "London FinTechs Network Janu",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1185377720/27591438487/1/original.20260525-181648",
+      "description": "Monthly FinTech networking breakfast in Mayfair. Meet founders, operators and investors over a pre-work breakfast and make new connections across London’s FinTech scene.",
+      "priceLabel": "From £44",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/london-fintechs-network-january-tech-toast-make-fintech-connections-tickets-1999775767152",
+      "venue": "Bonds Mayfair",
+      "addressLine1": "11-16 Dering Street",
+      "city": "London",
+      "postcode": "W1S 1AR",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-21",
+          "start": "08:00:00",
+          "end": "10:00:00",
+          "url": "https://www.eventbrite.co.uk/e/london-fintechs-network-january-tech-toast-make-fintech-connections-tickets-1999775767152"
+        }
+      ]
+    },
+    {
+      "title": "London FinTechs Network The City January Tech Table",
+      "titleMatch": "London FinTechs Network The ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1185377708/27591438487/1/original.20260525-181638",
+      "description": "Monthly FinTech networking lunch in the City. Talk product, partnerships and growth over lunch with founders and operators at The Refinery Citypoint.",
+      "priceLabel": "From £44",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/london-fintechs-network-the-city-january-tech-table-tickets-2000010679782",
+      "venue": "The Refinery Citypoint",
+      "addressLine1": "1 Ropemaker Street",
+      "city": "London",
+      "postcode": "EC2Y 9HT",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-27",
+          "start": "12:30:00",
+          "end": "14:30:00",
+          "url": "https://www.eventbrite.co.uk/e/london-fintechs-network-the-city-january-tech-table-tickets-2000010679782"
+        }
+      ]
+    },
+    {
+      "title": "London FinTechs February 2027 Networking at The Gherkin",
+      "titleMatch": "London FinTechs February 202",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1185377006/27591438487/1/original.20260525-180527",
+      "description": "After-work FinTech drinks and canapés at The Sterling in the Gherkin. Connect with founders, investors and operators in one of London’s landmark City venues.",
+      "priceLabel": "From £44",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/london-fintechs-february-2027-networking-make-connections-at-the-gherkin-tickets-2000137634507",
+      "venue": "The Sterling in the Gherkin",
+      "addressLine1": "30 Saint Mary Axe",
+      "city": "London",
+      "postcode": "EC3A 8BF",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-02",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://www.eventbrite.co.uk/e/london-fintechs-february-2027-networking-make-connections-at-the-gherkin-tickets-2000137634507"
+        }
+      ]
+    },
+    {
+      "title": "London FinTechs Network February Tech Toast",
+      "titleMatch": "London FinTechs Network Febr",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1185377738/27591438487/1/original.20260525-181702",
+      "description": "Monthly FinTech networking breakfast in Mayfair. Pre-work conversations with founders and operators at Jak’s Mayfair.",
+      "priceLabel": "From £44",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/london-fintechs-network-february-tech-toast-make-fintech-connections-tickets-2000391221994",
+      "venue": "Jak's Mayfair",
+      "addressLine1": "43 South Molton Street",
+      "city": "London",
+      "postcode": "W1K 5RS",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-11",
+          "start": "08:00:00",
+          "end": "10:00:00",
+          "url": "https://www.eventbrite.co.uk/e/london-fintechs-network-february-tech-toast-make-fintech-connections-tickets-2000391221994"
+        }
+      ]
+    },
+    {
+      "title": "London FinTechs Network February Tech Table",
+      "titleMatch": "London FinTechs Network Febr",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1185377655/27591438487/1/original.20260525-181602",
+      "description": "Monthly FinTech networking lunch in the City at The Anthologist. Meet peers across startups and financial technology over lunch.",
+      "priceLabel": "From £44",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/london-fintechs-network-february-tech-table-make-fintech-connections-tickets-2000444811281",
+      "venue": "The Anthologist",
+      "addressLine1": "58 Gresham Street",
+      "city": "London",
+      "postcode": "EC2V 7BB",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-17",
+          "start": "12:30:00",
+          "end": "14:30:00",
+          "url": "https://www.eventbrite.co.uk/e/london-fintechs-network-february-tech-table-make-fintech-connections-tickets-2000444811281"
+        }
+      ]
+    },
+    {
+      "title": "London FinTechs Network Mayfair March Tech Toast",
+      "titleMatch": "London FinTechs Network Mayf",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1185377621/27591438487/1/original.20260525-181523",
+      "description": "March FinTech networking breakfast in Mayfair at Bonds. Pre-work introductions across London’s FinTech community.",
+      "priceLabel": "From £44",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/london-fintechs-network-mayfair-march-tech-toast-make-fintech-connections-tickets-2001007473218",
+      "venue": "Bonds Mayfair",
+      "addressLine1": "11-16 Dering Street",
+      "city": "London",
+      "postcode": "W1S 1AR",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-04",
+          "start": "08:00:00",
+          "end": "10:00:00",
+          "url": "https://www.eventbrite.co.uk/e/london-fintechs-network-mayfair-march-tech-toast-make-fintech-connections-tickets-2001007473218"
+        }
+      ]
+    },
+    {
+      "title": "London FinTechs Network March Tech Table (10 Mar)",
+      "titleMatch": "London FinTechs Network Marc",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1185377642/27591438487/1/original.20260525-181549",
+      "description": "FinTech networking lunch in Mayfair. Connect with founders and operators over a midweek Tech Table lunch.",
+      "priceLabel": "From £44",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/london-fintechs-network-march-tech-table-make-fintech-connections-tickets-2001052071613",
+      "venue": "Jak's Mayfair",
+      "addressLine1": "43 South Molton Street",
+      "city": "London",
+      "postcode": "W1K 5RS",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-10",
+          "start": "12:30:00",
+          "end": "14:30:00",
+          "url": "https://www.eventbrite.co.uk/e/london-fintechs-network-march-tech-table-make-fintech-connections-tickets-2001052071613"
+        }
+      ]
+    },
+    {
+      "title": "London FinTechs March 2027 St James Networking",
+      "titleMatch": "London FinTechs March 2027 S",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1185376951/27591438487/1/original.20260525-180444",
+      "description": "After-work FinTech drinks and canapés at Davy’s at St James’. Informal networking for founders, operators and investors.",
+      "priceLabel": "From £44",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/london-fintechs-march-2027-st-james-networking-make-connections-tickets-2001389948211",
+      "venue": "Davy's at St James'",
+      "addressLine1": "Pall Mall",
+      "city": "London",
+      "postcode": "SW1Y 6QY",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-23",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://www.eventbrite.co.uk/e/london-fintechs-march-2027-st-james-networking-make-connections-tickets-2001389948211"
+        }
+      ]
+    },
+    {
+      "title": "London FinTechs Network March Tech Table (31 Mar)",
+      "titleMatch": "London FinTechs Network Marc",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1185377610/27591438487/1/original.20260525-181513",
+      "description": "End-of-March FinTech networking lunch at Bonds Mayfair. Talk product, partnerships and growth with London FinTech peers.",
+      "priceLabel": "From £44",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/london-fintechs-network-march-tech-table-make-fintech-connections-tickets-2001585002624",
+      "venue": "Bonds Mayfair",
+      "addressLine1": "11-16 Dering Street",
+      "city": "London",
+      "postcode": "W1S 1AR",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-31",
+          "start": "12:30:00",
+          "end": "14:30:00",
+          "url": "https://www.eventbrite.co.uk/e/london-fintechs-network-march-tech-table-make-fintech-connections-tickets-2001585002624"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "organiserName": "PIN (Property Investors Network)",
+  "organiserId": "3c700aea-1f06-4048-ba84-c2fae9874978",
+  "website": "https://pin.co.uk/",
+  "email": "hello@pin.co.uk",
+  "phone": "01212282223",
+  "description": "The property investors network (pin) runs 30+ local monthly meetings across the UK plus national events \u2014 connecting property investors with knowledge, support and opportunities.",
+  "logoUrl": "https://pin.co.uk/wp-content/uploads/2025/03/pin-Meetings-SEO-GFX.png",
+  "industries": [
+    "Property"
+  ],
+  "events": [
+    {
+      "title": "pin Meeting \u2014 York",
+      "titleMatch": "pin Meeting \u2014 York",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-york.jpg",
+      "description": "Welcome to the pin York Meeting \u2014 hosted by Dan and Sharon Dawson on the 3rd Wednesday of every month. First-class speakers, local property investors and great networking.\n\nRegistration and networking from 6:00pm; meeting 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via pin.co.uk/meetings/york/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/york/",
+      "venue": "The Ship Inn",
+      "addressLine1": "Hauling Lane, Acaster Malbis",
+      "city": "York",
+      "postcode": "YO23 2UH",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        },
+        {
+          "day": "2027-02-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        },
+        {
+          "day": "2027-03-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        },
+        {
+          "day": "2027-04-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        },
+        {
+          "day": "2027-05-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        },
+        {
+          "day": "2027-06-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        },
+        {
+          "day": "2027-07-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        },
+        {
+          "day": "2027-08-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        },
+        {
+          "day": "2027-09-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        },
+        {
+          "day": "2027-10-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        },
+        {
+          "day": "2027-11-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        },
+        {
+          "day": "2027-12-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/york/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Birmingham",
+      "titleMatch": "pin Meeting \u2014 Birmingham",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-birmingham.jpg",
+      "description": "Local pin Meeting in Birmingham \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/birmingham/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/birmingham/",
+      "venue": "Malmaison The Mailbox 1 Wharfside St Birmingham",
+      "addressLine1": "",
+      "city": "Birmingham",
+      "postcode": "B1 1RD",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Manchester",
+      "titleMatch": "pin Meeting \u2014 Manchester",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-manchester.jpg",
+      "description": "Local pin Meeting in Manchester \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/manchester/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/manchester/",
+      "venue": "Priory Garden Function Suite Sale Conservative Club 161 Dane Road Sale",
+      "addressLine1": "",
+      "city": "Manchester",
+      "postcode": "M33 2NG",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Leeds",
+      "titleMatch": "pin Meeting \u2014 Leeds",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-leeds.jpg",
+      "description": "Local pin Meeting in Leeds \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/leeds/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/leeds/",
+      "venue": "The White House 55 Wetherby Road Roundhay Leeds",
+      "addressLine1": "",
+      "city": "Leeds",
+      "postcode": "LS8 2JU",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Bristol",
+      "titleMatch": "pin Meeting \u2014 Bristol",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-bristol.jpg",
+      "description": "Local pin Meeting in Bristol \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/bristol/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/bristol/",
+      "venue": "Village Hotel Bristol Bullfinch Close Filton Bristol",
+      "addressLine1": "",
+      "city": "Bristol",
+      "postcode": "BS34 6FG",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Sheffield",
+      "titleMatch": "pin Meeting \u2014 Sheffield",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-sheffield.jpg",
+      "description": "Local pin Meeting in Sheffield \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/sheffield/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/sheffield/",
+      "venue": "The Red Lion Hotel Sheffield Road Todwick Sheffield",
+      "addressLine1": "",
+      "city": "Sheffield",
+      "postcode": "S26 1DJ",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Nottingham",
+      "titleMatch": "pin Meeting \u2014 Nottingham",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-nottingham.jpg",
+      "description": "Local pin Meeting in Nottingham \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/nottingham/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/nottingham/",
+      "venue": "Punch Bowl - Ember Inns 214 Porchester Road Nottingham",
+      "addressLine1": "",
+      "city": "Nottingham",
+      "postcode": "NG3 6HG",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Liverpool",
+      "titleMatch": "pin Meeting \u2014 Liverpool",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-liverpool.jpg",
+      "description": "Local pin Meeting in Liverpool \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/liverpool/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/liverpool/",
+      "venue": "The Lake House Cambridge Rd",
+      "addressLine1": "",
+      "city": "Liverpool",
+      "postcode": "L22 1RR",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Glasgow",
+      "titleMatch": "pin Meeting \u2014 Glasgow",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-glasgow.jpg",
+      "description": "Local pin Meeting in Glasgow \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/glasgow/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/glasgow/",
+      "venue": "Leonardo Inn Hotel (formerly Jurys Inn) 80 Jamaica Street Glasgow",
+      "addressLine1": "",
+      "city": "Glasgow",
+      "postcode": "G1 4QG",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/glasgow/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Edinburgh",
+      "titleMatch": "pin Meeting \u2014 Edinburgh",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-edinburgh.jpg",
+      "description": "Local pin Meeting in Edinburgh \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/edinburgh/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/edinburgh/",
+      "venue": "The Village hotel Edinburgh 140 Crewe Rd S Edinburgh",
+      "addressLine1": "",
+      "city": "Edinburgh",
+      "postcode": "EH4 2NY",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/edinburgh/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Brighton",
+      "titleMatch": "pin Meeting \u2014 Brighton",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-brighton.jpg",
+      "description": "Local pin Meeting in Brighton \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/brighton/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/brighton/",
+      "venue": "The Park View 71 Preston Drove Brighton and Hove Brighton",
+      "addressLine1": "",
+      "city": "Brighton",
+      "postcode": "BN1 6LD",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Cardiff",
+      "titleMatch": "pin Meeting \u2014 Cardiff",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-cardiff.jpg",
+      "description": "Local pin Meeting in Cardiff \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/cardiff/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/cardiff/",
+      "venue": "Penarth Yacht Club The Esplanade Penarth",
+      "addressLine1": "",
+      "city": "Cardiff",
+      "postcode": "CF64 3AU",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cardiff/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Cambridge",
+      "titleMatch": "pin Meeting \u2014 Cambridge",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-cambridge.jpg",
+      "description": "Local pin Meeting in Cambridge \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/cambridge/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/cambridge/",
+      "venue": "Holiday Inn Cambridge Lakeview Bridge Road Impington Cambridge",
+      "addressLine1": "",
+      "city": "Cambridge",
+      "postcode": "CB24 9PH",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Reading",
+      "titleMatch": "pin Meeting \u2014 Reading",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-reading.jpg",
+      "description": "Local pin Meeting in Reading \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/reading/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/reading/",
+      "venue": "za Reading",
+      "addressLine1": "",
+      "city": "Reading",
+      "postcode": "RG41 5TS",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Milton Keynes",
+      "titleMatch": "pin Meeting \u2014 Milton Keynes",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-milton-keynes.jpg",
+      "description": "Local pin Meeting in Milton Keynes \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/milton-keynes/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/milton-keynes/",
+      "venue": "The Wavendon Arms 2 Newport Rd Wavendon Milton Keynes",
+      "addressLine1": "",
+      "city": "Milton Keynes",
+      "postcode": "MK17 8LJ",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Coventry and Warwickshire",
+      "titleMatch": "pin Meeting \u2014 Coventry and Warwick",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-coventry-and-warwickshire.jpg",
+      "description": "Local pin Meeting in Coventry and Warwickshire \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/coventry-and-warwickshire/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/coventry-and-warwickshire/",
+      "venue": "Queen and Castle Kenilworth Castle Green Kenilworth Warwickshire",
+      "addressLine1": "",
+      "city": "Kenilworth",
+      "postcode": "CV8 1ND",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Kent",
+      "titleMatch": "pin Meeting \u2014 Kent",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-kent.jpg",
+      "description": "Local pin Meeting in Kent \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/kent/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/kent/",
+      "venue": "The Moat at Wrotham London Road Wrotham Sevenoaks",
+      "addressLine1": "",
+      "city": "Sevenoaks",
+      "postcode": "TN15 7RJ",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-07",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Blackfriars",
+      "titleMatch": "pin Meeting \u2014 Blackfriars",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-blackfriars.jpg",
+      "description": "Local pin Meeting in Blackfriars \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/blackfriars/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/blackfriars/",
+      "venue": "Doggett's Coat & Badge Doggett's Bar",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "SE1 9UD",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Clapham",
+      "titleMatch": "pin Meeting \u2014 Clapham",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-clapham.jpg",
+      "description": "Local pin Meeting in Clapham \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/clapham/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/clapham/",
+      "venue": "The Sun Pub 47 Old Town London",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "SW4 0JL",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-06",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Hull",
+      "titleMatch": "pin Meeting \u2014 Hull",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-hull.jpg",
+      "description": "Local pin Meeting in Hull \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/hull/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/hull/",
+      "venue": "Holiday Inn Express 80 Ferensway Kingston upon Hull",
+      "addressLine1": "",
+      "city": "Hull",
+      "postcode": "HU2 8LN",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Great North",
+      "titleMatch": "pin Meeting \u2014 Great North",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-great-north.jpg",
+      "description": "Local pin Meeting in Great North \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/great-north/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/great-north/",
+      "venue": "Acqua at Fiume 16 Bonemill Lane Washington",
+      "addressLine1": "",
+      "city": "Washington",
+      "postcode": "NE38 8AJ",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Lincoln",
+      "titleMatch": "pin Meeting \u2014 Lincoln",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-lincoln.jpg",
+      "description": "Local pin Meeting in Lincoln \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/lincoln/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/lincoln/",
+      "venue": "The Bentley Hotel & Spa (Best Western) Newark Road",
+      "addressLine1": "",
+      "city": "Lincoln",
+      "postcode": "LN6 9NH",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Northampton",
+      "titleMatch": "pin Meeting \u2014 Northampton",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-northampton.jpg",
+      "description": "Local pin Meeting in Northampton \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/northampton/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/northampton/",
+      "venue": "The Wig & Walnut Baines Way Grange Park Northampton",
+      "addressLine1": "",
+      "city": "Northampton",
+      "postcode": "NN4 5DP",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-07",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Oxfordshire",
+      "titleMatch": "pin Meeting \u2014 Oxfordshire",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-oxfordshire.jpg",
+      "description": "Local pin Meeting in Oxfordshire \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/oxfordshire/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/oxfordshire/",
+      "venue": "The Blue Boar 28 Market Square Witney Oxfordshire",
+      "addressLine1": "",
+      "city": "Witney",
+      "postcode": "OX28 6BH",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Swindon",
+      "titleMatch": "pin Meeting \u2014 Swindon",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-swindon.jpg",
+      "description": "Local pin Meeting in Swindon \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/swindon/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/swindon/",
+      "venue": "The Tawny Owl Taw Hill north Swindon",
+      "addressLine1": "",
+      "city": "Swindon",
+      "postcode": "SN25 1WP",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Devon",
+      "titleMatch": "pin Meeting \u2014 Devon",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-devon.jpg",
+      "description": "Local pin Meeting in Devon \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/devon/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/devon/",
+      "venue": "Devon Hotel Matford Exeter Devon",
+      "addressLine1": "",
+      "city": "Exeter",
+      "postcode": "EX2 8XU",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Dorset",
+      "titleMatch": "pin Meeting \u2014 Dorset",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://pin.co.uk/wp-content/uploads/2025/03/pin-Meetings-SEO-GFX.png",
+      "description": "Local pin Meeting in Dorset \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/dorset/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/dorset/",
+      "venue": "The Willett Arms 2 Oakley Hill",
+      "addressLine1": "",
+      "city": "Wimborne",
+      "postcode": "BH21 1RN",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Gloucestershire",
+      "titleMatch": "pin Meeting \u2014 Gloucestershire",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-gloucestershire.jpg",
+      "description": "Local pin Meeting in Gloucestershire \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/gloucestershire/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/gloucestershire/",
+      "venue": "rtons Cider Dowdeswell Park",
+      "addressLine1": "",
+      "city": "Cheltenham",
+      "postcode": "GL52 6UT",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 The Solent",
+      "titleMatch": "pin Meeting \u2014 The Solent",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://pin.co.uk/wp-content/uploads/2025/03/pin-Meetings-SEO-GFX.png",
+      "description": "Local pin Meeting in The Solent \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/thesolent/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/thesolent/",
+      "venue": "Wickham Park Golf Club Titchfield Lane Wickham Fareham",
+      "addressLine1": "",
+      "city": "Fareham",
+      "postcode": "PO17 5PJ",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-05",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        }
+      ]
+    },
+    {
+      "title": "National Virtual pin Meeting",
+      "titleMatch": "National Virtual pin Meeting",
+      "eventType": "Meeting",
+      "eventFormat": "Online",
+      "imageUrl": "https://pin.co.uk/wp-content/uploads/2025/03/pin-Meetings-SEO-GFX.png",
+      "description": "National Virtual pin Meeting \u2014 join property investors online for speakers, updates and networking from wherever you are.\n\n\u00a330 (inc. VAT). Book via pin.co.uk/meetings/national-virtual-pin-meeting/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/national-virtual-pin-meeting/",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-27",
+          "start": "12:00:00",
+          "end": "14:00:00",
+          "url": "https://pin.co.uk/meetings/national-virtual-pin-meeting/"
+        }
+      ]
+    }
+  ]
+}

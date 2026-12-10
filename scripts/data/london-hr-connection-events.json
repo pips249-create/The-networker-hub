@@ -1,0 +1,32 @@
+{
+  "organiserName": "London HR Connection",
+  "website": "https://londonhr.org/",
+  "description": "London HR Connection brings senior HR and people leaders together for exclusive breakfasts and peer discussion on workforce strategy.",
+  "logoUrl": "https://londonhr.org/wp-content/uploads/2025/01/lhr_group-logo.png",
+  "industries": ["HR"],
+  "events": [
+    {
+      "title": "The Role of EOR in your Strategic Workforce Plan",
+      "titleMatch": "The Role of EOR in your",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://londonhr.org/wp-content/uploads/2026/12/franco-s-terrace.jpg",
+      "description": "Exclusive breakfast for senior HR and people leaders at Franco’s restaurant in St James, hosted by London HR Connection and sponsored by Acumen International.\n\nExpanding into new markets, securing scarce skills and controlling the cost of growth are now C-suite decisions. Once a tactical fix for individual overseas hires, the Employer of Record (EOR) model increasingly shapes all three. The breakfast brings business and HR leaders together to share first-hand experience of EOR in international expansion, talent acquisition, strategic workforce planning and cross-border employment risk.\n\nPrivate dining room, Franco’s, 61 Jermyn Street, London SW1 — 8.30–10.30am. RSVP to chair@londonhr.org.",
+      "priceLabel": "RSVP",
+      "bookingUrl": "chair@londonhr.org",
+      "venue": "Franco's Restaurant",
+      "addressLine1": "61 Jermyn Street",
+      "city": "London",
+      "postcode": "SW1Y 6LX",
+      "industries": ["HR"],
+      "dates": [
+        {
+          "day": "2027-01-19",
+          "start": "08:30:00",
+          "end": "10:30:00",
+          "url": "chair@londonhr.org"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "organiserName": "Property Sports Network",
+  "organiserId": "43e70a91-22d5-49a8-9ef1-13acbf1ce4d3",
+  "website": "https://www.propertysportsnetwork.com/",
+  "email": "info@propertysportsnetwork.com",
+  "description": "Property Sports Network promotes fitness and wellbeing in the property sector by organising sporting and wellness networking events across the UK.",
+  "logoUrl": "https://www.propertysportsnetwork.com/media/1399/2024-02-01-networking-run-anstey-horne-2.jpg",
+  "industries": [],
+  "events": [
+    {
+      "title": "Property Networking Breakfast Run hosted by Anstey Horne",
+      "titleMatch": "Property Networking Breakfast Run",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1192010363/278100604024/1/original.20260827-062109",
+      "description": "Join Property Sports Network and host Anstey Horne for a relaxed 5k connecting people from across the property industry, followed by networking.\n\nWednesday 6 January 2027, 8:15–10:00am at 4 Chiswell Street, London. Book via Eventbrite.",
+      "priceLabel": "See website",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/property-networking-breakfast-run-hosted-by-anstey-horne-tickets-2004887039104",
+      "venue": "Anstey Horne",
+      "addressLine1": "4 Chiswell Street",
+      "city": "London",
+      "postcode": "EC1Y 4UP",
+      "dates": [
+        { "day": "2027-01-06", "start": "08:15:00", "end": "10:00:00", "url": "https://www.eventbrite.co.uk/e/property-networking-breakfast-run-hosted-by-anstey-horne-tickets-2004887039104" }
+      ]
+    },
+    {
+      "title": "Property Networking Yoga hosted by Handelsbanken",
+      "titleMatch": "Property Networking Yoga hosted",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/977804363/278100604024/1/original.20250307-104144",
+      "description": "Join a friendly group of property and construction professionals for networking yoga hosted by Handelsbanken — suitable for all levels.\n\nWednesday 27 January 2027, 6:00–9:00pm at 25 Basinghall Street, London. Book via Eventbrite.",
+      "priceLabel": "See website",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/property-networking-yoga-hosted-by-handelsbanken-tickets-2004828918263",
+      "venue": "Handelsbanken",
+      "addressLine1": "25 Basinghall Street",
+      "city": "London",
+      "postcode": "EC2V 5HA",
+      "dates": [
+        { "day": "2027-01-27", "start": "18:00:00", "end": "21:00:00", "url": "https://www.eventbrite.co.uk/e/property-networking-yoga-hosted-by-handelsbanken-tickets-2004828918263" }
+      ]
+    },
+    {
+      "title": "Netwalking York — Property & Construction",
+      "titleMatch": "Netwalking York",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1192865673/3011716077291/1/original.20260907-092842",
+      "description": "Netwalking with Property Sports Network and Dragonfly Consulting — a relaxed lunchtime walk to meet people from the local property and construction sector.\n\nTuesday 27 January 2027. Meet at York Railway Station. Book via Eventbrite.",
+      "priceLabel": "See website",
+      "bookingUrl": "https://www.eventbrite.com/e/netwalking-york-property-construction-networking-tickets-1999999507365",
+      "venue": "York Railway Station",
+      "addressLine1": "Station Road",
+      "city": "York",
+      "postcode": "YO24 1AY",
+      "dates": [
+        { "day": "2027-01-27", "start": "12:30:00", "end": "13:30:00", "url": "https://www.eventbrite.com/e/netwalking-york-property-construction-networking-tickets-1999999507365" }
+      ]
+    },
+    {
+      "title": "Property Networking Run hosted by Planning Potential",
+      "titleMatch": "Property Networking Run hosted by",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1175760204/278100604024/1/original.20260125-114627",
+      "description": "Evening networking run hosted by Planning Potential — from their Tooley Street offices out along the River Thames and back before further networking.\n\nThursday 28 January 2027, 6:00–9:30pm. 148 Tooley Street, London SE1 2TU. Book via Eventbrite.",
+      "priceLabel": "See website",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/property-networking-run-hosted-by-planning-potential-tickets-2004886843519",
+      "venue": "Planning Potential",
+      "addressLine1": "148 Tooley Street",
+      "city": "London",
+      "postcode": "SE1 2TU",
+      "dates": [
+        { "day": "2027-01-28", "start": "18:00:00", "end": "21:30:00", "url": "https://www.eventbrite.co.uk/e/property-networking-run-hosted-by-planning-potential-tickets-2004886843519" }
+      ]
+    }
+  ]
+}

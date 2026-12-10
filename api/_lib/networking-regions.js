@@ -74,6 +74,7 @@ const NETWORKING_CITY_REGIONS = {
   reading: { name: 'Reading', location: 'Reading', areaType: 'city' },
   leicester: { name: 'Leicester', location: 'Leicester', areaType: 'city' },
   bournemouth: { name: 'Bournemouth', location: 'Bournemouth', areaType: 'city' },
+  york: { name: 'York', location: 'York', areaType: 'city' },
 };
 
 const NETWORKING_COUNTY_REGIONS = buildNetworkingCountyRegions();

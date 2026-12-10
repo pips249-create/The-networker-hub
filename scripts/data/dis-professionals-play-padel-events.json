@@ -1,0 +1,106 @@
+{
+  "organiserName": "Derbyshire Institute of Sport",
+  "organiserId": "6ef6f6b2-911d-44c9-a129-4d356bfb523c",
+  "website": "https://www.derbyshireis.co.uk/",
+  "email": "info@derbyshireis.co.uk",
+  "phone": "01332418668",
+  "description": "Derbyshire Institute of Sport supports athletes and runs Professionals Play Padel — monthly morning networking that blends business connections with inclusive padel at Social Sports Society in Derby.",
+  "logoUrl": "https://cdn.prod.website-files.com/5fad4edd770470f025fc9b28/62f54bd2f03a0f71631b39a4_dis_logo_202208_512.png",
+  "industries": [],
+  "events": [
+    {
+      "title": "Professionals Play Padel",
+      "titleMatch": "Professionals Play Padel",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.prod.website-files.com/5fad4edd770470f025fc9b28/695e53fccc48eac833722e57_Group.jpg",
+      "description": "Monthly Professionals Play Padel from Derbyshire Institute of Sport — business networking mixed with inclusive padel at Social Sports Society in the Derbion Centre. All abilities welcome; all equipment provided.\n\n07:45 arrival & refreshments, warm-up, padel play, DIS announcements and “2 businesses for 2 minutes”, then coffee, breakfast & networking until 10:00.\n\nExternal professionals £25 pp; Game Changer Sponsors free. Register via derbyshireis.co.uk.",
+      "priceLabel": "£25",
+      "bookingUrl": "https://www.derbyshireis.co.uk/professionals-play-padel",
+      "venue": "Social Sports Society, Derbion Centre",
+      "addressLine1": "London Road",
+      "city": "Derby",
+      "postcode": "DE1 2AZ",
+      "dates": [
+        {
+          "day": "2026-12-30",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-01-27",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-02-24",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-03-31",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-04-28",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-05-26",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-06-30",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-07-28",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-08-25",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-09-29",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-10-27",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-11-24",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        },
+        {
+          "day": "2027-12-29",
+          "start": "07:45:00",
+          "end": "10:00:00",
+          "url": "https://www.derbyshireis.co.uk/professionals-play-padel"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "organiserName": "nor(DEV):con",
+  "organiserId": "1cf32ee6-0e0d-4874-bb92-79d450727d5e",
+  "website": "https://nordevcon.com/",
+  "email": "conference@norfolkdevelopers.com",
+  "description": "East Anglia's largest software development conference \u2014 workshops, multi-track talks, panels and evening socials in the heart of Norwich, run by Norfolk Developers.",
+  "logoUrl": "https://nordevcon.com/build/assets/website-hero-905eb5a8.jpg",
+  "industries": [
+    "Tech"
+  ],
+  "events": [
+    {
+      "title": "nor(DEV):con 2027",
+      "titleMatch": "nor(DEV):con 2027",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://nordevcon.com/build/assets/website-hero-905eb5a8.jpg",
+      "description": "nor(DEV):con 2027 \u2014 East Anglia's largest software development conference. Workshops, two days of talks and panels across three tracks, evening socials and a welcoming not-for-profit community vibe in Norwich.\n\n24\u201326 February 2027 at The King's Centre and nearby venues. Early Bird full ticket from \u00a3180; Thursday from \u00a372; Friday from \u00a3126; Full Monty from \u00a3220. Book via ti.to/norfolkdevelopers/nordevcon-27.",
+      "priceLabel": "From \u00a372",
+      "bookingUrl": "https://ti.to/norfolkdevelopers/nordevcon-27",
+      "venue": "The King's Centre",
+      "addressLine1": "63-75 King Street",
+      "city": "Norwich",
+      "postcode": "NR1 1PH",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-24",
+          "start": "09:00:00",
+          "end": "2027-02-26T18:00:00",
+          "url": "https://ti.to/norfolkdevelopers/nordevcon-27"
+        }
+      ]
+    }
+  ]
+}

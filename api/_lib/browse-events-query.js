@@ -121,6 +121,20 @@ function parseBrowseQuery(query) {
     .map((s) => s.trim().toLowerCase())
     .filter((s) => s && s !== 'all');
 
+  const { nicheTagById, nicheTagFromRaw, normalizeEventNicheTags } = require('./event-niche-tags');
+  const nicheRaw = String(q.niche || q.niches || q.industry || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const niches = normalizeEventNicheTags(
+    nicheRaw.map((raw) => {
+      const byId = nicheTagById(raw);
+      if (byId) return byId.label;
+      const byLabel = nicheTagFromRaw(raw);
+      return byLabel ? byLabel.label : raw;
+    })
+  );
+
   const outcodes = String(q.outcodes || '')
     .split(',')
     .map((s) => s.trim().toUpperCase())
@@ -147,6 +161,7 @@ function parseBrowseQuery(query) {
     includeMeta: q.meta !== '0',
     q: String(q.q || '').trim(),
     types,
+    niches,
     inPerson: q.inPerson !== '0' && q.inPerson !== 'false',
     online: q.online !== '0' && q.online !== 'false',
     freeOnly: q.free === '1' || q.freeOnly === '1',
@@ -331,6 +346,7 @@ function applySearchFilter(query, params) {
     'event_type',
   ];
   const fuzzyFields = ['title', 'city', 'organiser_name'];
+  const { nicheTagMatchingSearchTerm } = require('./event-niche-tags');
 
   let next = query;
   terms.forEach((term) => {
@@ -349,6 +365,10 @@ function applySearchFilter(query, params) {
       if (pattern.indexOf('_') === -1) return;
       orParts.push(`title.ilike.${pattern}`);
     });
+    const nicheHit = nicheTagMatchingSearchTerm(term);
+    if (nicheHit) {
+      orParts.push(`industries.cs.{"${nicheHit.label.replace(/"/g, '\\"')}"}`);
+    }
     if (orParts.length) next = next.or(orParts.join(','));
   });
   return next;
@@ -450,6 +470,11 @@ function applyBrowseFilters(query, params) {
   next = applySearchFilter(next, params);
   next = applyOutcodeFilter(next, params);
   next = applyGeoBboxFilter(next, params);
+
+  if (Array.isArray(params.niches) && params.niches.length) {
+    // Overlap: event has any of the selected niche labels.
+    next = next.overlaps('industries', params.niches);
+  }
 
   if (params.freeOnly) {
     next = next.eq('min_ticket_price', 0);
@@ -621,6 +646,7 @@ const catalogueCache = new Map();
 function browseCatalogueKey(params) {
   return JSON.stringify({
     q: params.q || '',
+    niches: params.niches || [],
     inPerson: params.inPerson !== false,
     online: params.online !== false,
     freeOnly: !!params.freeOnly,

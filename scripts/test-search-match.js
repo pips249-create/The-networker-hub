@@ -60,7 +60,21 @@ assert('levenshtein length gap early exit', levenshtein('ab', 'abcdef') === 2);
 const variants = typoVariantTerms('manchestr');
 assert('typo variants include deletion prefix of manchester', variants.indexOf('manchest') !== -1);
 assert('ilike patterns include exact', searchTermIlikePatterns('London').indexOf('%london%') !== -1);
-assert('short term no typo patterns', searchTermIlikePatterns('bath').length === 1);
+assert(
+  'short term uses whole-word patterns not substring',
+  searchTermIlikePatterns('bath').indexOf('%bath%') === -1 &&
+    searchTermIlikePatterns('bath').indexOf('% bath %') !== -1
+);
+assert(
+  'short connector in is whole-word only',
+  searchTermIlikePatterns('in').indexOf('%in%') === -1 &&
+    searchTermIlikePatterns('in').indexOf('% in %') !== -1
+);
+assert(
+  'network in should not match Networking alone',
+  !haystackMatchesQuery('Manchester Networking Club', 'network in') &&
+    haystackMatchesQuery('Network in Brighton', 'network in')
+);
 assert(
   'ilike patterns include substitution wildcard',
   searchTermIlikePatterns('manchaster').some(function (p) {

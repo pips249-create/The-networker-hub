@@ -1,0 +1,87 @@
+{
+  "organiserName": "BrainStation",
+  "website": "https://brainstation.io/events/london",
+  "description": "BrainStation runs practical AI, digital and product summits for leaders and professionals — hands-on learning and networking in London.",
+  "logoUrl": "https://brainstation.io/opengraph/brainstation_share_2026.jpg",
+  "industries": [
+    "Tech"
+  ],
+  "events": [
+    {
+      "title": "Horizons London: AI + Digital Innovation",
+      "titleMatch": "Horizons London: AI + Digita",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://brainstation.io/opengraph/brainstation_share_2026.jpg",
+      "description": "A one-day summit in Shoreditch for leaders at the edge of innovation.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://brainstation.io/horizons/london",
+      "venue": "BrainStation London",
+      "addressLine1": "55-57 Rivington Street",
+      "city": "London",
+      "postcode": "EC2A 3QA",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-11",
+          "start": "14:00:00",
+          "end": "19:00:00",
+          "url": "https://brainstation.io/horizons/london"
+        }
+      ]
+    },
+    {
+      "title": "AI Marketing + Brand Summit London",
+      "titleMatch": "AI Marketing + Brand Summit ",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://brainstation.io/opengraph/brainstation_share_2026.jpg",
+      "description": "A one-day summit for marketing leaders & professionals at the edge of innovation.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://brainstation.io/marketing-summit/london",
+      "venue": "BrainStation London",
+      "addressLine1": "55-57 Rivington Street",
+      "city": "London",
+      "postcode": "EC2A 3QA",
+      "industries": [
+        "Marketing",
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-18",
+          "start": "14:00:00",
+          "end": "19:00:00",
+          "url": "https://brainstation.io/marketing-summit/london"
+        }
+      ]
+    },
+    {
+      "title": "AI Product Summit London",
+      "titleMatch": "AI Product Summit London",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://dx72eghrovivn.cloudfront.net/517668ee-f7a7-4653-9d8e-027b5d0abb0f/raw.png",
+      "description": "A one-day summit for product leaders & professionals at the edge of innovation.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://brainstation.io/product-summit/london",
+      "venue": "BrainStation London",
+      "addressLine1": "55-57 Rivington Street",
+      "city": "London",
+      "postcode": "EC2A 3QA",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-05-06",
+          "start": "14:00:00",
+          "end": "19:00:00",
+          "url": "https://brainstation.io/product-summit/london"
+        }
+      ]
+    }
+  ]
+}

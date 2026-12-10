@@ -1,0 +1,576 @@
+{
+  "organiserName": "The Market Research Society",
+  "website": "https://www.mrs.org.uk/",
+  "logoUrl": "https://www.mrs.org.uk/img/mrslogo-social-thumb.jpg",
+  "description": "The Market Research Society (MRS) is the world’s leading authority for research, insight, marketing science and data analytics — conferences, training and community networks.",
+  "industries": [
+    "Marketing"
+  ],
+  "events": [
+    {
+      "path": "/event/training-courses/presentation-delivery-skills-online",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/presentation-delivery-skills-online",
+      "title": "Presentation Delivery Skills - Online",
+      "titleMatch": "Presentation Delivery Skills - Onlin",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Increase your confidence in delivering high-quality client presentations.\n\nIn a ‘people’ business, presentations are a key point of face-to-face contact. They provide an ideal opportunity to make an impact and build relationships with clients and stakeholders.\n\nIn this practical workshop, participants will develop and refine presentation skills, practising in an environment where only constructive feedback is allowed. You will analyse and improve your face-to-face communication style, and increase your skills and confidence in delivering effective and engaging presentations and debriefs.\n\nEach delegate will have the opportunity to ‘stand and deliver’ several times, as well as reviewing recorded presentations, with the support of one-to-one coaching and feedback from the course tutor. There is a small amount of pre-course preparation.\n\nLearning Outcomes/Learning Objectives\n\n• Define the essence of an effective, client-focused presentation\n• Present research findings and insights that focus on clients’ and stakeholders’ issues\n• Understand the importance of body language and voice in an effective presentation\n• Prepare yourself, clarify your story and deliver the ‘wow’ factor\n• Acquire techniques to overcome nerves and handle questions – including the Seven States of Tension\n• Analyse personal strengths and development needs\n• Recognise and develop your own presentation style that builds on and leverages your personality\nWho will benefit?\n\nAnyone, regardless of seniority or expertise, who would like to improve their personal impact when delivering presentations. The workshop is suitable for both beginners and more experienced professionals who want to review and critique their current effectiveness.\n\nTrainer Biography\n\nDanny Wain specialises in learning and development / HR consultancy, and trains & coaches in a range of business and relationship skills. Prior to founding Daniel Wain Consulting Limited in 2007, he was a researcher for nearly 20 years. After working for IMR (now part of the WPP Group), he joined Research International (RI) in 1992. Danny spent his first decade with RI as a researcher then business developer, focusing upon customer relationship research, service measurement and mystery shopping. His clients included Royal Mail, Audi, Boots, Virgin, Chanel, Next and BT. His last role at RI was as Worldwide Director of Learning & Development (L&D), responsible for developing and driving RI’s L&D strategy across its global network.",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2026-12-10",
+          "start": "09:30:00",
+          "end": "17:30:00"
+        },
+        {
+          "day": "2027-07-06",
+          "start": "09:30:00",
+          "end": "17:30:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/conferences/aipowered-insights-conference",
+      "bookingUrl": "https://www.mrs.org.uk/event/conferences/aipowered-insights-conference",
+      "title": "AI-Powered Insights Conference 2027",
+      "titleMatch": "AI-Powered Insights Conference 2027",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "locLabel": "London",
+      "venue": "Bankside Hotel",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "SE1 9JA",
+      "imageUrl": "https://www.mrs.org.uk/event/MRS_conf_AI_0626-v3_homepage8.png",
+      "description": "Building trusted insight at scale\n\nAI is fundamentally shifting the reach, role and remit of the insight team. Once focused on producing research that could be hard to embed and exploit, successful insight teams are becoming more connected, putting the right insight in front of the right people at the right time to support critical decisions.\n\nMRS AI Powered Insights 2027 will explore how insight teams are redesigning research workflows, working with AI agents and synthetic data, connecting multiple data and insight sources and building increasingly AI-enabled insight ecosystems.\n\nWe’ll address the tensions around speed vs substance and synthetic vs real. We’ll examine where human judgement matters most and how to challenge and validate insight. We’ll showcase industry leading applications of AI powering insight.\n\nFeaturing key contributions from:\nMeta * E.ON * PZ Cussons * Pladis * Sky * Leeds Building Society * No7 Beauty Company * TfL * Elida Beauty * Correla * Google * Vanguard * Just Eat Takeaway \n\n Join us and discover how to:\n\n• transform insight workflows and accelerate the speed of business decision-making\n• scale synthetic customer pilots into business-critical capabilities\n• strengthen your ability to evaluate, challenge and validate AI-generated insight\n• develop decision frameworks for assessing quality and selecting when to use synthetic or real respondents\n• connect fragmented research, data and organisational knowledge to power better decision making\n• understand where human expertise matters most as AI takes on more of the research process\nWho should attend? \n\nAgency and client-side research and insight professionals with job titles including, Manager, Director or Heads of Insight, Consumer & Market Insights, Market Research, Customer Insights, Data Science, Analytics, AI or Decision Science, CX Research, UX Research, Market Intelligence, Methodology, Research Innovation.\n\nA must-attend event for professionals responsible for insight delivery, transformation, capability building, and embedding AI across organisations.",
+      "priceLabel": "From £649",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-21",
+          "start": "09:00:00",
+          "end": "17:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/cps/operations-network-keeping-fieldwork-and-data-collection-strong-people-policy-and-the-future-",
+      "bookingUrl": "https://www.mrs.org.uk/event/cps/operations-network-keeping-fieldwork-and-data-collection-strong-people-policy-and-the-future-",
+      "title": "Operations Network: Keeping Fieldwork and Data Collection Strong - People, Policy and the Future",
+      "titleMatch": "Operations Network: Keeping Fieldwor",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "locLabel": "London",
+      "venue": "MRS",
+      "addressLine1": "15 Northburgh Street",
+      "city": "London",
+      "postcode": "EC1V 0JR",
+      "imageUrl": "https://www.mrs.org.uk/event/MRS_OpsNetwork_0525_landingp4.jpg",
+      "description": "Supporting the people behind the data\n\nBehind every successful research project are the people who make fieldwork and data collection happen.\n\nYet fieldwork and data collection are facing growing challenges.Organisations are navigating interviewer recruitment and retention issues, evolving employment legislation, changing procurement requirements and increasing pressure on resources, all while continuing to deliver high-quality, representative data. At the same time, innovative collaborations, industry initiatives and support networks are emerging to help strengthen the future of fieldwork and data collection.\n\nJoin the MRS Operations Network at this exclusive MRS Company Partner in-person event for an insightful and interactive afternoon exploring the realities of fieldwork and data collection today and the opportunities ahead.\n\nWe'll begin with Debrah Harding, who will provide an update on the latest legislative, regulatory and policy developments affecting fieldwork and data collection operations, including employment rights, workforce implications and upcoming changes that organisations need to prepare for.\n\nRepresentatives from the Fieldwork Collaboration Group (FCG), Richard Bryan and Kathy Tomlin, will then share how competitors across the industry have come together to tackle interviewer shortages through collaborative recruitment, training and retention initiatives, helping to safeguard the future of face-to-face research.\n\nFinally, Virginia Monk and Elaine Francis from the Market Research Benevolent Association (MRBA) will explore the financial, wellbeing and educational support available to people working across the research sector, challenge common misconceptions about who can access that support, and explain why raising awareness has never been more important.\n\nThe event will conclude with a panel discussion bringing together all speakers to explore the challenges and opportunities facing fieldwork and data collection today. Attendees will have the opportunity to share experiences, ask questions and contribute their own perspectives on what the industry needs to do next.\n\nWhat you'll gain from attending• Understand the key legislative, regulatory and policy changes influencing fieldwork and data collection operations.\n• Learn how industry-wide collaboration is helping to recruit, train and retain the next generation of interviewers.\n• Discover the support available to individuals and organisations through the MRBA.\n• Gain insight into wider conversations about the future of data collection and fieldwork.\n• Connect with fellow operations professionals facing similar challenges.\n• Leave with practical ideas, fresh perspectives and a clearer understanding of how the industry can work together to keep fieldwork and data collection strong.",
+      "priceLabel": "Members",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-27",
+          "start": "15:00:00",
+          "end": "17:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/AI-essentials-basics",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/AI-essentials-basics",
+      "title": "AI Essentials for Market Research: From Basics to Practical Application",
+      "titleMatch": "AI Essentials for Market Research: F",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Unlock the power of AI and discover how it can transform your market research with practical, easy-to-use tools.\n\nThis hands-on course introduces the fundamentals of artificial intelligence (AI) and its transformative role in market research. Perfect for those new to AI, the session provides an accessible exploration of key concepts and practical examples. Participants will gain insight into different types of AI, including generative AI for content creation, predictive algorithms for sales insights, and automation tools that simplify everyday tasks.\n\nThrough interactive demonstrations, you'll work with leading tools like ChatGPT, Co-Pilot, Claude, and Adobe Express, learning how to enhance survey design, analyse data, and create compelling presentations. The course concludes with a step-by-step guide to developing a custom GPT tailored for market research applications, equipping you with the confidence and skills to incorporate AI into your work immediately.\n\nLearning Outcomes/Learning Objectives\n\nBy the end of this course, participants will:\n\n• Understand core AI concepts and their applications in market research.\n• Explore generative AI tools for creating surveys, analysing data, and generating reports.\n• Gain hands-on experience with tools like ChatGPT, Co-Pilot, Claude, and Adobe Express.\n• Develop a custom GPT to solve specific market research challenges.\n• Improve efficiency and effectiveness in research workflows using AI.\nWho will benefit?\n\nThis course is ideal for market researchers, analysts, and professionals who are new to AI and want to confidently integrate it into their research practice.\n\nLearning Method\n\nInteractive demonstrations, practical activities, and group discussions.\n\nCourse Delivery Mode\n\nOnline\n\nTrainer Biography\n\nKarolyn Webb is an Associate Professor of Business Analytics at University of Nottingham, Visiting Lecturer, and former Data Scientist with over three years of experience in market research as Head of Research Technology. She specialises in AI-driven solutions, having developed advanced tools such as GPT-based thematic analysis platforms. Karolyn delivers courses on Emerging Technologies in Marketing at the University of Hertfordshire and is designing an online course on Data Analytics and AI for the University of Nottingham's Business School. As a Chartered Psychologist, she combines expertise in technology and education with a passion for making AI accessible and impactful for professionals.",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-03",
+          "start": "09:30:00",
+          "end": "16:00:00"
+        },
+        {
+          "day": "2027-05-11",
+          "start": "09:30:00",
+          "end": "16:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/finding-the-story-in-the-data",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/finding-the-story-in-the-data",
+      "title": "Finding the Story in the Data in the Age of AI",
+      "titleMatch": "Finding the Story in the Data in the",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Take information and find key messages through taught material and 'hands on' learning.\n\nStorytelling is one of the hottest topics in market research. However this popularity highlights a major need, namely, how to find the story. Great graphics and wonderful communication are only useful if the underlying story is the right story.\n\nThis course focuses on what comes before the storytelling, i.e. how to take information (for example market research data) and reliably find the key messages. The course is delivered via a mix of taught material (e.g. what the approaches are and case studies) and practical ‘hands on’ learning through doing.\n\nThe key objective of the course is to share techniques for systematically and reliably finding the message buried in data and information. Some people are blessed with the ability to intuitively find the story, but they tend to struggle to teach others to be intuitive. The approach covered in the course is designed to be taught; it does not rely on creative or intuitive jumps, and can be used in team situations.\n\nLevel\n\nAdvanced\n\nLearning Outcomes/Learning Objectives\n\n• Understanding the role of frameworks in finding the message in information\n• Identifying the sort of problem that is being addressed\n• Identifying the sort of answer that is needed\n• Techniques for manipulating data sets to reveal the story\n• Crafting the story from the information\nWho will benefit?\n\nThose who need to work with information (quantitative and/or qualitative) to find answers, solutions, and insight. This is likely to include market researchers and insight managers, but would also include brand managers and senior executives. Whilst the focus of the material used will be drawn from market research, the techniques are equally applicable to anybody using evidence-based decision-making, for example people involved in R&D, HR, and even finance.\n\nCourse Delivery Mode\n\nOnline\n\nTrainer Biography\n\nGrant Feller is a storytelling expert with extensive experience in healthcare, insights and FMCG. He has constructed narratives, delivered executive thought leadership and provided storytelling training for companies including GSK, Philips, AstraZeneca, Pepsi, Lloyds, Lego and Vodafone.\n\nHe has created narratives for multiple companies, helping them tell a more impactful, influential and meaningful story for internal audiences, external stakeholders and global media. He is also the ghostwriter for prominent business leaders. Grant’s journalistic approach was inspired by almost three decades at the highest levels of UK media, as an executive for print and digital operations at The Times, Daily Telegraph and Daily Mail. He also launched WebMD in the UK.\n\nHis consultancy, Every Rung, specialises in corporate storytelling, helping brands, individuals and tea",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-09",
+          "start": "09:30:00",
+          "end": "16:00:00"
+        },
+        {
+          "day": "2027-06-24",
+          "start": "09:30:00",
+          "end": "16:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/questionnaire-design",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/questionnaire-design",
+      "title": "Questionnaire Fundamentals: An Introduction",
+      "titleMatch": "Questionnaire Fundamentals: An Intro",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Everyone’s writing questionnaires...but what makes a questionnaire really work?\n\nThis course will give anyone new to questionnaire design a solid framework of understanding of the key principles and common challenges. It will build confidence and practice in spotting weaknesses, so the main pitfalls are avoided. It is also relevant for those reviewing questionnaires before starting fieldwork.\n\nLearning Outcomes/Learning Objectives\n\n• Recognise the strengths and weaknesses of the range of question types - be able to choose an appropriate question format\n• Understand the principles of wording questions – building a checklist of the key ‘tests’ of a question\n• Know what decisions need to be made to achieve a good structure and flow -and minimise order bias\n• Identify the key steps in an efficient and effective questionnaire writing process\n• Learn how to review the fundamentals of an effective questionnaire prior to embarking on a fieldwork project\nWho will benefit?\n\nAnyone who is starting to work with questionnaires (whether designing, scripting or delivering them) who wants to make sure they have a good grounding in the basics to help them as they start to build their questionnaire design and review experience.\n\nLearning Method\n\nMix of theory and short exercises to help attendees practice spotting problems.\n\nCourse Delivery Mode\n\nOnline\n\nTrainer Biography\n\nKate Bolton is a user-friendly, freelance trainer focused on building research and insights skills among agency and client researchers and marketeers. Kate shares her enthusiasm for clarity and simplicity so that research outcomes are practical and commercial.\n\nBefore returning to freelance Kate spent 15 years as Learning Director at Kantar - creating global research training programmes. She’s experienced in translating specialist content into engaging learning material – including online video tutorials - as well as facilitation of virtual and in-person training.\n\nKate’s training skills build on her first 20 years as a research practitioner (RSL, TNS). She is a Certified Member of the MRS and an MRS Advanced Certificate examiner. She originally studied Experimental Psychology at Cambridge.\n\nIn Company Training\n\nThis course, along with any of our 50 training courses can be offered as part of an in-company package.  We can develop or adapt our core courses to ensure your employees get the development that is right for your business.  In consultation with you, and our expert trainer/s, we develop a tailor-made programme designed for your organisation.  Live projects from your business can also be used to make the learning experience as relevant as possible.  Please see our In-Company Training for more information.",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-09",
+          "start": "09:00:00",
+          "end": "16:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/hook-line-and-thinker",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/hook-line-and-thinker",
+      "title": "Hook, Line and Thinker - learn how to communicate like a journalist",
+      "titleMatch": "Hook, Line and Thinker - learn how t",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Learn how to communicate like a journalist\n\nWe live in an age of infobesity: we’re all increasingly bombarded with more and more information with less time to process it.  For research and insight professionals, the rising challenge is to cut through, be heard and ensure that our work delivers value and impact.  That’s where we can learn from the best storytellers, particularly journalists.\n\nOur clients and stakeholders need to see the wood for the trees, clearly understand the key ‘story’ behind the data and be guided towards making the right business decisions.  This highly practical workshop will enable you to communicate compelling research and insight stories that are clear, memorable, actionable and audience-focused, and that pass the ‘elevator’ test.\n\nYou will leave with concrete actions to implement back in the workplace, helping you to address the key business issues and answer the priority questions of your stakeholders.  The over-riding aim is to help you to increase your impact and influence, raise your profile and improve others’ perception of the value that you deliver.\n\nLearning outcomes\n\n• Learn how to better overcome the increasing challenge of ‘infobesity’\n• Apply the fundamentals of effective communication to your own stakeholder-focused, action-orientated & memorable communication (emails, reports, debriefs, pitches and presentations)\n• Appreciate the importance of clarity – of message, purpose & audience – and how this drives everything else: medium, length, amount of detail, tone of voice, language, etc.\n• Recognise the importance of segmenting your audience and of clarifying & managing their expectations\n• Identify your key messages & insights and then apply a journalistic approach to communicating them, using data to support not complicate your story\n• Recognise the importance of ‘visualising the journey’ upfront\n• Storyboard your messages & insights within the most effective narrative structure\n• Understand the importance of having a compelling point of view that passes both the ‘elevator’ and ‘so what?’ tests\n• Appreciate the power of design & visualisation to aid understanding & memorability\n• Enable your audience to take firm action and make informed decisions as a result of hearing or reading your communication\n\nWho would benefit\n\nThis interactive, action-focused workshop is equally appropriate for those on both the client- and agency-side, and suitable for all levels of experience.\n\nTrainer Biography\n\nDaniel Wain specialises in learning and development / HR consultancy, and trains & coaches in a range of business and relationship skills. Prior to founding Daniel Wain Consulting Limited in 2007, he was a researcher for 20 years.  After working for IMR (now part of the WPP Group), he joined Research International (RI) in 1",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-10",
+          "start": "09:30:00",
+          "end": "17:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/ai-co-pilot-in-qualitative-research",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/ai-co-pilot-in-qualitative-research",
+      "title": "AI as Co-Pilot in Qualitative Research",
+      "titleMatch": "AI as Co-Pilot in Qualitative Resear",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Balance the use of AI across your workflow with established research and ethical standards.\n\nQualitative social research generates rich, nuanced data, yet the manual burden of transcribing, coding, and synthesising hours of interviews often creates a significant bottleneck. This course provides a comprehensive overview of how researchers are using AI to augment the researcher’s interpretive power. You will explore a wide spectrum of AI applications that are changing and shaping qualitative research - from automated transcription and sentiment analysis to generative AI workflows and agentic AI tools that surface latent themes across vast datasets.\n\nThis programme provides an overview of the technical tools, but also moves beyond that overview to address the critical \"AI-in-the-loop\" necessity of ensuring researchers are positioned to safeguard the integrity and independence of qualitative research. AI brings particular interpretive risks and challenges when it comes to analysing and interpreting qualitative data out of context - and we will explore the implications of those risks for the future of high quality research. We will also explore data privacy, algorithmic bias, and the challenge of maintaining reflexive transparency in an AI-driven and market driven environment. Whether you are conducting ethnographies, focus groups, or policy evaluations, you will learn to assess when and how to use AI tools, and how best to ensure that AI-assisted outputs remain grounded in validity, context, and scholarly rigour.\n\nLearning Outcomes\n\nBy attending this course, you will be able to:\n\n• - Identify appropriate AI tools for different stages of the qualitative lifecycle, including data collection, transcription, and thematic analysis.\n• - Test and trial prompt engineering for qualitative social research outcomes\n• - Create, Evaluate and then Critique AI-generated outputs for qualitative research purposes\n• - Understand how core research ethics principles can be adapted in an AI-driven research environment.\n \n\nWho Will Benefit?\n\nThis course is designed for Mid-to-Senior Researchers, Insight Directors, and Data Strategists who already have a basic familiarity or understanding of how generative AI tools (like ChatGPT or Claude) work and are interested in how AI is likely to shape or change the future of the research in future. \n\nLearning Method\n\nA highly interactive approach, combining hands-on software demonstrations, \"clean-room\" practice sessions with action learning sets, peer learning and exploring the ethics of AI assisted qualitative research through ‘Socratic dialogue’.\n\nCourse Delivery Mode\n\nOnline session that combines learning about AI use cases across qualitative social research with high-intensity, interactive, peer to peer action learning; as well as ",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-11",
+          "start": "09:30:00",
+          "end": "16:00:00"
+        },
+        {
+          "day": "2027-05-20",
+          "start": "09:30:00",
+          "end": "16:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/conferences/cultural-insights-conference-2027",
+      "bookingUrl": "https://www.mrs.org.uk/event/conferences/cultural-insights-conference-2027",
+      "title": "Cultural Insights Conference 2027",
+      "titleMatch": "Cultural Insights Conference 2027",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "locLabel": "London",
+      "venue": "Bankside Hotel",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "SE1 9JA",
+      "imageUrl": "https://www.mrs.org.uk/event/mrs_training_culturealinsight_homepage_1226-1.jpg",
+      "description": "From cultural signal to brand strategy\n\nIs your brand reading the room?\n\nJoin the MRS Cultural Insights Conference to discover fresh approaches to building cultural intelligence that deepens understanding of audiences, illuminates emerging cultural shifts and reveals new opportunities for growth. We’ll bring you the latest tools, methodologies and frameworks for understanding culture and translating insight into effective brand strategies.\n\nWhat's new this year? Nine leading consumer businesses will share how they are gathering and using cultural insight to strengthen their brands and win over audiences. Examine how always-on cultural intelligence enables brands to spot and respond to cultural shifts faster than ever. Discover how AI-powered semiotics and ethnography are bringing qualitative depth at quantitative scale. Evaluate immersive techniques for getting closer to street culture as it happens.\n\nCase studies from leading brands including:\n\nASICS, PepsiCo, BBC, Bang & Olufsen, Foot Locker, Samworth Brothers, Little Moons, ITV, Foresters Financial\n\nBook now to:\n\n• Apply cultural insight to challenge category conventions and reshape rules of brand engagement\n• Gain a blueprint for how challenger brands can use cultural insight to enter new markets\n• Build and activate cultural intelligence through your brand communities\n• Learn from brands that set out to shift culture rather than follow it\nWho should attend?\n\nAn event for anyone responsible for understanding cultural change and turning it into brand and business advantage.\n\n• Client-side insight, consumer intelligence and cultural strategy teams\n• Brand, marketing and communications directors and strategists\n• Agency planners, strategists and cultural researchers\n• Qualitative researchers, ethnographers and semioticians\n• Innovation, trend forecasting and futures specialists\n• Research agencies, consultancies and technology providers specialising in cultural understanding",
+      "priceLabel": "From £599",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-11",
+          "start": "09:00:00",
+          "end": "17:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/behavioural-science-in-quantitative-research",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/behavioural-science-in-quantitative-research",
+      "title": "Behavioural Science in Quantitative Research",
+      "titleMatch": "Behavioural Science in Quantitative ",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Learn how to apply behavioural science in quantitative market research",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-23",
+          "start": "09:30:00",
+          "end": "16:30:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/narrative-by-numbers",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/narrative-by-numbers",
+      "title": "Narrative by Numbers",
+      "titleMatch": "Narrative by Numbers",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Develop your skills in combining stories and statistics that move others to action through a combination of emotion and logic.",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-24",
+          "start": "09:30:00",
+          "end": "16:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/generative-ai-in-market-research-cx",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/generative-ai-in-market-research-cx",
+      "title": "Generative AI in Market Research & CX",
+      "titleMatch": "Generative AI in Market Research & C",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Unlocking the Future of Insights\n\nTransform your insight capabilities and revolutionise your customer experiences with the cutting-edge power of Generative AI\n\nAre you eager to leverage the unparalleled abilities of Generative AI in Market Research and Customer Experience (CX)? This 7-hour course provides an immersive dive into the world of Generative AI, unfolding its magic and immense potential. Understand how leading companies utilise this advanced technology for unearthing novel insights, designing surveys, personalising customer interaction, and in-depth text analysis. Ever wondered how you could use AI like Google, Netflix, and others to analyse your data and engage customers? Now's your chance!\n\nWith practical insights, real-world examples, and hands-on exercises, this course is crafted to invigorate, inspire, and empower you with the knowledge and tools to innovate in market research and CX. If you want to anticipate trends, maximise efficiency, and create powerful customer connections, this course is for you!\n\n• Apply Generative AI for designing research studies and crafting insightful customer segmentations, profiling, and analyses\n• Increase your skills and confidence to tap into cutting-edge Generative AI techniques to assist you in making actionable business decisions\n• Build Interactive Chatbots: Learn to create and customise AI-driven chatbots for enhanced customer engagement using OpenAI's APIs\n• Optimise your quantitative and qualitative research skills with this hands-on course\nLearning Outcomes/Learning Objectives\n\n• Master Generative AI Fundamentals: Grasp core concepts and applications to enhance market research and CX.\n• Apply Generative AI in Research: Implement AI techniques in questionnaire design, segmentations, summarisation, text analysis and insight extraction immediately after the course.\n• Create 360-Degree Customer Profiles: Use AI-driven analysis to understand customer behaviour and preferences comprehensively.\n• Develop Custom Chatbots: Gain hands-on experience with OpenAI APIs to build personalised chatbots for improved customer engagement.\n• Innovate in Customer Experience (CX): Explore advanced techniques to elevate and transform the customer journey with Generative AI.\n• Understand Ethics and Future Trends: Delve into ethical considerations and challenges and stay abreast of emerging trends in the Generative AI field.\nWho will benefit?\n\n• Market researchers\n• CX professionals\n• Data Scientists\n• AI enthusiasts\n• Marketing strategists\nLearning Method\n\n• Interactive lectures\n• Hands-on exercises with OpenAI's ChatGPT and APIs\n• Case studies and real-world examples\n• Group discussions and Q&A sessions\nCourse Delivery Mode\n\nOnline (Interactive & Engaging Sessions)\n\nTrainer Biography\n\nDr Aji Ghose is Chief Scientist a",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-25",
+          "start": "10:00:00",
+          "end": "17:00:00"
+        },
+        {
+          "day": "2027-06-10",
+          "start": "10:00:00",
+          "end": "17:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/presentation-delivery-skills-f2f",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/presentation-delivery-skills-f2f",
+      "title": "Presentation Delivery Skills - Face to Face",
+      "titleMatch": "Presentation Delivery Skills - Face ",
+      "eventType": "Workshop",
+      "eventFormat": "In person",
+      "locLabel": "London",
+      "venue": "MRS",
+      "addressLine1": "15 Northburgh Street",
+      "city": "London",
+      "postcode": "EC1V 0JR",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Increase your confidence in delivering high-quality client presentations.\n\nIn a ‘people’ business, presentations are a key point of face-to-face contact. They provide an ideal opportunity to make an impact and build relationships with clients and stakeholders.\n\nIn this practical workshop, participants will develop and refine presentation skills, practising in an environment where only constructive feedback is allowed. You will analyse and improve your face-to-face communication style, and increase your skills and confidence in delivering effective and engaging presentations and debriefs.\n\nEach delegate will have the opportunity to ‘stand and deliver’ several times, as well as reviewing recorded presentations, with the support of one-to-one coaching and feedback from the course tutor. There is a small amount of pre-course preparation.\n\nLearning Outcomes/Learning Objectives\n\n• Define the essence of an effective, client-focused presentation\n• Present research findings and insights that focus on clients’ and stakeholders’ issues\n• Understand the importance of body language and voice in an effective presentation\n• Prepare yourself, clarify your story and deliver the ‘wow’ factor\n• Acquire techniques to overcome nerves and handle questions – including the Seven States of Tension\n• Analyse personal strengths and development needs\n• Recognise and develop your own presentation style that builds on and leverages your personality\nWho will benefit?\n\nAnyone, regardless of seniority or expertise, who would like to improve their personal impact when delivering presentations. The workshop is suitable for both beginners and more experienced professionals who want to review and critique their current effectiveness.\n\nTrainer Biography\n\nDanny Wain specialises in learning and development / HR consultancy, and trains & coaches in a range of business and relationship skills. Prior to founding Daniel Wain Consulting Limited in 2007, he was a researcher for nearly 20 years. After working for IMR (now part of the WPP Group), he joined Research International (RI) in 1992. Danny spent his first decade with RI as a researcher then business developer, focusing upon customer relationship research, service measurement and mystery shopping. His clients included Royal Mail, Audi, Boots, Virgin, Chanel, Next and BT. His last role at RI was as Worldwide Director of Learning & Development (L&D), responsible for developing and driving RI’s L&D strategy across its global network.",
+      "priceLabel": "From £460",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-02",
+          "start": "09:30:00",
+          "end": "17:30:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/AI-agents-market-research",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/AI-agents-market-research",
+      "title": "AI Agents in Market Research: Revolutionising Data Insights and Decision-Making",
+      "titleMatch": "AI Agents in Market Research: Revolu",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Unleashing LLM-Powered Agents That Reason, Analyse, and Deliver Insights\n\nDiscover how to future-proof and scale Market Research and Customer Experience insights by integrating autonomous AI agents into your Quant, Qual and Analytics workflows.\n\nThis course on AI Agents takes you from simple prompting to building sophisticated multi-agent systems that can autonomously complete complex tasks across the research workflow.\n\nFrom gathering insights to generating reports and running ongoing data pipelines, autonomous AI agents are redefining the boundaries of what's possible in market research and customer experience (CX). This course explores how agentic frameworks like LangGraph and CrewAI reshape quantitative, qualitative, and analytics workflows&mdash;enabling research and insight teams to design always-on systems, automate complex tasks, and focus on higher-level thinking.\n\nThrough live demos, hands-on coding sessions, and accessible no-code walkthroughs, you'll learn how to prototype and deploy AI agents that collaborate, reason, and unearth impactful CX insights with minimal human intervention. This course offers an actionable roadmap to amplify your work using cutting-edge AI architectures. If you're ready to move beyond chatbots and ad hoc prompting and embrace the next wave of AI disruption, this course is your launchpad.\n\nLearning outcomes\n\nBy the end of the course, you will:\n\n• Understand the core principles of autonomous AI agents and multi-agent\n• Learn how agentic AI applies to qualitative, quantitative and CX data\n• Design simple AI agents using LangGraph and CrewAI with real market research\n• Build modular workflows that automate insight generation and decision\n• Explore no-code tools for deploying agent-based workflows without\n• Identify the strategic impact of AI agents on team roles, operations, and client\n• Gain inspiration from real-world agentic use cases across the research and CX\nWho will benefit?\n\n• Market researchers (quant and qual)\n• CX professionals and insight leads\n• Data scientists and analytics managers\n• Innovation leads and product managers\n• Anyone curious about the future of AI in research and customer understanding\nLearning method\n\n• Live demonstrations with OpenAI, LangGraph and CrewAI\n• No-code tutorials and walkthroughs for non-technical attendees\n• Hands-on coding for those with Python familiarity\n• Group discussions, breakout tasks and case study explorations\n• Real-world agentic workflow examples from CX and research domains\nCourse delivery mode\n\n• Online (Interactive & Engaging Sessions)\nTrainer biography Dr Aji Ghose\n\nDr Aji Ghose has 15+ years of experience in AI, machine learning, and market research and is a seasoned expert passionate about transforming the industry. Aji serves as the Vice President of Dat",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-03",
+          "start": "10:00:00",
+          "end": "17:00:00"
+        },
+        {
+          "day": "2027-06-30",
+          "start": "10:00:00",
+          "end": "17:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/conferences/mrs-annual-conference-2027",
+      "bookingUrl": "https://www.mrs.org.uk/event/conferences/mrs-annual-conference-2027",
+      "title": "MRS Annual Conference 2027",
+      "titleMatch": "MRS Annual Conference 2027",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "locLabel": "London",
+      "venue": "Leonardo Royal Hotel London Tower Bridge",
+      "addressLine1": "",
+      "city": "London",
+      "postcode": "E1W 1LD",
+      "imageUrl": "https://www.mrs.org.uk/event/MRS_CONF_2027_1920x1080-4.jpg",
+      "description": "Applied humanity: engineering future impact\n\nWe’re adapting to powerful new insight tools, but technology alone won’t provide the answers businesses and customers need. It’s human understanding, curiosity, empathy, intuition and judgement that turn insight into business value.\n\nThis year, the award-winning MRS Annual Conference  explores how insight must evolve in response to the changing needs of organisations and how applied humanity creates the value that will define our sector’s future.\n\nWe’ll examine the latest tools, methods and frameworks transforming how evidence is generated and used. We’ll hear from teams building the capabilities and capacity to engineer better decisions. And we’ll explore how professionals are developing their uniquely human skills that can’t be faked.\n\nJoin us to discover how to:\n\n• Build human advantage: hone the skills, expertise and capabilities that give you the competitive edge\n• Engineer better decisions: combine data, new technologies and human expertise to deliver answers people can act on\n• Transform our impact: create new propositions that generate the greatest commercial value for customers\n• Design for change: rethink organisational structures, operating models and capabilities to support new customer requirements\nThe sector may be in flux but the MRS Annual Conference 2027  will show you how to redefine your value and engineer your future impact. You’ll leave with practical ideas, new skills and the confidence to step up as an indispensable decision partner. \n\n See the full programme",
+      "priceLabel": "From £825",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-09",
+          "start": "09:00:00",
+          "end": "17:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/storytelling-bootcamp",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/storytelling-bootcamp",
+      "title": "Storytelling Bootcamp",
+      "titleMatch": "Storytelling Bootcamp",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Create insightful, innovative and inspiring deliverables that move audiences to action",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-10",
+          "start": "09:30:00",
+          "end": "16:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/introduction-to-cultural-intelligence-understanding-the-role-of-culture-in-consumer-perception",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/introduction-to-cultural-intelligence-understanding-the-role-of-culture-in-consumer-perception",
+      "title": "Introduction to Cultural Intelligence: understanding the role of culture in consumer perception",
+      "titleMatch": "Introduction to Cultural Intelligenc",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Learn how to hook brands into the cultural landscape\n\nHave you wondered why ‘culture’ is becoming a buzzword in our industry? Have you thought that you’d like to create brands that are more culturally resonant but feel culture is too messy to hook into? Have you considered how to start selling cultural insight but haven’t yet been able to? Join this course for a  fascinating deep-dive into how culture shapes consumers and why you need to include it in your research and strategy arsenal.\n\nCulture, as deep as our biology in shaping our perceptions and behaviours, is a key point of entry for understanding consumers. And yet cultural insight is still underutilized as a market research method across our industry. This fun and engaging course can help both brand and insight managers as well as agencies understand the value of culture in getting far deeper consumer insights.\n\nLearning objectives\n\n• Learn the definition of culture and the Importance of Cultural Intelligence: Attendees will understand the concept of cultural intelligence and its relevance in the context of market research and consumer perception.\n• Understand the impact of Cultural Dynamics on Consumer Behaviour: Attendees will explore how cultural factors influence consumer perception and behavioral patterns, enabling them to respond to business challenges with more acumen\n• Develop Skills to Identify and Leverage Cultural Insights and Trends: Attendees will learn how to identify emerging cultural trends and incorporate these insights into brand strategy to enhance consumer resonance and engagement.\n• Apply Cultural Insights to Enhance Brand Strategy: Participants will gain the ability to integrate cultural intelligence into brand development, marketing and strategy to be more powerfully resonant in culture.\nWho will benefit\n\nBoth market research professionals and strategists as well as client side brand managers, insights and marketing teams.\n\nVirtual / online session\n\nLearning method\n\nMix of explanation, case study review, interactive, group and independent work with plenary discussion. Q&A via chat function\n\nTrainer biography\n\nDr. Monique Centrone has been teaching and mentoring people in cultural insight for more than 10 years and studying culture for 25 years. She is a sociologist who spent her early career in academia, and then moved to the commercial world and founded the cultural strategy and semiotics practice at Ipsos, which she runs full-time in the UK. Her work is used in brand, innovation and creative strategy to create more meaning and connection to audiences across all brand expression. She has worked with the world’s most beloved brands including Google, Bloomberg Media, Lloyds Bank, Reckitt, Carlsberg and beyond, and is currently teaching as Visiting Practitioner at Universi",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-11",
+          "start": "09:30:00",
+          "end": "16:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/infographics-and-insight-visualisation",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/infographics-and-insight-visualisation",
+      "title": "Infographics and Insight Visualisation",
+      "titleMatch": "Infographics and Insight Visualisati",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Understand visual storytelling and create tailor-made data infographics\n\nVisual storytelling is one of the hottest trends in research and insight; partly because we live in an information-loaded era, and partly because clients and consumers want information that is high impact, easy to understand and easy to share.\n\nEach delegate must sign up for Canva.\n\nIn our day-to-day lives as researchers, we don’t often have the opportunity to be creative or artistic with our data. But following the movement towards visuals and ‘data storytelling’ this workshop demonstrates how to think creatively about data and even be playful with findings and communications through high-spec visuals.\n\nThe workshop provides everything you need to know about insight visualisation, including the process of going from raw data to visualisations and the top ten things that work well. Through hands-on design training, you will use your own data to create a digital infographic relevant to your topic of choice or your work. It’s a day of learning-by-doing, with a good mix of hands-on training, examples and theory.\n\nDelegates will learn the basics of creating infographics with Canva on the day to make their infographic designs come to life using digital graphics. The facilitators will not be teaching any other software systems for visualisation.\n\nLearning outcomes\n\n• The Top 10 elements that work well with visualisations\n• The A.I.M. approach: leveraging your understanding of audience and impact to inform the visualisation medium\n• Best practices and processes to go from a set of stats to an infographic\n• Design principles to build your skills in creatively presenting your data/message\n• What works, and why, in producing high impact, informative and shareable infographic design\n• An introduction to Canva that will sharpen your visual presentation toolkit – leaving with a digital infographic developed by you with the support of expert facilitators\nTrainer Biography\n\nPaul McGhie is a Creative Director of marketing business Leading Thought (based in London but working globally). My work in this area is focused on collaborating with my clients to bring business ideas to life through compelling visual solutions and messaging. I have produced marketing materials spanning, but not limited to, print advertising, infographics, social media campaigns, video and more.",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-15",
+          "start": "10:00:00",
+          "end": "16:30:00"
+        },
+        {
+          "day": "2027-07-01",
+          "start": "10:00:00",
+          "end": "16:30:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/advanced-questionnaire-design",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/advanced-questionnaire-design",
+      "title": "Writing Better Questionnaires",
+      "titleMatch": "Writing Better Questionnaires",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Everyone’s writing questionnaires...but what makes a questionnaire really work?\n\nIf you have attended our Questionnaire Fundamentals course, please note this course has an overlap in the content (c 25%).\n\nThis course recaps on key principles as well as providing more depth on common issues and challenges. If you have recently attended the Fundamentals session you will therefore see some of the same slides, but the discussion is likely to be more detailed as this course is pitched at those with more day-to-day experience of implementation and interpretation issues.\n\nLearning Outcomes/Learning Objectives\n\n• Confirm understanding of the key fundamentals\n• Making sure key steps aren’t missed in the process of effective questionnaire design\n• Understand the impact of length of interview on respondents - weigh up options for keeping the length manageable\n• Identify sources of bias – understand what can be done to reduce this\n• Create questions that help respondents to think harder\n• Assess what makes an appropriate rating scale – looking ahead to the interpretation\n• Consider how to create more ‘engaging’ questionnaires\nWho will benefit?\n\nAgency or client/end users who are looking to strengthen their questionnaire design skills and give compelling rationale for their design choices and compromises.\n\nLearning Method\n\nMix of theory, discussion, sharing of points of view and exercises.\n\nCourse Delivery Mode\n\nOnline\n\nTrainer Biography\n\nKate Bolton is a user-friendly, freelance trainer focused on building research and insights skills among agency and client researchers and marketeers. Kate shares her enthusiasm for clarity and simplicity so that research outcomes are practical and commercial.\n\nBefore returning to freelance Kate spent 15 years as Learning Director at Kantar - creating global research training programmes. She’s experienced in translating specialist content into engaging learning material – including online video tutorials - as well as facilitation of virtual and in-person training.\n\nKate’s training skills build on her first 20 years as a research practitioner (RSL, TNS). She is a Certified Member of the MRS and an MRS Advanced Certificate examiner. She originally studied Experimental Psychology at Cambridge.",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-16",
+          "start": "09:00:00",
+          "end": "16:00:00"
+        },
+        {
+          "day": "2027-07-08",
+          "start": "09:00:00",
+          "end": "16:00:00"
+        }
+      ]
+    },
+    {
+      "path": "/event/training-courses/AI-essentials-advanced",
+      "bookingUrl": "https://www.mrs.org.uk/event/training-courses/AI-essentials-advanced",
+      "title": "AI Strategies for Market Research: APIs, Python and Bespoke Solutions",
+      "titleMatch": "AI Strategies for Market Research: A",
+      "eventType": "Workshop",
+      "eventFormat": "Online",
+      "locLabel": "Virtual training course",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "imageUrl": "https://www.mrs.org.uk/hero/pexels-tima-miroshnichenko.jpg",
+      "description": "Master advanced AI tools and techniques to create bespoke solutions that elevate your market research capabilities.\n\nThis advanced course is designed for professionals ready to deepen their AI expertise and create custom solutions for market research. You’ll explore the power of APIs and Python programming, gaining hands-on experience with platforms like OpenAI, Hugging Face, and RapidAPI to extend AI capabilities.\n\nThe session includes practical demonstrations of using GPT to assist in Python development, enabling rapid creation of tools for sentiment analysis, trend forecasting, and consumer segmentation. Participants will also learn how to integrate advanced AI tools, such as Power BI, for dynamic data analysis and reporting. By the end of the course, you’ll be equipped to innovate, solve complex challenges, and enhance your market research outputs with bespoke AI-driven solutions.\n\nLearning Outcomes/Learning Objectives\n\nBy the end of this course, participants will:\n\n• Learn to use APIs to integrate AI tools into market research workflows.\n• Develop Python scripts for tasks like sentiment analysis and trend forecasting.\n• Explore advanced tools, including Hugging Face and Power BI, for data analysis and visualisation.\n• Create bespoke AI solutions tailored to specific market research challenges.\n• Utilise GPT to simplify and accelerate Python application development.\nWho will benefit?\n\nThis course is ideal for experienced market researchers, analysts, and AI practitioners who want to expand their technical skills and build bespoke AI applications.\n\nLearning Method\n\nHands-on API integrations, coding demonstrations, group projects, and case studies.\n\nCourse Delivery Mode\n\nOnline\n\nTrainer Biography\n\nKarolyn Webb is an Associate Professor of Business Analytics at University of Nottingham, Visiting Lecturer, and former Data Scientist with over three years of experience in market research as Head of Research Technology. She specialises in AI-driven solutions, having developed advanced tools such as GPT-based thematic analysis platforms. Karolyn delivers courses on Emerging Technologies in Marketing at the University of Hertfordshire and is designing an online course on Data Analytics and AI for the University of Nottingham’s Business School. As a Chartered Psychologist, she combines expertise in technology and education with a passion for making AI accessible and impactful for professionals.",
+      "priceLabel": "From £395",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-17",
+          "start": "09:30:00",
+          "end": "16:00:00"
+        },
+        {
+          "day": "2027-07-07",
+          "start": "09:30:00",
+          "end": "16:00:00"
+        }
+      ]
+    }
+  ]
+}

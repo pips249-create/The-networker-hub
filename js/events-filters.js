@@ -262,9 +262,9 @@
   var checkOnline = document.getElementById('check-online');
   var checkFreeOnly = document.getElementById('filter-free-only');
   var checkFiveStarsOnly = document.getElementById('filter-five-stars-only');
-  var todMorning = document.getElementById('tod-morning');
-  var todLunch = document.getElementById('tod-lunch');
-  var todEvening = document.getElementById('tod-evening');
+  var todMorning = null;
+  var todLunch = null;
+  var todEvening = null;
   var priceMinInput = document.getElementById('price-min-input');
   var priceMaxInput = document.getElementById('price-max-input');
   var toggleNearMe = document.getElementById('toggle-nearme');
@@ -1857,6 +1857,7 @@
         if (activeTimeOfDayBuckets().length) return true;
         if (checkFreeOnly && checkFreeOnly.checked) return true;
         if (checkFiveStarsOnly && checkFiveStarsOnly.checked) return true;
+        if (nicheSelect && String(nicheSelect.value || '').trim()) return true;
         if (window.hubRegionalLanding && window.hubRegionalLanding.location) {
           if (checkOnline && checkOnline.checked) return true;
           if (checkInPerson && !checkInPerson.checked) return true;

@@ -1,0 +1,210 @@
+{
+  "organiserName": "Great Days Golf",
+  "organiserId": "655e72b1-39a8-4010-84ea-726a7627085d",
+  "website": "https://greatdaysgolfevents.co.uk/",
+  "email": "info@greatdaysgolf.com",
+  "phone": "07876571512",
+  "description": "Great Days Golf Events specialises in planning and delivering corporate golf days and charity golf events across the UK and Europe.",
+  "logoUrl": "https://greatdaysgolfevents.co.uk/wp-content/uploads/2026/08/greatdays_golf_eventslogo-02.png",
+  "industries": [],
+  "events": [
+    {
+      "title": "Jonathan 'Jiffy' Davies Cancer Charity Golf Day (Langland)",
+      "titleMatch": "Jonathan 'Jiffy' Davies Cancer",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://greatdaysgolfevents.co.uk/wp-content/uploads/2026/11/Jonathan-Jiffy-Davies-Cancer-Charity-Golf-Day.png",
+      "description": "Charity golf day at Langland Bay Golf Club in aid of Jonathan 'Jiffy' Davies Cancer Charity. Shotgun Stableford start, bacon roll, two-course meal, prizes, raffle & auction, Par 3 & longest drive challenges, goody bag and post-golf entertainment with Jiffy.\n\nTeam of 4 from £399.",
+      "priceLabel": "From £399",
+      "bookingUrl": "https://www.tickettailor.com/events/greatdaysgolfltd/2524222",
+      "venue": "Langland Bay Golf Club",
+      "addressLine1": "",
+      "city": "Swansea",
+      "postcode": "SA3 4QR",
+      "dates": [
+        {
+          "day": "2027-04-02",
+          "start": "10:00:00",
+          "end": "19:00:00",
+          "url": "https://www.tickettailor.com/events/greatdaysgolfltd/2524222"
+        }
+      ]
+    },
+    {
+      "title": "BFL Golf Day",
+      "titleMatch": "BFL Golf Day",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://greatdaysgolfevents.co.uk/wp-content/uploads/2026/11/The-BFL-Golf-Day.png",
+      "description": "BFL Golf Day at Machynys Golf Resort — corporate/charity golf with shotgun start, hospitality and prizes.\n\nTeam of 4 from £598 (inc. VAT).",
+      "priceLabel": "From £598",
+      "bookingUrl": "https://www.tickettailor.com/events/greatdaysgolfltd/2527195",
+      "venue": "Machynys Golf Resort",
+      "addressLine1": "",
+      "city": "Llanelli",
+      "postcode": "SA15 2RP",
+      "dates": [
+        {
+          "day": "2027-04-23",
+          "start": "10:00:00",
+          "end": "19:00:00",
+          "url": "https://www.tickettailor.com/events/greatdaysgolfltd/2527195"
+        }
+      ]
+    },
+    {
+      "title": "David Spear Commercial Vehicles Golf Day",
+      "titleMatch": "David Spear Commercial Vehicles",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://greatdaysgolfevents.co.uk/wp-content/uploads/2026/08/greatdays_golf_eventslogo-02.png",
+      "description": "David Spear Commercial Vehicles Golf Day at Rolls of Monmouth Golf Club. Shotgun Stableford, hole-in-one prize, bacon roll, two-course meal and goody bag.\n\nBook via Ticket Tailor.",
+      "priceLabel": "See website",
+      "bookingUrl": "https://www.tickettailor.com/events/greatdaysgolfltd/2527253",
+      "venue": "Rolls of Monmouth Golf Club",
+      "addressLine1": "",
+      "city": "Monmouth",
+      "postcode": "NP25 5HG",
+      "dates": [
+        {
+          "day": "2027-06-02",
+          "start": "10:00:00",
+          "end": "19:00:00",
+          "url": "https://www.tickettailor.com/events/greatdaysgolfltd/2527253"
+        }
+      ]
+    },
+    {
+      "title": "Principality Charity Golf Day",
+      "titleMatch": "Principality Charity Golf Day",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://greatdaysgolfevents.co.uk/wp-content/uploads/2026/08/greatdays_golf_eventslogo-02.png",
+      "description": "Principality Charity Golf Day at Rolls of Monmouth Golf Club. Shotgun Stableford, hospitality, prizes, raffle & auction, and entertainment with Ryan Jones.\n\nTeam of 4 from £504.",
+      "priceLabel": "From £504",
+      "bookingUrl": "https://www.tickettailor.com/events/greatdaysgolfltd/2524344",
+      "venue": "Rolls of Monmouth Golf Club",
+      "addressLine1": "",
+      "city": "Monmouth",
+      "postcode": "NP25 5HG",
+      "dates": [
+        {
+          "day": "2027-07-01",
+          "start": "10:00:00",
+          "end": "19:00:00",
+          "url": "https://www.tickettailor.com/events/greatdaysgolfltd/2524344"
+        }
+      ]
+    },
+    {
+      "title": "Aberavon RFC Charity Golf Day",
+      "titleMatch": "Aberavon RFC Charity Golf Day",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://greatdaysgolfevents.co.uk/wp-content/uploads/2026/08/greatdays_golf_eventslogo-02.png",
+      "description": "Aberavon RFC Charity Golf Day at Grove Golf Club, Porthcawl. Texas Scramble shotgun, hospitality, prizes and post-golf entertainment with Sean Holley and former players.\n\nTeam of 4 from £363 (inc. VAT).",
+      "priceLabel": "From £363",
+      "bookingUrl": "https://www.tickettailor.com/events/greatdaysgolfltd/2524477",
+      "venue": "Grove Golf Club",
+      "addressLine1": "",
+      "city": "Porthcawl",
+      "postcode": "CF33 4RP",
+      "dates": [
+        {
+          "day": "2027-07-09",
+          "start": "10:00:00",
+          "end": "19:00:00",
+          "url": "https://www.tickettailor.com/events/greatdaysgolfltd/2524477"
+        }
+      ]
+    },
+    {
+      "title": "Affinity Financial Charity Golf Day",
+      "titleMatch": "Affinity Financial Charity Golf",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://greatdaysgolfevents.co.uk/wp-content/uploads/2026/11/Affinity-Financial-Charity-Golf-Day.png",
+      "description": "Affinity Financial Charity Golf Day at Machynys Golf Resort — shotgun start, hospitality, prizes, raffle and auction.\n\nTeam of 4 from £499.",
+      "priceLabel": "From £499",
+      "bookingUrl": "https://www.tickettailor.com/events/greatdaysgolfltd/2524493",
+      "venue": "Machynys Golf Resort",
+      "addressLine1": "",
+      "city": "Llanelli",
+      "postcode": "SA15 2RP",
+      "dates": [
+        {
+          "day": "2027-07-16",
+          "start": "10:00:00",
+          "end": "19:00:00",
+          "url": "https://www.tickettailor.com/events/greatdaysgolfltd/2524493"
+        }
+      ]
+    },
+    {
+      "title": "Lighthouse Charity Golf Day",
+      "titleMatch": "Lighthouse Charity Golf Day",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://greatdaysgolfevents.co.uk/wp-content/uploads/2026/11/Lighthouse-Charity-Golf-Day.png",
+      "description": "Lighthouse Charity Golf Day at Cottrell Park Golf Resort — shotgun start, hospitality, prizes, raffle and auction.\n\nTeam of 4 from £430.",
+      "priceLabel": "From £430",
+      "bookingUrl": "https://www.tickettailor.com/events/greatdaysgolfltd/2449770",
+      "venue": "Cottrell Park Golf Resort",
+      "addressLine1": "",
+      "city": "St Nicholas",
+      "postcode": "CF71 7PX",
+      "dates": [
+        {
+          "day": "2027-07-23",
+          "start": "10:00:00",
+          "end": "19:00:00",
+          "url": "https://www.tickettailor.com/events/greatdaysgolfltd/2449770"
+        }
+      ]
+    },
+    {
+      "title": "Sean Holley 10th Annual Charity Golf Day",
+      "titleMatch": "Sean Holley 10th Annual Charity",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://greatdaysgolfevents.co.uk/wp-content/uploads/2026/08/greatdays_golf_eventslogo-02.png",
+      "description": "Sean Holley 10th Annual Charity Golf Day at Grove Golf Club — shotgun start, buffet hospitality, prizes, raffle & auction and post-golf entertainment.\n\nTeam of 4 from £304.",
+      "priceLabel": "From £304",
+      "bookingUrl": "https://www.tickettailor.com/events/greatdaysgolfltd/2524511",
+      "venue": "Grove Golf Club",
+      "addressLine1": "",
+      "city": "Porthcawl",
+      "postcode": "CF33 4RP",
+      "dates": [
+        {
+          "day": "2027-08-27",
+          "start": "10:00:00",
+          "end": "19:00:00",
+          "url": "https://www.tickettailor.com/events/greatdaysgolfltd/2524511"
+        }
+      ]
+    },
+    {
+      "title": "Jiffy Velindre Charity Golf Day (Radyr)",
+      "titleMatch": "Jiffy Velindre Charity Golf Day",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://greatdaysgolfevents.co.uk/wp-content/uploads/2026/11/Jonathan-Jiffy-Davies-Charity-Golf-Day.png",
+      "description": "Jiffy Velindre Charity Golf Day at Radyr Golf Club. Shotgun start, hospitality, prizes, raffle & auction, and pre/post golf entertainment.\n\nTeam of 4 from £504.",
+      "priceLabel": "From £504",
+      "bookingUrl": "https://www.tickettailor.com/events/greatdaysgolfltd/2524518",
+      "venue": "Radyr Golf Club",
+      "addressLine1": "",
+      "city": "Cardiff",
+      "postcode": "CF15 8BS",
+      "dates": [
+        {
+          "day": "2027-09-02",
+          "start": "10:00:00",
+          "end": "19:00:00",
+          "url": "https://www.tickettailor.com/events/greatdaysgolfltd/2524518"
+        }
+      ]
+    }
+  ]
+}

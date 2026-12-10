@@ -1,0 +1,1378 @@
+{
+  "groups": [
+    {
+      "organiserName": "Pro 5 Networking Cheshire",
+      "organiserId": "7fec0a3b-bbac-41d3-8951-f00721c5e9bb",
+      "website": "https://www.pro5networking.co.uk/group/cheshire",
+      "email": "info@pro5networking.co.uk",
+      "description": "The UK's foremost golf business community for founders, directors and senior decision-makers. Join Pro 5 Networking today.",
+      "logoUrl": "https://www.pro5networking.co.uk/pro5-icon-512-v3.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "Pro 5 — Cheshire",
+          "titleMatch": "Pro 5 Networking Cheshire",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.pro5networking.co.uk/images/pro5/event-cavendish-1600.webp",
+          "description": "Pro 5 Networking Cheshire meets monthly for breakfast networking and golf. Visitors welcome. Membership From £69 + VAT / month.\n\nBook or register interest via pro5networking.co.uk.",
+          "priceLabel": "From £69 + VAT / month",
+          "bookingUrl": "https://www.pro5networking.co.uk/group/cheshire",
+          "venue": "The Tytherington Club",
+          "addressLine1": "90 Dorchester Way, Tytherington",
+          "city": "Macclesfield",
+          "postcode": "SK10 2JP",
+          "dates": [
+            {
+              "day": "2027-05-19",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/cheshire"
+            },
+            {
+              "day": "2027-06-16",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/cheshire"
+            },
+            {
+              "day": "2027-07-21",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/cheshire"
+            },
+            {
+              "day": "2027-08-18",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/cheshire"
+            },
+            {
+              "day": "2027-09-15",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/cheshire"
+            },
+            {
+              "day": "2027-10-20",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/cheshire"
+            },
+            {
+              "day": "2027-11-17",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/cheshire"
+            },
+            {
+              "day": "2027-12-15",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/cheshire"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Pro 5 Networking Norwich",
+      "organiserId": "e521e482-878b-4ae1-9c59-dda4b172254a",
+      "website": "https://www.pro5networking.co.uk/group/norwich",
+      "email": "info@pro5networking.co.uk",
+      "description": "The UK's foremost golf business community for founders, directors and senior decision-makers. Join Pro 5 Networking today.",
+      "logoUrl": "https://www.pro5networking.co.uk/pro5-icon-512-v3.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "Pro 5 — Norwich",
+          "titleMatch": "Pro 5 Networking Norwich",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.pro5networking.co.uk/images/pro5/event-cavendish-1600.webp",
+          "description": "Pro 5 Networking Norwich meets monthly for breakfast networking and golf. Visitors welcome. Membership From £69 + VAT / month.\n\nBook or register interest via pro5networking.co.uk.",
+          "priceLabel": "From £69 + VAT / month",
+          "bookingUrl": "https://www.pro5networking.co.uk/group/norwich",
+          "venue": "Sprowston Manor Hotel, Golf & Country Club",
+          "addressLine1": "Wroxham Road, Sprowston",
+          "city": "Norwich",
+          "postcode": "NR7 8RP",
+          "dates": [
+            {
+              "day": "2027-05-19",
+              "start": "07:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/norwich"
+            },
+            {
+              "day": "2027-06-16",
+              "start": "07:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/norwich"
+            },
+            {
+              "day": "2027-07-21",
+              "start": "07:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/norwich"
+            },
+            {
+              "day": "2027-08-18",
+              "start": "07:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/norwich"
+            },
+            {
+              "day": "2027-09-15",
+              "start": "07:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/norwich"
+            },
+            {
+              "day": "2027-10-20",
+              "start": "07:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/norwich"
+            },
+            {
+              "day": "2027-11-17",
+              "start": "07:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/norwich"
+            },
+            {
+              "day": "2027-12-15",
+              "start": "07:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/norwich"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Pro 5 Networking Sittingbourne & Milton",
+      "organiserId": "47b0e8d3-19a5-4a7b-89be-bee6f20c6c4f",
+      "website": "https://www.pro5networking.co.uk/group/sittingbourne-milton",
+      "email": "info@pro5networking.co.uk",
+      "description": "The UK's foremost golf business community for founders, directors and senior decision-makers. Join Pro 5 Networking today.",
+      "logoUrl": "https://www.pro5networking.co.uk/pro5-icon-512-v3.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "Pro 5 — Sittingbourne & Milton",
+          "titleMatch": "Pro 5 Networking Sittingbour",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.pro5networking.co.uk/images/pro5/event-cavendish-1600.webp",
+          "description": "Pro 5 Networking Sittingbourne & Milton meets monthly for breakfast networking and golf. Visitors welcome. Membership From £79 + VAT / month.\n\nBook or register interest via pro5networking.co.uk.",
+          "priceLabel": "From £79 + VAT / month",
+          "bookingUrl": "https://www.pro5networking.co.uk/group/sittingbourne-milton",
+          "venue": "Sittingbourne & Milton Regis Golf Club",
+          "addressLine1": "Wormdale Hill, Newington",
+          "city": "Sittingbourne",
+          "postcode": "ME9 7QX",
+          "dates": [
+            {
+              "day": "2027-01-14",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            },
+            {
+              "day": "2027-02-11",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            },
+            {
+              "day": "2027-03-11",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            },
+            {
+              "day": "2027-04-08",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            },
+            {
+              "day": "2027-05-13",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            },
+            {
+              "day": "2027-06-10",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            },
+            {
+              "day": "2027-07-08",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            },
+            {
+              "day": "2027-08-12",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            },
+            {
+              "day": "2027-09-09",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            },
+            {
+              "day": "2027-10-14",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            },
+            {
+              "day": "2027-11-11",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            },
+            {
+              "day": "2027-12-09",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Pro 5 Networking Northants",
+      "organiserId": "7eeef56e-76e5-4796-b9cc-aecbc330b5e2",
+      "website": "https://www.pro5networking.co.uk/group/northants",
+      "email": "info@pro5networking.co.uk",
+      "description": "The UK's foremost golf business community for founders, directors and senior decision-makers. Join Pro 5 Networking today.",
+      "logoUrl": "https://www.pro5networking.co.uk/pro5-icon-512-v3.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "Pro 5 — Northants",
+          "titleMatch": "Pro 5 Networking Northants",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.pro5networking.co.uk/images/pro5/event-cavendish-1600.webp",
+          "description": "Pro 5 Networking Northants meets monthly for breakfast networking and golf. Visitors welcome. Membership From £79 + VAT / month.\n\nBook or register interest via pro5networking.co.uk.",
+          "priceLabel": "From £79 + VAT / month",
+          "bookingUrl": "https://www.pro5networking.co.uk/group/northants",
+          "venue": "Wellingborough Golf Club",
+          "addressLine1": "Harrowden Hall, Great Harrowden",
+          "city": "Wellingborough",
+          "postcode": "NN9 5AD",
+          "dates": [
+            {
+              "day": "2027-01-13",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            },
+            {
+              "day": "2027-02-10",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            },
+            {
+              "day": "2027-03-10",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            },
+            {
+              "day": "2027-04-14",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            },
+            {
+              "day": "2027-05-12",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            },
+            {
+              "day": "2027-06-09",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            },
+            {
+              "day": "2027-07-14",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            },
+            {
+              "day": "2027-08-11",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            },
+            {
+              "day": "2027-09-08",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            },
+            {
+              "day": "2027-10-13",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            },
+            {
+              "day": "2027-11-10",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            },
+            {
+              "day": "2027-12-08",
+              "start": "08:30:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/northants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Pro 5 Networking West Lancashire",
+      "organiserId": "6ef691f9-e341-45a5-8408-5755f7ddf4fe",
+      "website": "https://www.pro5networking.co.uk/group/west-lancashire",
+      "email": "info@pro5networking.co.uk",
+      "description": "The UK's foremost golf business community for founders, directors and senior decision-makers. Join Pro 5 Networking today.",
+      "logoUrl": "https://www.pro5networking.co.uk/pro5-icon-512-v3.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "Pro 5 — West Lancashire",
+          "titleMatch": "Pro 5 Networking West Lancas",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.pro5networking.co.uk/images/pro5/event-cavendish-1600.webp",
+          "description": "Pro 5 Networking West Lancashire meets monthly for breakfast networking and golf. Visitors welcome. Membership From £69 + VAT / month.\n\nBook or register interest via pro5networking.co.uk.",
+          "priceLabel": "From £69 + VAT / month",
+          "bookingUrl": "https://www.pro5networking.co.uk/group/west-lancashire",
+          "venue": "Dean Wood Golf Club",
+          "addressLine1": "Lafford Lane, Up Holland",
+          "city": "Skelmersdale",
+          "postcode": "WN8 0QZ",
+          "dates": [
+            {
+              "day": "2027-01-28",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            },
+            {
+              "day": "2027-02-25",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            },
+            {
+              "day": "2027-03-25",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            },
+            {
+              "day": "2027-04-29",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            },
+            {
+              "day": "2027-05-27",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            },
+            {
+              "day": "2027-06-24",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            },
+            {
+              "day": "2027-07-29",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            },
+            {
+              "day": "2027-08-26",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            },
+            {
+              "day": "2027-09-30",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            },
+            {
+              "day": "2027-10-28",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            },
+            {
+              "day": "2027-11-25",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            },
+            {
+              "day": "2027-12-30",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Pro 5 Networking Manchester",
+      "organiserId": "b16d4230-ce52-4fe4-bf45-62699b3cbb8e",
+      "website": "https://www.pro5networking.co.uk/group/manchester",
+      "email": "info@pro5networking.co.uk",
+      "description": "The UK's foremost golf business community for founders, directors and senior decision-makers. Join Pro 5 Networking today.",
+      "logoUrl": "https://www.pro5networking.co.uk/pro5-icon-512-v3.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "Pro 5 — Manchester",
+          "titleMatch": "Pro 5 Networking Manchester",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.pro5networking.co.uk/images/pro5/event-cavendish-1600.webp",
+          "description": "Pro 5 Networking Manchester meets monthly for breakfast networking and golf. Visitors welcome. Membership From £79 + VAT / month.\n\nBook or register interest via pro5networking.co.uk.",
+          "priceLabel": "From £79 + VAT / month",
+          "bookingUrl": "https://www.pro5networking.co.uk/group/manchester",
+          "venue": "Manchester Golf Club",
+          "addressLine1": "Hopwood Cottage, Rochdale Rd, Middleton",
+          "city": "Manchester",
+          "postcode": "M24 2RP",
+          "dates": [
+            {
+              "day": "2027-01-05",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            },
+            {
+              "day": "2027-02-02",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            },
+            {
+              "day": "2027-03-02",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            },
+            {
+              "day": "2027-04-06",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            },
+            {
+              "day": "2027-05-04",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            },
+            {
+              "day": "2027-06-01",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            },
+            {
+              "day": "2027-07-06",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            },
+            {
+              "day": "2027-08-03",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            },
+            {
+              "day": "2027-09-07",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            },
+            {
+              "day": "2027-10-05",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            },
+            {
+              "day": "2027-11-02",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            },
+            {
+              "day": "2027-12-07",
+              "start": "07:00:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/manchester"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Pro 5 Networking Sheffield",
+      "organiserId": "8d6d3cfa-1f41-4a80-a7d2-ca78f66530f7",
+      "website": "https://www.pro5networking.co.uk/group/sheffield",
+      "email": "info@pro5networking.co.uk",
+      "description": "The UK's foremost golf business community for founders, directors and senior decision-makers. Join Pro 5 Networking today.",
+      "logoUrl": "https://www.pro5networking.co.uk/pro5-icon-512-v3.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "Pro 5 — Sheffield",
+          "titleMatch": "Pro 5 Networking Sheffield",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.pro5networking.co.uk/images/pro5/event-cavendish-1600.webp",
+          "description": "Pro 5 Networking Sheffield meets monthly for breakfast networking and golf. Visitors welcome. Membership From £69 + VAT / month.\n\nBook or register interest via pro5networking.co.uk.",
+          "priceLabel": "From £69 + VAT / month",
+          "bookingUrl": "https://www.pro5networking.co.uk/group/sheffield",
+          "venue": "Wortley Golf Club",
+          "addressLine1": "Hermit Hill Ln",
+          "city": "Sheffield",
+          "postcode": "S35 7DF",
+          "dates": [
+            {
+              "day": "2027-01-13",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            },
+            {
+              "day": "2027-02-10",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            },
+            {
+              "day": "2027-03-10",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            },
+            {
+              "day": "2027-04-14",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            },
+            {
+              "day": "2027-05-12",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            },
+            {
+              "day": "2027-06-09",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            },
+            {
+              "day": "2027-07-14",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            },
+            {
+              "day": "2027-08-11",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            },
+            {
+              "day": "2027-09-08",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            },
+            {
+              "day": "2027-10-13",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            },
+            {
+              "day": "2027-11-10",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            },
+            {
+              "day": "2027-12-08",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/sheffield"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Pro 5 Networking The Essex",
+      "organiserId": "946bad32-92f4-4d7b-bd5a-289c2369087b",
+      "website": "https://www.pro5networking.co.uk/group/the-essex",
+      "email": "info@pro5networking.co.uk",
+      "description": "The UK's foremost golf business community for founders, directors and senior decision-makers. Join Pro 5 Networking today.",
+      "logoUrl": "https://www.pro5networking.co.uk/pro5-icon-512-v3.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "Pro 5 — The Essex",
+          "titleMatch": "Pro 5 Networking The Essex",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.pro5networking.co.uk/images/pro5/event-cavendish-1600.webp",
+          "description": "Pro 5 Networking The Essex meets monthly for breakfast networking and golf. Visitors welcome. Membership From £79 + VAT / month.\n\nBook or register interest via pro5networking.co.uk.",
+          "priceLabel": "From £79 + VAT / month",
+          "bookingUrl": "https://www.pro5networking.co.uk/group/the-essex",
+          "venue": "The Essex Golf & Country Club",
+          "addressLine1": "Earls Colne",
+          "city": "Colchester",
+          "postcode": "CO6 2NS",
+          "dates": [
+            {
+              "day": "2026-12-15",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-01-19",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-02-16",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-03-16",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-04-20",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-05-18",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-06-15",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-07-20",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-08-17",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-09-21",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-10-19",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-11-16",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            },
+            {
+              "day": "2027-12-21",
+              "start": "07:15:00",
+              "end": "15:00:00",
+              "url": "https://www.pro5networking.co.uk/group/the-essex"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "First Friday Lewes",
+      "organiserId": "5f37b8d5-1112-42a7-b9df-5930160803d5",
+      "website": "https://www.firstfriday-network.co.uk/",
+      "email": "ashleyprice.uw@proton.me",
+      "description": "First Friday Lewes is a free, informal networking event open to ALL businesses held on the first Friday of each month between 12:30 and 2 p.m. at the Premier Inn in Lewes. \n\nThere's no formality, no booking required, no attendance commitment and NO FEES! \n\nYou don't have to spend the whole 90 minutes there, if you've only got 20 minutes to spare you'll still be welcome. \n\nThere's no \"membership\" so everyone is welcome to come as often as they wish.\n\nWe look forward to seeing you at one of our meetings.",
+      "logoUrl": "https://uztgzbjrmjbonfniyqcu.supabase.co/storage/v1/object/public/organiser-assets/organisers/5f37b8d5-1112-42a7-b9df-5930160803d5/1795091887324-ec2e2xy0.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "First Friday Lewes",
+          "titleMatch": "First Friday Lewes",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://uztgzbjrmjbonfniyqcu.supabase.co/storage/v1/object/public/organiser-assets/organisers/5f37b8d5-1112-42a7-b9df-5930160803d5/1795091887324-ec2e2xy0.png",
+          "description": "Free monthly First Friday Network lunchtime networking — bring business cards, meet local businesses, no membership fee.\n\nPremier Inn The Old Courtroom, Lewes. 12.30–2.00pm. Free to attend.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://www.firstfriday-network.co.uk/",
+          "venue": "Premier Inn The Old Courtroom",
+          "addressLine1": "Court Road",
+          "city": "Lewes",
+          "postcode": "BN7 2PG",
+          "dates": [
+            {
+              "day": "2027-01-01",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            },
+            {
+              "day": "2027-02-05",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            },
+            {
+              "day": "2027-03-05",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            },
+            {
+              "day": "2027-04-02",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            },
+            {
+              "day": "2027-05-07",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            },
+            {
+              "day": "2027-06-04",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            },
+            {
+              "day": "2027-07-02",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            },
+            {
+              "day": "2027-08-06",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            },
+            {
+              "day": "2027-09-03",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            },
+            {
+              "day": "2027-10-01",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            },
+            {
+              "day": "2027-11-05",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            },
+            {
+              "day": "2027-12-03",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "First Friday Chichester",
+      "organiserId": "f21c51eb-2ac0-4151-afc0-7bef9728ad1c",
+      "website": "https://www.firstfriday-network.co.uk/meetings/chichester",
+      "email": "steve@firstfriday-network.co.uk",
+      "description": "Free networking in Chichester and West Sussex at this friendly monthly meeting",
+      "logoUrl": "https://uztgzbjrmjbonfniyqcu.supabase.co/storage/v1/object/public/organiser-assets/organisers/f21c51eb-2ac0-4151-afc0-7bef9728ad1c/1795092315831-po8ih3na.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "First Friday Chichester",
+          "titleMatch": "First Friday Chichester",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://uztgzbjrmjbonfniyqcu.supabase.co/storage/v1/object/public/organiser-assets/organisers/f21c51eb-2ac0-4151-afc0-7bef9728ad1c/1795092315831-po8ih3na.png",
+          "description": "Free monthly First Friday Network lunchtime networking — bring business cards, meet local businesses, no membership fee.\n\nThe Nags Head, Chichester. 12.30–2.00pm. Free to attend.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://www.firstfriday-network.co.uk/meetings/chichester",
+          "venue": "The Nags Head",
+          "addressLine1": "3 St Pancras",
+          "city": "Chichester",
+          "postcode": "PO19 7SJ",
+          "dates": [
+            {
+              "day": "2027-01-01",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            },
+            {
+              "day": "2027-02-05",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            },
+            {
+              "day": "2027-03-05",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            },
+            {
+              "day": "2027-04-02",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            },
+            {
+              "day": "2027-05-07",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            },
+            {
+              "day": "2027-06-04",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            },
+            {
+              "day": "2027-07-02",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            },
+            {
+              "day": "2027-08-06",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            },
+            {
+              "day": "2027-09-03",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            },
+            {
+              "day": "2027-10-01",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            },
+            {
+              "day": "2027-11-05",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            },
+            {
+              "day": "2027-12-03",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/chichester"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "First Friday Worthing",
+      "organiserId": "f684758b-53b8-4d01-8d65-899b9e5aa65f",
+      "website": "https://www.firstfriday-network.co.uk/meetings/worthing",
+      "email": "tony.hedger@atbusinessassociates.co.uk",
+      "description": "The Ardington Hotel, Steyne Gardens, Worthing, BN11 3DZ",
+      "logoUrl": "https://uztgzbjrmjbonfniyqcu.supabase.co/storage/v1/object/public/organiser-assets/organisers/f684758b-53b8-4d01-8d65-899b9e5aa65f/1795092380872-xp0vlpwd.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "First Friday Worthing",
+          "titleMatch": "First Friday Worthing",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://uztgzbjrmjbonfniyqcu.supabase.co/storage/v1/object/public/organiser-assets/organisers/f684758b-53b8-4d01-8d65-899b9e5aa65f/1795092380872-xp0vlpwd.png",
+          "description": "Free monthly First Friday Network lunchtime networking — bring business cards, meet local businesses, no membership fee.\n\nThe Ardington Hotel, Worthing. 12.30–2.00pm. Free to attend.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://www.firstfriday-network.co.uk/meetings/worthing",
+          "venue": "The Ardington Hotel",
+          "addressLine1": "Steyne Gardens",
+          "city": "Worthing",
+          "postcode": "BN11 3DZ",
+          "dates": [
+            {
+              "day": "2027-01-01",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            },
+            {
+              "day": "2027-02-05",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            },
+            {
+              "day": "2027-03-05",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            },
+            {
+              "day": "2027-04-02",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            },
+            {
+              "day": "2027-05-07",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            },
+            {
+              "day": "2027-06-04",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            },
+            {
+              "day": "2027-07-02",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            },
+            {
+              "day": "2027-08-06",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            },
+            {
+              "day": "2027-09-03",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            },
+            {
+              "day": "2027-10-01",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            },
+            {
+              "day": "2027-11-05",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            },
+            {
+              "day": "2027-12-03",
+              "start": "12:30:00",
+              "end": "14:00:00",
+              "url": "https://www.firstfriday-network.co.uk/meetings/worthing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Liverpool Dinner Club",
+      "organiserId": "63879edf-9c7a-4425-ae87-6fe2cc30bc6d",
+      "website": "https://liverpooldinnerclub.com/",
+      "email": "hello@dinnerclubnetwork.com",
+      "phone": "07725042420",
+      "description": "A Curated Dinner Club for Liverpool’s Business Leaders\n\nDinner nights designed for networking, fun and meaningful connections. Limited seats. Book early.",
+      "logoUrl": "https://liverpooldinnerclub.com/wp-content/uploads/2025/12/liverpool_dcn_logo.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "Liverpool Dinner Club — Gusto",
+          "titleMatch": "Liverpool Dinner Club — Gust",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://liverpooldinnerclu55ca5.zapwp.com/wp-content/uploads/2026/09/LDC-JAN-2025-3-scaled.jpg",
+          "description": "Liverpool Dinner Club networking at Gusto. Limited seats — book early via liverpooldinnerclub.com.\n\nRelaxed dining networking with Merseyside business owners.",
+          "priceLabel": "See website",
+          "bookingUrl": "https://liverpooldinnerclub.com/",
+          "venue": "Gusto",
+          "addressLine1": "",
+          "city": "Liverpool",
+          "postcode": "L1 1AH",
+          "dates": [
+            {
+              "day": "2027-01-28",
+              "start": "17:30:00",
+              "end": "21:00:00",
+              "url": "https://liverpooldinnerclub.com/"
+            }
+          ]
+        },
+        {
+          "title": "Liverpool Dinner Club — Ivy Asia",
+          "titleMatch": "Liverpool Dinner Club — Ivy ",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://liverpooldinnerclu55ca5.zapwp.com/wp-content/uploads/2026/09/LDC-JAN-2025-3-scaled.jpg",
+          "description": "Liverpool Dinner Club networking at Ivy Asia. Limited seats — book early via liverpooldinnerclub.com.\n\nRelaxed dining networking with Merseyside business owners.",
+          "priceLabel": "See website",
+          "bookingUrl": "https://liverpooldinnerclub.com/",
+          "venue": "Ivy Asia",
+          "addressLine1": "",
+          "city": "Liverpool",
+          "postcode": "L1 1AH",
+          "dates": [
+            {
+              "day": "2027-03-10",
+              "start": "13:30:00",
+              "end": "17:00:00",
+              "url": "https://liverpooldinnerclub.com/"
+            }
+          ]
+        },
+        {
+          "title": "Liverpool Dinner Club — Matou",
+          "titleMatch": "Liverpool Dinner Club — Mato",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://liverpooldinnerclu55ca5.zapwp.com/wp-content/uploads/2026/09/LDC-JAN-2025-3-scaled.jpg",
+          "description": "Liverpool Dinner Club networking at Matou. Limited seats — book early via liverpooldinnerclub.com.\n\nRelaxed dining networking with Merseyside business owners.",
+          "priceLabel": "See website",
+          "bookingUrl": "https://liverpooldinnerclub.com/",
+          "venue": "Matou",
+          "addressLine1": "",
+          "city": "Liverpool",
+          "postcode": "L1 1AH",
+          "dates": [
+            {
+              "day": "2027-05-13",
+              "start": "17:30:00",
+              "end": "21:00:00",
+              "url": "https://liverpooldinnerclub.com/"
+            }
+          ]
+        },
+        {
+          "title": "Liverpool Dinner Club",
+          "titleMatch": "Liverpool Dinner Club",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://liverpooldinnerclu55ca5.zapwp.com/wp-content/uploads/2026/09/LDC-JAN-2025-3-scaled.jpg",
+          "description": "Liverpool Dinner Club networking at Venue TBC. Limited seats — book early via liverpooldinnerclub.com.\n\nRelaxed dining networking with Merseyside business owners.",
+          "priceLabel": "See website",
+          "bookingUrl": "https://liverpooldinnerclub.com/",
+          "venue": "Venue TBC",
+          "addressLine1": "",
+          "city": "Liverpool",
+          "postcode": "L1 1AH",
+          "dates": [
+            {
+              "day": "2027-07-14",
+              "start": "13:30:00",
+              "end": "17:00:00",
+              "url": "https://liverpooldinnerclub.com/"
+            }
+          ]
+        },
+        {
+          "title": "Liverpool Dinner Club — Lunyalita",
+          "titleMatch": "Liverpool Dinner Club — Luny",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://liverpooldinnerclu55ca5.zapwp.com/wp-content/uploads/2026/09/LDC-JAN-2025-3-scaled.jpg",
+          "description": "Liverpool Dinner Club networking at Lunyalita. Limited seats — book early via liverpooldinnerclub.com.\n\nRelaxed dining networking with Merseyside business owners.",
+          "priceLabel": "See website",
+          "bookingUrl": "https://liverpooldinnerclub.com/",
+          "venue": "Lunyalita",
+          "addressLine1": "",
+          "city": "Liverpool",
+          "postcode": "L1 1AH",
+          "dates": [
+            {
+              "day": "2027-09-30",
+              "start": "17:30:00",
+              "end": "21:00:00",
+              "url": "https://liverpooldinnerclub.com/"
+            }
+          ]
+        },
+        {
+          "title": "Liverpool Dinner Club — Dishoom Permit Room",
+          "titleMatch": "Liverpool Dinner Club — Dish",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://liverpooldinnerclu55ca5.zapwp.com/wp-content/uploads/2026/09/LDC-JAN-2025-3-scaled.jpg",
+          "description": "Liverpool Dinner Club networking at Dishoom Permit Room. Limited seats — book early via liverpooldinnerclub.com.\n\nRelaxed dining networking with Merseyside business owners.",
+          "priceLabel": "See website",
+          "bookingUrl": "https://liverpooldinnerclub.com/",
+          "venue": "Dishoom Permit Room",
+          "addressLine1": "",
+          "city": "Liverpool",
+          "postcode": "L1 1AH",
+          "dates": [
+            {
+              "day": "2027-12-08",
+              "start": "13:30:00",
+              "end": "17:00:00",
+              "url": "https://liverpooldinnerclub.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Hive Networking",
+      "organiserId": "9ee615c3-c057-4b0e-b054-d49b87f8bdd9",
+      "website": "https://hivenetworking.co.uk/",
+      "email": "help@hivenetworking.co.uk",
+      "description": "Hive is a non-profit business network, made up of a group of growth oriented business people, who want to build their businesses via word of mouth referrals and networking.\nWe are a business support network of like minded business people looking to pro-actively help and grow each others businesses.\n\nWe meet twice a month rather than weekly, so you can get a comfortable balance running your business without the pressure of meeting every week.\n\nThis gives flexibility to have regular 121’s to build strong symbiotic relationships and strategic alliances with the other members outside of these times.",
+      "logoUrl": "https://hivenetworking.co.uk/wp-content/uploads/2024/06/hive-meeting-alt.png",
+      "industries": [],
+      "events": [
+        {
+          "title": "Hive Networking",
+          "titleMatch": "Hive Networking",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://hivenetworking.co.uk/wp-content/uploads/2024/06/hive-meeting-alt.png",
+          "description": "Hive Networking meets every other Wednesday at The Swan Inn, Thornbury. Not-for-profit group run by members. Visitor fee £10 including full English breakfast.\n\nBook via Eventbrite.",
+          "priceLabel": "£10",
+          "bookingUrl": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047",
+          "venue": "The Swan Inn",
+          "addressLine1": "17 High Street",
+          "city": "Thornbury",
+          "postcode": "BS35 2AE",
+          "dates": [
+            {
+              "day": "2026-12-23",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-01-06",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-01-20",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-02-03",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-02-17",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-03-03",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-03-17",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-03-31",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-04-14",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-04-28",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-05-12",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-05-26",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-06-09",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-06-23",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-07-07",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-07-21",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-08-04",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-08-18",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-09-01",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-09-15",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-09-29",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-10-13",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-10-27",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-11-10",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-11-24",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            },
+            {
+              "day": "2027-12-08",
+              "start": "09:00:00",
+              "end": "12:00:00",
+              "url": "https://www.eventbrite.co.uk/e/hive-networking-tickets-863599398047"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

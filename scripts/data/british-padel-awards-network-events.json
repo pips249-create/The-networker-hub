@@ -1,0 +1,75 @@
+{
+  "organiserName": "British Padel Awards",
+  "organiserId": "4dccd10f-aeab-4b5d-bd88-26fc3fc3f791",
+  "website": "https://britishpadelawards.co.uk/",
+  "email": "info@britishpadelawards.co.uk",
+  "description": "The British Padel Awards celebrate the people and businesses shaping UK padel. The BPA Network is an eight-stop regional roadshow of evenings for club owners, operators, coaches, brands and suppliers.",
+  "logoUrl": "https://britishpadelawards.co.uk/images/og/network.jpg",
+  "industries": [],
+  "events": [
+    {
+      "title": "BPA Network South West — Bristol",
+      "titleMatch": "BPA Network South West",
+      "eventType": "Awards",
+      "eventFormat": "In person",
+      "imageUrl": "https://britishpadelawards.co.uk/images/og/network.jpg",
+      "description": "BPA Network South West in Bristol — one evening for the people building padel in and around the region. Welcome drinks, keynotes, an honest panel, brand spotlights and unhurried networking until midnight.\n\nWednesday 27 January 2027, 6:30pm–midnight. Venue announced closer to the date. £50 per head. Book via britishpadelawards.co.uk/network-bristol.",
+      "priceLabel": "£50",
+      "bookingUrl": "https://britishpadelawards.co.uk/network-bristol#book",
+      "venue": "Venue TBC",
+      "city": "Bristol",
+      "postcode": "BS1 4DJ",
+      "dates": [
+        { "day": "2027-01-27", "start": "18:30:00", "end": "23:59:00", "url": "https://britishpadelawards.co.uk/network-bristol#book" }
+      ]
+    },
+    {
+      "title": "BPA Network East of England — Cambridge",
+      "titleMatch": "BPA Network East of England",
+      "eventType": "Awards",
+      "eventFormat": "In person",
+      "imageUrl": "https://britishpadelawards.co.uk/images/og/network.jpg",
+      "description": "BPA Network East of England in Cambridge — regional evening for club owners, operators, coaches, brands and suppliers shaping British padel. Keynotes, panel, partner spotlights and networking.\n\nWednesday 24 February 2027, 6:30pm–midnight. £50 per head. Book via britishpadelawards.co.uk/network-cambridge.",
+      "priceLabel": "£50",
+      "bookingUrl": "https://britishpadelawards.co.uk/network-cambridge#book",
+      "venue": "Venue TBC",
+      "city": "Cambridge",
+      "postcode": "CB2 1TN",
+      "dates": [
+        { "day": "2027-02-24", "start": "18:30:00", "end": "23:59:00", "url": "https://britishpadelawards.co.uk/network-cambridge#book" }
+      ]
+    },
+    {
+      "title": "BPA Network London & South East",
+      "titleMatch": "BPA Network London",
+      "eventType": "Awards",
+      "eventFormat": "In person",
+      "imageUrl": "https://britishpadelawards.co.uk/images/og/network.jpg",
+      "description": "BPA Network London & South East — regional evening for the people building British padel. Keynotes, panel, brand spotlights and networking until midnight.\n\nWednesday 24 March 2027, 6:30pm–midnight. £50 per head. Book via britishpadelawards.co.uk/network-london.",
+      "priceLabel": "£50",
+      "bookingUrl": "https://britishpadelawards.co.uk/network-london#book",
+      "venue": "Venue TBC",
+      "city": "London",
+      "postcode": "EC2A 4BX",
+      "dates": [
+        { "day": "2027-03-24", "start": "18:30:00", "end": "23:59:00", "url": "https://britishpadelawards.co.uk/network-london#book" }
+      ]
+    },
+    {
+      "title": "BPA Network Scotland — Edinburgh",
+      "titleMatch": "BPA Network Scotland",
+      "eventType": "Awards",
+      "eventFormat": "In person",
+      "imageUrl": "https://britishpadelawards.co.uk/images/og/network.jpg",
+      "description": "BPA Network Scotland in Edinburgh — regional evening for club owners, operators, coaches, brands and suppliers. Keynotes, panel, partner spotlights and networking until midnight.\n\nWednesday 28 April 2027, 6:30pm–midnight. £50 per head. Book via britishpadelawards.co.uk/network-edinburgh.",
+      "priceLabel": "£50",
+      "bookingUrl": "https://britishpadelawards.co.uk/network-edinburgh#book",
+      "venue": "Venue TBC",
+      "city": "Edinburgh",
+      "postcode": "EH1 1YZ",
+      "dates": [
+        { "day": "2027-04-28", "start": "18:30:00", "end": "23:59:00", "url": "https://britishpadelawards.co.uk/network-edinburgh#book" }
+      ]
+    }
+  ]
+}

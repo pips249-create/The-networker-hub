@@ -1,0 +1,61 @@
+{
+  "organiserName": "CIPD Mid and North Anglia Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-mid-and-north-anglia-branch-7903161568",
+  "description": "CIPD Mid and North Anglia Branch connects people professionals through local networking and learning events.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198902511%2F3011327036939%2F1%2Foriginal.20261130-102353",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Why good employees leave – and what HR can do about it",
+      "titleMatch": "Why good employees leave – a",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198902511%2F3011327036939%2F1%2Foriginal.20261130-102353",
+      "description": "This online webinar, organised by the CIPD Mid & North Anglia Branch, will explore why good employees leave organisations and the practical steps HR professionals can take to improve retention.\n\nThe session will feature an informal panel discussion with experienced HR professionals, covering key drivers of employee turnover, including leadership, career development, recognition and reward, workload, wellbeing, organisational culture and employee experience.\n\nAgenda:\n\n• Welcome and introduction to the topic.\n• Panel discussion on the key causes of employee turnover.\n• Practical HR strategies for identifying retention risks and improving employee engagement.\n• Audience questions and answers.\n\nAttendees will gain practical insights, actionable retention strategies and ideas for creating positive workplace cultures where employees feel valued, supported and motivated to stay.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/why-good-employees-leave-and-what-hr-can-do-about-it-tickets-2005627971252",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-09",
+          "start": "12:30:00",
+          "end": "13:30:00",
+          "url": "https://www.eventbrite.co.uk/e/why-good-employees-leave-and-what-hr-can-do-about-it-tickets-2005627971252"
+        }
+      ]
+    },
+    {
+      "title": "Netwalk",
+      "titleMatch": "Netwalk",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199405962%2F3011327036939%2F1%2Foriginal.20261208-131641",
+      "description": "Guest speakers\nSome events may include external speakers. Any views or opinions expressed are those of the speaker and do not necessarily reflect the views of the CIPD.\n\nJoining instructions\nYou'll receive your joining instructions again before the event, along with a reminder shortly before the session starts.\n\nRecording\nSome sessions may be recorded so that they can be shared with members who are unable to attend live. If a session is being recorded, we'll let you know at the start of the event.\n\nAccessibility and reasonable adjustments\nIf you require any reasonable adjustments to support your participation, please contact us and we'll do our best to accommodate your needs.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/netwalk-tickets-2006119542555",
+      "venue": "Sainsbury Centre",
+      "addressLine1": "Norfolk Road",
+      "city": "Norwich",
+      "postcode": "NR4 7TJ",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-16",
+          "start": "10:30:00",
+          "end": "12:30:00",
+          "url": "https://www.eventbrite.co.uk/e/netwalk-tickets-2006119542555"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "groups": [
+    {
+      "organiserName": "LoveBiz Networking Nationwide",
+      "website": "https://www.lovebiznetworking.co.uk/",
+      "email": "connect@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "events": [
+        {
+          "title": "LoveBiz Networking Nationwide Online Christmas Event",
+          "titleMatch": "LoveBiz Networking Nationwide",
+          "eventType": "Meeting",
+          "eventFormat": "Online",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "Free nationwide online Christmas gathering for LoveBiz Networking women in business — festive networking across the UK on Zoom.\\n\\nBook via LoveBiz. Reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/lovebiz-networking-nationwide-online-christmas-event-4",
+          "venue": "Zoom",
+          "industries": ["Women only"],
+          "dates": [
+            {
+              "day": "2026-12-16",
+              "start": "09:30:00",
+              "end": "11:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/lovebiz-networking-nationwide-online-christmas-event-4"
+            }
+          ]
+        },
+        {
+          "title": "International Women's Day Nationwide Online Event",
+          "titleMatch": "International Women's Day Nation",
+          "eventType": "Meeting",
+          "eventFormat": "Online",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "LoveBiz Networking International Women’s Day nationwide online event for women in business across the UK.\\n\\nBook via LoveBiz. Reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "See website",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/international-womens-day-nationwide-online-event-2",
+          "venue": "Online",
+          "industries": ["Women only"],
+          "dates": [
+            {
+              "day": "2027-03-08",
+              "start": "09:30:00",
+              "end": "11:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/international-womens-day-nationwide-online-event-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "LoveBiz Networking Derngate Community",
+      "website": "https://www.lovebiznetworking.co.uk/derngate-events",
+      "email": "juliecameron@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "events": [
+        {
+          "title": "Derngate LoveBiz Networking Online Meeting for Women in Business – January 2027",
+          "titleMatch": "Derngate LoveBiz Networking Onl",
+          "eventType": "Meeting",
+          "eventFormat": "Online",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "Derngate LoveBiz Networking online meeting for women in business in Northamptonshire — January 2027. Structured monthly #LoveBiz networking alternating online and in person.\\n\\nBook via LoveBiz. Reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "£10",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/derngate-lovebiz-networking-online-meeting-for-women-in-business-january-2027",
+          "venue": "Zoom",
+          "industries": ["Women only"],
+          "dates": [
+            {
+              "day": "2027-01-06",
+              "start": "09:30:00",
+              "end": "11:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/derngate-lovebiz-networking-online-meeting-for-women-in-business-january-2027"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "LoveBiz Networking Ivanhoe and Derwent Community",
+      "website": "https://www.lovebiznetworking.co.uk/ivanhoe-and-derwent-events",
+      "email": "suecrooks@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "events": [
+        {
+          "title": "Ivanhoe and Derwent LoveBiz Networking Online Meeting for Women in Business – January 2027",
+          "titleMatch": "Ivanhoe and Derwent LoveBiz Net",
+          "eventType": "Meeting",
+          "eventFormat": "Online",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "Ivanhoe and Derwent LoveBiz Networking online meeting for women in business across North West Leicestershire and South Derbyshire.\\n\\nBook via LoveBiz. Reminders from events@lovebiznetworking.co.uk. Regional Director: Sue Crooks.",
+          "priceLabel": "£10",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/ivanhoe-and-derwent-lovebiz-networking-online-meeting-for-women-in-business-january-2027",
+          "venue": "Zoom",
+          "industries": ["Women only"],
+          "dates": [
+            {
+              "day": "2027-01-11",
+              "start": "09:30:00",
+              "end": "11:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/ivanhoe-and-derwent-lovebiz-networking-online-meeting-for-women-in-business-january-2027"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "LoveBiz Networking Synergy Community",
+      "website": "https://www.lovebiznetworking.co.uk/synergy-lovebiz-events",
+      "email": "connect@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "events": [
+        {
+          "title": "Synergy LoveBiz Networking Online Meeting for Women in Business – January 2027",
+          "titleMatch": "Synergy LoveBiz Networking Onli",
+          "eventType": "Meeting",
+          "eventFormat": "Online",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "Synergy LoveBiz Networking online meeting for women in business in the Birmingham region.\\n\\nBook via LoveBiz. Reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "£10",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/synergy-lovebiz-networking-online-meeting-for-women-in-business-january-2027",
+          "venue": "Zoom",
+          "industries": ["Women only"],
+          "dates": [
+            {
+              "day": "2027-01-19",
+              "start": "09:30:00",
+              "end": "11:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/synergy-lovebiz-networking-online-meeting-for-women-in-business-january-2027"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "LoveBiz Networking Sherwood Community",
+      "website": "https://www.lovebiznetworking.co.uk/sherwood-events",
+      "email": "suecrooks@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "events": [
+        {
+          "title": "Sherwood LoveBiz Networking at The Holiday Inn for Women in Business – January 2027",
+          "titleMatch": "Sherwood LoveBiz Networking at",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "Sherwood LoveBiz Networking in-person meeting for women in business in Nottinghamshire at Holiday Inn Nottingham.\\n\\nBook via LoveBiz. Reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "£39.50",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/sherwood-lovebiz-networking-at-the-holiday-inn-for-women-in-business-january-2027",
+          "venue": "Holiday Inn Nottingham",
+          "addressLine1": "Castle Marina Park, Castle Bridge Road",
+          "city": "Nottingham",
+          "postcode": "NG7 1GX",
+          "industries": ["Women only"],
+          "dates": [
+            {
+              "day": "2027-01-20",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/sherwood-lovebiz-networking-at-the-holiday-inn-for-women-in-business-january-2027"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "LoveBiz Networking Charnwood Community",
+      "website": "https://www.lovebiznetworking.co.uk/charnwood-events",
+      "email": "juliecameron@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "events": [
+        {
+          "title": "Charnwood LoveBiz Networking at Burleigh Court for Women in Business – January 2027",
+          "titleMatch": "Charnwood LoveBiz Networking at",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "Charnwood LoveBiz Networking for women in business in the Loughborough region at Burleigh Court.\\n\\nBook via LoveBiz. Reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "£39.50",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/charnwood-lovebiz-networking-at-burleigh-court-for-women-in-business-january-2027",
+          "venue": "Burleigh Court Conference Centre and Hotel",
+          "addressLine1": "Off Ashby Road (A512), Loughborough University West Park",
+          "city": "Loughborough",
+          "postcode": "LE11 3GR",
+          "industries": ["Women only"],
+          "dates": [
+            {
+              "day": "2027-01-11",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/charnwood-lovebiz-networking-at-burleigh-court-for-women-in-business-january-2027"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "LoveBiz Networking Trent Community",
+      "website": "https://www.lovebiznetworking.co.uk/trent-lovebiz-events",
+      "email": "suecrooks@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "events": [
+        {
+          "title": "Trent LoveBiz Networking at Branston Golf and Country Club for Women in Business – January 2027",
+          "titleMatch": "Trent LoveBiz Networking at Bra",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "Trent LoveBiz Networking for women in business in the Burton upon Trent region at Branston Golf & Country Club.\\n\\nBook via LoveBiz. Reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "£39.50",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/trent-lovebiz-networking-at-branston-golf-and-country-club-for-women-in-business-january-2027",
+          "venue": "Branston Golf & Country Club",
+          "addressLine1": "Burton Road, Branston",
+          "city": "Burton-on-Trent",
+          "postcode": "DE14 3DP",
+          "industries": ["Women only"],
+          "dates": [
+            {
+              "day": "2027-01-18",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/trent-lovebiz-networking-at-branston-golf-and-country-club-for-women-in-business-january-2027"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "LoveBiz Networking Majestic Community",
+      "website": "https://www.lovebiznetworking.co.uk/majestic-lovebiz-events",
+      "email": "suecrooks@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "events": [
+        {
+          "title": "Majestic LoveBiz Networking at Brasserie Blanc for Women in Business – January 2027",
+          "titleMatch": "Majestic LoveBiz Networking at",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "Majestic LoveBiz Networking for women in business in Gloucestershire at Brasserie Blanc, Cheltenham.\\n\\nBook via LoveBiz. Reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "£39.50",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/majestic-lovebiz-networking-at-brasserie-blanc-for-women-in-business-january-2027",
+          "venue": "Brasserie Blanc Cheltenham",
+          "addressLine1": "Promenade",
+          "city": "Cheltenham",
+          "postcode": "GL50 1NN",
+          "industries": ["Women only"],
+          "dates": [
+            {
+              "day": "2027-01-28",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/majestic-lovebiz-networking-at-brasserie-blanc-for-women-in-business-january-2027"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "LoveBiz Networking Core Community",
+      "website": "https://www.lovebiznetworking.co.uk/",
+      "email": "juliecameron@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "listingStatus": "published",
+      "events": []
+    },
+    {
+      "organiserName": "LoveBiz Networking De Montfort Community",
+      "website": "https://www.lovebiznetworking.co.uk/",
+      "email": "juliecameron@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "listingStatus": "published",
+      "events": []
+    },
+    {
+      "organiserName": "LoveBiz Networking Minster Community",
+      "website": "https://www.lovebiznetworking.co.uk/",
+      "email": "suecrooks@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "listingStatus": "published",
+      "events": []
+    },
+    {
+      "organiserName": "LoveBiz Networking Impact Executive",
+      "organiserId": "b33276de-4a02-41f1-a059-ca0193350b43",
+      "website": "https://www.lovebiznetworking.co.uk/impact-events",
+      "email": "suecrooks@lovebiznetworking.co.uk",
+      "phone": "07505847807",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": ["Women only"],
+      "events": [
+        {
+          "title": "Impact LoveBiz Networking at The Psalter for Women in Business – January 2027",
+          "titleMatch": "Impact LoveBiz Networking at Th",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "Impact LoveBiz Networking for women in business in Sheffield and South Yorkshire at The Psalter.\\n\\nBook via LoveBiz. Reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "£39.50",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/impact-lovebiz-networking-at-the-psalter-for-women-in-business-january-2027",
+          "venue": "The Psalter",
+          "addressLine1": "178-180 Psalter Lane, Sharrow",
+          "city": "Sheffield",
+          "postcode": "S11 8US",
+          "industries": ["Women only"],
+          "dates": [
+            {
+              "day": "2027-01-25",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/impact-lovebiz-networking-at-the-psalter-for-women-in-business-january-2027"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

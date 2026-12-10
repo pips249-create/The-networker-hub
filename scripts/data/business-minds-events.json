@@ -1,0 +1,370 @@
+{
+  "organiserName": "The Business Minds",
+  "website": "https://www.eventbrite.co.uk/o/the-business-minds-67078434043",
+  "description": "The Business Minds hosts niche business networking events across London — connecting startups, professionals and investors in health, tech, life sciences and more.",
+  "events": [
+    {
+      "title": "Health, Fitness, Beauty & Wellness - Business and Startups Networking Event",
+      "titleMatch": "Health, Fitness, Beauty & Wellness - Bus",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F958884813%2F1598191844883%2F1%2Foriginal.20250212-105656",
+      "description": "Connect with health, fitness, beauty, and wellness founders, startups, and professionals to network, collaborate, and grow your business.",
+      "priceLabel": "From £9",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/health-fitness-beauty-wellness-business-and-startups-networking-event-tickets-2004084755452",
+      "venue": "58 Gresham St",
+      "addressLine1": "The Anthologist, 58 Gresham Street",
+      "city": "London",
+      "postcode": "EC2V 7BB",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/health-fitness-beauty-wellness-business-and-startups-networking-event-tickets-2004084755452"
+        }
+      ]
+    },
+    {
+      "title": "HealthTech Startups, Entrepreneurs and Professionals Networking Event",
+      "titleMatch": "HealthTech Startups, Entrepreneurs and P",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1007723463%2F1598191844883%2F1%2Foriginal.20250413-121004",
+      "description": "Connect with HealthTech innovators in London! Network, collaborate, and grow with like-minded professionals and industry leaders.",
+      "priceLabel": "From £6",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/healthtech-startups-entrepreneurs-and-professionals-networking-event-tickets-2004084772503",
+      "venue": "The Anthologist",
+      "addressLine1": "58 Gresham Street",
+      "city": "London",
+      "postcode": "EC2V 7BB",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/healthtech-startups-entrepreneurs-and-professionals-networking-event-tickets-2004084772503"
+        }
+      ]
+    },
+    {
+      "title": "MedTech Startups, Entrepreneurs and Professionals Networking Event",
+      "titleMatch": "MedTech Startups, Entrepreneurs and Prof",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F801655289%2F1598191844883%2F1%2Foriginal.20240704-113144",
+      "description": "Connect with MedTech innovators in London! Network, collaborate, and grow with like-minded professionals and industry leaders.",
+      "priceLabel": "From £6",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/medtech-startups-entrepreneurs-and-professionals-networking-event-tickets-2004084800587",
+      "venue": "The Anthologist",
+      "addressLine1": "58 Gresham Street",
+      "city": "London",
+      "postcode": "EC2V 7BB",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/medtech-startups-entrepreneurs-and-professionals-networking-event-tickets-2004084800587"
+        }
+      ]
+    },
+    {
+      "title": "BioTech Startups, Investors & Professionals Networking Event",
+      "titleMatch": "BioTech Startups, Investors & Profession",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F978602113%2F1598191844883%2F1%2Foriginal.20250308-122536",
+      "description": "Connect with BioTech innovators in London! Network, collaborate, and grow with like-minded professionals and industry leaders.",
+      "priceLabel": "From £6",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/biotech-startups-investors-professionals-networking-event-tickets-2004084806605",
+      "venue": "The Refinery",
+      "addressLine1": "110 Southwark Street",
+      "city": "London",
+      "postcode": "SE1 9AN",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-11",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/biotech-startups-investors-professionals-networking-event-tickets-2004084806605"
+        }
+      ]
+    },
+    {
+      "title": "Life Sciences Startups, Investors & Professionals Networking Event",
+      "titleMatch": "Life Sciences Startups, Investors & Prof",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F982959313%2F1598191844883%2F1%2Foriginal.20250313-153106",
+      "description": "Connect with life sciences startups, investors, and professionals to explore funding, partnerships, and industry insights!",
+      "priceLabel": "From £6",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/life-sciences-startups-investors-professionals-networking-event-tickets-2004084847728",
+      "venue": "110 Southwark St",
+      "addressLine1": "The Refinery, 110 Southwark Street",
+      "city": "London",
+      "postcode": "SE1 0TA",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-11",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/life-sciences-startups-investors-professionals-networking-event-tickets-2004084847728"
+        }
+      ]
+    },
+    {
+      "title": "Pharma Connect: Networking for Startups, Investors & Professionals",
+      "titleMatch": "Pharma Connect: Networking for Startups,",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1007707793%2F1598191844883%2F1%2Foriginal.20250413-105210",
+      "description": "Connect with Pharma startups, investors, and industry experts to explore funding, innovation, and partnerships in this networking event.",
+      "priceLabel": "From £6",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/pharma-connect-networking-for-startups-investors-professionals-tickets-2004084872803",
+      "venue": "Blue Fin Building",
+      "addressLine1": "The Refinery, 110 Southwark Street",
+      "city": "London",
+      "postcode": "SE1 0SU",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-11",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/pharma-connect-networking-for-startups-investors-professionals-tickets-2004084872803"
+        }
+      ]
+    },
+    {
+      "title": "Acting, Music, Films, Fashion, Art and Creative Networking Event",
+      "titleMatch": "Acting, Music, Films, Fashion, Art and C",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1185208883%2F1598191844883%2F1%2Foriginal.20260522-112031",
+      "description": "Creativity Unleashed: London's Premier Artistic Fusion Networking Event for Creativity Entrepreneurs and Professionals",
+      "priceLabel": "From £6",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/acting-music-films-fashion-art-and-creative-networking-event-tickets-2004122114193",
+      "venue": "The Refinery",
+      "addressLine1": "110 Southwark Street",
+      "city": "London",
+      "postcode": "SE1 9AN",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-18",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/acting-music-films-fashion-art-and-creative-networking-event-tickets-2004122114193"
+        }
+      ]
+    },
+    {
+      "title": "Fashion, Luxury & Retail Founders & Professionals Networking Event",
+      "titleMatch": "Fashion, Luxury & Retail Founders & Prof",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1125483773%2F1598191844883%2F1%2Foriginal.20250916-113121",
+      "description": "London Fashion Entrepreneurs and Professionals Networking Event: Where Innovation and Sustainability Meets Style",
+      "priceLabel": "From £9",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/fashion-luxury-retail-founders-professionals-networking-event-tickets-2004122124223",
+      "venue": "Blue Fin Building",
+      "addressLine1": "The Refinery, 110 Southwark Street",
+      "city": "London",
+      "postcode": "SE1 0SU",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-18",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/fashion-luxury-retail-founders-professionals-networking-event-tickets-2004122124223"
+        }
+      ]
+    },
+    {
+      "title": "Content Creators, Influencers & Digital Media Professionals Networking",
+      "titleMatch": "Content Creators, Influencers & Digital ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1185209199%2F1598191844883%2F1%2Foriginal.20260522-112720",
+      "description": "Content creators, influencers & digital media professionals in one room. Find your next collab, brand deal or creative partner.",
+      "priceLabel": "From £6",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/content-creators-influencers-digital-media-professionals-networking-tickets-2004122159328",
+      "venue": "110 Southwark St",
+      "addressLine1": "The Refinery, 110 Southwark Street",
+      "city": "London",
+      "postcode": "SE1 0TA",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-25",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/content-creators-influencers-digital-media-professionals-networking-tickets-2004122159328"
+        }
+      ]
+    },
+    {
+      "title": "Marketing, Advertising, PR - Startups & Professionals Networking Event",
+      "titleMatch": "Marketing, Advertising, PR - Startups & ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1183935759%2F1598191844883%2F1%2Foriginal.20260506-170529",
+      "description": "London Marketing Connect: A Networking Event for Marketing, Advertising, and PR Professionals",
+      "priceLabel": "From £6",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/marketing-advertising-pr-startups-professionals-networking-event-tickets-2004122633747",
+      "venue": "Blue Fin Building",
+      "addressLine1": "The Refinery, 110 Southwark Street",
+      "city": "London",
+      "postcode": "SE1 0SU",
+      "industries": [
+        "Marketing"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-25",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/marketing-advertising-pr-startups-professionals-networking-event-tickets-2004122633747"
+        }
+      ]
+    },
+    {
+      "title": "Solo Entrepreneurs, Freelancers, Consultants and Coaches Networking Event",
+      "titleMatch": "Solo Entrepreneurs, Freelancers, Consult",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F747491429%2F1598191844883%2F1%2Foriginal.20240419-095910",
+      "description": "Connect, Collaborate, and Grow:  Connect with of Solo Entrepreneurs, Freelancers, Coaches, Consultants and Business Owners.",
+      "priceLabel": "From £9",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/solo-entrepreneurs-freelancers-consultants-and-coaches-networking-event-tickets-2004122645783",
+      "venue": "The Refinery",
+      "addressLine1": "110 Southwark Street",
+      "city": "London",
+      "postcode": "SE1 9AN",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-25",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/solo-entrepreneurs-freelancers-consultants-and-coaches-networking-event-tickets-2004122645783"
+        }
+      ]
+    },
+    {
+      "title": "FinTech Startups, Investors & Professionals Networking Event in London",
+      "titleMatch": "FinTech Startups, Investors & Profession",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1164264703%2F1598191844883%2F1%2Foriginal.20251028-110342",
+      "description": "London Fintech Networking Event: Where Finance Meets Innovation!",
+      "priceLabel": "From £9",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/fintech-startups-investors-professionals-networking-event-in-london-tickets-2004169160911",
+      "venue": "58 Gresham St",
+      "addressLine1": "The Anthologist, 58 Gresham Street",
+      "city": "London",
+      "postcode": "EC2V 7BB",
+      "industries": [
+        "Tech",
+        "Finance & Legal"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/fintech-startups-investors-professionals-networking-event-in-london-tickets-2004169160911"
+        }
+      ]
+    },
+    {
+      "title": "Wealth, Finance, Law, Tax, Property Professionals Networking Event",
+      "titleMatch": "Wealth, Finance, Law, Tax, Property Prof",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1173450391%2F1598191844883%2F1%2Foriginal.20251223-134727",
+      "description": "Connect with professionals in wealth, finance, law, tax, and property for an evening of strategic networking and high-value conversations.",
+      "priceLabel": "From £6",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/wealth-finance-law-tax-property-professionals-networking-event-tickets-2004169252184",
+      "venue": "The Anthologist",
+      "addressLine1": "58 Gresham Street",
+      "city": "London",
+      "postcode": "EC2V 7BB",
+      "industries": [
+        "Finance & Legal",
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/wealth-finance-law-tax-property-professionals-networking-event-tickets-2004169252184"
+        }
+      ]
+    },
+    {
+      "title": "Business and Startups Social Networking Event with Elevator Pitch",
+      "titleMatch": "Business and Startups Social Networking ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1002538253%2F1598191844883%2F1%2Foriginal.20250407-100721",
+      "description": "Join us at the highly anticipated  London Business and Startups Networking Event,  create connexions with  like-minded entrepreneurs!",
+      "priceLabel": "From £6",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/business-and-startups-social-networking-event-with-elevator-pitch-tickets-2005782279793",
+      "venue": "The Refinery",
+      "addressLine1": "110 Southwark Street",
+      "city": "London",
+      "postcode": "SE1 9AN",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-25",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/business-and-startups-social-networking-event-with-elevator-pitch-tickets-2005782279793"
+        }
+      ]
+    },
+    {
+      "title": "Crypto, Web3, Blockchain Startups, Investors & Builders Networking Event",
+      "titleMatch": "Crypto, Web3, Blockchain Startups, Inves",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1058514163%2F1598191844883%2F1%2Foriginal.20250623-112903",
+      "description": "Crypto, Web3 & Blockchain founders, investors & professionals connect for networking, collaboration & 1-minute pitches in London.",
+      "priceLabel": "From £6",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/crypto-web3-blockchain-startups-investors-builders-networking-event-tickets-2005782329943",
+      "venue": "The Anthologist",
+      "addressLine1": "58 Gresham Street",
+      "city": "London",
+      "postcode": "EC2V 7BB",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "19:00:00",
+          "end": "22:00:00",
+          "url": "https://www.eventbrite.co.uk/e/crypto-web3-blockchain-startups-investors-builders-networking-event-tickets-2005782329943"
+        }
+      ]
+    }
+  ]
+}

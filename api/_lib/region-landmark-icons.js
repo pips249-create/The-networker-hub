@@ -810,6 +810,7 @@ const LANDMARK_BY_REGION = {
   staffordshire: 'lichfield-cathedral',
   warwickshire: 'warwick-castle',
   yorkshire: 'york-minster',
+  york: 'york-minster',
   liverpool: 'liverpool',
   newcastle: 'newcastle',
   sheffield: 'sheffield',

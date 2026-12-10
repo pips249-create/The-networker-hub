@@ -9,7 +9,7 @@ window.HUB_SEO_DATA = {
     },
     {
       "question": "How do I find events on The Networker UK?",
-      "answer": "Use Browse events in the top navigation or visit the events listing at /events/. You can filter by type, date, industry, and location, and use map view on supported pages.",
+      "answer": "Use Browse events in the top navigation or visit the events listing at /events/. You can filter by type, date and location, search for niches like marketing or property, and use map view on supported pages.",
       "category": "general",
       "icon": "🔍"
     },
@@ -331,7 +331,7 @@ window.HUB_SEO_DATA = {
               "name": "How do I find events on The Networker UK?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Use Browse events in the top navigation or visit the events listing at /events/. You can filter by type, date, industry, and location, and use map view on supported pages."
+                "text": "Use Browse events in the top navigation or visit the events listing at /events/. You can filter by type, date and location, search for niches like marketing or property, and use map view on supported pages."
               }
             },
             {
@@ -451,7 +451,7 @@ window.HUB_SEO_DATA = {
               "name": "How do I find events on The Networker UK?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Use Browse events in the top navigation or visit the events listing at /events/. You can filter by type, date, industry, and location, and use map view on supported pages."
+                "text": "Use Browse events in the top navigation or visit the events listing at /events/. You can filter by type, date and location, search for niches like marketing or property, and use map view on supported pages."
               }
             },
             {

@@ -1057,8 +1057,15 @@ async function buildEventRow(payload, eventId, mode) {
     row.meeting_platform = inferOnlinePlatformFromLink(row.meeting_link) || null;
   }
 
-  if (payload.industry) {
-    row.industries = [String(payload.industry).trim()];
+  if (Object.prototype.hasOwnProperty.call(payload, 'industries') || payload.industry) {
+    const { normalizeEventNicheTags } = require('./event-niche-tags');
+    const raw =
+      payload.industries != null
+        ? payload.industries
+        : payload.industry != null
+          ? [payload.industry]
+          : [];
+    row.industries = normalizeEventNicheTags(raw);
   }
   if (Object.prototype.hasOwnProperty.call(payload, 'maxAttendees')) {
     if (payload.maxAttendees == null || payload.maxAttendees === '') {

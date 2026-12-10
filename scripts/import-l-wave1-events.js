@@ -41,12 +41,12 @@ function cleanImage(url) {
 function loadEvents() {
   const raw = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
   return raw.map((e) => {
-    const imageUrl = cleanImage(e.imageUrl);
-    if (!imageUrl) throw new Error('Missing image for ' + e.title);
-    const day = String(e.date).slice(0, 10);
-    return {
-      ...e,
-      imageUrl,
+  const imageUrl = cleanImage(e.imageUrl);
+  if (!imageUrl) throw new Error('Missing image for ' + e.title);
+  const day = String(e.date).slice(0, 10);
+  return {
+    ...e,
+    imageUrl,
       titleMatch: e.titleMatch || String(e.title || '').slice(0, 40),
       sourceId:
         SOURCE_PREFIX +
@@ -56,11 +56,11 @@ function loadEvents() {
         day +
         ':' +
         String(e.title || '')
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .slice(0, 40),
-    };
-  });
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .slice(0, 40),
+  };
+});
 }
 
 async function enrichGeo(spec) {

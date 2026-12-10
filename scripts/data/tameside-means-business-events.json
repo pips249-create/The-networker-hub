@@ -1,0 +1,80 @@
+{
+  "organiserName": "Tameside Means Business",
+  "website": "https://www.tameside.gov.uk/businesses/events-and-networking",
+  "description": "Tameside Means Business is Tameside Council’s programme of free networking, workshops and support for local entrepreneurs and growing businesses.",
+  "logoUrl": null,
+  "industries": [],
+  "events": [
+    {
+      "title": "Microsoft 365 Copilot Taster Session",
+      "titleMatch": "Microsoft 365 Copilot Taster",
+      "eventType": "Workshop",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1194908526%2F2998544520312%2F1%2Foriginal.20261002-141524",
+      "description": "Learn how AI can transform your working day.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/microsoft-365-copilot-taster-session-tickets-2002805806080",
+      "venue": "Ashton Old Baths",
+      "addressLine1": "Stamford Street West",
+      "city": "Ashton-under-Lyne",
+      "postcode": "OL6 7FW",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2026-12-11",
+          "start": "09:30:00",
+          "end": "12:00:00",
+          "url": "https://www.eventbrite.co.uk/e/microsoft-365-copilot-taster-session-tickets-2002805806080"
+        }
+      ]
+    },
+    {
+      "title": "Tameside Means Business: Start, Grow, Thrive",
+      "titleMatch": "Tameside Means Business: Sta",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197842908%2F2998544520312%2F1%2Foriginal.20261112-133432",
+      "description": "An inspiring and practical event designed to help aspiring entrepreneurs and start-ups take the next step towards business success",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/tameside-means-business-start-grow-thrive-tickets-2004769178580",
+      "venue": "Stalybridge Civic Hall",
+      "addressLine1": "Trinity Street",
+      "city": "Stalybridge",
+      "postcode": "SK15 2BN",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-15",
+          "start": "09:30:00",
+          "end": "12:30:00",
+          "url": "https://www.eventbrite.co.uk/e/tameside-means-business-start-grow-thrive-tickets-2004769178580"
+        }
+      ]
+    },
+    {
+      "title": "Tameside Means Business Network Event",
+      "titleMatch": "Tameside Means Business Netw",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198731664%2F2998544520312%2F1%2Foriginal.20261126-095742",
+      "description": "The Tameside Means Business Network Event is a high value, quarterly networking session which is free to attend!",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/tameside-means-business-network-event-tickets-2004757045289",
+      "venue": "Denton Golf Club",
+      "addressLine1": "Manchester Road",
+      "city": "Denton",
+      "postcode": "M34 2GG",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-02-05",
+          "start": "09:00:00",
+          "end": "13:00:00",
+          "url": "https://www.eventbrite.co.uk/e/tameside-means-business-network-event-tickets-2004757045289"
+        }
+      ]
+    }
+  ]
+}

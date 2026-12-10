@@ -297,7 +297,7 @@ const NETWORKING_COUNTY_META = {
     name: 'Yorkshire',
     location: 'Yorkshire',
     areaType: 'county',
-    cities: ['leeds', 'sheffield'],
+    cities: ['leeds', 'sheffield', 'york'],
   },
 };
 

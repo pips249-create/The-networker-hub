@@ -1,0 +1,36 @@
+{
+  "organiserName": "CIPD Sussex Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-sussex-branch-7903216953",
+  "description": "CIPD Sussex Branch connects people professionals through local networking and learning events.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1194282441%2F3011327036939%2F1%2Foriginal.20260924-141742",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Career development day",
+      "titleMatch": "Career development day",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1194282441%2F3011327036939%2F1%2Foriginal.20260924-141742",
+      "description": "An interactive and collaborative day working through exercises which will enable attendees to:\n\n• Gain a greater understanding of your talents and strengths.\n• Learn how to gather and use feedback to fulfil your potential and do what you do best!\n• Increase your self-awareness of your values and what’s most important to you.\n• Gain fresh insights into ‘where you are now’ vs ‘where you want to be and how your development options can be aligned to future business strategic direction.\n• Have space and time to focus on your career, your future direction and have an opportunity to think ‘out of the box’ to consider different options.\n• Learn skills and build ideas to be effective in developing and managing your own career going forward.\n• Have a chance to redefine yourself and take control of your career.\n• Become focused and motivated to develop yourself both professionally and personally.\n\nIt will be a full day event with catering for tea and coffee on arrival and throughout the day with a buffet lunch.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/career-development-day-tickets-2005856717438",
+      "venue": "WDR Park Lodge",
+      "addressLine1": "60 London Road",
+      "city": "Horsham",
+      "postcode": "RH12 1AY",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-04",
+          "start": "09:30:00",
+          "end": "16:00:00",
+          "url": "https://www.eventbrite.co.uk/e/career-development-day-tickets-2005856717438"
+        }
+      ]
+    }
+  ]
+}

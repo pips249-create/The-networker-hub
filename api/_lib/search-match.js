@@ -161,12 +161,49 @@ function typoVariantTerms(term) {
   return out;
 }
 
+/**
+ * Short terms use space/punctuation-bounded patterns so "in" does not match
+ * inside "Networking", and "york" does not match "Yorkshire".
+ * PostgREST has no word-boundary operator — approximate with common separators.
+ */
+function wholeWordIlikePatterns(term) {
+  const t = sanitizeSearchTerm(term);
+  if (!t) return [];
+  const patterns = [
+    t, // exact
+    t + ' %', // start
+    '% ' + t, // end (space)
+    '% ' + t + ' %', // middle (space)
+    '% ' + t + ',%',
+    '% ' + t + '-%',
+    '% ' + t + '.%',
+    '%-' + t + ' %',
+    '%-' + t,
+    t + '-%',
+  ];
+  const seen = Object.create(null);
+  const out = [];
+  for (let i = 0; i < patterns.length; i++) {
+    const p = patterns[i];
+    if (!p || seen[p]) continue;
+    seen[p] = true;
+    out.push(p);
+  }
+  return out;
+}
+
 function searchTermIlikePatterns(term, options) {
   const opts = options || {};
   const t = sanitizeSearchTerm(term);
   if (!t || t === 'and') return [];
 
   const patterns = [];
+  // Align with termMatchesHaystack: short terms are whole-word only.
+  if (t.length < FUZZY_MIN_LEN) {
+    if (opts.exact === false) return [];
+    return wholeWordIlikePatterns(t);
+  }
+
   if (opts.exact !== false) {
     patterns.push('%' + t + '%');
   }
@@ -195,7 +232,8 @@ function formatIlikeFilter(field, pattern) {
   const col = String(field || '').trim();
   const p = String(pattern || '');
   if (!col) return '';
-  if (/[,.:*()]/.test(p) || p.includes('"') || p.includes('\\')) {
+  // Quote when PostgREST reserved / ambiguous chars appear (incl. spaces in whole-word patterns).
+  if (/[\s,.:*()]/.test(p) || p.includes('"') || p.includes('\\')) {
     const escaped = p.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
     return col + '.ilike."' + escaped + '"';
   }
@@ -260,6 +298,7 @@ module.exports = {
   termMatchesHaystack,
   haystackMatchesQuery,
   typoVariantTerms,
+  wholeWordIlikePatterns,
   searchTermIlikePatterns,
   formatIlikeFilter,
   buildIlikeOrFilters,

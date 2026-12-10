@@ -68,6 +68,7 @@ const REGION_SECTORS = {
     reading: ['RG1', 'RG2', 'RG4', 'RG5', 'RG6', 'RG7', 'RG8', 'RG10', 'RG30', 'RG31', 'RG40', 'RG41', 'RG42'],
     leicester: ['LE1', 'LE2', 'LE3', 'LE4', 'LE5', 'LE7', 'LE8', 'LE9', 'LE19'],
     bournemouth: ['BH1', 'BH2', 'BH3', 'BH4', 'BH5', 'BH6', 'BH7', 'BH8', 'BH9', 'BH10', 'BH11', 'BH12', 'BH23'],
+    york: ['YO1', 'YO10', 'YO19', 'YO23', 'YO24', 'YO26', 'YO30', 'YO31', 'YO32'],
     ...NETWORKING_COUNTY_SECTORS,
 };
 
@@ -99,6 +100,7 @@ const CITY_ALIASES = {
   reading: 'reading',
   leicester: 'leicester',
   bournemouth: 'bournemouth',
+  york: 'york',
   ...NETWORKING_COUNTY_ALIASES,
 };
 

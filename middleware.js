@@ -594,6 +594,10 @@ const NETWORKING_REGION_THEMES = {
     "tagline": "From the city centre to business communities across South Yorkshire.",
     "landmark": "<svg class=\"networking-region-landmark-svg\" viewBox=\"0 0 240 90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 82h208\" opacity=\".35\"/><path d=\"M28 82V44h48v38M88 82V24h52v58M152 82V52h48v30\"/><path d=\"M28 44l12-14 12 14 12-14\"/><path d=\"M88 24l14-16 14 16 14-16\"/><path d=\"M40 30V8h8v22M108 14V0h8v14M168 40V18h8v22\"/><path d=\"M36 56h12v12H36zM100 44h12v12h-12z\" opacity=\".5\"/></svg>"
   },
+  "york": {
+    "tagline": "From the Minster and city walls to business communities across York.",
+    "landmark": "<svg class=\"networking-region-landmark-svg\" viewBox=\"0 0 240 90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 82h208\" opacity=\".35\"/><path d=\"M24 82V40h192v42\"/><path d=\"M24 40V22h32v18M184 40V22h32v18\"/><path d=\"M24 22l16-16 16 16M184 22l16-16 16 16\"/><path d=\"M88 40V12h64v28\" stroke-width=\"2\"/><path d=\"M84 12h72\"/><path d=\"M104 12V4h32v8\"/><path d=\"M40 56h16M184 56h16M108 24h24v16\" opacity=\".5\"/></svg>"
+  },
   "bristol": {
     "tagline": "From Temple Meads and the Harbourside to Clifton and beyond.",
     "landmark": "<svg class=\"networking-region-landmark-svg\" viewBox=\"0 0 240 90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 82h208\" opacity=\".35\"/><path d=\"M32 82V28h28v54M180 82V28h28v54\"/><path d=\"M24 36c48-32 96-32 144 0\" stroke-width=\"2.2\"/><path d=\"M36 44c36-20 72-20 108 0\" opacity=\".45\"/><path d=\"M60 52h120\" stroke-width=\"2\"/><path d=\"M72 36v16M96 28v24M120 28v24M144 28v24M168 36v16\" opacity=\".5\"/></svg>"
@@ -998,7 +1002,10 @@ function injectNetworkingRegionContent(html, meta) {
   const slug = String(meta.slug || region.slug || '').trim().toLowerCase();
   const theme = NETWORKING_REGION_THEMES[slug] || {};
   const name = escapeHtml(region.name);
-  const year = escapeHtml(region.year || new Date().getFullYear());
+  const yearNow = new Date();
+  const year = escapeHtml(
+    region.year || (yearNow.getMonth() >= 11 ? yearNow.getFullYear() + 1 : yearNow.getFullYear())
+  );
   const answerText = String(meta.answerText || '').trim();
   const introCopy = answerText
     ? escapeHtml(answerText)

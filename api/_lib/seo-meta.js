@@ -913,7 +913,8 @@ async function buildNetworkingRegionMeta(slug, origin) {
   const region = getNetworkingRegion(slug);
   if (!region) return null;
 
-  const year = new Date().getFullYear();
+  const { directoryCalendarYear } = require('./directory-calendar-year');
+  const year = directoryCalendarYear();
   const canonical = absoluteUrl(origin, region.path);
   const image = absoluteUrl(origin, OG_SHARE_IMAGE);
   const ssr = await buildNetworkingRegionSsr(slug, origin);
@@ -1064,7 +1065,8 @@ async function buildOpportunityIndustryMeta(slug, origin) {
   const industry = getOpportunityIndustry(slug);
   if (!industry) return null;
 
-  const year = new Date().getFullYear();
+  const { directoryCalendarYear } = require('./directory-calendar-year');
+  const year = directoryCalendarYear();
   const canonical = absoluteUrl(origin, industry.path);
   const image = absoluteUrl(origin, OG_SHARE_IMAGE);
   const listingCount = await countPublishedOpportunitiesByCategory(industry.id);

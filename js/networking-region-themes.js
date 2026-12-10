@@ -36,6 +36,7 @@
     birmingham: theme('#b8860b', 'From Digbeth and the Jewellery Quarter to the wider Midlands.', 'birmingham', '#fcd34d'),
     nottingham: theme('#287038', 'From the Lace Market and city centre to the wider East Midlands.', 'nottingham', '#86efac'),
     sheffield: theme('#4a5058', 'From the city centre to business communities across South Yorkshire.', 'sheffield', '#d1d5db'),
+    york: theme('#5a4050', 'From the Minster and city walls to business communities across York.', 'york', '#e8c4d0'),
     bristol: theme('#12695a', 'From Temple Meads and the Harbourside to Clifton and beyond.', 'bristol', '#5eead4'),
     brighton: theme('#07708a', 'From the seafront and creative quarter to the wider Sussex coast.', 'brighton', '#67e8f9'),
     cambridge: theme('#7a4e28', 'From the science park and city centre to the wider Cambridgeshire network.', 'cambridge', '#d4a878'),

@@ -1,0 +1,143 @@
+{
+  "organiserName": "Business Golf Group – Plymouth",
+  "organiserId": "2fa1d656-2a8b-4d74-bcd1-3703d10a7426",
+  "website": "https://businessgolfgroup.co.uk/",
+  "email": "contact@businessgolfgroup.co.uk",
+  "description": "Business Golf Group – Plymouth is an inclusive golf networking club based at Staddon Heights Golf Club. Regular meetings on the second Friday of every month, plus Away Days and competitions.",
+  "logoUrl": "https://businessgolfgroup.co.uk/wp-content/uploads/2024/05/bgg-logo-main.png",
+  "industries": [],
+  "events": [
+    {
+      "title": "Business Golf Group – Plymouth Monthly Meeting",
+      "titleMatch": "Business Golf Group – Plymouth M",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://businessgolfgroup.co.uk/wp-content/uploads/2024/12/IMG_3239.jpg",
+      "description": "Monthly Business Golf Group meeting at Staddon Heights Golf Club, Plymouth — second Friday of the month. Inclusive golf networking for members and guests, with optional breakfast and on-the-day competition prizes.\n\nGuests £30 per round; members £20 pay-as-you-play after £80 annual fee (or Early Bird annual package). Book via the membership pages or email contact@businessgolfgroup.co.uk.",
+      "priceLabel": "From £30",
+      "bookingUrl": "https://businessgolfgroup.co.uk/membership/",
+      "venue": "Staddon Heights Golf Club",
+      "addressLine1": "96 Staddon Lane, Plymstock",
+      "city": "Plymouth",
+      "postcode": "PL9 9SP",
+      "dates": [
+        {
+          "day": "2027-01-08",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        },
+        {
+          "day": "2027-02-12",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        },
+        {
+          "day": "2027-03-12",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        },
+        {
+          "day": "2027-04-09",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        },
+        {
+          "day": "2027-05-14",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        },
+        {
+          "day": "2027-06-11",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        },
+        {
+          "day": "2027-07-09",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        },
+        {
+          "day": "2027-08-13",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        },
+        {
+          "day": "2027-09-10",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        },
+        {
+          "day": "2027-10-08",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        },
+        {
+          "day": "2027-11-12",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        },
+        {
+          "day": "2027-12-10",
+          "start": "08:00:00",
+          "end": "14:00:00",
+          "url": "https://businessgolfgroup.co.uk/membership/"
+        }
+      ]
+    },
+    {
+      "title": "Business Golf Group Away Day – Carlyon Bay",
+      "titleMatch": "Business Golf Group Away Day – C",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://businessgolfgroup.co.uk/wp-content/uploads/2024/05/carlyon-bay-golf-1024x576.jpeg",
+      "description": "Business Golf Group Away Day at Carlyon Bay Hotel Golf Club, Cornwall — round of golf plus a one-course meal afterwards. Limited to 20 players; members first.\n\nCost £59. Sign up via Away Days once membership is paid.",
+      "priceLabel": "£59",
+      "bookingUrl": "https://businessgolfgroup.co.uk/business-golf-away-days/",
+      "venue": "Carlyon Bay Hotel Golf Club",
+      "addressLine1": "Beach Road, Carlyon Bay",
+      "city": "St Austell",
+      "postcode": "PL25 3RD",
+      "dates": [
+        {
+          "day": "2027-06-25",
+          "start": "08:00:00",
+          "end": "15:00:00",
+          "url": "https://businessgolfgroup.co.uk/business-golf-away-days/"
+        }
+      ]
+    },
+    {
+      "title": "Business Golf Group Autumn Tour – The Vale Resort",
+      "titleMatch": "Business Golf Group Autumn Tour",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://businessgolfgroup.co.uk/wp-content/uploads/2026/11/Celtic-2010.jpg",
+      "description": "Business Golf Group Autumn Tour to The Vale Resort, South Wales (1–3 October 2027). Two nights DBB, three rounds including the Wales National Course, spa access, competitions and prizes.\n\nFrom £425 pp twin occupancy (£50 deposit after annual membership). Single supplement applies.",
+      "priceLabel": "From £425",
+      "bookingUrl": "https://businessgolfgroup.co.uk/business-golf-away-days/",
+      "venue": "The Vale Resort",
+      "addressLine1": "Hensol Park, Hensol",
+      "city": "Pontyclun",
+      "postcode": "CF72 8JY",
+      "dates": [
+        {
+          "day": "2027-10-01",
+          "start": "13:00:00",
+          "end": "2027-10-03T12:00:00",
+          "url": "https://businessgolfgroup.co.uk/business-golf-away-days/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "organiserName": "Society of Petroleum Engineers",
+  "website": "https://www.spe-aberdeen.org/events/",
+  "description": "SPE Aberdeen section events for energy and petroleum professionals.",
+  "logoUrl": "https://dj0ptsttpc8jr.cloudfront.net/uploads/_dropThumbnail/18.jpg",
+  "industries": [
+    "Tech"
+  ],
+  "events": [
+    {
+      "title": "The Leadership SHINE System™ – Taster Workshop",
+      "titleMatch": "The Leadership SHINE System™",
+      "eventType": "Workshop",
+      "eventFormat": "In person",
+      "imageUrl": "https://dj0ptsttpc8jr.cloudfront.net/uploads/_dropThumbnail/18.jpg",
+      "description": "The Leadership SHINE System™ – Taster Workshop",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://tickets.spe-aberdeen.org/event/76",
+      "venue": "",
+      "addressLine1": "",
+      "city": "Aberdeen",
+      "postcode": "",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-20",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://tickets.spe-aberdeen.org/event/76"
+        }
+      ]
+    },
+    {
+      "title": "Mitsubishi Heavy Industries (MHI) – EXROVR: Certified Autonomous Inspection Robot for Hazardous Offshore Environments",
+      "titleMatch": "Mitsubishi Heavy Industries ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://dj0ptsttpc8jr.cloudfront.net/uploads/_dropThumbnail/18.jpg",
+      "description": "Mitsubishi Heavy Industries (MHI) – EXROVR: Certified Autonomous Inspection Robot for Hazardous Offshore Environments",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://tickets.spe-aberdeen.org/event/81",
+      "venue": "",
+      "addressLine1": "",
+      "city": "Aberdeen",
+      "postcode": "",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-27",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://tickets.spe-aberdeen.org/event/81"
+        }
+      ]
+    },
+    {
+      "title": "Direct CO2 Capture from Air: A Perfect Partner for CCUS?",
+      "titleMatch": "Direct CO2 Capture from Air:",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://dj0ptsttpc8jr.cloudfront.net/uploads/_dropThumbnail/18.jpg",
+      "description": "Direct CO2 Capture from Air: A Perfect Partner for CCUS?",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://tickets.spe-aberdeen.org/event/83",
+      "venue": "",
+      "addressLine1": "",
+      "city": "Aberdeen",
+      "postcode": "",
+      "industries": [
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-03-01",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://tickets.spe-aberdeen.org/event/83"
+        }
+      ]
+    }
+  ]
+}

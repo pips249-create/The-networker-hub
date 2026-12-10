@@ -1,0 +1,89 @@
+{
+  "organiserName": "The Marketing Society",
+  "website": "https://marketingsociety.com/",
+  "logoUrl": "https://marketingsociety.com/themes/custom/tms/logo.svg",
+  "description": "The Marketing Society connects marketers worldwide through learning, community and insight — including the monthly Learning Labs series for members.",
+  "industries": ["Marketing"],
+  "events": [
+    {
+      "slug": "learning-lab-february-2027",
+      "title": "Learning Lab: February 2027 — The Marketing Society",
+      "titleMatch": "Learning Lab: February 2027",
+      "date": "2027-02-02T13:00:00",
+      "endDate": "2027-02-02T14:30:00",
+      "imageUrl": "https://marketingsociety.com/sites/default/files/2026-12/learning-lab-barn-owl.jpg"
+    },
+    {
+      "slug": "learning-lab-march-2027",
+      "title": "Learning Lab: March 2027 — The Marketing Society",
+      "titleMatch": "Learning Lab: March 2027",
+      "date": "2027-03-02T10:00:00",
+      "endDate": "2027-03-02T11:30:00",
+      "imageUrl": "https://marketingsociety.com/sites/default/files/2026-12/learning-lab-barn-owl_0.jpg"
+    },
+    {
+      "slug": "learning-lab-april-2027",
+      "title": "Learning Lab: April 2027 — The Marketing Society",
+      "titleMatch": "Learning Lab: April 2027",
+      "date": "2027-04-06T13:00:00",
+      "endDate": "2027-04-06T14:30:00",
+      "imageUrl": "https://marketingsociety.com/sites/default/files/2026-12/learning-lab-barn-owl_1.jpg"
+    },
+    {
+      "slug": "learning-lab-may-2027",
+      "title": "Learning Lab: May 2027 — The Marketing Society",
+      "titleMatch": "Learning Lab: May 2027",
+      "date": "2027-05-04T10:00:00",
+      "endDate": "2027-05-04T11:30:00",
+      "imageUrl": "https://marketingsociety.com/sites/default/files/2026-12/learning-lab-barn-owl_2.jpg"
+    },
+    {
+      "slug": "learning-lab-june-2027",
+      "title": "Learning Lab: June 2027 — The Marketing Society",
+      "titleMatch": "Learning Lab: June 2027",
+      "date": "2027-06-01T13:00:00",
+      "endDate": "2027-06-01T14:30:00",
+      "imageUrl": "https://marketingsociety.com/sites/default/files/2026-12/learning-lab-barn-owl_3.jpg"
+    },
+    {
+      "slug": "learning-lab-july-2027",
+      "title": "Learning Lab: July 2027 — The Marketing Society",
+      "titleMatch": "Learning Lab: July 2027",
+      "date": "2027-07-06T10:00:00",
+      "endDate": "2027-07-06T11:30:00",
+      "imageUrl": "https://marketingsociety.com/sites/default/files/2026-12/learning-lab-barn-owl_4.jpg"
+    },
+    {
+      "slug": "learning-lab-september-2027",
+      "title": "Learning Lab: September 2027 — The Marketing Society",
+      "titleMatch": "Learning Lab: September 2027",
+      "date": "2027-09-07T13:00:00",
+      "endDate": "2027-09-07T14:30:00",
+      "imageUrl": "https://marketingsociety.com/sites/default/files/2026-12/learning-lab-barn-owl_5.jpg"
+    },
+    {
+      "slug": "learning-lab-october-2027",
+      "title": "Learning Lab: October 2027 — The Marketing Society",
+      "titleMatch": "Learning Lab: October 2027",
+      "date": "2027-10-05T10:00:00",
+      "endDate": "2027-10-05T11:30:00",
+      "imageUrl": "https://marketingsociety.com/sites/default/files/2026-12/learning-lab-barn-owl_6.jpg"
+    },
+    {
+      "slug": "learning-lab-november-2027",
+      "title": "Learning Lab: November 2027 — The Marketing Society",
+      "titleMatch": "Learning Lab: November 2027",
+      "date": "2027-11-09T13:00:00",
+      "endDate": "2027-11-09T14:30:00",
+      "imageUrl": "https://marketingsociety.com/sites/default/files/2026-12/learning-lab-barn-owl_7.jpg"
+    },
+    {
+      "slug": "learning-lab-december-2027",
+      "title": "Learning Lab: December 2027 — The Marketing Society",
+      "titleMatch": "Learning Lab: December 2027",
+      "date": "2027-12-02T10:00:00",
+      "endDate": "2027-12-02T11:30:00",
+      "imageUrl": "https://marketingsociety.com/sites/default/files/2026-12/learning-lab-barn-owl_8.jpg"
+    }
+  ]
+}

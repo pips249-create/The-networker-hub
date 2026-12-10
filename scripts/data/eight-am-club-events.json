@@ -1,0 +1,32 @@
+{
+  "organiserName": "The 8am Club",
+  "website": "https://8amclub.co.uk/",
+  "email": "the8amclub.eastmids@gmail.com",
+  "description": "The 8am Club is a relaxed bi-monthly networking morning for East Midlands professionals in Castle Donington — coffee, conversation and genuine connections, with no pitches and no pressure. Hosted jointly by Rowleys, Time Finance, Leonard Curtis and 4Zero Marketing.",
+  "logoUrl": "https://8amclub.co.uk/assets/img/social-share.png",
+  "industries": [],
+  "events": [
+    {
+      "title": "The 8am Club: January",
+      "titleMatch": "The 8am Club: January",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://8amclub.co.uk/assets/img/social-share.png",
+      "description": "The very first 8am Club morning — a relaxed get-together for East Midlands professionals at Donington Park Farmhouse, Castle Donington. Arrive from 8am for coffee and conversation; no elevator pitches, no rigid agenda.\\n\\nEasy to reach from Derby, Nottingham and Leicester via the M1 / East Midlands Airport. Book your place online; venue details come with confirmation.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://8amclub.co.uk/book",
+      "venue": "Donington Park Farmhouse",
+      "addressLine1": "Melbourne Road",
+      "city": "Castle Donington",
+      "postcode": "DE74 2RP",
+      "dates": [
+        {
+          "day": "2027-01-19",
+          "start": "08:00:00",
+          "end": "10:00:00",
+          "url": "https://8amclub.co.uk/book"
+        }
+      ]
+    }
+  ]
+}

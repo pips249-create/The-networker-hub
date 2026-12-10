@@ -1,0 +1,130 @@
+{
+  "groups": [
+    {
+      "organiserName": "LoveBiz Networking Leger Saint Don Community",
+      "organiserId": "90e493f5-8478-409d-bb27-d8423d8ac59c",
+      "website": "https://www.lovebiznetworking.co.uk/",
+      "email": "suecrooks@lovebiznetworking.co.uk",
+      "phone": "07720261416",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": [
+        "Women only"
+      ],
+      "events": [
+        {
+          "title": "Leger Saint Don LoveBiz Networking Christmas Afternoon Tea for Women in Business",
+          "titleMatch": "Leger Saint Don LoveBiz Netwo",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "Christmas afternoon tea with Leger Saint Don LoveBiz Networking for women in business at Best Western Premier Doncaster Mount Pleasant. Structured #LoveBiz networking — connect with women across the Doncaster region.\\n\\nIn The Captains Lounge. Booking reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "£39.50",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/leger-saint-don-lovebiz-networking-christmas-afternoon-tea-for-women-in-business",
+          "venue": "Best Western Premier Doncaster Mount Pleasant",
+          "addressLine1": "Great North Road, Rossington",
+          "city": "Doncaster",
+          "postcode": "DN11 0HW",
+          "industries": [
+            "Women only"
+          ],
+          "dates": [
+            {
+              "day": "2026-12-10",
+              "start": "12:00:00",
+              "end": "14:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/leger-saint-don-lovebiz-networking-christmas-afternoon-tea-for-women-in-business"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "LoveBiz Networking Town Gate Community",
+      "website": "https://www.lovebiznetworking.co.uk/",
+      "email": "connect@lovebiznetworking.co.uk",
+      "phone": "03330116449",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_16eb0052f4734d9991b7750b020ddfc9~mv2.png",
+      "industries": [
+        "Women only"
+      ],
+      "events": [
+        {
+          "title": "Town Gate LoveBiz Networking Online Meeting for Women in Business – January 2027",
+          "titleMatch": "Town Gate LoveBiz Networking",
+          "eventType": "Meeting",
+          "eventFormat": "Online",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "Town Gate LoveBiz Networking online meeting for women in business — January 2027. Structured monthly #LoveBiz networking alternating online and in person.\\n\\nBook via LoveBiz Networking. Reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "£10",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/town-gate-lovebiz-networking-online-meeting-for-women-in-business-january-2027",
+          "venue": "Zoom",
+          "addressLine1": "",
+          "city": "",
+          "postcode": "",
+          "industries": [
+            "Women only"
+          ],
+          "dates": [
+            {
+              "day": "2027-01-06",
+              "start": "09:30:00",
+              "end": "11:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/town-gate-lovebiz-networking-online-meeting-for-women-in-business-january-2027"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "LoveBiz Networking Arden Community",
+      "organiserId": "84867b79-3855-4a3e-92b2-8516e3392e30",
+      "website": "https://www.lovebiznetworking.co.uk/",
+      "email": "juliecameron@lovebiznetworking.co.uk",
+      "phone": "07876113542",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+      "industries": [
+        "Women only"
+      ],
+      "events": [
+        {
+          "title": "LoveBiz Networking Christmas Lunch at Branston Golf and Country Club for Women in Business",
+          "titleMatch": "LoveBiz Networking Christmas",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+          "description": "LoveBiz Networking Christmas lunch for women in business at Branston Golf and Country Club — connecting women across Burton upon Trent, Sutton Coldfield and Tamworth.\\n\\nBook via LoveBiz Networking. Reminders from events@lovebiznetworking.co.uk.",
+          "priceLabel": "£39.50",
+          "bookingUrl": "https://www.lovebiznetworking.co.uk/event-details/lovebiz-networking-christmas-lunch-at-branston-golf-and-country-club-for-women-in-business",
+          "venue": "Branston Golf & Country Club",
+          "addressLine1": "Burton Road, Branston",
+          "city": "Burton-on-Trent",
+          "postcode": "DE14 3DP",
+          "industries": [
+            "Women only"
+          ],
+          "dates": [
+            {
+              "day": "2026-12-15",
+              "start": "11:30:00",
+              "end": "14:00:00",
+              "url": "https://www.lovebiznetworking.co.uk/event-details/lovebiz-networking-christmas-lunch-at-branston-golf-and-country-club-for-women-in-business"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "LoveBiz Networking Three Spires Community",
+      "organiserId": "c761d0d8-9ff2-4924-a9c8-629d9130b48f",
+      "website": "https://www.lovebiznetworking.co.uk/",
+      "email": "jacquedrain@lovebiznetworking.co.uk",
+      "phone": "07881622301",
+      "logoUrl": "https://static.wixstatic.com/media/a68fa4_75243f7ea3ea4403a02f4e7aeb61c42b~mv2.png",
+      "industries": [
+        "Women only"
+      ],
+      "listingStatus": "published",
+      "events": []
+    }
+  ]
+}

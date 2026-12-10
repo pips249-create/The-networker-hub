@@ -8,6 +8,7 @@ const CITY_NEARBY_COUNTIES = {
   birmingham: ['warwickshire', 'staffordshire'],
   leeds: ['yorkshire'],
   sheffield: ['yorkshire'],
+  york: ['yorkshire'],
   liverpool: ['lancashire', 'cheshire'],
   brighton: ['sussex'],
   cambridge: ['cambridgeshire'],

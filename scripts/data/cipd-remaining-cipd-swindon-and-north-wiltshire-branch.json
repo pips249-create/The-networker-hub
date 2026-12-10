@@ -1,0 +1,61 @@
+{
+  "organiserName": "CIPD Swindon and North Wiltshire Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-swindon-and-north-wiltshire-branch-7903218967",
+  "description": "CIPD Swindon and North Wiltshire Branch connects people professionals through local networking and learning events.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197850238%2F134144544420%2F1%2Foriginal.20261112-152018",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Drop-in and catch-up for self-employed HR, OD and L&D members",
+      "titleMatch": "Drop-in and catch-up for sel",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197850238%2F134144544420%2F1%2Foriginal.20261112-152018",
+      "description": "Our online drop-in and catch-up sessions are run regularly and provide a forum for members of the SEN to chat informally over lunchtime. Participants discuss topics of mutual interest, share news, seek help, and offer potential opportunities.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/drop-in-and-catch-up-for-self-employed-hr-od-and-ld-members-tickets-2004774692071",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2026-12-11",
+          "start": "12:00:00",
+          "end": "13:00:00",
+          "url": "https://www.eventbrite.co.uk/e/drop-in-and-catch-up-for-self-employed-hr-od-and-ld-members-tickets-2004774692071"
+        }
+      ]
+    },
+    {
+      "title": "From career pathways to career flows – Teams webinar with Holly Coe",
+      "titleMatch": "From career pathways to care",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199345010%2F134144544420%2F1%2Foriginal.20261207-170127",
+      "description": "Organisations are facing growing challenges when it comes to attracting, retaining and developing talent. At the same time, employees increasingly expect visibility of future career opportunities, whilst employers are under pressure to build the skills and capabilities needed for tomorrow's workforce.\n\nTraditional career pathways often focus on linear progression and hierarchical movement. However, today's organisations require a more agile approach, one that recognises skills, capability and career mobility in multiple directions.\n\nThis webinar explores the shift from career pathways to career flows; a modern approach to career development that places skills at the centre of progression and creates opportunities for lateral, diagonal and upward movement across the organisation.\n\nJoin Holly Coe as she examines why traditional frameworks are no longer enough, what effective career development looks like in practice, and how organisations can create clearer, more engaging routes for employees whilst building future workforce capability.\n\nWhat's in it for you?\n\n· Understand why traditional career frameworks are struggling to meet the needs of today's workforce\n\n· Explore the growing importance of skills-based career development and internal mobility\n\n· Learn how visible career pathways improve employee engagement, retention and career progression\n\n· Discover how organisations can future-proof capability through upskilling, reskilling and cross-functional development\n\n· Understand the business case for career pathways, including the impact on retention, recruitment costs and organisational agility\n\n· See how technology can support career development by turning static frameworks into dynamic career mobility tools\n\nWho Should Attend?\n\nHR professionals, Reward professionals, Talent and Organisational Development specialists, HR Business Partners, People Leaders, and anyone responsible for workforce planning, career development or employee engagement.\n\nWhether you're redesigning career pathways, reviewing your job architecture, exploring skills-based career frameworks or looking to strengthen internal mobility, this session will provide practical insights into creating career development strategies that work for both employees and organisations.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/from-career-pathways-to-career-flows-teams-webinar-with-holly-coe-tickets-2006072375477",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "12:30:00",
+          "end": "13:30:00",
+          "url": "https://www.eventbrite.co.uk/e/from-career-pathways-to-career-flows-teams-webinar-with-holly-coe-tickets-2006072375477"
+        }
+      ]
+    }
+  ]
+}

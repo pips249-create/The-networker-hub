@@ -1,0 +1,61 @@
+{
+  "organiserName": "CIPD Lancashire Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-lancashire-branch-7903103162",
+  "description": "CIPD Lancashire Branch runs networking and learning events for people professionals across Lancashire.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198230722%2F2943284032841%2F1%2Foriginal.20261118-103805",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Get the hire right first time: Session Two – Offer management",
+      "titleMatch": "Get the hire right first tim",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198230722%2F2943284032841%2F1%2Foriginal.20261118-103805",
+      "description": "Joining instructions\n\nGuest speakers\nSome events may include external speakers. Any views or opinions expressed are those of the speaker and do not necessarily reflect the views of the CIPD.\n\nJoining instructions\nYou'll receive your joining instructions again before the event, along with a reminder shortly before the session starts.\n\nRecording\nSome sessions may be recorded so that they can be shared with members who are unable to attend live. If a session is being recorded, we'll let you know at the start of the event.\n\nParticipating in the session\nWe encourage attendees to make the most of the discussion by using the chat, Q&A and other interactive features during the event. We ask that attendees participate directly and do not use AI bots or automated tools during the session as these will be removed.\n\nJoining the event\nTo help us start on time and ensure a smooth check-in process, please join a few minutes before the scheduled start time. Where possible, use the name you registered with on Eventbrite.\n\nAccessibility and reasonable adjustments\nIf you require any reasonable adjustments to support your participation, please contact us and we'll do our best to accommodate your needs.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/get-the-hire-right-first-time-session-two-offer-management-tickets-2005022817220",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "12:00:00",
+          "end": "13:00:00",
+          "url": "https://www.eventbrite.co.uk/e/get-the-hire-right-first-time-session-two-offer-management-tickets-2005022817220"
+        }
+      ]
+    },
+    {
+      "title": "Get the hire right first time: Session Three - The front door framework",
+      "titleMatch": "Get the hire right first tim",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198230722%2F2943284032841%2F1%2Foriginal.20261118-103805",
+      "description": "Joining instructions\n\nGuest speakers\nSome events may include external speakers. Any views or opinions expressed are those of the speaker and do not necessarily reflect the views of the CIPD.\n\nJoining instructions\nYou'll receive your joining instructions again before the event, along with a reminder shortly before the session starts.\n\nRecording\nSome sessions may be recorded so that they can be shared with members who are unable to attend live. If a session is being recorded, we'll let you know at the start of the event.\n\nParticipating in the session\nWe encourage attendees to make the most of the discussion by using the chat, Q&A and other interactive features during the event. We ask that attendees participate directly and do not use AI bots or automated tools during the session as these will be removed.\n\nJoining the event\nTo help us start on time and ensure a smooth check-in process, please join a few minutes before the scheduled start time. Where possible, use the name you registered with on Eventbrite.\n\nAccessibility and reasonable adjustments\nIf you require any reasonable adjustments to support your participation, please contact us and we'll do our best to accommodate your needs.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/get-the-hire-right-first-time-session-three-the-front-door-framework-tickets-2005022953628",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-21",
+          "start": "12:00:00",
+          "end": "13:00:00",
+          "url": "https://www.eventbrite.co.uk/e/get-the-hire-right-first-time-session-three-the-front-door-framework-tickets-2005022953628"
+        }
+      ]
+    }
+  ]
+}

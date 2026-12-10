@@ -20,7 +20,8 @@
   var themes = window.HUB_NETWORKING_REGION_THEMES || {};
   var theme = themes[slug] || {};
   var applyAccent = window.HUB_applyRegionAccentVars;
-  var year = new Date().getFullYear();
+  var _now = new Date();
+  var year = _now.getMonth() >= 11 ? _now.getFullYear() + 1 : _now.getFullYear();
 
   window.hubRegionalLanding = {
     slug: slug,

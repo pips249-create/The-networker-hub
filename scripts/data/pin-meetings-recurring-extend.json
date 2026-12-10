@@ -1,0 +1,1184 @@
+{
+  "organiserName": "PIN (Property Investors Network)",
+  "organiserId": "3c700aea-1f06-4048-ba84-c2fae9874978",
+  "website": "https://pin.co.uk/",
+  "email": "hello@pin.co.uk",
+  "phone": "01212282223",
+  "description": "The property investors network (pin) runs 30+ local monthly meetings across the UK plus national events \u2014 connecting property investors with knowledge, support and opportunities.",
+  "logoUrl": "https://pin.co.uk/wp-content/uploads/2025/03/pin-Meetings-SEO-GFX.png",
+  "industries": [
+    "Property"
+  ],
+  "events": [
+    {
+      "title": "pin Meeting \u2014 Birmingham",
+      "titleMatch": "pin Meeting \u2014 Birmingham",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-birmingham.jpg",
+      "description": "Local pin Meeting in Birmingham \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/birmingham/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/birmingham/",
+      "venue": "Malmaison The Mailbox",
+      "city": "Birmingham",
+      "postcode": "B1 1RD",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        },
+        {
+          "day": "2027-02-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        },
+        {
+          "day": "2027-03-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        },
+        {
+          "day": "2027-04-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        },
+        {
+          "day": "2027-05-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        },
+        {
+          "day": "2027-06-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        },
+        {
+          "day": "2027-07-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        },
+        {
+          "day": "2027-08-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        },
+        {
+          "day": "2027-09-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        },
+        {
+          "day": "2027-10-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        },
+        {
+          "day": "2027-11-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        },
+        {
+          "day": "2027-12-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/birmingham/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Blackfriars",
+      "titleMatch": "pin Meeting \u2014 Blackfriars",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-blackfriars.jpg",
+      "description": "Local pin Meeting in Blackfriars \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/blackfriars/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/blackfriars/",
+      "venue": "Doggett's Coat & Badge",
+      "city": "London",
+      "postcode": "SE1 9UD",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        },
+        {
+          "day": "2027-02-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        },
+        {
+          "day": "2027-03-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        },
+        {
+          "day": "2027-04-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        },
+        {
+          "day": "2027-05-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        },
+        {
+          "day": "2027-06-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        },
+        {
+          "day": "2027-07-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        },
+        {
+          "day": "2027-08-24",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        },
+        {
+          "day": "2027-09-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        },
+        {
+          "day": "2027-10-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        },
+        {
+          "day": "2027-11-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        },
+        {
+          "day": "2027-12-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/blackfriars/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Brighton",
+      "titleMatch": "pin Meeting \u2014 Brighton",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-brighton.jpg",
+      "description": "Local pin Meeting in Brighton \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/brighton/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/brighton/",
+      "venue": "The Park View",
+      "city": "Brighton",
+      "postcode": "BN1 6LD",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        },
+        {
+          "day": "2027-02-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        },
+        {
+          "day": "2027-03-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        },
+        {
+          "day": "2027-04-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        },
+        {
+          "day": "2027-05-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        },
+        {
+          "day": "2027-06-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        },
+        {
+          "day": "2027-07-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        },
+        {
+          "day": "2027-08-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        },
+        {
+          "day": "2027-09-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        },
+        {
+          "day": "2027-10-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        },
+        {
+          "day": "2027-11-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        },
+        {
+          "day": "2027-12-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/brighton/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Bristol",
+      "titleMatch": "pin Meeting \u2014 Bristol",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-bristol.jpg",
+      "description": "Local pin Meeting in Bristol \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/bristol/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/bristol/",
+      "venue": "Village Hotel Bristol",
+      "city": "Bristol",
+      "postcode": "BS34 6FG",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        },
+        {
+          "day": "2027-02-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        },
+        {
+          "day": "2027-03-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        },
+        {
+          "day": "2027-04-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        },
+        {
+          "day": "2027-05-11",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        },
+        {
+          "day": "2027-06-08",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        },
+        {
+          "day": "2027-07-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        },
+        {
+          "day": "2027-08-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        },
+        {
+          "day": "2027-09-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        },
+        {
+          "day": "2027-10-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        },
+        {
+          "day": "2027-11-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        },
+        {
+          "day": "2027-12-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/bristol/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Cambridge",
+      "titleMatch": "pin Meeting \u2014 Cambridge",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-cambridge.jpg",
+      "description": "Local pin Meeting in Cambridge \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/cambridge/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/cambridge/",
+      "venue": "Holiday Inn Cambridge",
+      "city": "Cambridge",
+      "postcode": "CB24 9PH",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        },
+        {
+          "day": "2027-02-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        },
+        {
+          "day": "2027-03-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        },
+        {
+          "day": "2027-04-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        },
+        {
+          "day": "2027-05-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        },
+        {
+          "day": "2027-06-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        },
+        {
+          "day": "2027-07-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        },
+        {
+          "day": "2027-08-24",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        },
+        {
+          "day": "2027-09-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        },
+        {
+          "day": "2027-10-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        },
+        {
+          "day": "2027-11-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        },
+        {
+          "day": "2027-12-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/cambridge/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Clapham",
+      "titleMatch": "pin Meeting \u2014 Clapham",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-clapham.jpg",
+      "description": "Local pin Meeting in Clapham \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/clapham/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/clapham/",
+      "venue": "The Sun Pub",
+      "city": "London",
+      "postcode": "SW4 0JL",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-04",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        },
+        {
+          "day": "2027-02-01",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        },
+        {
+          "day": "2027-03-01",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        },
+        {
+          "day": "2027-04-05",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        },
+        {
+          "day": "2027-05-03",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        },
+        {
+          "day": "2027-06-07",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        },
+        {
+          "day": "2027-07-05",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        },
+        {
+          "day": "2027-08-02",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        },
+        {
+          "day": "2027-09-06",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        },
+        {
+          "day": "2027-10-04",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        },
+        {
+          "day": "2027-11-01",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        },
+        {
+          "day": "2027-12-06",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/clapham/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Coventry and Warwickshire",
+      "titleMatch": "pin Meeting \u2014 Coventry and Warwicksh",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-coventry-and-warwickshire.jpg",
+      "description": "Local pin Meeting in Coventry and Warwickshire \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/coventry-and-warwickshire/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/coventry-and-warwickshire/",
+      "venue": "Queen and Castle",
+      "city": "Kenilworth",
+      "postcode": "CV8 1ND",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        },
+        {
+          "day": "2027-02-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        },
+        {
+          "day": "2027-03-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        },
+        {
+          "day": "2027-04-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        },
+        {
+          "day": "2027-05-11",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        },
+        {
+          "day": "2027-06-08",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        },
+        {
+          "day": "2027-07-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        },
+        {
+          "day": "2027-08-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        },
+        {
+          "day": "2027-09-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        },
+        {
+          "day": "2027-10-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        },
+        {
+          "day": "2027-11-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        },
+        {
+          "day": "2027-12-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/coventry-and-warwickshire/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Devon",
+      "titleMatch": "pin Meeting \u2014 Devon",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-devon.jpg",
+      "description": "Local pin Meeting in Devon \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/devon/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/devon/",
+      "venue": "Devon Hotel Matford",
+      "city": "Exeter",
+      "postcode": "EX2 8XU",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        },
+        {
+          "day": "2027-02-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        },
+        {
+          "day": "2027-03-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        },
+        {
+          "day": "2027-04-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        },
+        {
+          "day": "2027-05-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        },
+        {
+          "day": "2027-06-24",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        },
+        {
+          "day": "2027-07-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        },
+        {
+          "day": "2027-08-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        },
+        {
+          "day": "2027-09-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        },
+        {
+          "day": "2027-10-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        },
+        {
+          "day": "2027-11-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        },
+        {
+          "day": "2027-12-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/devon/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Dorset",
+      "titleMatch": "pin Meeting \u2014 Dorset",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://pin.co.uk/wp-content/uploads/2025/03/pin-Meetings-SEO-GFX.png",
+      "description": "Local pin Meeting in Dorset \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/dorset/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/dorset/",
+      "venue": "The Willett Arms",
+      "city": "Wimborne",
+      "postcode": "BH21 1RN",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        },
+        {
+          "day": "2027-02-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        },
+        {
+          "day": "2027-03-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        },
+        {
+          "day": "2027-04-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        },
+        {
+          "day": "2027-05-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        },
+        {
+          "day": "2027-06-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        },
+        {
+          "day": "2027-07-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        },
+        {
+          "day": "2027-08-24",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        },
+        {
+          "day": "2027-09-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        },
+        {
+          "day": "2027-10-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        },
+        {
+          "day": "2027-11-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        },
+        {
+          "day": "2027-12-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/dorset/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Gloucestershire",
+      "titleMatch": "pin Meeting \u2014 Gloucestershire",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-gloucestershire.jpg",
+      "description": "Local pin Meeting in Gloucestershire \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/gloucestershire/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/gloucestershire/",
+      "venue": "Hartons Cider, Dowdeswell Park",
+      "city": "Cheltenham",
+      "postcode": "GL52 6UT",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        },
+        {
+          "day": "2027-02-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        },
+        {
+          "day": "2027-03-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        },
+        {
+          "day": "2027-04-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        },
+        {
+          "day": "2027-05-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        },
+        {
+          "day": "2027-06-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        },
+        {
+          "day": "2027-07-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        },
+        {
+          "day": "2027-08-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        },
+        {
+          "day": "2027-09-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        },
+        {
+          "day": "2027-10-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        },
+        {
+          "day": "2027-11-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        },
+        {
+          "day": "2027-12-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/gloucestershire/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Great North",
+      "titleMatch": "pin Meeting \u2014 Great North",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-great-north.jpg",
+      "description": "Local pin Meeting in Great North \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/great-north/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/great-north/",
+      "venue": "Acqua at Fiume",
+      "city": "Washington",
+      "postcode": "NE38 8AJ",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        },
+        {
+          "day": "2027-02-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        },
+        {
+          "day": "2027-03-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        },
+        {
+          "day": "2027-04-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        },
+        {
+          "day": "2027-05-11",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        },
+        {
+          "day": "2027-06-08",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        },
+        {
+          "day": "2027-07-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        },
+        {
+          "day": "2027-08-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        },
+        {
+          "day": "2027-09-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        },
+        {
+          "day": "2027-10-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        },
+        {
+          "day": "2027-11-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        },
+        {
+          "day": "2027-12-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/great-north/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Hull",
+      "titleMatch": "pin Meeting \u2014 Hull",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-hull.jpg",
+      "description": "Local pin Meeting in Hull \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/hull/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/hull/",
+      "venue": "Holiday Inn Express Hull",
+      "city": "Hull",
+      "postcode": "HU2 8LN",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        },
+        {
+          "day": "2027-02-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        },
+        {
+          "day": "2027-03-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        },
+        {
+          "day": "2027-04-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        },
+        {
+          "day": "2027-05-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        },
+        {
+          "day": "2027-06-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        },
+        {
+          "day": "2027-07-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        },
+        {
+          "day": "2027-08-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        },
+        {
+          "day": "2027-09-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        },
+        {
+          "day": "2027-10-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        },
+        {
+          "day": "2027-11-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        },
+        {
+          "day": "2027-12-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/hull/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Kent",
+      "titleMatch": "pin Meeting \u2014 Kent",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-kent.jpg",
+      "description": "Local pin Meeting in Kent \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/kent/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/kent/",
+      "venue": "The Moat at Wrotham",
+      "city": "Sevenoaks",
+      "postcode": "TN15 7RJ",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-04",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-02-01",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-03-01",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-04-05",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-05-03",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-06-07",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-07-05",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-08-02",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-09-06",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-10-04",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-11-01",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-12-06",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        }
+      ]
+    }
+  ]
+}

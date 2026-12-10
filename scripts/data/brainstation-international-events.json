@@ -1,0 +1,74 @@
+{
+  "events": [
+    {
+      "title": "AI Product Summit New York",
+      "startsOn": "2027-02-04",
+      "endsOn": "2027-02-04",
+      "startsAtLocal": "15:00",
+      "city": "New York",
+      "countryCode": "US",
+      "countryName": "United States",
+      "organiserName": "BrainStation",
+      "organiserWebsite": "https://brainstation.io/events/new-york",
+      "description": "A one-day summit for product leaders & professionals at the edge of innovation. Venue: BrainStation New York, 136 Crosby St, 4th Floor.",
+      "externalUrl": "https://brainstation.io/product-summit/new-york",
+      "imageUrl": "https://dx72eghrovivn.cloudfront.net/4c88a080-d13a-440a-a04e-158c04c5ec12/raw.png"
+    },
+    {
+      "title": "AI Marketing Summit New York",
+      "startsOn": "2027-04-08",
+      "endsOn": "2027-04-08",
+      "startsAtLocal": "15:00",
+      "city": "New York",
+      "countryCode": "US",
+      "countryName": "United States",
+      "organiserName": "BrainStation",
+      "organiserWebsite": "https://brainstation.io/events/new-york",
+      "description": "A one-day summit for marketing leaders & professionals at the edge of innovation. Venue: BrainStation New York, 136 Crosby St, 4th Floor.",
+      "externalUrl": "https://brainstation.io/marketing-summit/new-york",
+      "imageUrl": "https://brainstation.io/opengraph/brainstation_share_2026.jpg"
+    },
+    {
+      "title": "Leaders in Loyalty: Retention, Margin, and AI at Scale",
+      "startsOn": "2027-01-28",
+      "endsOn": "2027-01-28",
+      "startsAtLocal": "16:00",
+      "city": "Toronto",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "organiserName": "BrainStation",
+      "organiserWebsite": "https://brainstation.io/events/toronto",
+      "description": "Thought Leadership Event Venue: BrainStation Toronto, 482 Front St W.",
+      "externalUrl": "https://brainstation.io/events/leadership/leaders-in-loyalty-to-20270128",
+      "imageUrl": "https://dx72eghrovivn.cloudfront.net/49b7a672-6a55-41f7-8250-4421c0d0f288/raw.png"
+    },
+    {
+      "title": "AI Product Summit Toronto",
+      "startsOn": "2027-02-04",
+      "endsOn": "2027-02-04",
+      "startsAtLocal": "14:00",
+      "city": "Toronto",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "organiserName": "BrainStation",
+      "organiserWebsite": "https://brainstation.io/events/toronto",
+      "description": "A one-day summit for product leaders & professionals at the edge of innovation. Venue: BrainStation Toronto, 482 Front St W.",
+      "externalUrl": "https://brainstation.io/product-summit/toronto",
+      "imageUrl": "https://brainstation.io/opengraph/brainstation_share_2026.jpg"
+    },
+    {
+      "title": "Horizons Toronto: AI + Digital Innovation",
+      "startsOn": "2027-03-11",
+      "endsOn": "2027-03-11",
+      "startsAtLocal": "14:00",
+      "city": "Toronto",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "organiserName": "BrainStation",
+      "organiserWebsite": "https://brainstation.io/events/toronto",
+      "description": "A one-day summit at The Well in Toronto for leaders at the edge of innovation. Venue: BrainStation Toronto, 482 Front St W.",
+      "externalUrl": "https://brainstation.io/horizons/toronto",
+      "imageUrl": "https://brainstation.io/opengraph/brainstation_share_2026.jpg"
+    }
+  ]
+}

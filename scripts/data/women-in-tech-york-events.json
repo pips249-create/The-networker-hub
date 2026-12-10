@@ -1,0 +1,39 @@
+{
+  "organiserName": "Women in Tech York",
+  "organiserId": "9892ec9a-5448-485b-8ee1-939951f99714",
+  "website": "https://www.wityork.org.uk/",
+  "email": "womenintechyork@gmail.com",
+  "description": "Women in Tech York is a community for people studying, working in, or interested in technology. Monthly events on the second Thursday \u2014 everyone welcome.",
+  "logoUrl": "https://cdn.evbuc.com/images/1197420197/235318357053/1/original.20261106-112328",
+  "industries": [
+    "Tech"
+  ],
+  "events": [
+    {
+      "title": "Building a Startup With Purpose",
+      "titleMatch": "Building a Startup With Purpose",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://cdn.evbuc.com/images/1197420197/235318357053/1/original.20261106-112328",
+      "description": "Women in Tech York \u2014 a fireside conversation with Hawa Kandeh, founder of AiTechTouch, followed by speed networking. Free buffet thanks to sponsors Isotoma, Genio and Jammed.\n\nEveryone welcome. Registration 18:00\u201318:30; event starts 18:30. At Revolution York, 1 Coney Street. Free \u2014 book via Eventbrite.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/building-a-startup-with-purpose-tickets-2000371580245",
+      "venue": "Revolution York",
+      "addressLine1": "1 Coney Street",
+      "city": "York",
+      "postcode": "YO1 9QL",
+      "industries": [
+        "Tech",
+        "Women only"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://www.eventbrite.co.uk/e/building-a-startup-with-purpose-tickets-2000371580245"
+        }
+      ]
+    }
+  ]
+}

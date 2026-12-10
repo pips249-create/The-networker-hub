@@ -1,0 +1,62 @@
+{
+  "organiserName": "CIPD Central London Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-central-london-branch-7902958154",
+  "description": "CIPD Central London Branch runs networking and learning events for people professionals.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197919025%2F3011327036939%2F1%2Foriginal.20261113-142337",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Rethinking HR: Skills-Based Organisations, AI & Automation",
+      "titleMatch": "Rethinking HR: Skills-Based ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197919025%2F3011327036939%2F1%2Foriginal.20261113-142337",
+      "description": "Connect. Collaborate. Exchange ideas.\n\nJoin us for an interactive, discussion-led networking event exploring two key themes shaping the future of HR: skills-based organisations and artificial intelligence.\n\nMoving away from the traditional speaker-led format, this session will bring HR professionals together to explore real-world challenges, share experiences and learn from one another.\n\nThrough practical case studies, thought-provoking questions and rotating small-group discussions, attendees will have the opportunity to explore different approaches, challenge perspectives and develop ideas collaboratively.\n\nWhat to expect:\n\n• Welcome and introductions: Meet the CIPD branch committee and hear about our plans for 2027.\n• Icebreaker: Get to know fellow HR professionals and start building connections.\n• Interactive case studies and group discussions: Work through practical HR scenarios relating to skills-based organisations, AI and automation, exploring possible solutions and sharing different perspectives.\n• Group reflections: Share key insights, approaches and takeaways with the wider room.\n• Informal networking: Continue conversations and build meaningful professional connections.\n\nWhat you'll gain:\n\n• Practical insights into the opportunities and challenges of skills-based organisations and AI.\n• Fresh perspectives from HR professionals across different industries.\n• Opportunities to apply your knowledge to real-world HR scenarios.\n• New professional connections and a stronger sense of community.\n\nThe Speakers: Rewa Gupta & Catalina Schveninger.\n\nWhether you're looking to share your experience, explore new ideas or expand your professional network, this event offers a welcoming space to connect, collaborate and learn together.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/rethinking-hr-skills-based-organisations-ai-automation-tickets-2004813932440",
+      "venue": "The Cross London",
+      "addressLine1": "2-4 Wharfdale Road",
+      "city": "London",
+      "postcode": "N1 9RY",
+      "industries": [
+        "HR",
+        "Tech"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-20",
+          "start": "18:00:00",
+          "end": "20:00:00",
+          "url": "https://www.eventbrite.co.uk/e/rethinking-hr-skills-based-organisations-ai-automation-tickets-2004813932440"
+        }
+      ]
+    },
+    {
+      "title": "SIG: Independent consultants a brains trust of independent HR consultants",
+      "titleMatch": "SIG: Independent consultants",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196918545%2F3011327036939%2F1%2Foriginal.20261030-102718",
+      "description": "This is not a traditional webinar, and that’s intentional.\n\nThis Independent Consultants Group session is a collective brain trust, designed to tap into the lived experience, insight, and expertise already in the room. Rather than a guest speaker, this session calls on the wisdom of the group to explore what’s really working (and what’s not) in today’s consulting market.\n\nTogether, we’ll explore a small number of high-impact topics, such as:\n\n• Growing and sustaining a consulting practice in a changing market\n• Positioning, pricing, and demonstrating value\n• Managing client relationships, boundaries, and scope\n• Learning from others doing great work - who to follow, read, and learn from\n• What’s emerging across industries and where opportunity is opening up\nThe session will be actively facilitated to generate rich discussion, practical insights, shared learning and peer-to-peer problem solving.\n\nJust as importantly, this session is about connection; creating space for independent consultants to meet, exchange ideas, and strengthen their professional network in a supportive and energising environment.\n\nYou’ll leave with:\n\n• New connections\n• Fresh thinking\n• Strong sense of community.\n\nAbout the Speaker: Cassandra Hatton, Chartered FCIPD - Branch Chair of the CIPD Central London Branch",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/sig-independent-consultants-a-brains-trust-of-independent-hr-consultants-tickets-2004114312859",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-02-16",
+          "start": "12:30:00",
+          "end": "13:30:00",
+          "url": "https://www.eventbrite.co.uk/e/sig-independent-consultants-a-brains-trust-of-independent-hr-consultants-tickets-2004114312859"
+        }
+      ]
+    }
+  ]
+}

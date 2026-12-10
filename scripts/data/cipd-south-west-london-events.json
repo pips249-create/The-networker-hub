@@ -1,0 +1,36 @@
+{
+  "organiserName": "CIPD South West London Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-south-west-london-7903210911",
+  "description": "CIPD South West London Branch runs networking and learning events for people professionals.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199403256%2F3011327036939%2F1%2Foriginal.20261208-121850",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Sustainable HRM: Practices that work",
+      "titleMatch": "Sustainable HRM: Practices t",
+      "eventType": "Webinar",
+      "eventFormat": "Online",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199403256%2F3011327036939%2F1%2Foriginal.20261208-121850",
+      "description": "Can people strategy deliver profit, fairness and environmental impact all at once? Join us for Sustainable HRM: Practices That Work, a panel discussion on managing people in a way that balances financial performance with employee wellbeing, social equity and environmental responsibility. The panelists will share real examples of long-term people management that serves the business, its employees and society.\n\nAbout the speakers\n\nIonna Rossi, Green Economy Lead, Kingston Council\n\nIoanna has over 30 years’ experience in sustainable economic development and has worked in academic, public and third sector organisations in the UK and EU Countries. She is currently the Green Economy Lead officer in Kingston Council. Her work aims to transition Kingston’s economy to a green and circular economy. She views climate change as part of a larger, interconnected system and develops initiatives that bring together partners, businesses, educators, students and residents to make a positive impact. Ioanna established the Transition to a Green Economy Group, which evolved into the Kingston Green Business Community (KGBC), which now has over 160 members.\n\nChristina Koukoudimou, People Partner, Arup\n\nChristina is a People Partner, with over 15 years of experience within Professional Services. Passionate about people, a curious mind, and a creative thinker when it comes to problem solving. She has extensive experience in most aspects of HR, however her passion lies within the learning and development space, with a particular interest in leadership upskilling.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/sustainable-hrm-practices-that-work-tickets-2006117883593",
+      "venue": "",
+      "addressLine1": "",
+      "city": "",
+      "postcode": "",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-28",
+          "start": "18:30:00",
+          "end": "19:30:00",
+          "url": "https://www.eventbrite.co.uk/e/sustainable-hrm-practices-that-work-tickets-2006117883593"
+        }
+      ]
+    }
+  ]
+}

@@ -176,12 +176,14 @@
     var c = copy[mode] || copy.events;
     var regional = window.hubRegionalLanding;
     if (regional && regional.name) {
-      var year = new Date().getFullYear();
+      var now = new Date();
+      var year = now.getMonth() >= 11 ? now.getFullYear() + 1 : now.getFullYear();
       if (heroBadge) heroBadge.textContent = 'Local networking directory';
       var eventQueryCity =
         regional.slug === 'glasgow' ||
         regional.slug === 'bristol' ||
-        regional.slug === 'edinburgh';
+        regional.slug === 'edinburgh' ||
+        regional.slug === 'manchester';
       if (heroTitle) {
         if (eventQueryCity && mode !== 'organisers') {
           heroTitle.innerHTML = 'Business networking events in <span class="accent"></span>';
@@ -191,7 +193,8 @@
           heroTitle.innerHTML =
             'The best business networking events &amp; groups in <span class="accent"></span>';
           var accent = heroTitle.querySelector('.accent');
-          if (accent) accent.textContent = regional.name + ' ' + year;
+          // City name only in the hero — year belongs in the document title.
+          if (accent) accent.textContent = regional.name;
         }
       }
       if (heroSub) {

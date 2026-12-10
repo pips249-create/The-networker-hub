@@ -1,0 +1,32 @@
+{
+  "organiserName": "Derby Hub",
+  "organiserId": "0ecc9e1c-10c6-44a4-a3a1-17873b25a9d2",
+  "website": "https://derbyhub.co.uk/",
+  "email": "admin@derbyhub.co.uk",
+  "description": "Derby Hub is a not-for-profit business networking organisation in Derby, encouraging Derbyshire businesses to collaborate and share business excellence.",
+  "industries": [],
+  "events": [
+    {
+      "title": "Derby Hub – Wednesday 13th January 2027",
+      "titleMatch": "Derby Hub – Wednesday 13",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://derbyhub.co.uk/wp-content/uploads/2026/11/13th-January-27.png",
+      "description": "New year networking with Derby Hub at The Peacock Lounge, Park Farm, Allestree. Friendly, relaxed atmosphere for local business owners — make new connections and start 2027 on a positive note.\\n\\nMembers free; non-members £25. No refunds after 5pm on the Friday before a meeting.",
+      "priceLabel": "From £25",
+      "bookingUrl": "https://derbyhub.co.uk/events/event/derby-business-networking-january-2027/",
+      "venue": "The Peacock Lounge",
+      "addressLine1": "Park Farm, Allestree",
+      "city": "Derby",
+      "postcode": "DE22 2QQ",
+      "dates": [
+        {
+          "day": "2027-01-13",
+          "start": "16:30:00",
+          "end": "18:30:00",
+          "url": "https://derbyhub.co.uk/events/event/derby-business-networking-january-2027/"
+        }
+      ]
+    }
+  ]
+}

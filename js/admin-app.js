@@ -705,6 +705,7 @@
     { slug: 'cambridge', name: 'Cambridge' },
     { slug: 'oxford', name: 'Oxford' },
     { slug: 'chester', name: 'Chester' },
+    { slug: 'york', name: 'York' },
   ];
 
   /** Launch County Sponsor inventory — enquiry + manual logo placement. */

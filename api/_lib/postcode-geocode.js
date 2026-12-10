@@ -20,6 +20,7 @@ const REGION_OUTCODE = {
   cardiff: 'CF10',
   brighton: 'BN1',
   chester: 'CH1',
+  york: 'YO1',
 };
 
 async function geocodeUkOutcode(outcode) {

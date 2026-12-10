@@ -1,0 +1,78 @@
+{
+  "organiserName": "South Yorkshire Chamber",
+  "website": "https://www.scci.org.uk/find-events",
+  "description": "Sheffield Chamber of Commerce events — networking, showcases and flagship business gatherings across South Yorkshire.",
+  "logoUrl": "https://www.scci.org.uk/sites/default/files/styles/social_media/public/2026-12/2026%20Website%20Teaser%20Image%20for%20events%20and%20news%20.png",
+  "industries": [],
+  "events": [
+    {
+      "title": "Stronger Together: Sheffield Chamber Annual General Meeting",
+      "titleMatch": "Stronger Together: Sheffield",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.scci.org.uk/sites/default/files/styles/social_media/public/2026-12/2026%20Website%20Teaser%20Image%20for%20events%20and%20news%20.png",
+      "description": "Join us for an afternoon of connection, celebration, and insight as we host Sheffield Chamber’s 169th Annual General Meeting (AGM) – with a difference!",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://www.scci.org.uk/find-events/stronger-together-sheffield-chamber-annual-general-meeting",
+      "venue": "",
+      "addressLine1": "",
+      "city": "Sheffield",
+      "postcode": "",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-02-02",
+          "start": "09:00:00",
+          "end": "17:00:00",
+          "url": "https://www.scci.org.uk/find-events/stronger-together-sheffield-chamber-annual-general-meeting"
+        }
+      ]
+    },
+    {
+      "title": "Showcase Sheffield: B2B Expo",
+      "titleMatch": "Showcase Sheffield: B2B Expo",
+      "eventType": "Exhibition",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.scci.org.uk/themes/custom/scci/og-image.png",
+      "description": "Bringing our fantastic business community together to showcase the very best of what our city has to offer across innovation, industry, and collaboration.",
+      "priceLabel": "From £382.50",
+      "bookingUrl": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.scci.org.uk%2Ffind-events%2Fshowcase-sheffield-b2b-expo",
+      "venue": "",
+      "addressLine1": "",
+      "city": "Sheffield",
+      "postcode": "S9 3TL",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-03-23",
+          "start": "09:00:00",
+          "end": "17:00:00",
+          "url": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.scci.org.uk%2Ffind-events%2Fshowcase-sheffield-b2b-expo"
+        }
+      ]
+    },
+    {
+      "title": "Engage & Explore Networking Event",
+      "titleMatch": "Engage & Explore Networking ",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.scci.org.uk/sites/default/files/styles/social_media/public/2026-12/Engage%20and%20Explore%20header.jpg",
+      "description": "Join us for Engage and Explore, a chance to meet the Chamber team, connect with existing members and enjoy a morning of interactive networking.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.scci.org.uk%2Ffind-events%2Fengage-explore-networking-event",
+      "venue": "",
+      "addressLine1": "",
+      "city": "Sheffield",
+      "postcode": "S10 2TG",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2026-12-10",
+          "start": "09:00:00",
+          "end": "17:00:00",
+          "url": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.scci.org.uk%2Ffind-events%2Fengage-explore-networking-event"
+        }
+      ]
+    }
+  ]
+}

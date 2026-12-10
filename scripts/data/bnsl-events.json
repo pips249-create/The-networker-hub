@@ -1,0 +1,117 @@
+{
+  "organiserName": "Business Networking South Leicestershire",
+  "website": "https://businessnetworkingleicestershire.co.uk/",
+  "description": "Professional breakfast networking in South Leicestershire — no pressure to provide leads each meeting. Non-profit group at Ullesthorpe Court Hotel.",
+  "logoUrl": "https://businessnetworkingleicestershire.co.uk/wp-content/uploads/2019/07/ICON.png",
+  "email": "info@businessnetworkingleicestershire.co.uk",
+  "industries": [],
+  "events": [
+    {
+      "title": "BNSL Breakfast Networking",
+      "titleMatch": "BNSL Breakfast Networking",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://businessnetworkingleicestershire.co.uk/wp-content/uploads/2019/09/ullesthorpe.jpg",
+      "description": "Weekly breakfast networking with Business Networking South Leicestershire at Ullesthorpe Court Hotel. A professional network that does not pressure members for leads each meeting — so conversations stay useful and relationships grow naturally.\n\nThursdays 7:00–9:00am. Joining fee £55 with a monthly standing order of £55 covering breakfasts and member benefits. Contact info@businessnetworkingleicestershire.co.uk to visit.",
+      "priceLabel": "From £55/month",
+      "bookingUrl": "info@businessnetworkingleicestershire.co.uk",
+      "venue": "Ullesthorpe Court Hotel",
+      "addressLine1": "Frolesworth Road, Ullesthorpe",
+      "city": "Lutterworth",
+      "postcode": "LE17 5BZ",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2026-12-17",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2026-12-24",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2026-12-31",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-01-07",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-01-14",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-01-21",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-01-28",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-02-04",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-02-11",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-02-18",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-02-25",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-03-04",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-03-11",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-03-18",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        },
+        {
+          "day": "2027-03-25",
+          "start": "07:00:00",
+          "end": "09:00:00",
+          "url": "info@businessnetworkingleicestershire.co.uk"
+        }
+      ]
+    }
+  ]
+}

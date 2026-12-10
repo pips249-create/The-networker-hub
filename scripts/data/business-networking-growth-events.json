@@ -1,0 +1,49 @@
+{
+  "organiserName": "Business Networking and Growth",
+  "website": "https://www.meetup.com/business-networking-and-growth/",
+  "description": "Business Networking and Growth helps small business owners, self-employed professionals and entrepreneurs share ideas and build supportive relationships in a relaxed social setting in London.",
+  "logoUrl": "https://secure.meetupstatic.com/photos/event/1/2/c/f/600_507424815.jpeg",
+  "industries": [],
+  "events": [
+    {
+      "title": "The How, What and When Guide to Tax and your Business",
+      "titleMatch": "The How, What and When Guide",
+      "eventType": "Seminar",
+      "eventFormat": "In person",
+      "imageUrl": "https://secure.meetupstatic.com/photos/event/1/2/c/f/600_507424815.jpeg",
+      "description": "FREE practical tax session for anyone setting up or newly running a business \u2014 VAT, National Insurance, business structure, deductible expenses and dealing with HMRC. Led by Peter Evans, Tax Director of Pink Accounting Resources Ltd (former Tax Inspector).\n\nNot a general networking event for other professionals. Registration 6:00pm, presentation 6:15pm, Q&A and networking to 8:30pm. Book via Meetup.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.meetup.com/business-networking-and-growth/",
+      "venue": "Montague Room at Anglo Monticello House",
+      "addressLine1": "45 Russell Square",
+      "city": "London",
+      "postcode": "WC1B 4JP",
+      "dates": [
+        {
+          "day": "2027-02-09",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://www.meetup.com/business-networking-and-growth/"
+        },
+        {
+          "day": "2027-04-13",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://www.meetup.com/business-networking-and-growth/"
+        },
+        {
+          "day": "2027-06-08",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://www.meetup.com/business-networking-and-growth/"
+        },
+        {
+          "day": "2027-08-10",
+          "start": "18:00:00",
+          "end": "20:30:00",
+          "url": "https://www.meetup.com/business-networking-and-growth/"
+        }
+      ]
+    }
+  ]
+}

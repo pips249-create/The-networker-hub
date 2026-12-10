@@ -181,6 +181,7 @@ const NEARBY_PLACES = {
   cardiff: ['newport', 'swansea', 'bristol'],
   newcastle: ['sunderland', 'durham', 'gateshead', 'middlesbrough'],
   sheffield: ['rotherham', 'barnsley', 'doncaster', 'leeds'],
+  york: ['leeds', 'harrogate', 'scarborough', 'hull', 'yorkshire'],
   nottingham: ['derby', 'leicester', 'lincoln'],
   warrington: ['chester', 'manchester', 'liverpool', 'wigan'],
   wrexham: ['chester', 'ellesmere port', 'shrewsbury'],

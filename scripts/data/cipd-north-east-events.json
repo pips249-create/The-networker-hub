@@ -1,0 +1,36 @@
+{
+  "organiserName": "CIPD North East of England Branch",
+  "website": "https://www.eventbrite.co.uk/o/cipd-north-east-of-england-branch-7903169624",
+  "description": "CIPD North East of England Branch runs networking and learning events for people professionals across the North East.",
+  "logoUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198775440%2F2943284032841%2F1%2Foriginal.20261127-092957",
+  "industries": [
+    "HR"
+  ],
+  "events": [
+    {
+      "title": "Design to delivery: Preparing your wellbeing strategy for the future",
+      "titleMatch": "Design to delivery: Preparin",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198775440%2F2943284032841%2F1%2Foriginal.20261127-092957",
+      "description": "Joining instructions\n\nGuest speakers\nSome events may include external speakers. Any views or opinions expressed are those of the speaker and do not necessarily reflect the views of the CIPD.\n\nJoining instructions\nYou'll receive your joining instructions again before the event, along with a reminder shortly before the session starts.\n\nRecording\nSome sessions may be recorded so that they can be shared with members who are unable to attend live. If a session is being recorded, we'll let you know at the start of the event.\n\nAccessibility and reasonable adjustments\nIf you require any reasonable adjustments to support your participation, please contact us and we'll do our best to accommodate your needs.",
+      "priceLabel": "Free",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/design-to-delivery-preparing-your-wellbeing-strategy-for-the-future-tickets-2005528877861",
+      "venue": "Delta Hotels Newcastle Gateshead",
+      "addressLine1": "Marconi Way",
+      "city": "Metrocentre",
+      "postcode": "NE11 9XF",
+      "industries": [
+        "HR"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-19",
+          "start": "09:00:00",
+          "end": "12:00:00",
+          "url": "https://www.eventbrite.co.uk/e/design-to-delivery-preparing-your-wellbeing-strategy-for-the-future-tickets-2005528877861"
+        }
+      ]
+    }
+  ]
+}

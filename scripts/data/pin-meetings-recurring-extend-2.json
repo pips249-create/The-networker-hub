@@ -1,0 +1,1184 @@
+{
+  "organiserName": "PIN (Property Investors Network)",
+  "organiserId": "3c700aea-1f06-4048-ba84-c2fae9874978",
+  "website": "https://pin.co.uk/",
+  "email": "hello@pin.co.uk",
+  "phone": "01212282223",
+  "description": "The property investors network (pin) runs 30+ local monthly meetings across the UK plus national events \u2014 connecting property investors with knowledge, support and opportunities.",
+  "logoUrl": "https://pin.co.uk/wp-content/uploads/2025/03/pin-Meetings-SEO-GFX.png",
+  "industries": [
+    "Property"
+  ],
+  "events": [
+    {
+      "title": "pin Meeting \u2014 Kent",
+      "titleMatch": "pin Meeting \u2014 Kent",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-kent.jpg",
+      "description": "Local pin Meeting in Kent \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/kent/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/kent/",
+      "venue": "The Moat at Wrotham",
+      "city": "Sevenoaks",
+      "postcode": "TN15 7RJ",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-07",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-02-04",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-03-04",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-04-01",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-05-06",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-06-03",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-07-01",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-08-05",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-09-02",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-10-07",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-11-04",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        },
+        {
+          "day": "2027-12-02",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/kent/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Leeds",
+      "titleMatch": "pin Meeting \u2014 Leeds",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-leeds.jpg",
+      "description": "Local pin Meeting in Leeds \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/leeds/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/leeds/",
+      "venue": "The White House",
+      "city": "Leeds",
+      "postcode": "LS8 2JU",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        },
+        {
+          "day": "2027-02-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        },
+        {
+          "day": "2027-03-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        },
+        {
+          "day": "2027-04-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        },
+        {
+          "day": "2027-05-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        },
+        {
+          "day": "2027-06-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        },
+        {
+          "day": "2027-07-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        },
+        {
+          "day": "2027-08-24",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        },
+        {
+          "day": "2027-09-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        },
+        {
+          "day": "2027-10-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        },
+        {
+          "day": "2027-11-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        },
+        {
+          "day": "2027-12-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/leeds/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Lincoln",
+      "titleMatch": "pin Meeting \u2014 Lincoln",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-lincoln.jpg",
+      "description": "Local pin Meeting in Lincoln \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/lincoln/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/lincoln/",
+      "venue": "The Bentley Hotel & Spa",
+      "city": "Lincoln",
+      "postcode": "LN6 9NH",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        },
+        {
+          "day": "2027-02-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        },
+        {
+          "day": "2027-03-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        },
+        {
+          "day": "2027-04-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        },
+        {
+          "day": "2027-05-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        },
+        {
+          "day": "2027-06-24",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        },
+        {
+          "day": "2027-07-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        },
+        {
+          "day": "2027-08-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        },
+        {
+          "day": "2027-09-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        },
+        {
+          "day": "2027-10-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        },
+        {
+          "day": "2027-11-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        },
+        {
+          "day": "2027-12-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/lincoln/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Liverpool",
+      "titleMatch": "pin Meeting \u2014 Liverpool",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-liverpool.jpg",
+      "description": "Local pin Meeting in Liverpool \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/liverpool/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/liverpool/",
+      "venue": "The Lake House",
+      "city": "Liverpool",
+      "postcode": "L22 1RR",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        },
+        {
+          "day": "2027-02-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        },
+        {
+          "day": "2027-03-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        },
+        {
+          "day": "2027-04-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        },
+        {
+          "day": "2027-05-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        },
+        {
+          "day": "2027-06-24",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        },
+        {
+          "day": "2027-07-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        },
+        {
+          "day": "2027-08-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        },
+        {
+          "day": "2027-09-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        },
+        {
+          "day": "2027-10-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        },
+        {
+          "day": "2027-11-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        },
+        {
+          "day": "2027-12-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/liverpool/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Manchester",
+      "titleMatch": "pin Meeting \u2014 Manchester",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-manchester.jpg",
+      "description": "Local pin Meeting in Manchester \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/manchester/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/manchester/",
+      "venue": "Priory Garden Function Suite, Sale Conservative Club",
+      "city": "Manchester",
+      "postcode": "M33 2NG",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        },
+        {
+          "day": "2027-02-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        },
+        {
+          "day": "2027-03-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        },
+        {
+          "day": "2027-04-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        },
+        {
+          "day": "2027-05-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        },
+        {
+          "day": "2027-06-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        },
+        {
+          "day": "2027-07-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        },
+        {
+          "day": "2027-08-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        },
+        {
+          "day": "2027-09-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        },
+        {
+          "day": "2027-10-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        },
+        {
+          "day": "2027-11-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        },
+        {
+          "day": "2027-12-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/manchester/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Milton Keynes",
+      "titleMatch": "pin Meeting \u2014 Milton Keynes",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-milton-keynes.jpg",
+      "description": "Local pin Meeting in Milton Keynes \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/milton-keynes/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/milton-keynes/",
+      "venue": "The Wavendon Arms",
+      "city": "Milton Keynes",
+      "postcode": "MK17 8LJ",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        },
+        {
+          "day": "2027-02-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        },
+        {
+          "day": "2027-03-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        },
+        {
+          "day": "2027-04-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        },
+        {
+          "day": "2027-05-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        },
+        {
+          "day": "2027-06-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        },
+        {
+          "day": "2027-07-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        },
+        {
+          "day": "2027-08-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        },
+        {
+          "day": "2027-09-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        },
+        {
+          "day": "2027-10-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        },
+        {
+          "day": "2027-11-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        },
+        {
+          "day": "2027-12-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/milton-keynes/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Northampton",
+      "titleMatch": "pin Meeting \u2014 Northampton",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-northampton.jpg",
+      "description": "Local pin Meeting in Northampton \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/northampton/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/northampton/",
+      "venue": "The Wig & Walnut",
+      "city": "Northampton",
+      "postcode": "NN4 5DP",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-07",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        },
+        {
+          "day": "2027-02-04",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        },
+        {
+          "day": "2027-03-04",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        },
+        {
+          "day": "2027-04-01",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        },
+        {
+          "day": "2027-05-06",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        },
+        {
+          "day": "2027-06-03",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        },
+        {
+          "day": "2027-07-01",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        },
+        {
+          "day": "2027-08-05",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        },
+        {
+          "day": "2027-09-02",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        },
+        {
+          "day": "2027-10-07",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        },
+        {
+          "day": "2027-11-04",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        },
+        {
+          "day": "2027-12-02",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/northampton/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Nottingham",
+      "titleMatch": "pin Meeting \u2014 Nottingham",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-nottingham.jpg",
+      "description": "Local pin Meeting in Nottingham \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/nottingham/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/nottingham/",
+      "venue": "Punch Bowl - Ember Inns",
+      "city": "Nottingham",
+      "postcode": "NG3 6HG",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        },
+        {
+          "day": "2027-02-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        },
+        {
+          "day": "2027-03-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        },
+        {
+          "day": "2027-04-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        },
+        {
+          "day": "2027-05-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        },
+        {
+          "day": "2027-06-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        },
+        {
+          "day": "2027-07-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        },
+        {
+          "day": "2027-08-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        },
+        {
+          "day": "2027-09-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        },
+        {
+          "day": "2027-10-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        },
+        {
+          "day": "2027-11-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        },
+        {
+          "day": "2027-12-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/nottingham/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Oxfordshire",
+      "titleMatch": "pin Meeting \u2014 Oxfordshire",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-oxfordshire.jpg",
+      "description": "Local pin Meeting in Oxfordshire \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/oxfordshire/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/oxfordshire/",
+      "venue": "The Blue Boar",
+      "city": "Witney",
+      "postcode": "OX28 6BH",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        },
+        {
+          "day": "2027-02-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        },
+        {
+          "day": "2027-03-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        },
+        {
+          "day": "2027-04-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        },
+        {
+          "day": "2027-05-18",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        },
+        {
+          "day": "2027-06-15",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        },
+        {
+          "day": "2027-07-20",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        },
+        {
+          "day": "2027-08-17",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        },
+        {
+          "day": "2027-09-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        },
+        {
+          "day": "2027-10-19",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        },
+        {
+          "day": "2027-11-16",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        },
+        {
+          "day": "2027-12-21",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/oxfordshire/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Reading",
+      "titleMatch": "pin Meeting \u2014 Reading",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-reading.jpg",
+      "description": "Local pin Meeting in Reading \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/reading/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/reading/",
+      "venue": "Holiday Inn Reading",
+      "city": "Reading",
+      "postcode": "RG41 5TS",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        },
+        {
+          "day": "2027-02-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        },
+        {
+          "day": "2027-03-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        },
+        {
+          "day": "2027-04-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        },
+        {
+          "day": "2027-05-11",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        },
+        {
+          "day": "2027-06-08",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        },
+        {
+          "day": "2027-07-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        },
+        {
+          "day": "2027-08-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        },
+        {
+          "day": "2027-09-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        },
+        {
+          "day": "2027-10-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        },
+        {
+          "day": "2027-11-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        },
+        {
+          "day": "2027-12-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/reading/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Sheffield",
+      "titleMatch": "pin Meeting \u2014 Sheffield",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-sheffield.jpg",
+      "description": "Local pin Meeting in Sheffield \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/sheffield/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/sheffield/",
+      "venue": "The Red Lion Hotel",
+      "city": "Sheffield",
+      "postcode": "S26 1DJ",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        },
+        {
+          "day": "2027-02-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        },
+        {
+          "day": "2027-03-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        },
+        {
+          "day": "2027-04-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        },
+        {
+          "day": "2027-05-12",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        },
+        {
+          "day": "2027-06-09",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        },
+        {
+          "day": "2027-07-14",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        },
+        {
+          "day": "2027-08-11",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        },
+        {
+          "day": "2027-09-08",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        },
+        {
+          "day": "2027-10-13",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        },
+        {
+          "day": "2027-11-10",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        },
+        {
+          "day": "2027-12-08",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/sheffield/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 Swindon",
+      "titleMatch": "pin Meeting \u2014 Swindon",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://propertyinvestorsnetwork.co.uk/wp-content/uploads/2024/10/pin-meeting-location-swindon.jpg",
+      "description": "Local pin Meeting in Swindon \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/swindon/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/swindon/",
+      "venue": "The Tawny Owl",
+      "city": "Swindon",
+      "postcode": "SN25 1WP",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        },
+        {
+          "day": "2027-02-24",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        },
+        {
+          "day": "2027-03-24",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        },
+        {
+          "day": "2027-04-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        },
+        {
+          "day": "2027-05-26",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        },
+        {
+          "day": "2027-06-23",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        },
+        {
+          "day": "2027-07-28",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        },
+        {
+          "day": "2027-08-25",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        },
+        {
+          "day": "2027-09-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        },
+        {
+          "day": "2027-10-27",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        },
+        {
+          "day": "2027-11-24",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        },
+        {
+          "day": "2027-12-22",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/swindon/"
+        }
+      ]
+    },
+    {
+      "title": "pin Meeting \u2014 The Solent",
+      "titleMatch": "pin Meeting \u2014 The Solent",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://pin.co.uk/wp-content/uploads/2025/03/pin-Meetings-SEO-GFX.png",
+      "description": "Local pin Meeting in The Solent \u2014 connect with property investors, hear expert speakers and grow your network.\n\nRegistration from 6:00pm; meeting typically 6:45\u20139:00pm. \u00a330 (inc. VAT) per person. Book via https://pin.co.uk/meetings/thesolent/",
+      "priceLabel": "\u00a330",
+      "bookingUrl": "https://pin.co.uk/meetings/thesolent/",
+      "venue": "Wickham Park Golf Club",
+      "city": "Fareham",
+      "postcode": "PO17 5PJ",
+      "industries": [
+        "Property"
+      ],
+      "dates": [
+        {
+          "day": "2027-01-05",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        },
+        {
+          "day": "2027-02-02",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        },
+        {
+          "day": "2027-03-02",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        },
+        {
+          "day": "2027-04-06",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        },
+        {
+          "day": "2027-05-04",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        },
+        {
+          "day": "2027-06-01",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        },
+        {
+          "day": "2027-07-06",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        },
+        {
+          "day": "2027-08-03",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        },
+        {
+          "day": "2027-09-07",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        },
+        {
+          "day": "2027-10-05",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        },
+        {
+          "day": "2027-11-02",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        },
+        {
+          "day": "2027-12-07",
+          "start": "18:00:00",
+          "end": "21:00:00",
+          "url": "https://pin.co.uk/meetings/thesolent/"
+        }
+      ]
+    }
+  ]
+}

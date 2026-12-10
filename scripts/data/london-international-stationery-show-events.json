@@ -1,0 +1,32 @@
+{
+  "organiserName": "London International Stationery Show",
+  "website": "https://www.stationeryshowlondon.co.uk/",
+  "description": "The unmissable trade event for stationery and gift retailers — writing and paper products from around the world under one roof at the Business Design Centre.",
+  "logoUrl": "https://www.stationeryshowlondon.co.uk/images/logos/original/default-1.webp",
+  "industries": [],
+  "events": [
+    {
+      "title": "London International Stationery Show 2027",
+      "titleMatch": "London International Stationery Show",
+      "eventType": "Exhibition",
+      "eventFormat": "In person",
+      "imageUrl": "https://www.stationeryshowlondon.co.uk/images/block_image/original/londonstationeryshow-1.webp",
+      "description": "London International Stationery Show is the unmissable event for stationery and gift retailers, featuring the biggest selection of writing and paper products from around the world, all under one roof.\n\nAlongside hundreds of brands showing thousands of products, the show curates features so visitors can enjoy an insightful trade day — including talks, workshops and discovery spaces.\n\nBusiness Design Centre, London · 11–12 May 2027. Free visitor registration via the official Register link.",
+      "priceLabel": "Free to register",
+      "bookingUrl": "https://eventdata.uk/Visitor/LondonStationeryShow2026.aspx",
+      "venue": "Business Design Centre",
+      "addressLine1": "52 Upper Street",
+      "city": "London",
+      "postcode": "N1 0QH",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-05-11",
+          "start": "09:30:00",
+          "end": "2027-05-12T17:00:00",
+          "url": "https://eventdata.uk/Visitor/LondonStationeryShow2026.aspx"
+        }
+      ]
+    }
+  ]
+}

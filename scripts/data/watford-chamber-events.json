@@ -1,0 +1,202 @@
+{
+  "organiserName": "Watford & West Herts Chamber of Commerce",
+  "organiserId": "2a125fa0-5c41-4718-8964-d79ca97833cd",
+  "website": "https://www.watfordchamber.co.uk/",
+  "email": "info@watford-chamber.co.uk",
+  "phone": "01923442442",
+  "description": "Watford & West Herts Chamber of Commerce supports local businesses with networking, advocacy and growth — including Chamber Connective mornings, community evenings and member meets across Watford, Bushey and Croxley.",
+  "logoUrl": "https://assets.nationbuilder.com/w3rt/sites/5/meta_images/original/Chamber_Powered_by_Civitas_Light.png",
+  "industries": [],
+  "events": [
+    {
+      "title": "Entrepreneurs Circle Livestream – Your Best Year Yet Watch Party",
+      "titleMatch": "Entrepreneurs Circle Livestream",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://assets.nationbuilder.com/w3rt/pages/14996/meta_images/original/ybywc.jpg",
+      "description": "Member-run Entrepreneurs Circle livestream watch party — Your Best Year Yet — at Allum Manor House, Borehamwood. Join fellow entrepreneurs for a full-day screening and discussion.\n\nTickets £20. Book via the Chamber events page.",
+      "priceLabel": "£20",
+      "bookingUrl": "https://www.watfordchamber.co.uk/entrepreneurs_circle_livestream_your_best_year_yet_watch_party",
+      "venue": "Allum Manor House",
+      "addressLine1": "Allum Lane",
+      "city": "Borehamwood",
+      "postcode": "WD6 3PJ",
+      "dates": [
+        { "day": "2026-12-14", "start": "09:30:00", "end": "16:30:00", "url": "https://www.watfordchamber.co.uk/entrepreneurs_circle_livestream_your_best_year_yet_watch_party" }
+      ]
+    },
+    {
+      "title": "Quizmas Curry Night",
+      "titleMatch": "Quizmas Curry Night",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://assets.nationbuilder.com/w3rt/pages/15557/meta_images/original/image.png",
+      "description": "Quizmas Curry Night at the Sir Elton John Suite, Vicarage Road Stadium — teams of 6 with a welcome drink, dinner and quiz entry.\n\n£40 per person. Doors 6:30pm. Book via the Chamber events page.",
+      "priceLabel": "£40",
+      "bookingUrl": "https://www.watfordchamber.co.uk/quizmas_curry_night_20261216",
+      "venue": "Sir Elton John Suite, Vicarage Road Stadium",
+      "addressLine1": "Vicarage Road",
+      "city": "Watford",
+      "postcode": "WD18 0ER",
+      "dates": [
+        { "day": "2026-12-16", "start": "18:30:00", "end": "22:30:00", "url": "https://www.watfordchamber.co.uk/quizmas_curry_night_20261216" }
+      ]
+    },
+    {
+      "title": "Chamber Connective at Metropolitan Bushey",
+      "titleMatch": "Chamber Connective at Metropol",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://assets.nationbuilder.com/w3rt/pages/15227/meta_images/original/Chamber_Connective_Dunnings_Jan_26_smiles.jpg",
+      "description": "Morning Chamber Connective networking at Metropolitan Bushey — coffee, conversation and connections with Watford & West Herts Chamber members and guests.\n\nNon-members £15; members free (login required). 10:00am–12:00pm.",
+      "priceLabel": "From £15",
+      "bookingUrl": "https://www.watfordchamber.co.uk/chamber_connective_20270113",
+      "venue": "Metropolitan Bushey",
+      "city": "Bushey",
+      "postcode": "WD23 2TR",
+      "dates": [
+        { "day": "2027-01-13", "start": "10:00:00", "end": "12:00:00", "url": "https://www.watfordchamber.co.uk/chamber_connective_20270113" }
+      ]
+    },
+    {
+      "title": "Croxley Connective",
+      "titleMatch": "Croxley Connect",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://assets.nationbuilder.com/w3rt/pages/15232/meta_images/original/Croxley_Connective_Oct_26_cx2.jpg",
+      "description": "Croxley Connective morning networking at The Hive Cafe, Croxley Business Park — informal introductions for businesses based around Croxley Park and beyond.\n\nNon-members £15; members free. 10:00am–12:00pm. Book via watfordchamber.co.uk.",
+      "priceLabel": "From £15",
+      "bookingUrl": "https://www.watfordchamber.co.uk/croxley_connect_20270120",
+      "venue": "The Hive Cafe, Croxley Business Park",
+      "city": "Croxley",
+      "postcode": "WD18 8YA",
+      "dates": [
+        { "day": "2027-01-20", "start": "10:00:00", "end": "12:00:00", "url": "https://www.watfordchamber.co.uk/croxley_connect_20270120" },
+        { "day": "2027-03-10", "start": "10:00:00", "end": "12:00:00", "url": "https://www.watfordchamber.co.uk/croxley_connect_20270310" },
+        { "day": "2027-06-16", "start": "10:00:00", "end": "12:00:00", "url": "https://www.watfordchamber.co.uk/croxley_connect_20270616" },
+        { "day": "2027-10-20", "start": "10:00:00", "end": "12:00:00", "url": "https://www.watfordchamber.co.uk/croxley_connect_20271020" }
+      ]
+    },
+    {
+      "title": "Communities Connect at Dunnings",
+      "titleMatch": "Communities Connect at Dunn",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://assets.nationbuilder.com/w3rt/pages/15362/meta_images/original/452954727_913266804174126_6974177501017186364_n.jpg",
+      "description": "Communities Connect evening networking at Dunnings II on The Parade, Watford — bringing local businesses and community partners together.\n\n4:00pm–6:00pm. Register via the Chamber events page.",
+      "priceLabel": "See website",
+      "bookingUrl": "https://www.watfordchamber.co.uk/communities_connect_january_2027",
+      "venue": "Dunnings II",
+      "addressLine1": "76 The Parade",
+      "city": "Watford",
+      "postcode": "WD17 1AW",
+      "dates": [
+        { "day": "2027-01-27", "start": "16:00:00", "end": "18:00:00", "url": "https://www.watfordchamber.co.uk/communities_connect_january_2027" },
+        { "day": "2027-03-31", "start": "16:00:00", "end": "18:00:00", "url": "https://www.watfordchamber.co.uk/communities_connect_march_2027" }
+      ]
+    },
+    {
+      "title": "Herts Care Connect Launch",
+      "titleMatch": "Herts Care Connect Launch",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://assets.nationbuilder.com/w3rt/sites/5/meta_images/original/Chamber_Powered_by_Civitas_Light.png",
+      "description": "Launch of Herts Care Connect at Bushey House Care Home (Barchester) — networking for care-sector professionals and local businesses.\n\n4:00pm–6:00pm. Exhibition stalls available at £15. Book via the Chamber events page.",
+      "priceLabel": "See website",
+      "bookingUrl": "https://www.watfordchamber.co.uk/herts_care_connect_launch_20270128",
+      "venue": "Bushey House Care Home (Barchester)",
+      "addressLine1": "57-59 High Street",
+      "city": "Bushey",
+      "postcode": "WD23 1QN",
+      "dates": [
+        { "day": "2027-01-28", "start": "16:00:00", "end": "18:00:00", "url": "https://www.watfordchamber.co.uk/herts_care_connect_launch_20270128" }
+      ]
+    },
+    {
+      "title": "Chamber Connective at TopGolf Watford",
+      "titleMatch": "Chamber Connective at TopGolf",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://assets.nationbuilder.com/w3rt/pages/15228/meta_images/original/434210184_828258972674910_3347621478483360540_n.jpg",
+      "description": "Chamber Connective morning at TopGolf Watford — informal networking with a sporting twist for Chamber members and guests.\n\nNon-members £15; members free. 10:00am–12:00pm.",
+      "priceLabel": "From £15",
+      "bookingUrl": "https://www.watfordchamber.co.uk/chamber_connective_at_topgolf_watford_20270129",
+      "venue": "TopGolf Watford",
+      "city": "Watford",
+      "postcode": "WD24 7AB",
+      "dates": [
+        { "day": "2027-01-29", "start": "10:00:00", "end": "12:00:00", "url": "https://www.watfordchamber.co.uk/chamber_connective_at_topgolf_watford_20270129" }
+      ]
+    },
+    {
+      "title": "Chamber Connective — Venue TBC",
+      "titleMatch": "Chamber Connective — Venue",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://assets.nationbuilder.com/w3rt/pages/15231/meta_images/original/Watford_Connective_-_6_Feb_26-20.jpg",
+      "description": "Morning Chamber Connective networking from Watford & West Herts Chamber of Commerce. Venue confirmed closer to each date.\n\nNon-members £15; members free. 10:00am–12:00pm. Book via watfordchamber.co.uk.",
+      "priceLabel": "From £15",
+      "bookingUrl": "https://www.watfordchamber.co.uk/chamber_connective_20270210",
+      "venue": "Venue to be confirmed",
+      "city": "Watford",
+      "postcode": "WD18 9QD",
+      "dates": [
+        { "day": "2027-02-10", "start": "10:00:00", "end": "12:00:00", "url": "https://www.watfordchamber.co.uk/chamber_connective_20270210" },
+        { "day": "2027-02-26", "start": "10:00:00", "end": "12:00:00", "url": "https://www.watfordchamber.co.uk/chamber_connective_20270226" }
+      ]
+    },
+    {
+      "title": "Member Meets @ The Met",
+      "titleMatch": "Member Meets @ The Met",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://assets.nationbuilder.com/w3rt/pages/15247/meta_images/original/member_meets_coffee.jpg",
+      "description": "Members-only morning coffee meet at Metropolitan Bushey — a relaxed chance for Chamber members to catch up and make introductions.\n\n9:30am–11:00am. Members only — book via the Chamber events page.",
+      "priceLabel": "Members only",
+      "bookingUrl": "https://www.watfordchamber.co.uk/member_meets_at_the_met_20270218",
+      "venue": "Metropolitan Bushey",
+      "city": "Bushey",
+      "postcode": "WD23 2TR",
+      "dates": [
+        { "day": "2027-02-18", "start": "09:30:00", "end": "11:00:00", "url": "https://www.watfordchamber.co.uk/member_meets_at_the_met_20270218" },
+        { "day": "2027-04-15", "start": "09:30:00", "end": "11:00:00", "url": "https://www.watfordchamber.co.uk/member_meets_at_the_met_20270415" },
+        { "day": "2027-06-17", "start": "09:30:00", "end": "11:00:00", "url": "https://www.watfordchamber.co.uk/member_meets_at_the_met_20270617" },
+        { "day": "2027-08-19", "start": "09:30:00", "end": "11:00:00", "url": "https://www.watfordchamber.co.uk/member_meets_at_the_met_20270819" },
+        { "day": "2027-10-21", "start": "09:30:00", "end": "11:00:00", "url": "https://www.watfordchamber.co.uk/member_meets_at_the_met_20271021" }
+      ]
+    },
+    {
+      "title": "Float Your Boat",
+      "titleMatch": "Float Your Boat",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://assets.nationbuilder.com/w3rt/pages/15229/meta_images/original/1699283074053.jpg",
+      "description": "Float Your Boat — Chamber networking afloat with Waterways Experiences in Hemel Hempstead. A sociable afternoon on the water for members and guests.\n\nNon-members £32; members £25. 12:00pm–4:00pm.",
+      "priceLabel": "From £25",
+      "bookingUrl": "https://www.watfordchamber.co.uk/float_your_boat_20270520",
+      "venue": "Waterways Experiences",
+      "city": "Hemel Hempstead",
+      "postcode": "HP3 9TE",
+      "dates": [
+        { "day": "2027-05-20", "start": "12:00:00", "end": "16:00:00", "url": "https://www.watfordchamber.co.uk/float_your_boat_20270520" },
+        { "day": "2027-09-30", "start": "12:00:00", "end": "16:00:00", "url": "https://www.watfordchamber.co.uk/float_your_boat_20270930" }
+      ]
+    },
+    {
+      "title": "Communities Connect at Woodoaks Farm",
+      "titleMatch": "Communities Connect at Wood",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://assets.nationbuilder.com/w3rt/pages/15364/meta_images/original/452954727_913266804174126_6974177501017186364_n.jpg",
+      "description": "Communities Connect evening at Woodoaks Farm, Rickmansworth — networking for local businesses and community partners in a countryside setting.\n\n4:00pm–6:00pm. Register via the Chamber events page.",
+      "priceLabel": "See website",
+      "bookingUrl": "https://www.watfordchamber.co.uk/communities_connect_may_2027",
+      "venue": "Woodoaks Farm",
+      "city": "Rickmansworth",
+      "postcode": "WD3 9XQ",
+      "dates": [
+        { "day": "2027-05-26", "start": "16:00:00", "end": "18:00:00", "url": "https://www.watfordchamber.co.uk/communities_connect_may_2027" }
+      ]
+    }
+  ]
+}

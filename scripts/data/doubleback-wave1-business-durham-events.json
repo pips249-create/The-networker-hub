@@ -1,0 +1,78 @@
+{
+  "organiserName": "Business Durham",
+  "website": "https://www.businessdurham.co.uk/regional-business-events",
+  "description": "Regional business events and networking for County Durham.",
+  "logoUrl": "https://static.wixstatic.com/media/6daa11_9ca73f89149247abb744e05fb71b7770~mv2.jpeg/v1/fill/w_1600,h_2400,al_c,q_90/6daa11_9ca73f89149247abb744e05fb71b7770~mv2.jpeg",
+  "industries": [],
+  "events": [
+    {
+      "title": "Business Durham Drop-In in Stanhope",
+      "titleMatch": "Business Durham Drop-In in S",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://static.wixstatic.com/media/6daa11_9ca73f89149247abb744e05fb71b7770~mv2.jpeg/v1/fill/w_1600,h_2400,al_c,q_90/6daa11_9ca73f89149247abb744e05fb71b7770~mv2.jpeg",
+      "description": "Are you considering starting a business or growing your existing business?\n\nJoin Business Durham at The Durham Dales Centre, Stanhope, to find out more about the support available through the North East Rural Growth Programme (NERGP) and wider Business Durham services.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://static.parastorage.com/services/events-details-page/1.1147.0/client-viewer/tickets-picker.chunk.min.css",
+      "venue": "Durham Dales Centre",
+      "addressLine1": "Castle Gardens, Stanhope, Bishop Auckland , UK",
+      "city": "",
+      "postcode": "DL13 2FJ",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2026-12-17",
+          "start": "09:30:00",
+          "end": "12:00:00",
+          "url": "https://static.parastorage.com/services/events-details-page/1.1147.0/client-viewer/tickets-picker.chunk.min.css"
+        }
+      ]
+    },
+    {
+      "title": "Business North East Festival Launch",
+      "titleMatch": "Business North East Festival",
+      "eventType": "Conference",
+      "eventFormat": "In person",
+      "imageUrl": "https://static.wixstatic.com/media/069248_9661aea8c3c940a6b71aff8897859bba~mv2.webp/v1/fill/w_1880,h_940,al_c/069248_9661aea8c3c940a6b71aff8897859bba~mv2.webp",
+      "description": "Make your 2027 business goals a reality!",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://www.eventbrite.co.uk/e/business-north-east-festival-launch-tickets-2003651722238?aff=CampaignLandingPage",
+      "venue": "The Glasshouse International Centre for",
+      "addressLine1": "St Mary's Square, Gateshead , UK",
+      "city": "",
+      "postcode": "NE8 2JR",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-20",
+          "start": "08:45:00",
+          "end": "16:45:00",
+          "url": "https://www.eventbrite.co.uk/e/business-north-east-festival-launch-tickets-2003651722238?aff=CampaignLandingPage"
+        }
+      ]
+    },
+    {
+      "title": "East Durham Business Network Meeting 26th Jan 2027",
+      "titleMatch": "East Durham Business Network",
+      "eventType": "Meeting",
+      "eventFormat": "In person",
+      "imageUrl": "https://static.wixstatic.com/media/6daa11_5c96437711e441af9abd472cb4815ab0~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85/6daa11_5c96437711e441af9abd472cb4815ab0~mv2.jpg",
+      "description": "Come along to the East Durham Business Network to make new contacts and grow your business.",
+      "priceLabel": "See listing",
+      "bookingUrl": "https://static.parastorage.com/services/events-details-page/1.1145.0/client-viewer/tickets-picker.chunk.min.css",
+      "venue": "The Grove Bistro",
+      "addressLine1": "East Durham College, Peterlee Campus, Willerby Grove,",
+      "city": "",
+      "postcode": "SR8 2RN",
+      "industries": [],
+      "dates": [
+        {
+          "day": "2027-01-26",
+          "start": "08:30:00",
+          "end": "10:30:00",
+          "url": "https://static.parastorage.com/services/events-details-page/1.1145.0/client-viewer/tickets-picker.chunk.min.css"
+        }
+      ]
+    }
+  ]
+}
