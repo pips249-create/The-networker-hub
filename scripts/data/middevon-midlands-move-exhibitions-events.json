@@ -1,0 +1,1297 @@
+{
+  "organisers": [
+    {
+      "organiserName": "Mid Devon Network",
+      "organiserId": "5f5ff47f-b241-426d-bc7f-d2fe947089d9",
+      "website": "https://www.middevonnetwork.co.uk/",
+      "email": "info@middevonnetwork.co.uk",
+      "description": "Mid Devon Network runs fortnightly early-morning networking breakfasts in Crediton and Tiverton for local business owners and professionals — open to members and guests.",
+      "logoUrl": "https://www.middevonnetwork.co.uk/uploads/mdn-2025-logo1.jpg",
+      "events": [
+        {
+          "title": "Mid Devon Networking Breakfast — Crediton",
+          "titleMatch": "Mid Devon Networking Breakfast — Crediton",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.middevonnetwork.co.uk/uploads/mdn-2025-logo1.jpg",
+          "description": "Come along to a Mid Devon Networking Breakfast at The Ship Hotel in Crediton, whether as a member or a guest. Make new contacts and bring in new customers over an early breakfast.\n\n7:15am for a 7:30am start, finishing around 9:00am. £15. Book via middevonnetwork.co.uk.",
+          "priceLabel": "£15",
+          "bookingUrl": "https://www.middevonnetwork.co.uk/meetings",
+          "venue": "The Ship Hotel",
+          "addressLine1": "132 High Street",
+          "city": "Crediton",
+          "postcode": "EX17 3LQ",
+          "dates": [
+            {
+              "day": "2027-01-06",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/06-01-2027-crediton"
+            },
+            {
+              "day": "2027-02-03",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/03-02-2027-crediton"
+            },
+            {
+              "day": "2027-03-03",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/03-03-2027-crediton"
+            },
+            {
+              "day": "2027-03-31",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/31-03-2027-crediton"
+            },
+            {
+              "day": "2027-04-14",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/14-04-2027-crediton"
+            },
+            {
+              "day": "2027-05-26",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/26-05-2027-crediton"
+            },
+            {
+              "day": "2027-06-23",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/23-06-2027-crediton"
+            },
+            {
+              "day": "2027-07-21",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/21-07-2027-crediton"
+            },
+            {
+              "day": "2027-08-18",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/18-08-2027-crediton"
+            },
+            {
+              "day": "2027-09-15",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/15-09-2027-crediton"
+            },
+            {
+              "day": "2027-10-13",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/13-10-2027-crediton"
+            },
+            {
+              "day": "2027-11-10",
+              "start": "07:15:00",
+              "end": "09:00:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/10-11-2027-crediton"
+            }
+          ]
+        },
+        {
+          "title": "Mid Devon Networking Breakfast — Tiverton",
+          "titleMatch": "Mid Devon Networking Breakfast — Tiverton",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.middevonnetwork.co.uk/uploads/mdn-2025-logo1.jpg",
+          "description": "Come along to a Mid Devon Networking Breakfast at The Hartnoll Hotel, Bolham, Tiverton — open to members and guests. Make new contacts and bring in new customers over an early breakfast.\n\n7:15am for a 7:30am start, finishing around 9:15am. £15. Book via middevonnetwork.co.uk.",
+          "priceLabel": "£15",
+          "bookingUrl": "https://www.middevonnetwork.co.uk/meetings",
+          "venue": "The Hartnoll Hotel",
+          "addressLine1": "Bolham",
+          "city": "Tiverton",
+          "postcode": "EX16 7RA",
+          "dates": [
+            {
+              "day": "2027-01-20",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/20-01-2027-bolham-tiverton"
+            },
+            {
+              "day": "2027-02-17",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/17-02-2027-bolham-tiverton"
+            },
+            {
+              "day": "2027-03-17",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/17-03-2027-bolham-tiverton"
+            },
+            {
+              "day": "2027-04-28",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/28-04-2027-bolham-tiverton"
+            },
+            {
+              "day": "2027-05-12",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/12-05-2027-bolham-tiverton"
+            },
+            {
+              "day": "2027-06-09",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/09-06-2027-bolham-tiverton"
+            },
+            {
+              "day": "2027-07-07",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/07-07-2027-bolham-tiverton"
+            },
+            {
+              "day": "2027-08-04",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/04-08-2027-bolham-tiverton"
+            },
+            {
+              "day": "2027-09-01",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/01-09-2027-bolham-tiverton"
+            },
+            {
+              "day": "2027-09-29",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/29-09-2027-bolham-tiverton"
+            },
+            {
+              "day": "2027-10-27",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/27-10-2027-bolham-tiverton"
+            },
+            {
+              "day": "2027-11-24",
+              "start": "07:15:00",
+              "end": "09:15:00",
+              "url": "https://www.middevonnetwork.co.uk/events/networking-breakfast/24-11-2027-bolham-tiverton"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Midlands Business Network",
+      "organiserId": "06c272b7-8e05-417f-9270-09898fb9c653",
+      "website": "https://themidlandsbusinessnetwork.co.uk/",
+      "email": "info@themidlandsbusinessnetwork.co.uk",
+      "phone": "01455 290746",
+      "description": "The Midlands Business Network delivers B2B exhibitions and networking across the Midlands, helping local companies connect, showcase their offer and grow market share.",
+      "logoUrl": "https://themidlandsbusinessnetwork.co.uk/wp-content/themes/midlands-business-network-2024/img/MBNlogo.png",
+      "events": [
+        {
+          "title": "The Midlands Business Network Expo — Solihull",
+          "titleMatch": "Midlands Business Network Expo — Solihull",
+          "eventType": "Exhibition",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/881579053/225639017668/1/original.20241023-143930",
+          "description": "Connect with 500+ businesses and around 80 exhibitors at The Midlands Business Network Expo — a free one-day exhibition of networking, seminars and new opportunities.\n\nWednesday 24 February 2027, 10:00–14:00 at The National Motorcycle Museum, Solihull. Free for visitors — book via Eventbrite.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://www.eventbrite.co.uk/e/the-midlands-business-network-expo-2027-tickets-2004032012697",
+          "venue": "The National Motorcycle Museum",
+          "addressLine1": "Coventry Road, Bickenhill",
+          "city": "Solihull",
+          "postcode": "B92 0EJ",
+          "dates": [
+            {
+              "day": "2027-02-24",
+              "start": "10:00:00",
+              "end": "14:00:00"
+            }
+          ]
+        },
+        {
+          "title": "Midlands Business Network Speed Networking — Solihull",
+          "titleMatch": "Speed Networking — Solihull",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/1163307323/225639017668/1/original.20251027-121929",
+          "description": "Speed networking at The Midlands Business Network Expo in Solihull — structured introductions with businesses from across the Midlands.\n\nWednesday 24 February 2027, 13:30–14:30 at The National Motorcycle Museum. £33.60 — book via Eventbrite.",
+          "priceLabel": "£33.60",
+          "bookingUrl": "https://www.eventbrite.co.uk/e/speed-networking-event-tickets-2004032587416",
+          "venue": "The National Motorcycle Museum",
+          "addressLine1": "Coventry Road, Bickenhill",
+          "city": "Solihull",
+          "postcode": "B92 0EJ",
+          "dates": [
+            {
+              "day": "2027-02-24",
+              "start": "13:30:00",
+              "end": "14:30:00"
+            }
+          ]
+        },
+        {
+          "title": "The Midlands Business Network Expo — Wolverhampton",
+          "titleMatch": "Midlands Business Network Expo — Wolverhampton",
+          "eventType": "Exhibition",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/881579053/225639017668/1/original.20241023-143930",
+          "description": "The Midlands Business Network Expo comes to Wolverhampton Racecourse — meet exhibitors, join seminars and grow your Midlands network.\n\nWednesday 12 May 2027, 10:00–14:00 at Dunstall Park. Free for visitors — book via Eventbrite.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://www.eventbrite.co.uk/e/the-midlands-business-network-expo-wolverhampton-2027-tickets-2005777624870",
+          "venue": "Wolverhampton Racecourse, Dunstall Park",
+          "addressLine1": "Gorsebrook Road",
+          "city": "Wolverhampton",
+          "postcode": "WV6 0PE",
+          "dates": [
+            {
+              "day": "2027-05-12",
+              "start": "10:00:00",
+              "end": "14:00:00"
+            }
+          ]
+        },
+        {
+          "title": "Midlands Business Network Speed Networking — Wolverhampton",
+          "titleMatch": "Speed Networking — Wolverhampton",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/1163307323/225639017668/1/original.20251027-121929",
+          "description": "Speed networking at The Midlands Business Network Expo in Wolverhampton — structured introductions with businesses from across the region.\n\nWednesday 12 May 2027, 13:30–14:30 at Wolverhampton Racecourse. £33.60 — book via Eventbrite.",
+          "priceLabel": "£33.60",
+          "bookingUrl": "https://www.eventbrite.co.uk/e/speed-networking-event-wolverhampton-tickets-2005778387150",
+          "venue": "Wolverhampton Racecourse, Dunstall Park",
+          "addressLine1": "Gorsebrook Road",
+          "city": "Wolverhampton",
+          "postcode": "WV6 0PE",
+          "dates": [
+            {
+              "day": "2027-05-12",
+              "start": "13:30:00",
+              "end": "14:30:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Midlands Investor Networking Group",
+      "organiserId": "01541d48-0fdf-4da3-be51-2e970de331c1",
+      "website": "https://mingnetwork.co.uk/",
+      "email": "mark@mingnetwork.co.uk",
+      "description": "MING brings property investors, developers and business professionals together for established Midlands networking events, useful speakers and genuine connections.",
+      "logoUrl": "https://mingnetwork.co.uk/assets/img/about/ming-community.jpg",
+      "industries": [
+        "Property"
+      ],
+      "events": [
+        {
+          "title": "The Property Christmas Cracker 2026",
+          "titleMatch": "Property Christmas Cracker",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/1199122231/1964994978403/1/original.20261203-100259",
+          "description": "MING’s Property Christmas Cracker — a festive property and business networking night at Barbara’s Bier Haus, Birmingham.\n\nSaturday 12 December 2026 from 6:00pm. From £30 — book via Eventbrite.",
+          "priceLabel": "From £30",
+          "bookingUrl": "https://www.eventbrite.co.uk/e/the-property-christmas-cracker-tickets-2002385496924",
+          "venue": "Barbara's Bier Haus Birmingham",
+          "addressLine1": "196 Broad Street",
+          "city": "Birmingham",
+          "postcode": "B15 1SU",
+          "industries": [
+            "Property"
+          ],
+          "dates": [
+            {
+              "day": "2026-12-12",
+              "start": "18:00:00",
+              "end": "23:59:00"
+            }
+          ]
+        },
+        {
+          "title": "MING — December 2026",
+          "titleMatch": "MING — December 2026",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/1198519915/256151900107/1/original.20261123-095601",
+          "description": "MING’s 10th birthday property networking day at Avery Fields — speakers, introductions, lunch and connections across the Midlands property community.\n\nMonday 14 December 2026, 10:00am–3:00pm. From £30 — book via Eventbrite.",
+          "priceLabel": "From £30",
+          "bookingUrl": "https://www.eventbrite.co.uk/e/ming-property-networking-10th-birthday-birmingham-december-14th-tickets-2005260662622",
+          "venue": "Avery Fields",
+          "addressLine1": "79 Sandon Road",
+          "city": "Birmingham",
+          "postcode": "B17 8DT",
+          "industries": [
+            "Property"
+          ],
+          "dates": [
+            {
+              "day": "2026-12-14",
+              "start": "10:00:00",
+              "end": "15:00:00"
+            }
+          ]
+        },
+        {
+          "title": "MING — January 2027",
+          "titleMatch": "MING — January 2027",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://cdn.evbuc.com/images/1198521309/256151900107/1/original.20261123-101602",
+          "description": "MING's January event combines property and business networking with talks on creative finance, the economy and opportunities for property investors.\n\nMonday 11 January 2027, 10:00am–3:00pm at Avery Fields, Birmingham. From £30 — book via Eventbrite.",
+          "priceLabel": "From £30",
+          "bookingUrl": "https://www.eventbrite.co.uk/e/ming-property-networking-2027-creative-strategies-birmingham-tickets-2005264857168",
+          "venue": "Avery Fields",
+          "addressLine1": "79 Sandon Road",
+          "city": "Birmingham",
+          "postcode": "B17 8DT",
+          "industries": [
+            "Property"
+          ],
+          "dates": [
+            {
+              "day": "2027-01-11",
+              "start": "10:00:00",
+              "end": "15:00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Move Business Club",
+      "organiserId": "124a20b5-9f66-4cd7-958c-2e64e9db663b",
+      "website": "https://move.uk.com/",
+      "email": "bookings@move-online.co.uk",
+      "phone": "07852 970718",
+      "description": "MOVE Business Club runs free Liverpool and Wirral business network events, weekly Virtual Boardroom mentoring and outdoor Netwalking for founders and professionals across Merseyside.",
+      "logoUrl": "https://move.uk.com/wp-content/uploads/2026/07/MOVE-Business-Network-Event-2026.jpg",
+      "events": [
+        {
+          "title": "MOVE Business Network Event — Liverpool",
+          "titleMatch": "MOVE Business Network Event — Liverpool",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://move.uk.com/wp-content/uploads/2026/07/MOVE-Business-Network-Event-2026.jpg",
+          "description": "MOVE’s monthly Liverpool business network event — connect, collaborate and grow with founders and professionals from across Merseyside.\n\n3rd Friday of the month, 10:00am–12:00pm. Free to try — book via welcome.move.uk.com.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://move.uk.com/events/",
+          "venue": "Liverpool",
+          "addressLine1": "",
+          "city": "Liverpool",
+          "postcode": "L1 1AH",
+          "dates": [
+            {
+              "day": "2027-01-15",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-january-27"
+            },
+            {
+              "day": "2027-02-19",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-february-27"
+            },
+            {
+              "day": "2027-03-19",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-march-27"
+            },
+            {
+              "day": "2027-04-16",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-april-27"
+            },
+            {
+              "day": "2027-05-21",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-may-27"
+            },
+            {
+              "day": "2027-06-18",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-june-27"
+            },
+            {
+              "day": "2027-07-16",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-july-27"
+            },
+            {
+              "day": "2027-08-20",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-august-27"
+            },
+            {
+              "day": "2027-09-17",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-september-27"
+            },
+            {
+              "day": "2027-10-15",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-october-27"
+            },
+            {
+              "day": "2027-11-19",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-november-27"
+            },
+            {
+              "day": "2027-12-17",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/liverpool-december-27"
+            }
+          ]
+        },
+        {
+          "title": "MOVE Business Network Event — Wirral",
+          "titleMatch": "MOVE Business Network Event — Wirral",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://move.uk.com/wp-content/uploads/2026/07/MOVE-Business-Network-Event-2026.jpg",
+          "description": "MOVE’s monthly Wirral business network event — a friendly room for founders and professionals to connect and grow.\n\n1st Friday of the month, 10:00am–12:00pm. Free to try — book via welcome.move.uk.com.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://move.uk.com/events/",
+          "venue": "Wirral",
+          "addressLine1": "",
+          "city": "Wirral",
+          "postcode": "CH41 5LH",
+          "dates": [
+            {
+              "day": "2027-02-05",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/wirral-february-27"
+            },
+            {
+              "day": "2027-03-05",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/wirral-march-27"
+            },
+            {
+              "day": "2027-04-02",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/wirral-april-27"
+            },
+            {
+              "day": "2027-05-07",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/wirral-may-27"
+            },
+            {
+              "day": "2027-06-04",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/wirral-june-27"
+            },
+            {
+              "day": "2027-07-02",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/wirral-july-27"
+            },
+            {
+              "day": "2027-08-06",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/wirral-august-27"
+            },
+            {
+              "day": "2027-09-03",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/wirral-september-27"
+            },
+            {
+              "day": "2027-10-01",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/wirral-october-27"
+            },
+            {
+              "day": "2027-11-05",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/wirral-november-27"
+            },
+            {
+              "day": "2027-12-03",
+              "start": "10:00:00",
+              "end": "12:00:00",
+              "url": "https://welcome.move.uk.com/events/wirral-december-27"
+            }
+          ]
+        },
+        {
+          "title": "MOVE Virtual Boardroom (7am)",
+          "titleMatch": "MOVE Virtual Boardroom (7am)",
+          "eventType": "Meeting",
+          "eventFormat": "Online",
+          "imageUrl": "https://move.uk.com/wp-content/uploads/2026/07/MOVE-Business-Network-Event-2026.jpg",
+          "description": "Weekly online MOVE Virtual Boardroom — mentoring and peer support covering marketing, social media, lead gen, sales, AI and automation.\n\nWednesdays 7:00–8:30am on Zoom. Free to try — book via move.uk.com/move-online-events.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://move.uk.com/move-online-events/",
+          "venue": "",
+          "addressLine1": "",
+          "city": "",
+          "postcode": "",
+          "dates": [
+            {
+              "day": "2026-12-16",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-06",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-13",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-20",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-27",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-03",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-10",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-17",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-24",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-03",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-10",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-17",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-24",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-31",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-07",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-14",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-21",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-28",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-05",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-12",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-19",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-26",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-02",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-09",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-16",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-23",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-30",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            }
+          ]
+        },
+        {
+          "title": "MOVE Virtual Boardroom (10am)",
+          "titleMatch": "MOVE Virtual Boardroom (10am)",
+          "eventType": "Meeting",
+          "eventFormat": "Online",
+          "imageUrl": "https://move.uk.com/wp-content/uploads/2026/07/MOVE-Business-Network-Event-2026.jpg",
+          "description": "Weekly online MOVE Virtual Boardroom — mentoring and peer support covering marketing, social media, lead gen, sales, AI and automation.\n\nThursdays 10:00–11:30am on Zoom. Free to try — book via move.uk.com/move-online-events.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://move.uk.com/move-online-events/",
+          "venue": "",
+          "addressLine1": "",
+          "city": "",
+          "postcode": "",
+          "dates": [
+            {
+              "day": "2026-12-17",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-01-07",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-01-14",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-01-21",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-01-28",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-02-04",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-02-11",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-02-18",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-02-25",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-03-04",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-03-11",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-03-18",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-03-25",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-04-01",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-04-08",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-04-15",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-04-22",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-04-29",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-05-06",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-05-13",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-05-20",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-05-27",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-06-03",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-06-10",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-06-17",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            },
+            {
+              "day": "2027-06-24",
+              "start": "10:00:00",
+              "end": "11:30:00"
+            }
+          ]
+        },
+        {
+          "title": "MOVE Netwalking — Sefton Park",
+          "titleMatch": "MOVE Netwalking — Sefton Park",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://move.uk.com/wp-content/uploads/2026/07/MOVE-Business-Network-Event-2026.jpg",
+          "description": "MOVE Netwalking at Sefton Park — outdoor networking for business owners and professionals who want to connect while getting steps in.\n\nSaturdays 7:00–8:30am. Free to try — book via move.uk.com/netwalking.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://move.uk.com/netwalking/",
+          "venue": "Sefton Park",
+          "addressLine1": "Sefton Park",
+          "city": "Liverpool",
+          "postcode": "L17 1AP",
+          "dates": [
+            {
+              "day": "2026-12-19",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-02",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-09",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-16",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-23",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-30",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-06",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-13",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-20",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-27",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-06",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-13",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-20",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-27",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-03",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-10",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-17",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-24",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-01",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-08",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-15",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-22",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-29",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-05",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-12",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-19",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-26",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            }
+          ]
+        },
+        {
+          "title": "MOVE Netwalking — West Kirby",
+          "titleMatch": "MOVE Netwalking — West Kirby",
+          "eventType": "Meeting",
+          "eventFormat": "In person",
+          "imageUrl": "https://move.uk.com/wp-content/uploads/2026/07/MOVE-Business-Network-Event-2026.jpg",
+          "description": "MOVE Netwalking at West Kirby — outdoor networking along the Wirral coast for business owners and professionals.\n\nSundays 7:00–8:30am. Free to try — book via move.uk.com/netwalking.",
+          "priceLabel": "Free",
+          "bookingUrl": "https://move.uk.com/netwalking/",
+          "venue": "West Kirby",
+          "addressLine1": "West Kirby",
+          "city": "Wirral",
+          "postcode": "CH48 0QG",
+          "dates": [
+            {
+              "day": "2026-12-20",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-10",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-17",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-24",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-01-31",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-07",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-14",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-21",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-02-28",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-07",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-14",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-21",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-03-28",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-04",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-11",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-18",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-04-25",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-02",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-09",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-16",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-23",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-05-30",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-06",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-13",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-20",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            },
+            {
+              "day": "2027-06-27",
+              "start": "07:00:00",
+              "end": "08:30:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "National Convenience Show",
+      "organiserId": "1e708131-8902-4b13-92f4-3365b0516297",
+      "website": "https://www.nationalconvenienceshow.co.uk/",
+      "email": "marketing.ukfds@wrbm.com",
+      "description": "National Convenience Show is the UK trade exhibition for convenience retail — co-located at the NEC with Farm Shop & Deli Show, Food & Drink Expo and Forecourt Show.",
+      "logoUrl": "https://www.nationalconvenienceshow.co.uk/images/2025/NCS-bg-image.webp",
+      "events": [
+        {
+          "title": "National Convenience Show 2027",
+          "titleMatch": "National Convenience Show 2027",
+          "eventType": "Exhibition",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.nationalconvenienceshow.co.uk/images/2025/NCS-bg-image.webp",
+          "description": "National Convenience Show returns to the NEC, Birmingham — the UK trade event for convenience retailers, suppliers and brands. Visiting also unlocks the co-located Farm Shop & Deli Show, Food & Drink Expo and Forecourt Show.\n\n12–14 April 2027, NEC Birmingham. Register your interest via nationalconvenienceshow.co.uk.",
+          "priceLabel": "Free to register",
+          "bookingUrl": "https://www.nationalconvenienceshow.co.uk/register-your-interest-2027",
+          "venue": "NEC",
+          "addressLine1": "North Avenue, Marston Green",
+          "city": "Birmingham",
+          "postcode": "B40 1NT",
+          "dates": [
+            {
+              "day": "2027-04-12",
+              "start": "10:00:00",
+              "end": "2027-04-14T16:00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Farm Shop & Deli Show",
+      "website": "https://www.farmshopanddelishow.co.uk/",
+      "email": "marketing.ukfds@wrbm.com",
+      "description": "Farm Shop & Deli Show is the UK trade exhibition for farm shops, delis and specialty food retail — co-located at the NEC with National Convenience Show, Food & Drink Expo and Forecourt Show.",
+      "logoUrl": "https://www.farmshopanddelishow.co.uk/images/2025/FDS-bg-image.webp",
+      "events": [
+        {
+          "title": "Farm Shop & Deli Show 2027",
+          "titleMatch": "Farm Shop & Deli Show 2027",
+          "eventType": "Exhibition",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.farmshopanddelishow.co.uk/images/2025/FDS-bg-image.webp",
+          "description": "Farm Shop & Deli Show returns to the NEC, Birmingham — meeting farm shops, delis and specialty food retailers with producers and brands from across the UK.\n\n12–14 April 2027, NEC Birmingham. Register your interest via farmshopanddelishow.co.uk.",
+          "priceLabel": "Free to register",
+          "bookingUrl": "https://www.farmshopanddelishow.co.uk/register-your-interest-2027",
+          "venue": "NEC",
+          "addressLine1": "North Avenue, Marston Green",
+          "city": "Birmingham",
+          "postcode": "B40 1NT",
+          "dates": [
+            {
+              "day": "2027-04-12",
+              "start": "10:00:00",
+              "end": "2027-04-14T16:00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Food & Drink Expo",
+      "website": "https://www.foodanddrinkexpo.co.uk/",
+      "email": "Marketing.ukfds@wrbm.com",
+      "description": "Food & Drink Expo is the UK trade exhibition connecting buyers with innovative food and drink suppliers — co-located at the NEC with National Convenience Show, Farm Shop & Deli Show and Forecourt Show.",
+      "logoUrl": "https://www.foodanddrinkexpo.co.uk/images/2025/FDE-bg-image.webp",
+      "events": [
+        {
+          "title": "Food & Drink Expo 2027",
+          "titleMatch": "Food & Drink Expo 2027",
+          "eventType": "Exhibition",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.foodanddrinkexpo.co.uk/images/2025/FDE-bg-image.webp",
+          "description": "Food & Drink Expo returns to the NEC, Birmingham — connecting retailers and buyers with 1,200+ innovative food and drink suppliers across the UK Food & Drink Shows.\n\n12–14 April 2027, NEC Birmingham. Register your interest via foodanddrinkexpo.co.uk.",
+          "priceLabel": "Free to register",
+          "bookingUrl": "https://www.foodanddrinkexpo.co.uk/register-your-interest-2027",
+          "venue": "NEC",
+          "addressLine1": "North Avenue, Marston Green",
+          "city": "Birmingham",
+          "postcode": "B40 1NT",
+          "dates": [
+            {
+              "day": "2027-04-12",
+              "start": "10:00:00",
+              "end": "2027-04-14T16:00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "Forecourt Show",
+      "website": "https://www.forecourtshow.co.uk/",
+      "email": "Marketing.ukfds@wrbm.com",
+      "description": "Forecourt Show is the UK trade exhibition for forecourt retail and convenience fuel sites — co-located at the NEC with National Convenience Show, Farm Shop & Deli Show and Food & Drink Expo.",
+      "logoUrl": "https://www.forecourtshow.co.uk/images/2025/visit-cta-bg-1.webp",
+      "events": [
+        {
+          "title": "Forecourt Show 2027",
+          "titleMatch": "Forecourt Show 2027",
+          "eventType": "Exhibition",
+          "eventFormat": "In person",
+          "imageUrl": "https://www.forecourtshow.co.uk/images/2025/visit-cta-bg-1.webp",
+          "description": "Forecourt Show returns to the NEC, Birmingham — the trade event for forecourt retailers, suppliers and brands across fuel, convenience and food-to-go.\n\n12–14 April 2027, NEC Birmingham. Register your interest via forecourtshow.co.uk.",
+          "priceLabel": "Free to register",
+          "bookingUrl": "https://www.forecourtshow.co.uk/register-your-interest-2027",
+          "venue": "NEC",
+          "addressLine1": "North Avenue, Marston Green",
+          "city": "Birmingham",
+          "postcode": "B40 1NT",
+          "dates": [
+            {
+              "day": "2027-04-12",
+              "start": "10:00:00",
+              "end": "2027-04-14T16:00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "organiserName": "National Network of Special Schools SBPs",
+      "organiserId": "6a644762-a6bf-47fe-9f0b-ffff550affc7",
+      "website": "https://www.nnoss.co.uk/",
+      "email": "events@schoolsnortheast.com",
+      "description": "NNoSS is the national network for school business managers, leaders and professionals working in special schools, hospital schools and alternative provision — with collaboration, CPD, conference and community.",
+      "logoUrl": "https://irp.cdn-website.com/d6e73f47/dms3rep/multi/opt/NNoSS+Logo-1920w.png",
+      "events": [
+        {
+          "title": "NNoSS Conference 2027",
+          "titleMatch": "NNoSS Conference 2027",
+          "eventType": "Conference",
+          "eventFormat": "In person",
+          "imageUrl": "https://irp.cdn-website.com/d6e73f47/dms3rep/multi/opt/NNoSS+Logo-1920w.png",
+          "description": "NNoSS Annual Conference 2027 at the Royal Station Hotel, Newcastle — the flagship day for school business professionals in special schools, hospital schools and alternative provision. Optional training day on 5 May; conference on 6 May.\n\nThursday 6 May 2027, 09:00–16:00. From £100 + VAT (members) — book via the NNoSS Google Form.",
+          "priceLabel": "From £100 + VAT",
+          "bookingUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeOIniPGWNoXeL5BYRvsjjMKOroT9jJB_6_tW0MuiZKW7ierw/viewform",
+          "venue": "Royal Station Hotel",
+          "addressLine1": "Neville Street",
+          "city": "Newcastle upon Tyne",
+          "postcode": "NE1 5DH",
+          "dates": [
+            {
+              "day": "2027-05-06",
+              "start": "09:00:00",
+              "end": "16:00:00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
