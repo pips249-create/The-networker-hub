@@ -291,6 +291,33 @@
   var FILTER_STORAGE_KEY = 'hubEventBrowseFilters';
   var BROWSE_ALL_EVENTS_HREF = '/events/?browse=all';
 
+  function nicheSearchTextFromUrl() {
+    try {
+      if (searchInput && String(searchInput.value || '').trim()) return '';
+      var raw = String(new URLSearchParams(location.search).get('niche') || '').trim();
+      if (!raw) return '';
+      var labels = {
+        marketing: 'Marketing',
+        tech: 'Tech',
+        property: 'Property',
+        hr: 'HR',
+        'finance-legal': 'Finance & Legal',
+        'women-only': 'Women only',
+      };
+      return labels[raw.toLowerCase()] || raw;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function applyUrlNicheToSearch() {
+    if (!searchInput) return;
+    var text = nicheSearchTextFromUrl();
+    if (text) searchInput.value = text;
+  }
+
+  applyUrlNicheToSearch();
+
   function activeTimeOfDayBuckets() {
     var buckets = [];
     if (todMorning && todMorning.checked) buckets.push('morning');
@@ -806,6 +833,8 @@
       ev.venue,
       ev.postcode,
       ev.format,
+      ev.industry,
+      Array.isArray(ev.industries) ? ev.industries.join(' ') : '',
     ]
       .filter(Boolean)
       .join(' ')
@@ -1460,6 +1489,7 @@
 
       if (regional && regional.location) {
         if (searchInput) searchInput.value = urlQ || '';
+        applyUrlNicheToSearch();
         if (postcodeInput) postcodeInput.value = regional.location;
         /* City landings are local in-person by default — including Online here
            flooded Bristol (etc.) with every nationwide online event. */
@@ -1486,8 +1516,11 @@
 
       if (getUrlFormatFilter() === 'online') {
         applyOnlineFormatFilter();
+        applyUrlNicheToSearch();
         return Promise.resolve();
       }
+
+      applyUrlNicheToSearch();
 
       var raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
       if (!raw) {
@@ -1857,7 +1890,6 @@
         if (activeTimeOfDayBuckets().length) return true;
         if (checkFreeOnly && checkFreeOnly.checked) return true;
         if (checkFiveStarsOnly && checkFiveStarsOnly.checked) return true;
-        if (nicheSelect && String(nicheSelect.value || '').trim()) return true;
         if (window.hubRegionalLanding && window.hubRegionalLanding.location) {
           if (checkOnline && checkOnline.checked) return true;
           if (checkInPerson && !checkInPerson.checked) return true;
