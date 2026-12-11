@@ -478,6 +478,20 @@
         if (data.error) throw new Error(data.message || data.error);
         applyBrowsePayload(data, page);
         logBrowseSearch(params, window.hubBrowseTotal || 0);
+        try {
+          document.dispatchEvent(
+            new CustomEvent('hub:browse-results', {
+              detail: {
+                total: window.hubBrowseTotal || 0,
+                page: page,
+                q: params.q || '',
+                location: params.location || '',
+              },
+            })
+          );
+        } catch (e) {
+          /* ignore */
+        }
         var status = document.getElementById('load-status');
         if (status && status.classList.contains('is-error')) {
           status.textContent = '';

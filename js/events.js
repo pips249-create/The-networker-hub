@@ -931,7 +931,7 @@
         data-location="${escapeHtml(ev.locationSlug)}"
         data-format="${escapeHtml(ev.formatSlug)}"
         data-price="${escapeHtml(ev.priceKey)}">
-        <a class="premium-card-link" href="${escapeHtml(detailHref(ev))}">
+        <a class="premium-card-link" href="${escapeHtml(detailHref(ev))}" target="_blank" rel="noopener noreferrer">
           <div class="premium-card-media" aria-hidden="true">
             <div class="premium-card-bg">${photoImg(eventImageSrc(ev), 'premium-card-img', ev.id, ev.eventType || ev.typeRaw, ev.title, ev)}</div>
             <div class="premium-card-overlay"></div>
@@ -1060,7 +1060,7 @@
           </div>
           <p class="event-grid-meta">${escapeHtml(dateLine)}</p>
         </div>
-        <a class="event-grid-card-link" href="${escapeHtml(detailHref(ev))}" aria-label="View ${escapeHtml(ev.title)}"></a>
+        <a class="event-grid-card-link" href="${escapeHtml(detailHref(ev))}" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeHtml(ev.title)} (opens in a new tab)"></a>
       </article>`;
   }
 

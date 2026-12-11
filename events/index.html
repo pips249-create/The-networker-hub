@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/hub.css?v=20261110guestnav1">
 <link rel="stylesheet" href="../css/hub-mobile.css?v=20261106adfirst">
-<link rel="stylesheet" href="../css/events-page.css?v=20261202tod1">
+<link rel="stylesheet" href="../css/events-page.css?v=20261211quiz21">
 <link rel="stylesheet" href="../css/events-filter-bar.css?v=20261211niche4">
 <link rel="icon" href="/favicon.ico?v=20260823uk3" sizes="any">
 <link rel="icon" href="/assets/favicon.svg?v=20260823uk3" type="image/svg+xml">
@@ -764,14 +764,226 @@
   </div>
 </div>
 
+<div class="event-quiz-tab-wrap" id="event-quiz-tab-wrap">
+  <button type="button" class="event-quiz-tab-hide" id="event-quiz-tab-hide" aria-label="Hide quiz tab" title="Hide">×</button>
+  <button type="button" class="event-quiz-reopen" id="event-quiz-reopen" hidden>Reopen your matches</button>
+  <button type="button" class="event-quiz-tab" id="event-quiz-tab" data-event-quiz-open>
+    Match me to events
+  </button>
+</div>
+<div class="event-quiz-more-nudge" id="event-quiz-more-nudge" hidden>
+  <p id="event-quiz-more-nudge-copy">More matches waiting</p>
+  <button type="button" class="event-quiz-btn event-quiz-btn-primary" id="event-quiz-more-nudge-open">See them</button>
+  <button type="button" class="event-quiz-more-nudge-dismiss" id="event-quiz-more-nudge-dismiss" aria-label="Dismiss">×</button>
+</div>
+
+<div
+  class="event-quiz-modal"
+  id="event-quiz-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="event-quiz-title"
+  hidden
+>
+  <div class="event-quiz-backdrop" id="event-quiz-backdrop" tabindex="-1"></div>
+  <div class="event-quiz-panel">
+    <button type="button" class="event-quiz-close" id="event-quiz-close" aria-label="Close quiz">×</button>
+    <div class="event-quiz-intro" id="event-quiz-intro">
+      <p class="event-quiz-kicker">Quick quiz</p>
+      <h2 class="event-quiz-title" id="event-quiz-title">Match me to events</h2>
+      <p class="event-quiz-lede">A few preferences — then we’ll shortlist exact fits and close matches with why.</p>
+    </div>
+    <div class="event-quiz-progress" aria-hidden="true">
+      <span data-event-quiz-progress></span>
+      <span data-event-quiz-progress></span>
+      <span data-event-quiz-progress></span>
+      <span data-event-quiz-progress></span>
+      <span data-event-quiz-progress></span>
+      <span data-event-quiz-progress></span>
+    </div>
+
+    <div class="event-quiz-step" id="event-quiz-step-goals">
+      <span class="event-quiz-step-label">What do you want most?</span>
+      <p class="event-quiz-step-hint">Pick one — we’ll bias the shortlist</p>
+      <div class="event-quiz-options event-quiz-options-stack">
+        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-goals" value="connections"><span>Make new connections</span></label>
+        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-goals" value="learn"><span>Learn something new</span></label>
+        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-goals" value="both"><span>Both</span></label>
+      </div>
+    </div>
+
+    <div class="event-quiz-step" id="event-quiz-step-days" hidden>
+      <span class="event-quiz-step-label">Best days for you?</span>
+      <p class="event-quiz-step-hint">Select all that apply</p>
+      <div class="event-quiz-options">
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-days" value="mon"><span>Mon</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-days" value="tue"><span>Tue</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-days" value="wed"><span>Wed</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-days" value="thu"><span>Thu</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-days" value="fri"><span>Fri</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-days" value="sat"><span>Sat</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-days" value="sun"><span>Sun</span></label>
+      </div>
+    </div>
+
+    <div class="event-quiz-step" id="event-quiz-step-times" hidden>
+      <span class="event-quiz-step-label">Best time of day?</span>
+      <p class="event-quiz-step-hint">Select all that apply</p>
+      <div class="event-quiz-options">
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-times" value="early-morning"><span>Early morning (before 8am)</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-times" value="morning"><span>Morning</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-times" value="afternoon"><span>Afternoon</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-times" value="evening"><span>Evening</span></label>
+      </div>
+    </div>
+
+    <div class="event-quiz-step" id="event-quiz-step-niches" hidden>
+      <span class="event-quiz-step-label">Which events should we include?</span>
+      <p class="event-quiz-step-hint">Open networking, industry-focused groups, or both.</p>
+      <div class="event-quiz-options event-quiz-options-stack">
+        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-industry-mix" value="open"><span>Open networking only</span></label>
+        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-industry-mix" value="specific"><span>Industry-focused groups only</span></label>
+        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-industry-mix" value="both"><span>Both</span></label>
+      </div>
+      <div class="event-quiz-field" id="event-quiz-industry-wrap" hidden style="margin-top:12px">
+        <label for="event-quiz-industry-pick">Your industry</label>
+        <select id="event-quiz-industry-pick" name="event-quiz-industry-pick">
+          <option value="">Select industry</option>
+          <option value="property">Property</option>
+          <option value="hr">HR</option>
+          <option value="marketing">Marketing</option>
+          <option value="tech">Tech</option>
+          <option value="finance-legal">Finance &amp; Legal</option>
+        </select>
+      </div>
+      <p class="event-quiz-step-hint" style="margin-top:12px">Also include (optional)</p>
+      <div class="event-quiz-options">
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-extras" value="sports-hobbies"><span>Sports / hobbies</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-extras" value="women-only"><span>Women only</span></label>
+      </div>
+    </div>
+
+    <div class="event-quiz-step" id="event-quiz-step-budgets" hidden>
+      <span class="event-quiz-step-label">Max budget?</span>
+      <p class="event-quiz-step-hint">Select all that apply</p>
+      <div class="event-quiz-options">
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-budgets" value="free"><span>Free</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-budgets" value="under20"><span>Under £20</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-budgets" value="mid"><span>£21–£100</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-budgets" value="premium"><span>£100+</span></label>
+      </div>
+    </div>
+
+    <div class="event-quiz-step" id="event-quiz-step-location" hidden>
+      <span class="event-quiz-step-label">Where works for you?</span>
+      <p class="event-quiz-step-hint">Type a place, then pick how far you’ll travel.</p>
+      <div class="event-quiz-field">
+        <label for="event-quiz-location">Your location</label>
+        <input type="text" id="event-quiz-location" name="event-quiz-location" autocomplete="postal-code" placeholder="e.g. Manchester or M1 1AE">
+      </div>
+      <p class="event-quiz-step-hint" style="margin-top:4px">How far?</p>
+      <div class="event-quiz-options">
+        <label class="event-quiz-chip"><input type="radio" name="event-quiz-distances" value="near"><span>Local (~10 mi)</span></label>
+        <label class="event-quiz-chip"><input type="radio" name="event-quiz-distances" value="short"><span>~25 mins (~15 mi)</span></label>
+        <label class="event-quiz-chip"><input type="radio" name="event-quiz-distances" value="medium"><span>~1 hour (~40 mi)</span></label>
+        <label class="event-quiz-chip"><input type="radio" name="event-quiz-distances" value="anywhere"><span>Not bothered</span></label>
+      </div>
+    </div>
+
+    <div class="event-quiz-step" id="event-quiz-step-teaser" hidden>
+      <span class="event-quiz-step-label" id="event-quiz-teaser-label">Here’s a taste</span>
+      <p class="event-quiz-step-hint" id="event-quiz-teaser-hint">A preview of what lined up — unlock the full shortlist below.</p>
+      <div class="event-quiz-teaser-stats" id="event-quiz-teaser-stats"></div>
+      <div class="event-quiz-teaser-list" id="event-quiz-teaser-list"></div>
+      <form class="event-quiz-unlock-form" id="event-quiz-unlock-form" hidden>
+        <div class="event-quiz-signed-in-unlock" id="event-quiz-signed-in-unlock" hidden>
+          <p class="event-quiz-lede" id="event-quiz-signed-in-copy">You’re signed in — view your shortlist now.</p>
+        </div>
+        <div class="event-quiz-guest-fields" id="event-quiz-guest-fields">
+          <p class="event-quiz-profile-kicker">Unlock your shortlist</p>
+          <div class="event-quiz-field">
+            <label for="event-quiz-name">Your name</label>
+            <input type="text" id="event-quiz-name" name="name" autocomplete="name" required placeholder="First and last name">
+          </div>
+          <div class="event-quiz-field">
+            <label for="event-quiz-email">Email</label>
+            <input type="email" id="event-quiz-email" name="email" autocomplete="email" required placeholder="you@company.com">
+          </div>
+        </div>
+        <details class="event-quiz-optional-profile" id="event-quiz-optional-profile">
+          <summary>Add job title &amp; industry <span class="event-quiz-optional">(optional — helps TINA)</span></summary>
+          <div class="event-quiz-field">
+            <label for="event-quiz-job-title">Job title</label>
+            <input type="text" id="event-quiz-job-title" name="jobTitle" autocomplete="organization-title" placeholder="e.g. Founder, BD Manager">
+          </div>
+          <div class="event-quiz-field">
+            <label for="event-quiz-industry">Industry</label>
+            <select id="event-quiz-industry" name="industry">
+              <option value="">Select your industry</option>
+              <option>Accountancy &amp; Finance</option>
+              <option>Banking &amp; Insurance</option>
+              <option>Legal</option>
+              <option>Marketing, PR &amp; Media</option>
+              <option>IT, Software &amp; Technology</option>
+              <option>Consulting &amp; Professional Services</option>
+              <option>Construction &amp; Trades</option>
+              <option>Property &amp; Real Estate</option>
+              <option>Healthcare &amp; Medical</option>
+              <option>Education &amp; Training</option>
+              <option>Manufacturing &amp; Engineering</option>
+              <option>Retail, Hospitality &amp; Leisure</option>
+              <option>Recruitment &amp; HR</option>
+              <option>Creative, Design &amp; Arts</option>
+              <option>Coaching &amp; Personal Development</option>
+              <option>Transport &amp; Logistics</option>
+              <option>Energy &amp; Environment</option>
+              <option>Charity, Public &amp; Social Enterprise</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </details>
+        <input type="hidden" id="event-quiz-profile-location" name="profileLocation" value="">
+        <p class="event-quiz-fine" id="event-quiz-guest-fine">By continuing you agree we can email these matches and occasional networking picks. Unsubscribe anytime.</p>
+        <div class="event-quiz-actions">
+          <button type="submit" class="event-quiz-btn event-quiz-btn-primary" id="event-quiz-unlock-submit">Get my results</button>
+          <button type="button" class="event-quiz-btn event-quiz-btn-primary" id="event-quiz-signed-in-submit" hidden>View my matches</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="event-quiz-step" id="event-quiz-step-results" hidden>
+      <span class="event-quiz-step-label">Your shortlist</span>
+      <p class="event-quiz-step-hint">Exact fits first, then close matches with why they almost lined up.</p>
+      <div class="event-quiz-results" id="event-quiz-results"></div>
+      <div class="event-quiz-actions" id="event-quiz-results-actions">
+        <button type="button" class="event-quiz-btn event-quiz-btn-ghost" id="event-quiz-retake">Retake quiz</button>
+      </div>
+      <div class="event-quiz-account-cta" id="event-quiz-account-cta">
+        <p id="event-quiz-account-copy">Create a free account to save this shortlist, finish your profile for TINA, and get alerts.</p>
+        <a class="event-quiz-btn event-quiz-btn-primary" id="event-quiz-account-link" href="/register">Create a free account →</a>
+      </div>
+      <p class="event-quiz-reopen-note">Closing keeps your shortlist on the side tab. New events are added all the time — come back soon, or retake above for a fresh match.</p>
+    </div>
+
+    <p class="event-quiz-status" id="event-quiz-status" hidden role="status"></p>
+
+    <div class="event-quiz-actions" id="event-quiz-nav-actions">
+      <button type="button" class="event-quiz-btn event-quiz-btn-ghost" id="event-quiz-back" hidden>Back</button>
+      <button type="button" class="event-quiz-btn event-quiz-btn-primary" id="event-quiz-next">Next</button>
+    </div>
+  </div>
+</div>
+
 <div id="hub-site-footer"></div>
 <script src="../js/site-footer.js?v=20261030hubertOff1" data-root="../"></script>
+<!-- Quiz binds immediately — do not wait for the long events browse script chain. -->
+<script src="../js/event-quiz.js?v=20261211quiz21" defer></script>
 
 <script
   src="../js/hub-page-scripts.js?v=20261007req1"
   defer
   data-attrs='{"hub-organiser-actions.js":{"data-root":"../"}}'
-  data-scripts="../js/hub-favourites.js?v=20260630|../js/hub-organiser-favourites.js?v=20260630|../js/meeting-types.js?v=20260715mc|../js/postcode-outcode.js?v=20261001counties|../js/postcode-geo.js?v=20260723geo|../js/region-landmark-icons.js?v=20261211york1|../js/networking-region-themes.js?v=20261001counties|../js/home-location-chips.js?v=20261001icons|../js/cms-ad-blocks.js?v=20261106adrow|../js/networking-region-directory.js?v=20261118city1|../js/event-niche-tags.js?v=20261211niche4|../js/networking-region-search.js?v=20261211niche4|../js/networking-city-editorial.js?v=20261126mcr1|../js/networking-regions.js?v=20261126mcr1|../js/booking-fees.js?v=20261211noeb1|../js/hub-event-timezone.js?v=20260716|../js/hub-search-match.js?v=20260829search1|../js/profile-countries.js?v=20261015country|../js/events-filters.js?v=20261211clear1|../js/browse-analytics-client.js?v=20261202q3|../js/events-browse-api.js?v=20261211niche4|../js/events-map.js?v=20261118cover1|../js/flexible-event-image.js?v=20261118cover1|../js/hub-event-preview.js?v=20260721|../js/hub-spotlight-carousel.js?v=20261110logosfix|../js/directory-browse-carousel.js?v=20261119dir1|../js/hub-public-urls.js?v=20260807fix3b|../js/events.js?v=20261202tod1|../js/organisers-filters.js?v=20261119rand1|../js/organisers.js?v=20261120range1|../js/hub-organiser-actions.js?v=20261022listacc1|../js/browse-mode.js?v=20261119orgcity1"
+  data-scripts="../js/hub-favourites.js?v=20260630|../js/hub-organiser-favourites.js?v=20260630|../js/meeting-types.js?v=20260715mc|../js/postcode-outcode.js?v=20261001counties|../js/postcode-geo.js?v=20260723geo|../js/region-landmark-icons.js?v=20261211york1|../js/networking-region-themes.js?v=20261001counties|../js/home-location-chips.js?v=20261001icons|../js/cms-ad-blocks.js?v=20261106adrow|../js/networking-region-directory.js?v=20261118city1|../js/event-niche-tags.js?v=20261211niche4|../js/networking-region-search.js?v=20261211niche4|../js/networking-city-editorial.js?v=20261126mcr1|../js/networking-regions.js?v=20261126mcr1|../js/booking-fees.js?v=20261211noeb1|../js/hub-event-timezone.js?v=20260716|../js/hub-search-match.js?v=20260829search1|../js/profile-countries.js?v=20261015country|../js/events-filters.js?v=20261211newtab1|../js/browse-analytics-client.js?v=20261202q3|../js/events-browse-api.js?v=20261211quiz2|../js/events-map.js?v=20261211newtab1|../js/flexible-event-image.js?v=20261118cover1|../js/hub-event-preview.js?v=20260721|../js/hub-spotlight-carousel.js?v=20261110logosfix|../js/directory-browse-carousel.js?v=20261119dir1|../js/hub-public-urls.js?v=20260807fix3b|../js/events.js?v=20261211newtab1|../js/organisers-filters.js?v=20261119rand1|../js/organisers.js?v=20261120range1|../js/hub-organiser-actions.js?v=20261022listacc1|../js/browse-mode.js?v=20261119orgcity1"
 ></script>
 </body>
 </html>

@@ -207,6 +207,7 @@
       title: fieldValue('ee-title'),
       type: fieldValue('ee-type'),
       description: fieldValue('ee-description'),
+      audienceScope: fieldValue('ee-audience-scope'),
       photoUrl: fieldValue('ee-photo-url'),
       photoPosition,
       hadUploadedPhoto: Boolean(photoFile),
@@ -337,6 +338,7 @@
     setDraftField('ee-title', draft.title, { keepIfLoaded: keepLoaded });
     setDraftField('ee-type', draft.type, { keepIfLoaded: keepLoaded });
     setDraftField('ee-description', draft.description, { keepIfLoaded: keepLoaded });
+    setDraftField('ee-audience-scope', draft.audienceScope || '', { keepIfLoaded: keepLoaded });
     setDraftField('ee-photo-url', draft.photoUrl, { keepIfLoaded: keepLoaded });
     setPhotoPosition(draft.photoPosition || '');
 
@@ -2403,6 +2405,11 @@
     document.getElementById('ee-title').value = ev.title || '';
     initEventTypeSelect(ev.type || 'Meeting');
     document.getElementById('ee-description').value = ev.description || '';
+    const audienceScopeEl = document.getElementById('ee-audience-scope');
+    if (audienceScopeEl) {
+      const scope = String(ev.audienceScope || ev.audience_scope || '').trim();
+      audienceScopeEl.value = scope === 'open' || scope === 'industry' ? scope : '';
+    }
     const wc = document.getElementById('ee-word-count');
     if (wc) wc.textContent = String(countWords(ev.description || ''));
     eventFormat = resolveEventFormat(ev);
@@ -2813,11 +2820,13 @@
 
     const recurrence = deriveRecurrenceFromDates(dateKeys);
     const locFields = buildLocationFields();
+    const audienceScope = fieldValue('ee-audience-scope').trim();
     const payload = {
       organiserGroupId,
       title,
       type: canonicalEventType(fieldValue('ee-type')),
       description,
+      audienceScope: audienceScope || null,
       recurrencePattern: recurrence.recurrencePattern,
       recurrenceEndDate: recurrence.recurrenceEndDate,
       occurrences,

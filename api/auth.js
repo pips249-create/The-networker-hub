@@ -62,6 +62,7 @@ const routes = {
   'hubert-matchmaker': require('./_lib/routes/auth-hubert-matchmaker'),
   'site-access': require('./_lib/routes/site-access'),
   'weekly-picks-signup': require('./_lib/routes/auth-weekly-picks-signup'),
+  'event-quiz': require('./_lib/routes/auth-event-quiz'),
 };
 
 module.exports = wrapHandler(async function handler(req, res) {

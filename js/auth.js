@@ -228,7 +228,16 @@
     }
     var emailEl = document.getElementById('email');
     if (queryEmail && emailEl && !emailEl.value) emailEl.value = queryEmail;
-    // Browse weekly-picks rail: email already opted in — tick marketing on create-account.
+    var queryName = (params.get('name') || '').trim();
+    var nameEl = document.getElementById('name');
+    if (queryName && nameEl && !nameEl.value) nameEl.value = queryName;
+    var queryCompany = (params.get('company') || '').trim();
+    var companyEl = document.getElementById('company');
+    if (queryCompany && companyEl && !companyEl.value) companyEl.value = queryCompany;
+    var queryLocation = (params.get('location') || '').trim();
+    var locationEl = document.getElementById('location');
+    if (queryLocation && locationEl && !locationEl.value) locationEl.value = queryLocation;
+    // Browse weekly-picks rail / event quiz: email already opted in — tick marketing on create-account.
     var marketingEl = document.getElementById('register-marketing');
     if (
       marketingEl &&

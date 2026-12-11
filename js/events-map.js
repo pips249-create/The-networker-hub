@@ -696,7 +696,7 @@
       (dist ? '<p class="map-event-card-distance">' + escapeHtml(dist) + '</p>' : '') +
       '<a class="map-event-card-cta" href="' +
       escapeHtml(eventHref(ev)) +
-      '">View event</a>' +
+      '" target="_blank" rel="noopener noreferrer">View event</a>' +
       '</div>' +
       '</div>'
     );

@@ -114,6 +114,15 @@
             </p>
           </div>
           <div class="ee-field">
+            <label for="ee-audience-scope">Who is this for? <span class="ee-optional">(optional)</span></label>
+            <select id="ee-audience-scope">
+              <option value="">Not set</option>
+              <option value="open">Open networking — anyone welcome</option>
+              <option value="industry">Industry-focused — specialists in one field</option>
+            </select>
+            <p class="ee-hint">Helps Match me to events know whether to treat this as open or specialist. Leave blank if unsure.</p>
+          </div>
+          <div class="ee-field">
             <label for="ee-photo-file" data-hub-tip="event-photo">Event photo</label>
             <div class="ee-upload-zone" id="ee-photo-zone" tabindex="0" role="button" aria-label="Upload or paste event photo">
               <input type="file" id="ee-photo-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
@@ -290,6 +299,6 @@
     <script src="../js/postcode-outcode.js?v=20260716loc" defer></script>
     <script src="../js/organiser-field-tips.js?v=20261208times" defer></script>
     <script src="../js/hub-field-tip.js?v=20260716tips" defer></script>
-    <script src="../js/organiser-event-edit.js?v=20261208pertimes1" defer></script>
+    <script src="../js/organiser-event-edit.js?v=20261211audscope1" defer></script>
   </body>
 </html>

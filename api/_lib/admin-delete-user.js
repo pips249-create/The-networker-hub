@@ -180,6 +180,7 @@ async function deleteAdminUserAccount({
     steps.push(
       await safeDelete(sb, 'preview_waitlist', (q) => q.eq('email', targetEmail)),
       await safeDelete(sb, 'weekly_picks_signups', (q) => q.eq('email', targetEmail)),
+      await safeDelete(sb, 'event_quiz_signups', (q) => q.eq('email', targetEmail)),
       await safeDelete(sb, 'city_partner_waitlist', (q) => q.eq('email', targetEmail)),
       await safeDelete(sb, 'international_country_interest', (q) => q.eq('email', targetEmail)),
       await safeDelete(sb, 'international_group_intake', (q) => q.eq('email', targetEmail))

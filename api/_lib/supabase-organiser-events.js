@@ -239,6 +239,7 @@ function rowToEvent(row) {
     endDate: row.ends_at ? String(row.ends_at) : '',
     type: normalizeEventType(row.event_type || ''),
     industry: Array.isArray(row.industries) ? row.industries[0] || '' : '',
+    audienceScope: row.audience_scope || null,
     ownerEmail: '',
     organiserGroupIds: row.organiser_id ? [row.organiser_id] : [],
     organiserGroupId: row.organiser_id || '',
@@ -1067,6 +1068,12 @@ async function buildEventRow(payload, eventId, mode) {
           : [];
     row.industries = normalizeEventNicheTags(raw);
   }
+  if (Object.prototype.hasOwnProperty.call(payload, 'audienceScope') || payload.audience_scope) {
+    const scope = String(payload.audienceScope || payload.audience_scope || '')
+      .trim()
+      .toLowerCase();
+    row.audience_scope = scope === 'open' || scope === 'industry' ? scope : null;
+  }
   if (Object.prototype.hasOwnProperty.call(payload, 'maxAttendees')) {
     if (payload.maxAttendees == null || payload.maxAttendees === '') {
       row.max_attendees = null;
@@ -1375,6 +1382,7 @@ async function duplicateEventForSession(session, sourceEventId, groupIds) {
       String(row.meeting_platform || '').trim() || inferOnlinePlatformFromLink(row.meeting_link),
     onlineLink: String(row.meeting_link || '').trim(),
     industry: Array.isArray(row.industries) ? row.industries[0] || '' : '',
+    audienceScope: row.audience_scope || null,
     maxAttendees: row.max_attendees != null ? Number(row.max_attendees) : null,
     recurrencePattern: null,
     recurrenceEndDate: null,

@@ -1604,8 +1604,8 @@
       var prefs = JSON.parse(raw);
       /*
        * Only restore sort — restoring location / dates / price / near-me made
-       * returning to /events/ feel "stuck" until Clear filters. URL params and
-       * regional landings still apply full filter state above.
+       * returning to /events/ feel "stuck" until Clear filters. Event cards open
+       * in a new tab so the filtered browse tab stays as the user left it.
        */
       if (sortSelect && prefs.sort) sortSelect.value = prefs.sort;
       sortUserPicked = Boolean(prefs.sortUserPicked);
