@@ -80,7 +80,7 @@ TINA is the on-site AI assistant and matchmaker. She answers questions about bro
 The Networker UK is the platform chapter of The Networker — operated by The Networker Group Ltd (Company No. 15252227). Rosie McGilvray and Catherine Hancher run the Hub today. The original Networker directory was started by Rosie and Sue Turmel; Sue is no longer a company director. It is a UK hub for networking meetings, exhibitions, conferences, and business opportunities. Members browse and book; organisers list events and reach new audiences. Same brand as the-networker.co.uk.
 
 ## How do I find events on The Networker UK?
-Use Browse events in the top navigation or visit the events listing at /events/. You can filter by type, date, industry, and location, and use map view on supported pages.
+Use Browse events in the top navigation or visit the events listing at /events/. You can filter by type, date and location, search for niches like marketing or property, and use map view on supported pages.
 
 ## Do I need an account to browse The Networker UK?
 No — browsing is completely free. You can explore events and business opportunities without signing in. You only need a free account when you want to buy a ticket, enquire about a business opportunity, or send us event details to list. Sign-up takes about 2 minutes.

@@ -76,18 +76,39 @@
     var locationRadius = el('location-radius');
     var sortValue = (sortSelect && sortSelect.value) || 'recommended';
 
+    var nicheId =
+      (window.hubGetSelectedNicheId && window.hubGetSelectedNicheId()) ||
+      window.hubBrowseNiche ||
+      '';
+    nicheId = String(nicheId || '').trim();
+
+    var searchQ = searchInput ? searchInput.value.trim() : '';
+    // When a niche was picked from suggest, the input shows the label — don't
+    // also send it as free-text (the niche param is the filter).
+    if (nicheId && window.HubEventNicheTags && window.HubEventNicheTags.nicheTagById) {
+      var nicheTag = window.HubEventNicheTags.nicheTagById(nicheId);
+      if (
+        nicheTag &&
+        searchQ &&
+        searchQ.toLocaleLowerCase('en-GB') === String(nicheTag.label || '').toLocaleLowerCase('en-GB')
+      ) {
+        searchQ = '';
+      }
+    }
+
     var params = {
       page: page || 1,
       limit: window.hubBrowsePageSize || 12,
       meta: (page || 1) > 1 ? '0' : '1',
       sort: sortValue,
-      q: searchInput ? searchInput.value.trim() : '',
+      q: searchQ,
       inPerson: checkInPerson && checkInPerson.checked ? '1' : '0',
       online: checkOnline && checkOnline.checked ? '1' : '0',
       free: checkFreeOnly && checkFreeOnly.checked ? '1' : '0',
       fiveStars: checkFiveStarsOnly && checkFiveStarsOnly.checked ? '1' : '0',
       location: postcodeInput ? postcodeInput.value.trim() : '',
     };
+    if (nicheId) params.niche = nicheId;
     if (sortValue === 'recommended' || sortValue === 'random') {
       params.sortSeed = browseSortSeed();
     }

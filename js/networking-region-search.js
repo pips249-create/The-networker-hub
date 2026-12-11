@@ -21,6 +21,10 @@
     var onNonCitySubmit =
       typeof options.onNonCitySubmit === 'function' ? options.onNonCitySubmit : null;
     var onFocus = typeof options.onFocus === 'function' ? options.onFocus : null;
+    var extraSuggest =
+      typeof options.extraSuggest === 'function' ? options.extraSuggest : null;
+    var onSelectExtra =
+      typeof options.onSelectExtra === 'function' ? options.onSelectExtra : null;
     var preserveParams = Array.isArray(options.preserveParams) ? options.preserveParams : [];
     var isEnabled =
       typeof options.isEnabled === 'function'
@@ -28,6 +32,7 @@
         : function () {
             return true;
           };
+    var cityLimit = Number(options.cityLimit) > 0 ? Number(options.cityLimit) : 8;
 
     var suggestTimer = null;
     var activeIndex = -1;
@@ -100,6 +105,16 @@
       return false;
     }
 
+    function selectItem(item) {
+      if (!item) return;
+      if (item.kind === 'niche' || item.kind === 'extra') {
+        hideSuggest();
+        if (onSelectExtra) onSelectExtra(item);
+        return;
+      }
+      if (item.slug) navigateToRegion(item.slug);
+    }
+
     function renderSuggest(items) {
       ensureSuggestList();
       if (!list) return;
@@ -110,6 +125,32 @@
       }
       list.innerHTML = items
         .map(function (item, i) {
+          if (item.kind === 'niche' || item.kind === 'extra') {
+            var typeLabel =
+              item.nicheKind === 'audience'
+                ? 'Audience'
+                : item.kind === 'niche'
+                  ? 'Industry'
+                  : 'Filter';
+            return (
+              '<li role="option" class="networking-region-suggest-item networking-region-suggest-item--niche" data-index="' +
+              i +
+              '" data-kind="' +
+              escAttr(item.kind || 'extra') +
+              '" data-niche-id="' +
+              escAttr(item.id || '') +
+              '" tabindex="-1">' +
+              '<span class="networking-region-suggest-name">' +
+              escAttr(item.name) +
+              ' <span class="networking-region-suggest-type">' +
+              escAttr(typeLabel) +
+              '</span></span>' +
+              '<span class="networking-region-suggest-hint">' +
+              escAttr(item.hint || 'Filter by ' + item.name + ' →') +
+              '</span>' +
+              '</li>'
+            );
+          }
           return (
             '<li role="option" class="networking-region-suggest-item" data-index="' +
             i +
@@ -134,7 +175,7 @@
     }
 
     function refreshSuggest() {
-      if (!searchRegions || !isEnabled()) {
+      if (!isEnabled()) {
         hideSuggest();
         return;
       }
@@ -143,7 +184,10 @@
         hideSuggest();
         return;
       }
-      renderSuggest(searchRegions(q, 8));
+      var nicheItems = extraSuggest ? extraSuggest(q) || [] : [];
+      var cityItems = searchRegions ? searchRegions(q, cityLimit) : [];
+      var combined = nicheItems.concat(cityItems).slice(0, Math.max(cityLimit, nicheItems.length + cityItems.length));
+      renderSuggest(combined);
     }
 
     input.setAttribute('role', 'combobox');
@@ -165,7 +209,7 @@
       if (e.key === 'Enter') {
         if (list && !list.hidden && currentItems.length && activeIndex >= 0) {
           e.preventDefault();
-          navigateToRegion(currentItems[activeIndex].slug);
+          selectItem(currentItems[activeIndex]);
           return;
         }
         if (handleSubmit()) e.preventDefault();
@@ -192,9 +236,14 @@
     });
 
     wrap.addEventListener('mousedown', function (e) {
-      var li = e.target.closest('[role="option"][data-slug]');
+      var li = e.target.closest('[role="option"]');
       if (!li) return;
       e.preventDefault();
+      var idx = Number(li.getAttribute('data-index'));
+      if (isFinite(idx) && currentItems[idx]) {
+        selectItem(currentItems[idx]);
+        return;
+      }
       var slug = li.getAttribute('data-slug');
       if (slug) navigateToRegion(slug);
     });

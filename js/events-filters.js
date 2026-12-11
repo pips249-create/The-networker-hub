@@ -290,6 +290,78 @@
   var sortAutoNudged = false;
   var FILTER_STORAGE_KEY = 'hubEventBrowseFilters';
   var BROWSE_ALL_EVENTS_HREF = '/events/?browse=all';
+  var activeNicheId = '';
+
+  function selectedNicheId() {
+    return String(activeNicheId || '').trim();
+  }
+
+  function selectedNicheTag() {
+    var id = selectedNicheId();
+    if (!id) return null;
+    if (window.HubEventNicheTags && typeof window.HubEventNicheTags.nicheTagById === 'function') {
+      return window.HubEventNicheTags.nicheTagById(id);
+    }
+    return null;
+  }
+
+  function syncNicheUrlParam(id) {
+    try {
+      var url = new URL(window.location.href);
+      if (id) url.searchParams.set('niche', id);
+      else url.searchParams.delete('niche');
+      // Keep other browse params; drop free-text q when niche is chosen via suggest.
+      if (id) url.searchParams.delete('q');
+      var next = url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '') + url.hash;
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', next);
+      }
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function setActiveNiche(id, options) {
+    options = options || {};
+    var tag =
+      id && window.HubEventNicheTags && typeof window.HubEventNicheTags.nicheTagById === 'function'
+        ? window.HubEventNicheTags.nicheTagById(id)
+        : null;
+    activeNicheId = tag ? tag.id : String(id || '').trim();
+    window.hubBrowseNiche = activeNicheId;
+    if (searchInput && tag && options.fillSearch !== false) {
+      searchInput.value = tag.label;
+    }
+    if (options.syncUrl !== false) syncNicheUrlParam(activeNicheId);
+    if (options.apply !== false) applyFilters({ immediate: true });
+  }
+
+  function clearActiveNiche(options) {
+    options = options || {};
+    activeNicheId = '';
+    window.hubBrowseNiche = '';
+    if (options.syncUrl !== false) syncNicheUrlParam('');
+  }
+
+  function applyUrlNiche() {
+    try {
+      var raw = String(new URLSearchParams(location.search).get('niche') || '')
+        .trim()
+        .toLowerCase();
+      if (!raw) return;
+      var tag =
+        window.HubEventNicheTags && typeof window.HubEventNicheTags.nicheTagById === 'function'
+          ? window.HubEventNicheTags.nicheTagById(raw)
+          : null;
+      activeNicheId = tag ? tag.id : raw;
+      window.hubBrowseNiche = activeNicheId;
+      if (searchInput && tag && !String(searchInput.value || '').trim()) {
+        searchInput.value = tag.label;
+      }
+    } catch (e) {
+      /* ignore */
+    }
+  }
 
   function activeTimeOfDayBuckets() {
     var buckets = [];
@@ -1065,6 +1137,28 @@
     return rating != null && rating >= 4.5;
   }
 
+  function eventIndustriesList(ev) {
+    var raw = (ev && (ev.industries || ev.nicheTags || ev.niches)) || [];
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .map(function (item) {
+        return String(item || '')
+          .trim()
+          .toLocaleLowerCase('en-GB');
+      })
+      .filter(Boolean);
+  }
+
+  function eventMatchesActiveNiche(ev) {
+    var niche = selectedNicheTag();
+    if (!niche) return true;
+    var want = String(niche.label || '')
+      .trim()
+      .toLocaleLowerCase('en-GB');
+    if (!want) return true;
+    return eventIndustriesList(ev).indexOf(want) !== -1;
+  }
+
   function eventMatchesFilters(ev) {
     if (!isUpcomingBrowseEvent(ev)) return false;
 
@@ -1072,8 +1166,20 @@
       if (activeTypeTabs.indexOf(eventTypeSlug(ev)) === -1) return false;
     }
 
+    if (!eventMatchesActiveNiche(ev)) return false;
+
     var q = (searchInput && searchInput.value) || '';
     q = q.trim().toLowerCase();
+    var niche = selectedNicheTag();
+    if (
+      niche &&
+      q &&
+      q === String(niche.label || '')
+        .trim()
+        .toLowerCase()
+    ) {
+      q = '';
+    }
     if (q) {
       var hay = eventSearchHaystack(ev);
       if (window.HubSearchMatch && typeof window.HubSearchMatch.haystackMatchesQuery === 'function') {
@@ -1311,6 +1417,7 @@
           nearRadius: String(getLocationRadiusMiles()),
           freeOnly: !!(checkFreeOnly && checkFreeOnly.checked),
           fiveStarsOnly: !!(checkFiveStarsOnly && checkFiveStarsOnly.checked),
+          niche: selectedNicheId(),
           inPerson: !!(checkInPerson && checkInPerson.checked),
           online: !!(checkOnline && checkOnline.checked),
           timeOfDay: activeTimeOfDayBuckets(),
@@ -1457,9 +1564,10 @@
 
       var urlQ = getUrlSearchQuery();
       var regional = window.hubRegionalLanding;
+      applyUrlNiche();
 
       if (regional && regional.location) {
-        if (searchInput) searchInput.value = urlQ || '';
+        if (searchInput) searchInput.value = urlQ || searchInput.value || '';
         if (postcodeInput) postcodeInput.value = regional.location;
         /* City landings are local in-person by default — including Online here
            flooded Bristol (etc.) with every nationwide online event. */
@@ -1560,6 +1668,7 @@
 
   function hasExtraFiltersBeyondRegional() {
     var regional = window.hubRegionalLanding;
+    if (selectedNicheId()) return true;
     if (searchInput && String(searchInput.value || '').trim()) return true;
     if (dateFromTs || dateToTs) return true;
     if (activeTimeOfDayBuckets().length) return true;
@@ -1598,14 +1707,16 @@
 
   function resetFilters() {
     var regional = window.hubRegionalLanding;
-    // Regional pages lock location to the city. If that is the only constraint,
-    // "clear filters" must leave the landing — otherwise the UI looks broken.
-    if (regional && regional.location && !hasExtraFiltersBeyondRegional()) {
+    // Regional landings lock Location to the city. Clear filters must leave that
+    // page — otherwise Norfolk (etc.) stays filled and it looks like clear failed
+    // (especially when sort was Soonest / other extras kept you on the landing).
+    if (regional && regional.location) {
       window.location.href = BROWSE_ALL_EVENTS_HREF;
       return;
     }
 
     if (searchInput) searchInput.value = '';
+    clearActiveNiche({ syncUrl: true });
     if (sortSelect) sortSelect.value = 'recommended';
     sortUserPicked = false;
     sortAutoNudged = false;
@@ -1615,7 +1726,7 @@
     dateToTs = null;
     syncBrowseDateParams();
     if (checkInPerson) checkInPerson.checked = true;
-    if (checkOnline) checkOnline.checked = !(regional && regional.location);
+    if (checkOnline) checkOnline.checked = true;
     if (todMorning) todMorning.checked = false;
     if (todLunch) todLunch.checked = false;
     if (todEvening) todEvening.checked = false;
@@ -1631,12 +1742,6 @@
     window.hubUserCoords = null;
     window.hubLocationFilterState = null;
     window.hubLocationFilterCoords = null;
-
-    if (regional && regional.location) {
-      if (postcodeInput) postcodeInput.value = regional.location;
-      resolveRestoredLocationFilter(regional.location).then(finishResetFilters);
-      return;
-    }
 
     if (postcodeInput) postcodeInput.value = '';
     finishResetFilters();
@@ -1857,7 +1962,7 @@
         if (activeTimeOfDayBuckets().length) return true;
         if (checkFreeOnly && checkFreeOnly.checked) return true;
         if (checkFiveStarsOnly && checkFiveStarsOnly.checked) return true;
-        if (nicheSelect && String(nicheSelect.value || '').trim()) return true;
+        if (selectedNicheId()) return true;
         if (window.hubRegionalLanding && window.hubRegionalLanding.location) {
           if (checkOnline && checkOnline.checked) return true;
           if (checkInPerson && !checkInPerson.checked) return true;
@@ -2062,9 +2167,66 @@
     if (!searchWrap) return;
     window.HUB_initNetworkingRegionSearch(searchInput, searchWrap, {
       suggestClass: 'events-filter-search-suggest',
-      preserveParams: ['mode'],
+      preserveParams: ['mode', 'niche'],
+      cityLimit: 6,
+      extraSuggest: function (q) {
+        if (
+          !window.HubEventNicheTags ||
+          typeof window.HubEventNicheTags.searchEventNiches !== 'function'
+        ) {
+          return [];
+        }
+        return window.HubEventNicheTags.searchEventNiches(q, 4).map(function (item) {
+          return {
+            kind: 'niche',
+            id: item.id,
+            name: item.name,
+            nicheKind: item.nicheKind,
+            hint:
+              item.nicheKind === 'audience'
+                ? 'Audience filter →'
+                : 'Industry filter →',
+          };
+        });
+      },
+      onSelectExtra: function (item) {
+        if (!item || !item.id) return;
+        setActiveNiche(item.id, { fillSearch: true, syncUrl: true, apply: true });
+      },
+      onNonCitySubmit: function (q) {
+        // Typing a full niche label then pressing Enter should behave like clicking it.
+        var tag =
+          window.HubEventNicheTags && typeof window.HubEventNicheTags.nicheTagFromRaw === 'function'
+            ? window.HubEventNicheTags.nicheTagFromRaw(q)
+            : null;
+        if (tag) {
+          setActiveNiche(tag.id, { fillSearch: true, syncUrl: true, apply: true });
+          return;
+        }
+        // Free-text search: drop niche filter so keyword OR matching can run.
+        if (selectedNicheId()) {
+          var current = selectedNicheTag();
+          if (!current || String(q || '').trim().toLowerCase() !== String(current.label || '').toLowerCase()) {
+            clearActiveNiche({ syncUrl: true });
+          }
+        }
+        applyFilters({ immediate: true });
+      },
+    });
+
+    // If the user edits away from the selected niche label, clear the niche filter.
+    searchInput.addEventListener('input', function () {
+      if (!selectedNicheId()) return;
+      var tag = selectedNicheTag();
+      var q = String(searchInput.value || '').trim();
+      if (!tag || q.toLowerCase() !== String(tag.label || '').toLowerCase()) {
+        clearActiveNiche({ syncUrl: true });
+      }
     });
   }
+
+  window.hubGetSelectedNicheId = selectedNicheId;
+  window.hubSetActiveNiche = setActiveNiche;
 
   function initEventsFilterLocationCitySearch() {
     if (!postcodeInput || !window.HUB_initNetworkingRegionSearch) return;
