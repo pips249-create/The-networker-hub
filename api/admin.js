@@ -29,6 +29,7 @@ const routes = {
   'city-partner-waitlist': require('./_lib/routes/admin-city-partner-waitlist'),
   'preview-waitlist': require('./_lib/routes/admin-preview-waitlist'),
   'weekly-picks-signups': require('./_lib/routes/admin-weekly-picks-signups'),
+  'event-quiz-signups': require('./_lib/routes/admin-event-quiz-signups'),
   'advertising-enquiries': require('./_lib/routes/admin-advertising-enquiries'),
   'affiliate-partners': require('./_lib/routes/admin-affiliate-partners'),
   'international-leads': require('./_lib/routes/admin-international-leads'),

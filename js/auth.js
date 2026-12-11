@@ -397,13 +397,23 @@
             hubertOptIn: lbsTinaJoin ? true : hubertEl ? hubertEl.checked : false,
             termsAccepted: true,
           };
+          var registerParams = new URLSearchParams(window.location.search);
+          var signupSourceParam = (
+            registerParams.get('signupSource') ||
+            registerParams.get('signup_source') ||
+            ''
+          )
+            .trim()
+            .toLowerCase();
           if (lbsTinaJoin) {
             payload.utmCampaign = 'tina_lbs';
             payload.utmSource = 'the_business_show_london';
             payload.signupSource = 'tina_lbs';
-            payload.company = company;
-            payload.location = location;
+          } else if (signupSourceParam) {
+            payload.signupSource = signupSourceParam;
           }
+          if (company) payload.company = company;
+          if (location) payload.location = location;
           if (token) payload.turnstileToken = token;
           return fetch('/api/auth/register', {
             method: 'POST',

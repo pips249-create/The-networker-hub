@@ -35,6 +35,33 @@ async function enableMarketingIfHubUser(email) {
   }
 }
 
+/** Stamp attendees.signup_source when empty so existing members show quiz attribution. */
+async function stampQuizSignupSourceIfEmpty(email) {
+  try {
+    if (!isSupabaseConfigured()) return false;
+    const sb = getSupabaseAdmin();
+    const existing = await sb
+      .from('attendees')
+      .select('id, signup_source, supabase_user_id')
+      .eq('email', email)
+      .maybeSingle();
+    if (existing.error || !existing.data || !existing.data.id) return false;
+    if (!existing.data.supabase_user_id) return false;
+    const current = String(existing.data.signup_source || '').trim();
+    if (current) return false;
+    const upd = await sb
+      .from('attendees')
+      .update({ signup_source: 'events_quiz' })
+      .eq('id', existing.data.id)
+      .is('signup_source', null);
+    if (upd.error && /signup_source/i.test(String(upd.error.message || ''))) return false;
+    if (upd.error) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * @returns {Promise<{ ok: true, alreadyRegistered: boolean, email: string, name: string, hubUserUpdated: boolean }>}
  */
@@ -111,6 +138,7 @@ async function addEventQuizSignup(input) {
   }
 
   const hubUserUpdated = await enableMarketingIfHubUser(email);
+  await stampQuizSignupSourceIfEmpty(email);
 
   return {
     ok: true,

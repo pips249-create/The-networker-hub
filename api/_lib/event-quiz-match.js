@@ -201,6 +201,10 @@ const GATED_NICHE_SIGNALS = [
     re: /\b(for\s+(?:solicitors|accountants|lawyers)|legal\s+networking\s+only|finance\s+professionals\s+only)\b/i,
   },
   {
+    id: 'aviation-aerospace',
+    re: /\b(for\s+(?:aviation|aerospace)\s+(?:professionals|only)|aviation\s+networking\s+only|aerospace\s+(?:only|professionals\s+only))\b/i,
+  },
+  {
     id: 'hr',
     re: /\b(hr\s+(?:directors|leaders)\s+only|people\s+leaders\s+only|for\s+hr\s+professionals)\b/i,
   },
@@ -368,6 +372,7 @@ function nicheSpecificReason(ids) {
   if (ids.includes('women-only')) return 'niche_women_only';
   if (ids.includes('tech')) return 'niche_tech';
   if (ids.includes('finance-legal')) return 'niche_finance';
+  if (ids.includes('aviation-aerospace')) return 'niche_aviation';
   if (ids.includes('hr')) return 'niche_hr';
   if (ids.includes('marketing')) return 'niche_marketing';
   return 'niche_specific';

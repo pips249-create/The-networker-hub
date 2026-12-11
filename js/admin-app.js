@@ -560,6 +560,7 @@
     demandCache: null,
     waitlistCache: null,
     weeklyPicksCache: null,
+    eventQuizCache: null,
   };
   var financialsState = {
     organisersPage: 0,
@@ -7128,6 +7129,10 @@
         exportWeeklyPicksCsv(analyticsState.weeklyPicksCache);
         return;
       }
+      if (e.target.closest('#event-quiz-export-csv')) {
+        exportEventQuizCsv(analyticsState.eventQuizCache);
+        return;
+      }
       var btn = e.target.closest('[data-analytics-period]');
       if (!btn) return;
       var period = btn.getAttribute('data-analytics-period');
@@ -7254,7 +7259,7 @@
       '<ul id="analytics-activity" class="admin-activity-feed space-y-0 min-h-0 pr-1 -mr-1">' +
       '<li class="text-sm text-slate-500">Loading…</li></ul>' +
       '</aside></div>' +
-      '<p class="text-sm text-slate-500">Need deeper signals? Open <a href="#analytics/demand" class="font-semibold text-brand-700 hover:underline">Demand</a>, <a href="#analytics/insights" class="font-semibold text-brand-700 hover:underline">Insights</a>, <a href="#analytics/waitlist" class="font-semibold text-brand-700 hover:underline">Waitlist</a>, or <a href="#analytics/weekly-picks" class="font-semibold text-brand-700 hover:underline">Weekly picks</a>.</p>' +
+      '<p class="text-sm text-slate-500">Need deeper signals? Open <a href="#analytics/demand" class="font-semibold text-brand-700 hover:underline">Demand</a>, <a href="#analytics/insights" class="font-semibold text-brand-700 hover:underline">Insights</a>, <a href="#analytics/waitlist" class="font-semibold text-brand-700 hover:underline">Waitlist</a>, <a href="#analytics/event-quiz" class="font-semibold text-brand-700 hover:underline">Event quiz</a>, or <a href="#analytics/weekly-picks" class="font-semibold text-brand-700 hover:underline">Weekly picks</a>.</p>' +
       '</div>';
     paintAnalyticsOverviewMetrics();
   }
@@ -7654,6 +7659,217 @@
     loadAnalyticsWeeklyPicksPanel();
   }
 
+  function eventQuizMemberLabel(row) {
+    if (!row || !row.hasAccount) return 'Lead only';
+    if (String(row.memberSignupSource || '').toLowerCase() === 'events_quiz') {
+      return 'Member · from quiz';
+    }
+    return 'Member';
+  }
+
+  function exportEventQuizCsv(data) {
+    var entries = (data && data.entries) || [];
+    var rows = [
+      [
+        'email',
+        'name',
+        'location',
+        'source',
+        'match_total',
+        'match_exact',
+        'match_close',
+        'match_stretch',
+        'industry',
+        'industry_mix',
+        'has_account',
+        'member_signup_source',
+        'created_at',
+      ],
+    ];
+    entries.forEach(function (row) {
+      rows.push([
+        row.email || '',
+        row.name || '',
+        row.location || '',
+        row.source || '',
+        row.matchTotal != null ? row.matchTotal : '',
+        row.matchExact != null ? row.matchExact : '',
+        row.matchClose != null ? row.matchClose : '',
+        row.matchStretch != null ? row.matchStretch : '',
+        row.industry || '',
+        row.industryMix || '',
+        row.hasAccount ? 'yes' : 'no',
+        row.memberSignupSource || '',
+        row.createdAt || '',
+      ]);
+    });
+    if (rows.length === 1) {
+      window.alert('No event quiz sign-ups to export yet.');
+      return;
+    }
+    downloadAdminCsv('event-quiz-signups.csv', rows);
+  }
+
+  function renderEventQuizPanel(data) {
+    if (!data || data.error || data.ok === false) {
+      return (
+        '<p class="text-sm text-red-700">' +
+        esc((data && data.message) || (data && data.error) || 'Could not load event quiz leads.') +
+        '</p>'
+      );
+    }
+    var totals = data.totals || {};
+    var byLocation = data.byLocation || [];
+    var entries = data.entries || [];
+
+    var locationCards =
+      byLocation.length > 0
+        ? byLocation
+            .slice(0, 12)
+            .map(function (row) {
+              return (
+                '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">' +
+                '<p class="text-xs text-slate-500">' +
+                esc(row.label === 'unknown' ? 'No location' : row.label) +
+                '</p>' +
+                '<p class="text-lg font-bold text-brand-900">' +
+                esc(String(row.count || 0)) +
+                '</p></div>'
+              );
+            })
+            .join('')
+        : '<p class="text-sm text-slate-500 sm:col-span-2">No location breakdown yet.</p>';
+
+    var tableRows =
+      entries.length > 0
+        ? entries
+            .map(function (row) {
+              var matchBits = [];
+              if (row.matchExact) matchBits.push(row.matchExact + ' exact');
+              if (row.matchClose) matchBits.push(row.matchClose + ' close');
+              if (row.matchStretch) matchBits.push(row.matchStretch + ' stretch');
+              var matchLine =
+                row.matchTotal != null
+                  ? String(row.matchTotal) +
+                    (matchBits.length ? ' · ' + matchBits.join(', ') : '')
+                  : '—';
+              return (
+                '<tr class="border-t border-slate-100">' +
+                '<td class="px-3 py-2 text-sm whitespace-nowrap">' +
+                esc(formatAdminDateTime(row.createdAt)) +
+                '</td>' +
+                '<td class="px-3 py-2 text-sm">' +
+                esc(row.name || '—') +
+                '<br><a class="text-brand-700 hover:underline break-all" href="mailto:' +
+                attrEsc(row.email || '') +
+                '">' +
+                esc(row.email || '—') +
+                '</a></td>' +
+                '<td class="px-3 py-2 text-sm">' +
+                esc(row.location || '—') +
+                (row.industry
+                  ? '<br><span class="text-xs text-slate-400">' + esc(row.industry) + '</span>'
+                  : '') +
+                '</td>' +
+                '<td class="px-3 py-2 text-sm">' +
+                esc(matchLine) +
+                '</td>' +
+                '<td class="px-3 py-2 text-sm">' +
+                esc(eventQuizMemberLabel(row)) +
+                '</td>' +
+                '<td class="px-3 py-2 text-sm text-right">' +
+                '<button type="button" class="rounded border border-slate-200 text-slate-600 px-2 py-1 text-xs font-semibold hover:bg-slate-50" data-event-quiz-remove="' +
+                attrEsc(row.id || '') +
+                '">Remove</button></td></tr>'
+              );
+            })
+            .join('')
+        : '<tr><td colspan="6" class="px-3 py-6 text-sm text-slate-500 text-center">No Match me quiz unlocks yet. They’ll appear here when someone unlocks a shortlist.</td></tr>';
+
+    return (
+      '<div class="space-y-4">' +
+      '<div class="flex flex-wrap items-start justify-between gap-3">' +
+      '<div><h3 class="font-bold text-brand-900">Match me to events</h3>' +
+      '<p class="text-xs text-slate-500 mt-1">Quiz unlocks from /events/ — export leads, and see who later became a member with signup source events_quiz.</p></div>' +
+      '<button type="button" id="event-quiz-export-csv" class="rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold px-3 py-2 hover:bg-slate-50">Export CSV</button></div>' +
+      '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">' +
+      '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"><p class="text-xs text-slate-500">Total unlocks</p><p class="text-lg font-bold text-brand-900">' +
+      esc(String(totals.total || 0)) +
+      '</p></div>' +
+      '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"><p class="text-xs text-slate-500">Last 7 days</p><p class="text-lg font-bold text-brand-900">' +
+      esc(String(totals.last7Days || 0)) +
+      '</p></div>' +
+      '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"><p class="text-xs text-slate-500">Last 30 days</p><p class="text-lg font-bold text-brand-900">' +
+      esc(String(totals.last30Days || 0)) +
+      '</p></div>' +
+      '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"><p class="text-xs text-slate-500">Have Hub account</p><p class="text-lg font-bold text-brand-900">' +
+      esc(String(totals.withAccount || 0)) +
+      '</p></div>' +
+      '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"><p class="text-xs text-slate-500">Members from quiz</p><p class="text-lg font-bold text-brand-900">' +
+      esc(String(totals.attributedMembers || 0)) +
+      '</p></div></div>' +
+      '<div><h4 class="text-sm font-bold text-brand-900 mb-2">By location</h4>' +
+      '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">' +
+      locationCards +
+      '</div></div>' +
+      '<div class="overflow-x-auto rounded-xl border border-slate-200">' +
+      '<table class="min-w-full text-left">' +
+      '<thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">' +
+      '<tr><th class="px-3 py-2">Unlocked</th><th class="px-3 py-2">Name / email</th><th class="px-3 py-2">Location</th><th class="px-3 py-2">Matches</th><th class="px-3 py-2">Account</th><th class="px-3 py-2 text-right"> </th></tr>' +
+      '</thead><tbody>' +
+      tableRows +
+      '</tbody></table></div></div>'
+    );
+  }
+
+  function loadAnalyticsEventQuizPanel() {
+    var panel = document.getElementById('analytics-event-quiz');
+    if (!panel) return;
+    panel.innerHTML = '<p class="text-sm text-slate-500">Loading event quiz…</p>';
+    adminGet('/api/admin/event-quiz-signups?limit=500')
+      .then(function (data) {
+        analyticsState.eventQuizCache = data;
+        if (!panel.isConnected) return;
+        if (!data || data.error || data.ok === false) {
+          throw new Error((data && data.message) || (data && data.error) || 'event_quiz_load_failed');
+        }
+        panel.innerHTML = renderEventQuizPanel(data);
+        panel.querySelectorAll('[data-event-quiz-remove]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-event-quiz-remove');
+            if (!id || !window.confirm('Remove this quiz unlock lead?')) return;
+            btn.disabled = true;
+            adminPost('/api/admin/event-quiz-signups', { action: 'remove', id: id })
+              .then(function (res) {
+                if (!res || res.error || res.ok === false) {
+                  throw new Error((res && res.message) || (res && res.error) || 'remove_failed');
+                }
+                loadAnalyticsEventQuizPanel();
+              })
+              .catch(function (err) {
+                btn.disabled = false;
+                window.alert((err && err.message) || 'Could not remove quiz lead');
+              });
+          });
+        });
+      })
+      .catch(function (err) {
+        if (!panel.isConnected) return;
+        panel.innerHTML =
+          '<p class="text-sm text-red-700">' +
+          esc((err && err.message) || 'Could not load event quiz') +
+          '</p>';
+      });
+  }
+
+  function renderAnalyticsEventQuiz() {
+    main.innerHTML =
+      '<div class="space-y-4 min-w-0">' +
+      '<p class="text-sm text-slate-500">Match me to events unlocks — leads, match counts, and who later became a Hub member.</p>' +
+      '<div id="analytics-event-quiz" class="bg-white rounded-xl border border-slate-200 shadow-sm p-5"><p class="text-sm text-slate-500">Loading event quiz…</p></div></div>';
+    loadAnalyticsEventQuizPanel();
+  }
+
   function renderAnalyticsInsights() {
     main.innerHTML =
       '<div class="space-y-4 min-w-0">' +
@@ -7670,7 +7886,7 @@
     var tab = resolveHubTab(
       fullHash,
       'analytics',
-      ['overview', 'demand', 'insights', 'waitlist', 'weekly-picks'],
+      ['overview', 'demand', 'insights', 'waitlist', 'event-quiz', 'weekly-picks'],
       'overview'
     );
     if (!tab) return;
@@ -7680,6 +7896,7 @@
         { key: 'demand', label: 'Demand', href: '#analytics/demand' },
         { key: 'insights', label: 'Insights', href: '#analytics/insights' },
         { key: 'waitlist', label: 'Waitlist', href: '#analytics/waitlist' },
+        { key: 'event-quiz', label: 'Event quiz', href: '#analytics/event-quiz' },
         { key: 'weekly-picks', label: 'Weekly picks', href: '#analytics/weekly-picks' },
       ],
       tab
@@ -7687,6 +7904,7 @@
     if (tab === 'demand') withHubTabs(tabsHtml, renderAnalyticsDemand);
     else if (tab === 'insights') withHubTabs(tabsHtml, renderAnalyticsInsights);
     else if (tab === 'waitlist') withHubTabs(tabsHtml, renderAnalyticsWaitlist);
+    else if (tab === 'event-quiz') withHubTabs(tabsHtml, renderAnalyticsEventQuiz);
     else if (tab === 'weekly-picks') withHubTabs(tabsHtml, renderAnalyticsWeeklyPicks);
     else withHubTabs(tabsHtml, renderAnalyticsOverview);
   }
@@ -8682,6 +8900,7 @@
         '<div class="admin-dash-section-head"><h3>Quick links</h3>' +
         '<p>Jump straight to the pages you use most often.</p></div>' +
         '<div class="admin-dash-section-body"><div class="admin-shortcut-grid">' +
+        '<a href="#analytics/event-quiz" class="admin-shortcut"><span class="admin-shortcut-label">Event quiz</span><span class="admin-shortcut-desc">Match me unlocks &amp; members</span></a>' +
         '<a href="#analytics/weekly-picks" class="admin-shortcut"><span class="admin-shortcut-label">Weekly picks</span><span class="admin-shortcut-desc">Friday email sign-ups by city</span></a>' +
         '<a href="#users" class="admin-shortcut"><span class="admin-shortcut-label">User accounts</span><span class="admin-shortcut-desc">Bookings, emails, delete account</span></a>' +
         (canSeePipsActivity()

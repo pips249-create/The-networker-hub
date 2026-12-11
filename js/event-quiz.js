@@ -444,6 +444,7 @@
       marketing: 'Marketing, PR & Media',
       tech: 'IT, Software & Technology',
       'finance-legal': 'Accountancy & Finance',
+      'aviation-aerospace': 'Aviation & Aerospace',
     };
     return map[String(id || '').trim()] || '';
   }
@@ -862,6 +863,7 @@
     }
     if (profile && profile.jobTitle) params.set('jobTitle', profile.jobTitle);
     params.set('marketing', '1');
+    params.set('signupSource', 'events_quiz');
     params.set('next', '/account/#overview');
     return '/register?' + params.toString();
   }

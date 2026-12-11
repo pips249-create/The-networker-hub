@@ -10,6 +10,7 @@ const EVENT_NICHE_TAGS = [
   { id: 'property', label: 'Property', kind: 'industry' },
   { id: 'hr', label: 'HR', kind: 'industry' },
   { id: 'finance-legal', label: 'Finance & Legal', kind: 'industry' },
+  { id: 'aviation-aerospace', label: 'Aviation & Aerospace', kind: 'industry' },
   { id: 'women-only', label: 'Women only', kind: 'audience' },
 ];
 
@@ -35,6 +36,11 @@ const ALIASES = {
   finance: 'finance-legal',
   legal: 'finance-legal',
   'finance & legal': 'finance-legal',
+  aviation: 'aviation-aerospace',
+  aerospace: 'aviation-aerospace',
+  'aviation & aerospace': 'aviation-aerospace',
+  'aerospace & aviation': 'aviation-aerospace',
+  space: 'aviation-aerospace',
   'women only': 'women-only',
   "women's": 'women-only',
   "women's networking": 'women-only',
@@ -90,6 +96,9 @@ function nicheTagMatchingSearchTerm(term) {
   // Partial: "women" → Women only; "prop" → Property (alias); skip ambiguous stems
   if (t === 'women' || t === 'woman') return BY_ID.get('women-only');
   if (t === 'prop' || t.indexOf('propert') === 0) return BY_ID.get('property');
+  if (t.indexOf('aviation') === 0 || t.indexOf('aerospace') === 0 || t === 'space') {
+    return BY_ID.get('aviation-aerospace');
+  }
   return null;
 }
 

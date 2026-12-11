@@ -79,7 +79,24 @@ module.exports = async function handler(req, res) {
     utmSource === 'the_business_show_london' ||
     signupSourceRaw === 'tina_lbs' ||
     /tina_lbs|lbs-tina-join/i.test(nextRaw);
-  const signupSource = tinaLbsJoin ? 'tina_lbs' : signupSourceRaw || null;
+  let signupSource = tinaLbsJoin ? 'tina_lbs' : signupSourceRaw || null;
+  // If they unlocked Match me first then registered later without the CTA params,
+  // still attribute the member to the quiz when the lead email matches.
+  if (!signupSource && email) {
+    try {
+      const { getSupabaseAdmin, isSupabaseConfigured } = require('../supabase');
+      if (isSupabaseConfigured()) {
+        const quizLead = await getSupabaseAdmin()
+          .from('event_quiz_signups')
+          .select('id')
+          .eq('email', email)
+          .maybeSingle();
+        if (quizLead.data && quizLead.data.id) signupSource = 'events_quiz';
+      }
+    } catch {
+      /* attribution is best-effort — registration must still succeed */
+    }
+  }
   const hubertOptIn =
     tinaLbsJoin ||
     Boolean(body.hubertOptIn ?? body.hubert_opt_in ?? body.hubertIntros ?? body.hubert_intros);

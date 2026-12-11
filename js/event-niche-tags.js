@@ -9,6 +9,7 @@
     { id: 'property', label: 'Property', kind: 'industry' },
     { id: 'hr', label: 'HR', kind: 'industry' },
     { id: 'finance-legal', label: 'Finance & Legal', kind: 'industry' },
+    { id: 'aviation-aerospace', label: 'Aviation & Aerospace', kind: 'industry' },
     { id: 'women-only', label: 'Women only', kind: 'audience' },
   ];
 
@@ -32,6 +33,11 @@
     finance: 'finance-legal',
     legal: 'finance-legal',
     'finance & legal': 'finance-legal',
+    aviation: 'aviation-aerospace',
+    aerospace: 'aviation-aerospace',
+    'aviation & aerospace': 'aviation-aerospace',
+    'aerospace & aviation': 'aviation-aerospace',
+    space: 'aviation-aerospace',
     'women only': 'women-only',
     women: 'women-only',
     womens: 'women-only',
