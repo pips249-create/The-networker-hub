@@ -56,7 +56,7 @@ const EVENTS = [
     description:
       "Co-Women's Female Founders Christmas Party & Awards at Brighton's 1920s-inspired Nightingale Room (above Grand Central, next to Brighton Station).\n\nDrinks reception with complimentary bubbles, two-course dinner, entertainment, Co-Women party games, annual awards, DJ and festive goodie bag. Dress code: slip into something spectacular.\n\nOpen to female founders, entrepreneurs and businesswomen (members and guests). Menu choices via the form linked on Eventbrite. Ticket sales may show as ended — check Eventbrite or contact jo@co-women.org for availability.",
     priceNote: 'Ticketed — see Eventbrite',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl: 'https://www.eventbrite.co.uk/e/female-founders-christmas-party-tickets-2002334294777',
     imageUrl: XMAS_IMG,
     sourceId: `${SOURCE_PREFIX}:xmas-awards:2026-12-16`,

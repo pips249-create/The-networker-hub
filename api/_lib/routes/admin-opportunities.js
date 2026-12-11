@@ -26,6 +26,7 @@ const {
   healOrphanedOpportunityReviewSubmissions,
   filterPendingOpportunityAdminRows,
   countPendingOpportunitiesForAdmin,
+  clearRejectionAutomatedMeta,
 } = require('../opportunity-review-queue');
 
 const { HUB_SEED_OWNER_EMAIL, isHubSeedOwnerEmail } = require('../opportunity-hub-seed');
@@ -1570,6 +1571,7 @@ module.exports = async function handler(req, res) {
           approved_at: now.toISOString(),
           approved_pay_reminder_sent_at: null,
           updated_at: now.toISOString(),
+          meta: clearRejectionAutomatedMeta(current.meta),
         };
 
         if (alreadyPaid) {
@@ -1603,20 +1605,32 @@ module.exports = async function handler(req, res) {
         }
 
         const listing = rowToListing(data);
-        try {
-          if (alreadyPaid) {
-            await sendOpportunityListingLiveEmail(listing);
-          } else {
-            await sendOpportunityListingApprovedPayEmail(listing);
+        const notifyOwner = !(
+          body.notify_owner === false ||
+          body.notifyOwner === false ||
+          body.skip_email === true ||
+          body.skipEmail === true
+        );
+        let emailed = false;
+        if (notifyOwner) {
+          try {
+            if (alreadyPaid) {
+              await sendOpportunityListingLiveEmail(listing);
+            } else {
+              await sendOpportunityListingApprovedPayEmail(listing);
+            }
+            emailed = true;
+          } catch (emailErr) {
+            console.warn('[opportunity] approve email failed:', emailErr.message || emailErr);
           }
-        } catch (emailErr) {
-          console.warn('[opportunity] approve email failed:', emailErr.message || emailErr);
         }
 
         return json(res, 200, {
           ok: true,
           opportunity: mapOpportunityRow(data),
           went_live: alreadyPaid,
+          emailed,
+          notify_owner: notifyOwner,
         });
       } catch (e) {
         return json(res, 500, {
@@ -1951,8 +1965,21 @@ module.exports = async function handler(req, res) {
         patch.featured = false;
         patch.package_tier = 'standard';
       } else {
+        // Restore to public browse — no owner email (unlike action: approve).
         patch.approval_status = 'Approved';
+        patch.rejection_note = null;
         patch.published_at = new Date().toISOString();
+        try {
+          const sbMeta = getSupabaseAdmin();
+          const { data: metaRow } = await sbMeta
+            .from('business_opportunities')
+            .select('meta')
+            .eq('id', id)
+            .maybeSingle();
+          if (metaRow) patch.meta = clearRejectionAutomatedMeta(metaRow.meta);
+        } catch (_metaErr) {
+          /* keep restore even if meta clear fails */
+        }
       }
     } else if (Object.prototype.hasOwnProperty.call(body, 'status')) {
       const status = String(body.status || '').trim();

@@ -250,7 +250,7 @@ const EVENTS = [
     city: 'Wakefield',
     postcode: 'WF1 1XE',
     description: 'Relaxed evening networking for women business owners in Wakefield. Book via Eventbrite.',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl: 'https://www.eventbrite.com/o/connect-women-in-biz-89535651813',
     imageUrl: CWIB_IMG,
     sourceId: `${SOURCE_PREFIX}:cwib-wakefield:2027-01-21`,

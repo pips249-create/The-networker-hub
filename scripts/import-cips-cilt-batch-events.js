@@ -284,7 +284,7 @@ const EVENTS = [
     description:
       'CILT(UK) Transport Managers Conference 2027 — “Compliance: It’s Easy Until It Goes Wrong.” Interactive fireside conference following a serious transport incident from emergency call to Traffic Commissioner hearing.\n\nFor transport managers, compliance specialists, learning providers and TMCPC students. Newark Showground.',
     priceNote: 'Ticketed via Eventbrite (2026 was ~£55 incl. refreshments)',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl: 'https://www.eventbrite.co.uk/e/ciltuk-transport-managers-conference-tickets-2004371885265',
     imageUrl: CILT_TM,
     sourceId: `${SOURCE_PREFIX}:cilt-tm-conference:2027-03-11`,

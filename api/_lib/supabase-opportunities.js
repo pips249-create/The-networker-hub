@@ -631,17 +631,25 @@ async function rejectOpportunityListing(opportunityId, rejectionNote, options) {
 
   const note = String(rejectionNote || '').trim();
   const sb = getSupabaseAdmin();
-  let baseMeta = options && options.existingRow && Array.isArray(options.existingRow.meta)
-    ? options.existingRow.meta
-    : null;
-  if (!baseMeta) {
-    const { data: existing } = await sb
+  let existing =
+    options && options.existingRow && typeof options.existingRow === 'object'
+      ? options.existingRow
+      : null;
+  if (!existing || !Array.isArray(existing.meta)) {
+    const { data: loaded } = await sb
       .from('business_opportunities')
-      .select('meta')
+      .select('id, title, host, status, approval_status, listing_paid_at, listing_expires_at, owner_email, contact_email, meta')
       .eq('id', id)
       .maybeSingle();
-    baseMeta = Array.isArray(existing && existing.meta) ? existing.meta : [];
+    existing = loaded || existing || null;
   }
+  const baseMeta = Array.isArray(existing && existing.meta) ? existing.meta : [];
+  const priorApproval = String((existing && existing.approval_status) || '').trim();
+  const priorStatus = String((existing && existing.status) || '').trim().toLowerCase();
+  const priorPaid = Boolean(existing && existing.listing_paid_at && listingPaymentCurrent(existing));
+  const wasApprovedOrPaid =
+    priorApproval === 'Approved' || priorPaid || priorStatus === 'published';
+
   const patch = {
     approval_status: 'Rejected',
     status: 'unpublished',
@@ -675,6 +683,26 @@ async function rejectOpportunityListing(opportunityId, rejectionNote, options) {
       await sendOpportunityRejectedEmail(data, note);
     } catch {
       /* email failure must not block rejection */
+    }
+  }
+
+  if (wasApprovedOrPaid) {
+    try {
+      const { sendOpportunityPostApprovalRejectionAlert } = require('./opportunity-emails');
+      await sendOpportunityPostApprovalRejectionAlert(data, {
+        rejectionNote: note,
+        automated: Boolean(options && options.automated),
+        prior: {
+          approvalStatus: priorApproval,
+          status: priorStatus,
+          paid: priorPaid,
+        },
+      });
+    } catch (alertErr) {
+      console.warn(
+        '[opportunity] post-approval rejection alert failed:',
+        alertErr && alertErr.message ? alertErr.message : alertErr
+      );
     }
   }
 

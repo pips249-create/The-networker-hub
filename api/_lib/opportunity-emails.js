@@ -589,6 +589,77 @@ async function sendOpportunityOpenDayInterestEmails(opportunity, openDay, intere
   return results;
 }
 
+/**
+ * Ops alert when a listing that was already Approved (and/or paying) is rejected.
+ * Auto-moderation can unpublish paid listings if required fields go missing on save.
+ */
+async function sendOpportunityPostApprovalRejectionAlert(opportunity, options) {
+  const opts = options && typeof options === 'object' ? options : {};
+  const to = String(opts.to || process.env.OPPORTUNITY_REJECTION_ALERT_EMAIL || 'hi@thenetworkeruk.com')
+    .trim()
+    .toLowerCase();
+  if (!to || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) {
+    return { skipped: true, reason: 'bad_alert_inbox' };
+  }
+
+  const siteUrl = siteBase();
+  const listing = buildOpportunityListingEmailVars(opportunity);
+  const ownerEmail = ownerEmailForOpportunity(opportunity);
+  const reviewId = String(opportunity && opportunity.id ? opportunity.id : '').trim();
+  const reviewUrl = reviewId
+    ? siteUrl + '/admin/#opportunities/review/' + encodeURIComponent(reviewId)
+    : siteUrl + '/admin/#opportunities';
+  const note = String(opts.rejectionNote || opportunity.rejection_note || opportunity.rejectionNote || '').trim();
+  const automated = opts.automated === true;
+  const prior = opts.prior || {};
+  const subject =
+    (automated ? 'ALERT: Auto-rejected after approval — ' : 'ALERT: Rejected after approval — ') +
+    (listing.opportunity_title || 'Opportunity listing');
+
+  const html =
+    '<p><strong>A business opportunity that was already approved' +
+    (prior.paid ? ' and paying' : '') +
+    ' has been rejected' +
+    (automated ? ' by automated moderation' : '') +
+    '.</strong></p>' +
+    '<table role="presentation" cellspacing="0" cellpadding="0" border="0">' +
+    '<tr><td style="padding:4px 12px 4px 0;color:#666;vertical-align:top;"><strong>Listing</strong></td><td style="padding:4px 0;">' +
+    escapeHtml(listing.opportunity_title || 'Untitled') +
+    '</td></tr>' +
+    '<tr><td style="padding:4px 12px 4px 0;color:#666;vertical-align:top;"><strong>Owner</strong></td><td style="padding:4px 0;">' +
+    escapeHtml(ownerEmail || '—') +
+    '</td></tr>' +
+    '<tr><td style="padding:4px 12px 4px 0;color:#666;vertical-align:top;"><strong>Prior status</strong></td><td style="padding:4px 0;">' +
+    escapeHtml(
+      [
+        prior.approvalStatus || prior.approval_status || '—',
+        prior.status || '',
+        prior.paid ? 'payment current' : '',
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    ) +
+    '</td></tr>' +
+    '<tr><td style="padding:4px 12px 4px 0;color:#666;vertical-align:top;"><strong>Rejection note</strong></td><td style="padding:4px 0;">' +
+    escapeHtml(note || '—') +
+    '</td></tr>' +
+    '</table>' +
+    '<p style="margin:20px 0 0;">' +
+    '<a href="' +
+    escapeHtml(reviewUrl) +
+    '" style="display:inline-block;padding:12px 20px;background:#1c2040;color:#fff;text-decoration:none;border-radius:999px;font-weight:700;">Open listing in admin</a></p>' +
+    '<p style="margin:16px 0 0;color:#666;font-size:13px;">Automated rejects run when a published listing is saved without required fields (investment / territory). Restore with Show on browse if payment is still current.</p>';
+
+  await sendViaResend({
+    to,
+    subject,
+    html,
+    replyTo: ownerEmail || undefined,
+    skipAllowlist: true,
+  });
+  return { sent: true, to };
+}
+
 module.exports = {
   formatEmailDate,
   ownerNameFromOpportunity,
@@ -603,4 +674,5 @@ module.exports = {
   sendOpportunityPremiumLiveEmail,
   sendOpportunityEnquiryEmails,
   sendOpportunityOpenDayInterestEmails,
+  sendOpportunityPostApprovalRejectionAlert,
 };

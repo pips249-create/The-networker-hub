@@ -83,7 +83,7 @@ const EVENTS = [
     city: 'London',
     postcode: 'EC2A 2AS',
     description: 'EEL / IPL Christmas party in the City. Book via Eventbrite.',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/ipl-christmas-party-in-the-city-2026-tickets-2005093134541',
     imageUrl: EEL_IMG,

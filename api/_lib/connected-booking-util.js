@@ -195,6 +195,15 @@ function normalizeExternalPriceLabel(raw) {
   if (!text) return '';
   // Common typo / casing: "Fro £455" or "from £455" → "From £455"
   text = text.replace(/^fro(?:m)?(\s+)/i, 'From$1');
+  // Never brand ticket platforms on browse cards (imports sometimes stored "See Eventbrite").
+  if (
+    /^(see|view|book|buy|get)?\s*(tickets?\s*(on|via|at)\s*)?(eventbrite|ticket\s*tailor|trybooking|humanitix|meetup)\s*$/i.test(
+      text
+    ) ||
+    /^see\s+eventbrite$/i.test(text)
+  ) {
+    return 'Get tickets';
+  }
   if (text.length > 80) return text.slice(0, 80).trim();
   return text;
 }

@@ -83,6 +83,12 @@ function mergeRejectionAutomatedMeta(meta, iso) {
   return next;
 }
 
+function clearRejectionAutomatedMeta(meta) {
+  return (Array.isArray(meta) ? meta : []).filter(function (item) {
+    return String(item && item.key ? item.key : '') !== REJECTION_AUTOMATED_META_KEY;
+  });
+}
+
 function mergeReviewSubmittedMeta(meta, iso) {
   const at = String(iso || new Date().toISOString()).trim();
   const list = Array.isArray(meta) ? meta.slice() : [];
@@ -260,6 +266,7 @@ module.exports = {
   isOpportunitySubmittedForReview,
   mergeReviewSubmittedMeta,
   mergeRejectionAutomatedMeta,
+  clearRejectionAutomatedMeta,
   stampOpportunityReviewSubmission,
   resetOpportunityReviewQueueReadyCache,
   isOpportunityReviewQueueReady,

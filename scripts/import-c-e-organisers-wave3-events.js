@@ -200,7 +200,7 @@ const EVENTS = [
     postcode: 'W1S 1AR',
     description:
       'ESG Network breakfast networking at Bonds of Mayfair — full breakfast buffet, drinks and attendee sheet. Book via Eventbrite.',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/esg-january-mayfair-london-networking-breakfast-make-esg-connections-tickets-1999486101755',
     imageUrl: ESG_IMG,
@@ -219,7 +219,7 @@ const EVENTS = [
     postcode: 'W1K 5RS',
     description:
       "ESG Network lunch networking at Jak's Mayfair — lunch buffet, a drink and attendee sheet. Book via Eventbrite.",
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/london-esg-january-mayfair-networking-lunch-make-esg-connections-tickets-1999681290570',
     imageUrl: ESG_IMG,
@@ -238,7 +238,7 @@ const EVENTS = [
     postcode: 'SW1Y 6QY',
     description:
       "ESG Network evening reception at Davy's at St James' — two drinks, food buffet and attendee sheet. Book via Eventbrite.",
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/london-esg-january-stjames-networking-reception-make-esg-connections-tickets-2000007446110',
     imageUrl: ESG_IMG,
@@ -256,7 +256,7 @@ const EVENTS = [
     city: 'London',
     postcode: 'W1S 1AR',
     description: 'ESG Network February lunch networking at Bonds of Mayfair. Book via Eventbrite.',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/esg-february-mayfair-london-networking-lunch-make-esg-connections-tickets-2000141988530',
     imageUrl: ESG_IMG,
@@ -274,7 +274,7 @@ const EVENTS = [
     city: 'London',
     postcode: 'EC3A 8BF',
     description: 'ESG Network evening reception at The Sterling in the Gherkin. Book via Eventbrite.',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/london-esg-network-february-reception-at-the-gherkin-make-esg-connections-tickets-2000394909022',
     imageUrl: ESG_IMG,
@@ -291,7 +291,7 @@ const EVENTS = [
     city: 'London',
     postcode: 'EC2M 7PY',
     description: 'ESG Network City breakfast networking. Book via Eventbrite.',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/london-esg-february-city-of-london-networking-breakfast-tickets-2000709186033',
     imageUrl: ESG_IMG,
@@ -309,7 +309,7 @@ const EVENTS = [
     city: 'London',
     postcode: 'SW1Y 6QY',
     description: "ESG Network March evening reception at Davy's at St James'. Book via Eventbrite.",
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/london-esg-march-stjames-networking-reception-make-esg-connections-tickets-2001050597203',
     imageUrl: ESG_IMG,
@@ -327,7 +327,7 @@ const EVENTS = [
     city: 'London',
     postcode: 'W1S 1AR',
     description: 'ESG Network March breakfast at Bonds of Mayfair. Book via Eventbrite.',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/esg-march-mayfair-london-networking-breakfast-make-esg-connections-tickets-2001188316124',
     imageUrl: ESG_IMG,
@@ -344,7 +344,7 @@ const EVENTS = [
     city: 'London',
     postcode: 'EC2Y 9AE',
     description: 'ESG Network March City lunch networking at The Refinery Citypoint. Book via Eventbrite.',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/esg-march-the-city-london-networking-lunch-make-esg-connections-tickets-2001390809788',
     imageUrl: ESG_IMG,
@@ -362,7 +362,7 @@ const EVENTS = [
     city: 'London',
     postcode: 'EC3A 8BF',
     description: 'ESG Network March evening reception at The Sterling in the Gherkin. Book via Eventbrite.',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/london-esg-network-march-reception-at-the-gherkin-make-esg-connections-tickets-2001578356746',
     imageUrl: ESG_IMG,

@@ -56,7 +56,7 @@ const EVENTS = [
     postcode: 'E14 9YF',
     description:
       'CWFE Connect & Grow morning for women entrepreneurs and freelancers. Book via Eventbrite (may require membership for some sessions).',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl:
       'https://www.eventbrite.co.uk/e/connect-and-grow-morning-for-women-entrepreneurs-and-freelancers-tickets-1979937855424',
     imageUrl: CWFE_IMG,
@@ -111,7 +111,7 @@ const EVENTS = [
     postcode: 'HG1 1HQ',
     description:
       'Connect Over A Cuppa: Small by design — building a business on your own terms. Details on the organiser site / Eventbrite.',
-    priceLabel: 'See Eventbrite',
+    priceLabel: 'Get tickets',
     bookingUrl: 'https://connectoveracuppa.co.uk/',
     imageUrl: CUPPA_IMG,
     sourceId: `${SOURCE_PREFIX}:cuppa:2027-02-18`,

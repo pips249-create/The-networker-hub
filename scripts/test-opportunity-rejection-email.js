@@ -4,7 +4,13 @@
  * Automated red-flag rejection must not send it.
  * Run: node scripts/test-opportunity-rejection-email.js
  */
-const { shouldEmailOpportunityRejection } = require('../api/_lib/opportunity-review-queue');
+const {
+  shouldEmailOpportunityRejection,
+  clearRejectionAutomatedMeta,
+  mergeRejectionAutomatedMeta,
+  isOpportunityAutoRejected,
+  REJECTION_AUTOMATED_META_KEY,
+} = require('../api/_lib/opportunity-review-queue');
 
 let failed = 0;
 
@@ -33,6 +39,27 @@ assert(
 assert(
   'explicit sendEmail false does not email',
   shouldEmailOpportunityRejection({ sendEmail: false }) === false
+);
+
+const stamped = mergeRejectionAutomatedMeta([{ key: 'Investment', val: '£0' }], '2026-12-09T15:41:32.200Z');
+assert(
+  'auto-reject meta stamp is recorded',
+  stamped.some((m) => m.key === REJECTION_AUTOMATED_META_KEY)
+);
+assert(
+  'auto-reject stamp marks the row as automated',
+  isOpportunityAutoRejected({ meta: stamped, rejection_note: '' }) === true
+);
+assert(
+  'clearing auto-reject meta removes the stamp',
+  clearRejectionAutomatedMeta(stamped).every((m) => m.key !== REJECTION_AUTOMATED_META_KEY)
+);
+assert(
+  'missing investment note is treated as automated copy',
+  isOpportunityAutoRejected({
+    rejection_note:
+      'We could not approve this listing because required details are missing: investment amount, territory / location.',
+  }) === true
 );
 
 if (failed) {

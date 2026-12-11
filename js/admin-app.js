@@ -29186,11 +29186,20 @@
       (approveRow && approveRow.getAttribute('data-opp-paid') === '1') ||
       (cachedOpp && cachedOpp.listing_payment_active && cachedOpp.listing_paid_at);
     var confirmMsg = alreadyPaid
-      ? 'Approve and go live now? Payment is already active — the listing will appear on /opportunities/ and the owner gets a “listing is live” email.'
-      : 'Approve this listing? It will stay off the public site until they pay. The owner will get an email with a Stripe pay link.';
+      ? 'Approve and go live now? Payment is already active — the listing will appear on /opportunities/.'
+      : 'Approve this listing? It will stay off the public site until they pay.';
     if (!window.confirm(confirmMsg)) return;
+    var emailOwner = window.confirm(
+      alreadyPaid
+        ? 'Email the owner that the listing is live?\n\nOK = send email · Cancel = approve without emailing.'
+        : 'Email the owner the Stripe pay-to-go-live link?\n\nOK = send email · Cancel = approve without emailing.'
+    );
     approveBtn.disabled = true;
-    adminPost('/api/admin/opportunities', { id: approveId, action: 'approve' })
+    adminPost('/api/admin/opportunities', {
+      id: approveId,
+      action: 'approve',
+      notify_owner: !!emailOwner,
+    })
       .then(function (data) {
         if (!data || !data.ok) {
           throw new Error((data && (data.message || data.error)) || 'Approve failed');
@@ -29206,10 +29215,15 @@
       })
       .then(function (data) {
         refreshAdminNotifications();
+        var emailed = data && data.emailed;
         window.alert(
           data && data.went_live
-            ? 'Approved — listing is live.'
-            : 'Approved — pay-to-go-live email sent to the owner.'
+            ? emailed
+              ? 'Approved — listing is live. Owner emailed.'
+              : 'Approved — listing is live. No email sent.'
+            : emailed
+              ? 'Approved — pay-to-go-live email sent to the owner.'
+              : 'Approved — no email sent. Use Resend pay email later if needed.'
         );
         if (isOpportunityReviewPage()) leaveOpportunityReviewToList();
       })
@@ -29362,7 +29376,9 @@
       ? 'Hide "' +
         title +
         '" from browse?\n\nIt will leave public browse and the listing page. Approval and payment stay intact — you can show it again anytime.'
-      : 'Show "' + title + '" on browse again?\n\nIt will return to public browse (if approved and payment is current).';
+      : 'Show "' +
+        title +
+        '" on browse again?\n\nIt will return to public browse (if payment is current). The owner is not emailed.';
     if (!window.confirm(confirmMsg)) return;
     if (btn) btn.disabled = true;
     adminPost('/api/admin/opportunities', { id: id, hide_from_browse: !!hide })
