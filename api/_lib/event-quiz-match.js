@@ -720,7 +720,11 @@ async function fetchEventsByIds(ids) {
   const byId = new Map((data || []).map((row) => [String(row.id), row]));
   const ordered = unique.map((id) => byId.get(id)).filter(Boolean);
   if (!ordered.length) return [];
-  return eventsFromPublishedRows(sb, ordered, null, { browseList: true });
+  // Quiz cards don’t need ranking snapshots — skip that extra round-trip.
+  return eventsFromPublishedRows(sb, ordered, null, {
+    browseList: true,
+    skipRankings: true,
+  });
 }
 
 function originFromEvents(events, prefs) {
@@ -798,7 +802,10 @@ async function runEventQuizMatch(rawPrefs, options = {}) {
   const matchIds = Array.isArray(options.matchIds) ? options.matchIds : [];
   const events =
     matchIds.length > 0 ? await fetchEventsByIds(matchIds) : await fetchCandidateEvents(prefs);
-  const origin = await resolveOrigin(prefs, events);
+  // Hydrate-by-id unlock should stay fast — skip external geocode (centroid is enough).
+  const origin = matchIds.length
+    ? originFromEvents(events, prefs)
+    : await resolveOrigin(prefs, events);
   const siteUrl = siteBase(process.env.SITE_URL);
   const reveal = options.reveal === true;
 

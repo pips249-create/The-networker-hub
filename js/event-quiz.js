@@ -870,50 +870,43 @@
     });
   }
 
+  function ensureSessionReady() {
+    if (state.sessionUser && state.sessionUser.email) return Promise.resolve();
+    return maybePrefillSignedIn();
+  }
+
   function runTeaser() {
     collectQuestionAnswers();
     // Advance immediately — don't leave people staring at Matching… on the last question.
     renderTeaserLoading();
     showStep(TEASER_INDEX);
     setStatus('Finding events…');
-    var sessionReady =
-      state.sessionUser && state.sessionUser.email
-        ? Promise.resolve()
-        : maybePrefillSignedIn();
-    return Promise.all([
-      sessionReady,
-      postQuiz({
-        action: 'teaser',
-        preferences: state.preferences,
-      }),
-    ])
-      .then(function (parts) {
-        var res = parts[1];
-        if (!res.ok) {
-          setStatus((res.data && res.data.message) || 'Could not match events.', 'error');
-          var label = el('event-quiz-teaser-label');
-          if (label) label.textContent = 'Couldn’t finish matching';
-          return;
-        }
-        state.summary = res.data.summary || { total: 0, exact: 0, close: 0, stretch: 0 };
-        state.teaser = res.data.teaser || [];
-        // Signed-in: skip locked teaser and show the full shortlist straight away.
+    return ensureSessionReady()
+      .then(function () {
+        // Signed-in: one reveal match — skip locked teaser + second unlock round-trip.
         if (state.sessionUser && state.sessionUser.email) {
+          return runUnlock(null, { statusText: 'Finding events…', buttonText: 'Finding…' });
+        }
+        return postQuiz({
+          action: 'teaser',
+          preferences: state.preferences,
+        }).then(function (res) {
+          if (!res.ok) {
+            setStatus((res.data && res.data.message) || 'Could not match events.', 'error');
+            var label = el('event-quiz-teaser-label');
+            if (label) label.textContent = 'Couldn’t finish matching';
+            return;
+          }
+          state.summary = res.data.summary || { total: 0, exact: 0, close: 0, stretch: 0 };
+          state.teaser = res.data.teaser || [];
+          renderTeaser(state.summary, state.teaser);
           setStatus(
             state.summary.total
               ? state.summary.total + ' matches ready.'
               : (res.data && res.data.message) || '',
             state.summary.total ? 'ok' : ''
           );
-          return runUnlock();
-        }
-        renderTeaser(state.summary, state.teaser);
-        setStatus(
-          state.summary.total
-            ? state.summary.total + ' matches ready.'
-            : (res.data && res.data.message) || '',
-          state.summary.total ? 'ok' : ''
-        );
+        });
       })
       .catch(function () {
         setStatus('Could not reach the server. Try again.', 'error');
@@ -953,8 +946,39 @@
     return '/register?' + params.toString();
   }
 
-  function runUnlock(e) {
-    if (e) e.preventDefault();
+  function applyAccountCta(savedCount) {
+    var account = el('event-quiz-account-link');
+    var accountWrap = el('event-quiz-account-cta');
+    var accountCopy = el('event-quiz-account-copy');
+    if (state.sessionUser && state.sessionUser.email) {
+      if (accountWrap) accountWrap.hidden = false;
+      if (accountCopy) {
+        accountCopy.textContent =
+          (savedCount
+            ? 'Saved ' + savedCount + ' to your account. '
+            : 'Your shortlist is ready. ') +
+          'Open your account to revisit them anytime.';
+      }
+      if (account) {
+        account.href = '/account/#overview';
+        account.textContent = 'Open my account →';
+      }
+      return;
+    }
+    if (accountWrap) accountWrap.hidden = false;
+    if (accountCopy) {
+      accountCopy.textContent =
+        'Create a free account to save this shortlist, finish your profile for TINA, and get alerts.';
+    }
+    if (account) {
+      account.href = state.registerUrl;
+      account.textContent = 'Create a free account →';
+    }
+  }
+
+  function runUnlock(e, opts) {
+    if (e && e.preventDefault) e.preventDefault();
+    var options = opts || {};
     var nameInput = el('event-quiz-name');
     var emailInput = el('event-quiz-email');
     var name = nameInput ? String(nameInput.value || '').trim() : '';
@@ -963,30 +987,34 @@
     if (state.sessionUser && state.sessionUser.email) {
       name = name || state.sessionUser.name || 'Member';
       email = email || state.sessionUser.email;
+      if (nameInput && !nameInput.value) nameInput.value = name;
+      if (emailInput && !emailInput.value) emailInput.value = email;
     }
     if (!name || name.length < 2) {
       setStatus('Enter your name.', 'error');
       if (nameInput) nameInput.focus();
-      return;
+      return Promise.resolve();
     }
     if (!email) {
       setStatus('Enter your email.', 'error');
       if (emailInput) emailInput.focus();
-      return;
+      return Promise.resolve();
     }
     var submit = el('event-quiz-unlock-submit');
     var signedBtn = el('event-quiz-signed-in-submit');
+    var busyLabel = options.buttonText || 'Unlocking…';
     [submit, signedBtn].forEach(function (btn) {
       if (!btn) return;
       btn.disabled = true;
-      btn.textContent = 'Unlocking…';
+      btn.textContent = busyLabel;
     });
-    setStatus('Unlocking your shortlist…');
+    setStatus(options.statusText || 'Unlocking your shortlist…');
     var prefs = Object.assign({}, state.preferences, {
       jobTitle: profile.jobTitle,
       profileIndustry: profile.industry,
       profileLocation: profile.location,
     });
+    // Guests hydrate the teaser ids (fast). Signed-in direct path has no teaser — full reveal once.
     var matchIds = (state.teaser || [])
       .map(function (item) {
         return item && item.id ? String(item.id) : '';
@@ -999,7 +1027,7 @@
         })
         .filter(Boolean);
     }
-    postQuiz({
+    return postQuiz({
       action: 'unlock',
       name: name,
       email: email,
@@ -1029,37 +1057,18 @@
         state.openedMatchIds = {};
         saveLastMatches(state.matches, state.summary);
         renderResults(state.matches);
-        return saveMatchesToAccount(state.matches).then(function (savedCount) {
-          var account = el('event-quiz-account-link');
-          var accountWrap = el('event-quiz-account-cta');
-          var accountCopy = el('event-quiz-account-copy');
-          if (state.sessionUser && state.sessionUser.email) {
-            if (accountWrap) accountWrap.hidden = false;
-            if (accountCopy) {
-              accountCopy.textContent =
-                (savedCount
-                  ? 'Saved ' + savedCount + ' to your account. '
-                  : 'Your shortlist is ready. ') +
-                'Open your account to revisit them anytime.';
-            }
-            if (account) {
-              account.href = '/account/#overview';
-              account.textContent = 'Open my account →';
-            }
-          } else {
-            if (accountWrap) accountWrap.hidden = false;
-            if (accountCopy) {
-              accountCopy.textContent =
-                'Create a free account to save this shortlist, finish your profile for TINA, and get alerts.';
-            }
-            if (account) {
-              account.href = state.registerUrl;
-              account.textContent = 'Create a free account →';
-            }
-          }
-          setStatus((res.data && res.data.message) || 'Your matches are ready.', 'ok');
-          showStep(RESULTS_INDEX);
-        });
+        applyAccountCta(0);
+        setStatus((res.data && res.data.message) || 'Your matches are ready.', 'ok');
+        showStep(RESULTS_INDEX);
+        // Favourites can finish in the background — don’t hold the shortlist behind them.
+        saveMatchesToAccount(state.matches)
+          .then(function (savedCount) {
+            applyAccountCta(savedCount);
+          })
+          .catch(function () {
+            /* ignore */
+          });
+        return res;
       })
       .catch(function () {
         setStatus('Could not reach the server. Try again.', 'error');
