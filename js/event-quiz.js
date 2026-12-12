@@ -3,13 +3,14 @@
  * Side tab + optional open after the first filter search.
  */
 (function () {
-  // Order: goal → days → times → industries → budget → location (+ online toggle)
+  // Order: goal → days → times → industries → budget → format → location
   var STEPS = [
     'goals',
     'days',
     'times',
     'niches',
     'budgets',
+    'formats',
     'location',
     'teaser',
     'results',
@@ -30,7 +31,7 @@
       industryMix: 'both',
       profileIndustry: '',
       budgets: [],
-      formats: ['in-person', 'online'],
+      formats: [],
       distances: [],
       location: '',
     },
@@ -100,11 +101,25 @@
   }
 
   function questionCount() {
-    return 6;
+    return wantsOnlineOnly() ? 6 : 7;
+  }
+
+  function formatsFromDom() {
+    var mix = document.querySelector('input[name="event-quiz-formats"]:checked');
+    var val = mix ? String(mix.value || '').trim() : '';
+    if (val === 'in-person') return ['in-person'];
+    if (val === 'online') return ['online'];
+    if (val === 'both') return ['in-person', 'online'];
+    return (state.preferences.formats || []).slice();
+  }
+
+  function wantsOnlineOnly() {
+    var formats = formatsFromDom();
+    return formats.length === 1 && formats[0] === 'online';
   }
 
   function lastQuestionIndex() {
-    return STEPS.indexOf('location');
+    return wantsOnlineOnly() ? STEPS.indexOf('formats') : STEPS.indexOf('location');
   }
 
   function updateProgress() {
@@ -228,8 +243,6 @@
     var industryOther = el('event-quiz-industry-other');
     if (industryPick) industryPick.value = '';
     if (industryOther) industryOther.value = '';
-    var includeOnline = el('event-quiz-include-online');
-    if (includeOnline) includeOnline.checked = false;
     state.preferences = {
       goals: [],
       days: [],
@@ -238,7 +251,7 @@
       industryMix: 'open',
       profileIndustry: '',
       budgets: [],
-      formats: ['in-person', 'online'],
+      formats: [],
       distances: [],
       location: '',
     };
@@ -321,6 +334,7 @@
     });
     state.preferences.niches = niches;
     state.preferences.budgets = checkedValues('event-quiz-budgets');
+    state.preferences.formats = formatsFromDom();
     // Distance is single-choice radios.
     var distRadios = document.querySelectorAll('input[name="event-quiz-distances"]:checked');
     state.preferences.distances = Array.prototype.slice
@@ -331,8 +345,14 @@
       .filter(Boolean);
     var locationInput = el('event-quiz-location');
     state.preferences.location = locationInput ? String(locationInput.value || '').trim() : '';
-    // Match both formats — distance applies to in-person; online still ranks in.
-    state.preferences.formats = ['in-person', 'online'];
+    // Online-only: skip travel radius — match anywhere online.
+    if (
+      state.preferences.formats.length === 1 &&
+      state.preferences.formats[0] === 'online'
+    ) {
+      state.preferences.distances = ['anywhere'];
+      state.preferences.location = state.preferences.location || '';
+    }
   }
 
   function validateCurrentStep() {
@@ -374,6 +394,10 @@
     }
     if (step === 'budgets' && !state.preferences.budgets.length) {
       setStatus('Pick at least one budget range.', 'error');
+      return false;
+    }
+    if (step === 'formats' && !state.preferences.formats.length) {
+      setStatus('Choose in person, online, or both.', 'error');
       return false;
     }
     if (step === 'location') {
@@ -476,7 +500,6 @@
               (item.city || 'UK') +
               ' · ' +
               (item.format === 'online' ? 'Online' : 'In person');
-            if (item.organiser) meta += ' · ' + item.organiser;
             if (item.recurring) meta += ' · Next date';
             return (
               '<div class="event-quiz-teaser-card">' +
@@ -486,7 +509,7 @@
               '<p class="event-quiz-teaser-meta">' +
               meta.replace(/</g, '&lt;') +
               '</p>' +
-              '<p class="event-quiz-teaser-blur">Title hidden until unlock</p>' +
+              '<p class="event-quiz-teaser-blur">Group &amp; title hidden until unlock</p>' +
               '<small>' +
               tierLabel(item.tier) +
               '</small></div>'
@@ -784,6 +807,7 @@
           city && dateLine.toLocaleLowerCase('en-GB').indexOf(city.toLocaleLowerCase('en-GB')) !== -1;
         var metaParts = [dateLine];
         if (city && !cityAlreadyInDate) metaParts.push(city);
+        if (m.organiser) metaParts.push(m.organiser);
         if (m.price) metaParts.push(m.price);
         if (m.recurring) metaParts.push('Next date');
         var meta = metaParts.filter(Boolean).join(' · ');
@@ -852,11 +876,19 @@
     renderTeaserLoading();
     showStep(TEASER_INDEX);
     setStatus('Finding events…');
-    return postQuiz({
-      action: 'teaser',
-      preferences: state.preferences,
-    })
-      .then(function (res) {
+    var sessionReady =
+      state.sessionUser && state.sessionUser.email
+        ? Promise.resolve()
+        : maybePrefillSignedIn();
+    return Promise.all([
+      sessionReady,
+      postQuiz({
+        action: 'teaser',
+        preferences: state.preferences,
+      }),
+    ])
+      .then(function (parts) {
+        var res = parts[1];
         if (!res.ok) {
           setStatus((res.data && res.data.message) || 'Could not match events.', 'error');
           var label = el('event-quiz-teaser-label');
@@ -865,6 +897,16 @@
         }
         state.summary = res.data.summary || { total: 0, exact: 0, close: 0, stretch: 0 };
         state.teaser = res.data.teaser || [];
+        // Signed-in: skip locked teaser and show the full shortlist straight away.
+        if (state.sessionUser && state.sessionUser.email) {
+          setStatus(
+            state.summary.total
+              ? state.summary.total + ' matches ready.'
+              : (res.data && res.data.message) || '',
+            state.summary.total ? 'ok' : ''
+          );
+          return runUnlock();
+        }
         renderTeaser(state.summary, state.teaser);
         setStatus(
           state.summary.total
@@ -872,10 +914,6 @@
             : (res.data && res.data.message) || '',
           state.summary.total ? 'ok' : ''
         );
-        // Signed-in members: one tap to full results.
-        if (state.sessionUser && state.sessionUser.email && state.summary.total) {
-          /* keep optional one-click unlock visible */
-        }
       })
       .catch(function () {
         setStatus('Could not reach the server. Try again.', 'error');
@@ -1038,31 +1076,33 @@
       });
   }
 
-  function nextQuestionIndex(from) {
-    return from + 1;
-  }
-
-  function prevQuestionIndex(from) {
-    return from - 1;
-  }
-
   function onNext() {
     if (!validateCurrentStep()) return;
     if (state.stepIndex === lastQuestionIndex()) {
       runTeaser();
       return;
     }
-    showStep(nextQuestionIndex(state.stepIndex));
+    var next = state.stepIndex + 1;
+    // Online-only skips the in-person location / distance step.
+    if (STEPS[next] === 'location' && wantsOnlineOnly()) {
+      runTeaser();
+      return;
+    }
+    showStep(next);
   }
 
   function onBack() {
     setStatus('');
-    if (state.stepIndex === TEASER_INDEX) {
+    if (state.stepIndex === TEASER_INDEX || state.stepIndex === RESULTS_INDEX) {
       showStep(lastQuestionIndex());
       return;
     }
     if (state.stepIndex > 0 && state.stepIndex < TEASER_INDEX) {
-      showStep(prevQuestionIndex(state.stepIndex));
+      var prev = state.stepIndex - 1;
+      if (STEPS[prev] === 'location' && wantsOnlineOnly()) {
+        prev = STEPS.indexOf('formats');
+      }
+      showStep(prev);
     }
   }
 

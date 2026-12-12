@@ -645,6 +645,7 @@ function publicMatchCard(ev, scored, siteUrl, { reveal }) {
   const seriesCount = Number(ev.seriesOccurrenceCount || 0);
   const base = {
     // Ids are safe in the teaser — unlock reuses them so we don’t rematch the catalogue.
+    // Group/organiser and title stay locked until reveal (email unlock or signed-in).
     id: ev.id,
     tier: scored.tier,
     city: String(ev.city || ev.locationShort || '').trim() || 'UK',
@@ -654,13 +655,13 @@ function publicMatchCard(ev, scored, siteUrl, { reveal }) {
     format: formatSlug(ev),
     priceBand: priceBand(ev),
     reasons: scored.reasons,
-    organiser: String(ev.organiser || '').trim(),
     recurring: seriesCount > 1 || Boolean(ev.seriesGroupId || ev.series_group_id),
   };
   if (!reveal) return base;
   const image = String(ev.photo || ev.image_url || ev.photo_url || '').trim();
   return {
     ...base,
+    organiser: String(ev.organiser || '').trim(),
     slug: ev.slug,
     title: ev.title,
     dateLine: ev.dateLine || ev.date || '',
