@@ -800,6 +800,7 @@
       <span data-event-quiz-progress></span>
       <span data-event-quiz-progress></span>
       <span data-event-quiz-progress></span>
+      <span data-event-quiz-progress></span>
     </div>
 
     <div class="event-quiz-step" id="event-quiz-step-goals">
@@ -838,24 +839,22 @@
     </div>
 
     <div class="event-quiz-step" id="event-quiz-step-niches" hidden>
-      <span class="event-quiz-step-label">Which events should we include?</span>
-      <p class="event-quiz-step-hint">Open networking, industry-focused groups, or both.</p>
+      <span class="event-quiz-step-label">Open events, industry specific or both?</span>
+      <p class="event-quiz-step-hint">If you pick industry specific or both, we’ll ask for your industry.</p>
       <div class="event-quiz-options event-quiz-options-stack">
-        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-industry-mix" value="open"><span>Open networking only</span></label>
-        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-industry-mix" value="specific"><span>Industry-focused groups only</span></label>
+        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-industry-mix" value="open"><span>Open events</span></label>
+        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-industry-mix" value="specific"><span>Industry specific</span></label>
         <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-industry-mix" value="both"><span>Both</span></label>
       </div>
       <div class="event-quiz-field" id="event-quiz-industry-wrap" hidden style="margin-top:12px">
         <label for="event-quiz-industry-pick">Your industry</label>
         <select id="event-quiz-industry-pick" name="event-quiz-industry-pick">
-          <option value="">Select industry</option>
-          <option value="property">Property</option>
-          <option value="hr">HR</option>
-          <option value="marketing">Marketing</option>
-          <option value="tech">Tech</option>
-          <option value="finance-legal">Finance &amp; Legal</option>
-          <option value="aviation-aerospace">Aviation &amp; Aerospace</option>
+          <option value="">Select your industry</option>
         </select>
+        <div class="event-quiz-field" id="event-quiz-industry-other-wrap" hidden style="margin-top:10px">
+          <label for="event-quiz-industry-other">Your industry</label>
+          <input type="text" id="event-quiz-industry-other" name="event-quiz-industry-other" maxlength="80" placeholder="e.g. Aerospace" autocomplete="organization-title">
+        </div>
       </div>
       <p class="event-quiz-step-hint" style="margin-top:12px">Also include (optional)</p>
       <div class="event-quiz-options">
@@ -872,6 +871,16 @@
         <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-budgets" value="under20"><span>Under £20</span></label>
         <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-budgets" value="mid"><span>£21–£100</span></label>
         <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-budgets" value="premium"><span>£100+</span></label>
+      </div>
+    </div>
+
+    <div class="event-quiz-step" id="event-quiz-step-formats" hidden>
+      <span class="event-quiz-step-label">In person, online or both?</span>
+      <p class="event-quiz-step-hint">Pick how you prefer to join.</p>
+      <div class="event-quiz-options event-quiz-options-stack">
+        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-formats" value="in-person"><span>In person</span></label>
+        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-formats" value="online"><span>Online</span></label>
+        <label class="event-quiz-chip event-quiz-chip-wide"><input type="radio" name="event-quiz-formats" value="both"><span>Both</span></label>
       </div>
     </div>
 
@@ -978,7 +987,10 @@
 <div id="hub-site-footer"></div>
 <script src="../js/site-footer.js?v=20261030hubertOff1" data-root="../"></script>
 <!-- Quiz binds immediately — do not wait for the long events browse script chain. -->
-<script src="../js/event-quiz.js?v=20261211quiz22" defer></script>
+<script src="../js/hub-profile-industries.js?v=20260902other1"></script>
+<script src="../js/event-niche-tags.js?v=20261211niche5"></script>
+<script src="../js/profile-industry-niche-map.js?v=20261212quiz1"></script>
+<script src="../js/event-quiz.js?v=20261212quiz3" defer></script>
 
 <script
   src="../js/hub-page-scripts.js?v=20261007req1"

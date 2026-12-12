@@ -1129,7 +1129,7 @@ async function eventsFromPublishedRows(sb, rows, knownOrganiser, options = {}) {
   }
 
   const rankingsPromise = (async () => {
-    if (!orgIds.length) return {};
+    if (!orgIds.length || options.skipRankings) return {};
     try {
       const { loadCurrentRankingsByOrganiserId } = require('./organiser-ranking-snapshot');
       return await loadCurrentRankingsByOrganiserId(orgIds);

@@ -3,13 +3,14 @@
  * Side tab + optional open after the first filter search.
  */
 (function () {
-  // Order: goal → days → times → industries → budget → location (+ online toggle)
+  // Order: goal → days → times → industries → budget → format → location
   var STEPS = [
     'goals',
     'days',
     'times',
     'niches',
     'budgets',
+    'formats',
     'location',
     'teaser',
     'results',
@@ -28,8 +29,9 @@
       times: [],
       niches: [],
       industryMix: 'both',
+      profileIndustry: '',
       budgets: [],
-      formats: ['in-person', 'online'],
+      formats: [],
       distances: [],
       location: '',
     },
@@ -99,11 +101,25 @@
   }
 
   function questionCount() {
-    return 6;
+    return wantsOnlineOnly() ? 6 : 7;
+  }
+
+  function formatsFromDom() {
+    var mix = document.querySelector('input[name="event-quiz-formats"]:checked');
+    var val = mix ? String(mix.value || '').trim() : '';
+    if (val === 'in-person') return ['in-person'];
+    if (val === 'online') return ['online'];
+    if (val === 'both') return ['in-person', 'online'];
+    return (state.preferences.formats || []).slice();
+  }
+
+  function wantsOnlineOnly() {
+    var formats = formatsFromDom();
+    return formats.length === 1 && formats[0] === 'online';
   }
 
   function lastQuestionIndex() {
-    return STEPS.indexOf('location');
+    return wantsOnlineOnly() ? STEPS.indexOf('formats') : STEPS.indexOf('location');
   }
 
   function updateProgress() {
@@ -147,9 +163,43 @@
     }
   }
 
+  function ensureIndustryPickOptions() {
+    var select = el('event-quiz-industry-pick');
+    var otherWrap = el('event-quiz-industry-other-wrap');
+    var otherInput = el('event-quiz-industry-other');
+    if (!select || !window.HubProfileIndustries) return;
+    if (select.dataset.profileIndustriesReady === '1') return;
+    window.HubProfileIndustries.applyIndustrySelection(select, otherWrap, otherInput, '');
+    window.HubProfileIndustries.bindIndustryOther(select, otherWrap, otherInput, { required: false });
+    select.dataset.profileIndustriesReady = '1';
+  }
+
+  function resolveQuizProfileIndustry() {
+    var select = el('event-quiz-industry-pick');
+    var otherInput = el('event-quiz-industry-other');
+    if (!select) return '';
+    if (window.HubProfileIndustries && window.HubProfileIndustries.resolveIndustryValue) {
+      return window.HubProfileIndustries.resolveIndustryValue(select, otherInput);
+    }
+    return String(select.value || '').trim();
+  }
+
+  function mapProfileIndustryToNiches(profileIndustry) {
+    if (
+      window.HubProfileIndustryNicheMap &&
+      window.HubProfileIndustryNicheMap.profileIndustryToNicheIds
+    ) {
+      return window.HubProfileIndustryNicheMap.profileIndustryToNicheIds(profileIndustry);
+    }
+    return [];
+  }
+
   function syncIndustryMixVisibility() {
+    ensureIndustryPickOptions();
     var wrap = el('event-quiz-industry-wrap');
     var select = el('event-quiz-industry-pick');
+    var otherWrap = el('event-quiz-industry-other-wrap');
+    var otherInput = el('event-quiz-industry-other');
     if (!wrap) return;
     var mix = document.querySelector('input[name="event-quiz-industry-mix"]:checked');
     var mixVal = mix ? String(mix.value || '') : '';
@@ -157,7 +207,22 @@
     wrap.hidden = !needsIndustry;
     if (select) {
       select.required = needsIndustry;
-      if (!needsIndustry) select.value = '';
+      if (!needsIndustry) {
+        select.value = '';
+        if (window.HubProfileIndustries && window.HubProfileIndustries.syncIndustryOther) {
+          window.HubProfileIndustries.syncIndustryOther(select, otherWrap, otherInput, {
+            clear: true,
+            required: false,
+          });
+        } else if (otherWrap) {
+          otherWrap.hidden = true;
+          if (otherInput) otherInput.value = '';
+        }
+      } else if (window.HubProfileIndustries && window.HubProfileIndustries.syncIndustryOther) {
+        window.HubProfileIndustries.syncIndustryOther(select, otherWrap, otherInput, {
+          required: false,
+        });
+      }
     }
   }
 
@@ -175,17 +240,18 @@
     var loc = el('event-quiz-location');
     if (loc) loc.value = '';
     var industryPick = el('event-quiz-industry-pick');
+    var industryOther = el('event-quiz-industry-other');
     if (industryPick) industryPick.value = '';
-    var includeOnline = el('event-quiz-include-online');
-    if (includeOnline) includeOnline.checked = false;
+    if (industryOther) industryOther.value = '';
     state.preferences = {
       goals: [],
       days: [],
       times: [],
       niches: [],
       industryMix: 'open',
+      profileIndustry: '',
       budgets: [],
-      formats: ['in-person', 'online'],
+      formats: [],
       distances: [],
       location: '',
     };
@@ -251,19 +317,24 @@
     var mixRadio = document.querySelector('input[name="event-quiz-industry-mix"]:checked');
     var mixVal = mixRadio ? String(mixRadio.value || '').trim() : '';
     state.preferences.industryMix = mixVal || 'open';
-    var industrySelect = el('event-quiz-industry-pick');
-    var industry =
-      industrySelect && (mixVal === 'specific' || mixVal === 'both')
-        ? String(industrySelect.value || '').trim()
-        : '';
+    var profileIndustry =
+      mixVal === 'specific' || mixVal === 'both' ? resolveQuizProfileIndustry() : '';
+    if (
+      window.HubProfileIndustries &&
+      window.HubProfileIndustries.isBareOther &&
+      window.HubProfileIndustries.isBareOther(profileIndustry)
+    ) {
+      profileIndustry = '';
+    }
+    state.preferences.profileIndustry = profileIndustry;
     var extras = checkedValues('event-quiz-extras');
-    var niches = [];
-    if (industry) niches.push(industry);
+    var niches = mapProfileIndustryToNiches(profileIndustry).slice();
     extras.forEach(function (id) {
       if (niches.indexOf(id) === -1) niches.push(id);
     });
     state.preferences.niches = niches;
     state.preferences.budgets = checkedValues('event-quiz-budgets');
+    state.preferences.formats = formatsFromDom();
     // Distance is single-choice radios.
     var distRadios = document.querySelectorAll('input[name="event-quiz-distances"]:checked');
     state.preferences.distances = Array.prototype.slice
@@ -274,8 +345,14 @@
       .filter(Boolean);
     var locationInput = el('event-quiz-location');
     state.preferences.location = locationInput ? String(locationInput.value || '').trim() : '';
-    // Match both formats — distance applies to in-person; online still ranks in.
-    state.preferences.formats = ['in-person', 'online'];
+    // Online-only: skip travel radius — match anywhere online.
+    if (
+      state.preferences.formats.length === 1 &&
+      state.preferences.formats[0] === 'online'
+    ) {
+      state.preferences.distances = ['anywhere'];
+      state.preferences.location = state.preferences.location || '';
+    }
   }
 
   function validateCurrentStep() {
@@ -295,24 +372,32 @@
     }
     if (step === 'niches') {
       if (!state.preferences.industryMix) {
-        setStatus('Choose open networking, industry-focused, or both.', 'error');
+        setStatus('Choose open events, industry specific, or both.', 'error');
         return false;
       }
       if (
         (state.preferences.industryMix === 'specific' ||
           state.preferences.industryMix === 'both') &&
-        !(state.preferences.niches || []).some(function (id) {
-          return id !== 'sports-hobbies' && id !== 'women-only';
-        })
+        !String(state.preferences.profileIndustry || '').trim()
       ) {
-        setStatus('Select your industry from the list.', 'error');
         var industrySelect = el('event-quiz-industry-pick');
-        if (industrySelect) industrySelect.focus();
+        var otherInput = el('event-quiz-industry-other');
+        if (industrySelect && industrySelect.value === 'Other') {
+          setStatus('Tell us your industry.', 'error');
+          if (otherInput) otherInput.focus();
+        } else {
+          setStatus('Select your industry from the list.', 'error');
+          if (industrySelect) industrySelect.focus();
+        }
         return false;
       }
     }
     if (step === 'budgets' && !state.preferences.budgets.length) {
       setStatus('Pick at least one budget range.', 'error');
+      return false;
+    }
+    if (step === 'formats' && !state.preferences.formats.length) {
+      setStatus('Choose in person, online, or both.', 'error');
       return false;
     }
     if (step === 'location') {
@@ -415,7 +500,6 @@
               (item.city || 'UK') +
               ' · ' +
               (item.format === 'online' ? 'Online' : 'In person');
-            if (item.organiser) meta += ' · ' + item.organiser;
             if (item.recurring) meta += ' · Next date';
             return (
               '<div class="event-quiz-teaser-card">' +
@@ -425,7 +509,7 @@
               '<p class="event-quiz-teaser-meta">' +
               meta.replace(/</g, '&lt;') +
               '</p>' +
-              '<p class="event-quiz-teaser-blur">Title hidden until unlock</p>' +
+              '<p class="event-quiz-teaser-blur">Group &amp; title hidden until unlock</p>' +
               '<small>' +
               tierLabel(item.tier) +
               '</small></div>'
@@ -437,30 +521,14 @@
     updateUnlockUi();
   }
 
-  function quizIndustryToUnlockOption(id) {
-    var map = {
-      property: 'Property & Real Estate',
-      hr: 'Recruitment & HR',
-      marketing: 'Marketing, PR & Media',
-      tech: 'IT, Software & Technology',
-      'finance-legal': 'Accountancy & Finance',
-      'aviation-aerospace': 'Aviation & Aerospace',
-    };
-    return map[String(id || '').trim()] || '';
-  }
-
   function prefillProfileFromPreferences() {
     // Location comes from the quiz step — never ask again on unlock.
     var loc = el('event-quiz-profile-location');
     if (loc) loc.value = state.preferences.location || '';
     var industry = el('event-quiz-industry');
     if (industry && !String(industry.value || '').trim()) {
-      var niches = state.preferences.niches || [];
-      var pick = niches.find(function (id) {
-        return quizIndustryToUnlockOption(id);
-      });
-      var mapped = quizIndustryToUnlockOption(pick);
-      if (mapped) industry.value = mapped;
+      var profileIndustry = String(state.preferences.profileIndustry || '').trim();
+      if (profileIndustry) industry.value = profileIndustry;
     }
   }
 
@@ -739,6 +807,7 @@
           city && dateLine.toLocaleLowerCase('en-GB').indexOf(city.toLocaleLowerCase('en-GB')) !== -1;
         var metaParts = [dateLine];
         if (city && !cityAlreadyInDate) metaParts.push(city);
+        if (m.organiser) metaParts.push(m.organiser);
         if (m.price) metaParts.push(m.price);
         if (m.recurring) metaParts.push('Next date');
         var meta = metaParts.filter(Boolean).join(' · ');
@@ -801,36 +870,43 @@
     });
   }
 
+  function ensureSessionReady() {
+    if (state.sessionUser && state.sessionUser.email) return Promise.resolve();
+    return maybePrefillSignedIn();
+  }
+
   function runTeaser() {
     collectQuestionAnswers();
     // Advance immediately — don't leave people staring at Matching… on the last question.
     renderTeaserLoading();
     showStep(TEASER_INDEX);
     setStatus('Finding events…');
-    return postQuiz({
-      action: 'teaser',
-      preferences: state.preferences,
-    })
-      .then(function (res) {
-        if (!res.ok) {
-          setStatus((res.data && res.data.message) || 'Could not match events.', 'error');
-          var label = el('event-quiz-teaser-label');
-          if (label) label.textContent = 'Couldn’t finish matching';
-          return;
+    return ensureSessionReady()
+      .then(function () {
+        // Signed-in: one reveal match — skip locked teaser + second unlock round-trip.
+        if (state.sessionUser && state.sessionUser.email) {
+          return runUnlock(null, { statusText: 'Finding events…', buttonText: 'Finding…' });
         }
-        state.summary = res.data.summary || { total: 0, exact: 0, close: 0, stretch: 0 };
-        state.teaser = res.data.teaser || [];
-        renderTeaser(state.summary, state.teaser);
-        setStatus(
-          state.summary.total
-            ? state.summary.total + ' matches ready.'
-            : (res.data && res.data.message) || '',
-          state.summary.total ? 'ok' : ''
-        );
-        // Signed-in members: one tap to full results.
-        if (state.sessionUser && state.sessionUser.email && state.summary.total) {
-          /* keep optional one-click unlock visible */
-        }
+        return postQuiz({
+          action: 'teaser',
+          preferences: state.preferences,
+        }).then(function (res) {
+          if (!res.ok) {
+            setStatus((res.data && res.data.message) || 'Could not match events.', 'error');
+            var label = el('event-quiz-teaser-label');
+            if (label) label.textContent = 'Couldn’t finish matching';
+            return;
+          }
+          state.summary = res.data.summary || { total: 0, exact: 0, close: 0, stretch: 0 };
+          state.teaser = res.data.teaser || [];
+          renderTeaser(state.summary, state.teaser);
+          setStatus(
+            state.summary.total
+              ? state.summary.total + ' matches ready.'
+              : (res.data && res.data.message) || '',
+            state.summary.total ? 'ok' : ''
+          );
+        });
       })
       .catch(function () {
         setStatus('Could not reach the server. Try again.', 'error');
@@ -841,9 +917,11 @@
     var job = el('event-quiz-job-title');
     var industry = el('event-quiz-industry');
     var loc = el('event-quiz-profile-location');
+    var industryValue = industry ? String(industry.value || '').trim() : '';
+    if (!industryValue) industryValue = String(state.preferences.profileIndustry || '').trim();
     state.profile = {
       jobTitle: job ? String(job.value || '').trim() : '',
-      industry: industry ? String(industry.value || '').trim() : '',
+      industry: industryValue,
       location:
         (loc ? String(loc.value || '').trim() : '') ||
         state.preferences.location ||
@@ -868,8 +946,39 @@
     return '/register?' + params.toString();
   }
 
-  function runUnlock(e) {
-    if (e) e.preventDefault();
+  function applyAccountCta(savedCount) {
+    var account = el('event-quiz-account-link');
+    var accountWrap = el('event-quiz-account-cta');
+    var accountCopy = el('event-quiz-account-copy');
+    if (state.sessionUser && state.sessionUser.email) {
+      if (accountWrap) accountWrap.hidden = false;
+      if (accountCopy) {
+        accountCopy.textContent =
+          (savedCount
+            ? 'Saved ' + savedCount + ' to your account. '
+            : 'Your shortlist is ready. ') +
+          'Open your account to revisit them anytime.';
+      }
+      if (account) {
+        account.href = '/account/#overview';
+        account.textContent = 'Open my account →';
+      }
+      return;
+    }
+    if (accountWrap) accountWrap.hidden = false;
+    if (accountCopy) {
+      accountCopy.textContent =
+        'Create a free account to save this shortlist, finish your profile for TINA, and get alerts.';
+    }
+    if (account) {
+      account.href = state.registerUrl;
+      account.textContent = 'Create a free account →';
+    }
+  }
+
+  function runUnlock(e, opts) {
+    if (e && e.preventDefault) e.preventDefault();
+    var options = opts || {};
     var nameInput = el('event-quiz-name');
     var emailInput = el('event-quiz-email');
     var name = nameInput ? String(nameInput.value || '').trim() : '';
@@ -878,30 +987,34 @@
     if (state.sessionUser && state.sessionUser.email) {
       name = name || state.sessionUser.name || 'Member';
       email = email || state.sessionUser.email;
+      if (nameInput && !nameInput.value) nameInput.value = name;
+      if (emailInput && !emailInput.value) emailInput.value = email;
     }
     if (!name || name.length < 2) {
       setStatus('Enter your name.', 'error');
       if (nameInput) nameInput.focus();
-      return;
+      return Promise.resolve();
     }
     if (!email) {
       setStatus('Enter your email.', 'error');
       if (emailInput) emailInput.focus();
-      return;
+      return Promise.resolve();
     }
     var submit = el('event-quiz-unlock-submit');
     var signedBtn = el('event-quiz-signed-in-submit');
+    var busyLabel = options.buttonText || 'Unlocking…';
     [submit, signedBtn].forEach(function (btn) {
       if (!btn) return;
       btn.disabled = true;
-      btn.textContent = 'Unlocking…';
+      btn.textContent = busyLabel;
     });
-    setStatus('Unlocking your shortlist…');
+    setStatus(options.statusText || 'Unlocking your shortlist…');
     var prefs = Object.assign({}, state.preferences, {
       jobTitle: profile.jobTitle,
       profileIndustry: profile.industry,
       profileLocation: profile.location,
     });
+    // Guests hydrate the teaser ids (fast). Signed-in direct path has no teaser — full reveal once.
     var matchIds = (state.teaser || [])
       .map(function (item) {
         return item && item.id ? String(item.id) : '';
@@ -914,7 +1027,7 @@
         })
         .filter(Boolean);
     }
-    postQuiz({
+    return postQuiz({
       action: 'unlock',
       name: name,
       email: email,
@@ -944,37 +1057,18 @@
         state.openedMatchIds = {};
         saveLastMatches(state.matches, state.summary);
         renderResults(state.matches);
-        return saveMatchesToAccount(state.matches).then(function (savedCount) {
-          var account = el('event-quiz-account-link');
-          var accountWrap = el('event-quiz-account-cta');
-          var accountCopy = el('event-quiz-account-copy');
-          if (state.sessionUser && state.sessionUser.email) {
-            if (accountWrap) accountWrap.hidden = false;
-            if (accountCopy) {
-              accountCopy.textContent =
-                (savedCount
-                  ? 'Saved ' + savedCount + ' to your account. '
-                  : 'Your shortlist is ready. ') +
-                'Open your account to revisit them anytime.';
-            }
-            if (account) {
-              account.href = '/account/#overview';
-              account.textContent = 'Open my account →';
-            }
-          } else {
-            if (accountWrap) accountWrap.hidden = false;
-            if (accountCopy) {
-              accountCopy.textContent =
-                'Create a free account to save this shortlist, finish your profile for TINA, and get alerts.';
-            }
-            if (account) {
-              account.href = state.registerUrl;
-              account.textContent = 'Create a free account →';
-            }
-          }
-          setStatus((res.data && res.data.message) || 'Your matches are ready.', 'ok');
-          showStep(RESULTS_INDEX);
-        });
+        applyAccountCta(0);
+        setStatus((res.data && res.data.message) || 'Your matches are ready.', 'ok');
+        showStep(RESULTS_INDEX);
+        // Favourites can finish in the background — don’t hold the shortlist behind them.
+        saveMatchesToAccount(state.matches)
+          .then(function (savedCount) {
+            applyAccountCta(savedCount);
+          })
+          .catch(function () {
+            /* ignore */
+          });
+        return res;
       })
       .catch(function () {
         setStatus('Could not reach the server. Try again.', 'error');
@@ -991,31 +1085,33 @@
       });
   }
 
-  function nextQuestionIndex(from) {
-    return from + 1;
-  }
-
-  function prevQuestionIndex(from) {
-    return from - 1;
-  }
-
   function onNext() {
     if (!validateCurrentStep()) return;
     if (state.stepIndex === lastQuestionIndex()) {
       runTeaser();
       return;
     }
-    showStep(nextQuestionIndex(state.stepIndex));
+    var next = state.stepIndex + 1;
+    // Online-only skips the in-person location / distance step.
+    if (STEPS[next] === 'location' && wantsOnlineOnly()) {
+      runTeaser();
+      return;
+    }
+    showStep(next);
   }
 
   function onBack() {
     setStatus('');
-    if (state.stepIndex === TEASER_INDEX) {
+    if (state.stepIndex === TEASER_INDEX || state.stepIndex === RESULTS_INDEX) {
       showStep(lastQuestionIndex());
       return;
     }
     if (state.stepIndex > 0 && state.stepIndex < TEASER_INDEX) {
-      showStep(prevQuestionIndex(state.stepIndex));
+      var prev = state.stepIndex - 1;
+      if (STEPS[prev] === 'location' && wantsOnlineOnly()) {
+        prev = STEPS.indexOf('formats');
+      }
+      showStep(prev);
     }
   }
 
@@ -1190,13 +1286,19 @@
     document.addEventListener('change', function (e) {
       var t = e.target;
       if (!t) return;
-      if (t.name === 'event-quiz-industry-mix' || t.id === 'event-quiz-industry-pick') {
+      if (
+        t.name === 'event-quiz-industry-mix' ||
+        t.id === 'event-quiz-industry-pick' ||
+        t.id === 'event-quiz-industry-other'
+      ) {
         syncIndustryMixVisibility();
       }
     });
 
     var unlockForm = el('event-quiz-unlock-form');
     if (unlockForm) unlockForm.addEventListener('submit', runUnlock);
+
+    ensureIndustryPickOptions();
 
     document.addEventListener('keydown', function (e) {
       var modal = el('event-quiz-modal');

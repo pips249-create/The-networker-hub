@@ -161,7 +161,7 @@ async function getEventQuizOverview(limit) {
       matchExact: Number(summary.exact) || 0,
       matchClose: Number(summary.close) || 0,
       matchStretch: Number(summary.stretch) || 0,
-      industry: prefs.industry || '',
+      industry: prefs.profileIndustry || prefs.industry || '',
       industryMix: prefs.industryMix || '',
       hasAccount: flags.hasAccount,
       memberSignupSource: flags.signupSource || null,
