@@ -137,15 +137,21 @@ async function addEventQuizSignup(input) {
     }
   }
 
-  const hubUserUpdated = await enableMarketingIfHubUser(email);
-  await stampQuizSignupSourceIfEmpty(email);
+  // Don't block the unlock response on hub-user side effects.
+  Promise.resolve()
+    .then(() =>
+      Promise.all([enableMarketingIfHubUser(email), stampQuizSignupSourceIfEmpty(email)])
+    )
+    .catch(() => {
+      /* ignore */
+    });
 
   return {
     ok: true,
     alreadyRegistered,
     email,
     name,
-    hubUserUpdated,
+    hubUserUpdated: false,
   };
 }
 
