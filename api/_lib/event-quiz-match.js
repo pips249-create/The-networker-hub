@@ -5,6 +5,8 @@ const { getSupabaseAdmin, isSupabaseConfigured } = require('./supabase');
 const { fetchBrowseEventsPage, londonHourFromStartsAt } = require('./browse-events-query');
 const { haversineMiles } = require('./uk-outcode');
 const { nicheTagById, nicheTagFromRaw, EVENT_NICHE_TAGS } = require('./event-niche-tags');
+const { normalizeIndustry } = require('./hub-profile-industries');
+const { profileIndustryToNicheIds } = require('./profile-industry-niche-map');
 const { eventPublicUrl, siteBase } = require('./hub-email-urls');
 
 const DAY_IDS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -55,28 +57,58 @@ function normalizePreferences(raw) {
   const location = String(input.location || '')
     .trim()
     .slice(0, 120);
-  const industryIds = niches.filter(
-    (id) =>
-      id !== 'any' &&
-      id !== 'open' &&
-      id !== 'open-to-any' &&
-      id !== 'not-bothered' &&
-      id !== 'prefer-not' &&
-      id !== 'sports-hobbies' &&
-      id !== 'sports' &&
-      id !== 'women-only'
+  let profileIndustry = normalizeIndustry(
+    input.profileIndustry || input.profile_industry || input.businessSector || ''
   );
+  if (profileIndustry.toLocaleLowerCase('en-GB') === 'other') profileIndustry = '';
+
+  // Link account-creation industry → event niche tags for matching.
+  const mappedFromProfile = profileIndustryToNicheIds(profileIndustry);
+  const industryIds = [];
+  const seenIndustry = new Set();
+  function pushIndustryId(id) {
+    const nicheId = String(id || '')
+      .trim()
+      .toLowerCase();
+    if (!nicheId || seenIndustry.has(nicheId) || !nicheTagById(nicheId)) return;
+    if (nicheTagById(nicheId).kind !== 'industry') return;
+    seenIndustry.add(nicheId);
+    industryIds.push(nicheId);
+  }
+  mappedFromProfile.forEach(pushIndustryId);
+  niches.forEach((id) => {
+    if (
+      id === 'any' ||
+      id === 'open' ||
+      id === 'open-to-any' ||
+      id === 'not-bothered' ||
+      id === 'prefer-not' ||
+      id === 'sports-hobbies' ||
+      id === 'sports' ||
+      id === 'women-only'
+    ) {
+      return;
+    }
+    // Niche id from client, or legacy/profile label left in niches.
+    if (nicheTagById(id)) {
+      pushIndustryId(id);
+      return;
+    }
+    profileIndustryToNicheIds(id).forEach(pushIndustryId);
+  });
   const mixRaw = String(input.industryMix || input.industry_mix || '')
     .trim()
     .toLowerCase();
   let industryMix =
     mixRaw === 'open' || mixRaw === 'specific' || mixRaw === 'both' ? mixRaw : '';
   if (!industryMix) {
-    industryMix = industryIds.length ? 'both' : 'open';
+    industryMix = industryIds.length || profileIndustry ? 'both' : 'open';
   }
-  // Open networking only never needs an industry.
+  // Open events only — ignore industry for niche affinity.
   if (industryMix === 'open') {
-    /* industryIds may still include extras like women-only / sports */
+    industryIds.length = 0;
+    seenIndustry.clear();
+    profileIndustry = '';
   }
   const openToAnyNiche = industryMix === 'open' || !industryIds.length;
 
@@ -107,18 +139,16 @@ function normalizePreferences(raw) {
   const goals = uniqStrings(input.goals || input.goal, GOAL_IDS);
   const goal = goals[0] || 'both';
 
+  const nicheIds = industryIds.slice();
+  if (wantsSportsHobby && !nicheIds.includes('sports-hobbies')) nicheIds.push('sports-hobbies');
+  if (wantsWomenOnly && !nicheIds.includes('women-only')) nicheIds.push('women-only');
+
   return {
     days,
     times,
     niches: nicheLabels,
-    nicheIds: niches.filter(
-      (id) =>
-        id !== 'any' &&
-        id !== 'open' &&
-        id !== 'open-to-any' &&
-        id !== 'not-bothered' &&
-        id !== 'prefer-not'
-    ),
+    nicheIds,
+    profileIndustry,
     openToAnyNiche,
     industryMix,
     wantsSportsHobby,

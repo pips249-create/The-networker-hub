@@ -28,6 +28,7 @@
       times: [],
       niches: [],
       industryMix: 'both',
+      profileIndustry: '',
       budgets: [],
       formats: ['in-person', 'online'],
       distances: [],
@@ -147,9 +148,43 @@
     }
   }
 
+  function ensureIndustryPickOptions() {
+    var select = el('event-quiz-industry-pick');
+    var otherWrap = el('event-quiz-industry-other-wrap');
+    var otherInput = el('event-quiz-industry-other');
+    if (!select || !window.HubProfileIndustries) return;
+    if (select.dataset.profileIndustriesReady === '1') return;
+    window.HubProfileIndustries.applyIndustrySelection(select, otherWrap, otherInput, '');
+    window.HubProfileIndustries.bindIndustryOther(select, otherWrap, otherInput, { required: false });
+    select.dataset.profileIndustriesReady = '1';
+  }
+
+  function resolveQuizProfileIndustry() {
+    var select = el('event-quiz-industry-pick');
+    var otherInput = el('event-quiz-industry-other');
+    if (!select) return '';
+    if (window.HubProfileIndustries && window.HubProfileIndustries.resolveIndustryValue) {
+      return window.HubProfileIndustries.resolveIndustryValue(select, otherInput);
+    }
+    return String(select.value || '').trim();
+  }
+
+  function mapProfileIndustryToNiches(profileIndustry) {
+    if (
+      window.HubProfileIndustryNicheMap &&
+      window.HubProfileIndustryNicheMap.profileIndustryToNicheIds
+    ) {
+      return window.HubProfileIndustryNicheMap.profileIndustryToNicheIds(profileIndustry);
+    }
+    return [];
+  }
+
   function syncIndustryMixVisibility() {
+    ensureIndustryPickOptions();
     var wrap = el('event-quiz-industry-wrap');
     var select = el('event-quiz-industry-pick');
+    var otherWrap = el('event-quiz-industry-other-wrap');
+    var otherInput = el('event-quiz-industry-other');
     if (!wrap) return;
     var mix = document.querySelector('input[name="event-quiz-industry-mix"]:checked');
     var mixVal = mix ? String(mix.value || '') : '';
@@ -157,7 +192,22 @@
     wrap.hidden = !needsIndustry;
     if (select) {
       select.required = needsIndustry;
-      if (!needsIndustry) select.value = '';
+      if (!needsIndustry) {
+        select.value = '';
+        if (window.HubProfileIndustries && window.HubProfileIndustries.syncIndustryOther) {
+          window.HubProfileIndustries.syncIndustryOther(select, otherWrap, otherInput, {
+            clear: true,
+            required: false,
+          });
+        } else if (otherWrap) {
+          otherWrap.hidden = true;
+          if (otherInput) otherInput.value = '';
+        }
+      } else if (window.HubProfileIndustries && window.HubProfileIndustries.syncIndustryOther) {
+        window.HubProfileIndustries.syncIndustryOther(select, otherWrap, otherInput, {
+          required: false,
+        });
+      }
     }
   }
 
@@ -175,7 +225,9 @@
     var loc = el('event-quiz-location');
     if (loc) loc.value = '';
     var industryPick = el('event-quiz-industry-pick');
+    var industryOther = el('event-quiz-industry-other');
     if (industryPick) industryPick.value = '';
+    if (industryOther) industryOther.value = '';
     var includeOnline = el('event-quiz-include-online');
     if (includeOnline) includeOnline.checked = false;
     state.preferences = {
@@ -184,6 +236,7 @@
       times: [],
       niches: [],
       industryMix: 'open',
+      profileIndustry: '',
       budgets: [],
       formats: ['in-person', 'online'],
       distances: [],
@@ -251,14 +304,18 @@
     var mixRadio = document.querySelector('input[name="event-quiz-industry-mix"]:checked');
     var mixVal = mixRadio ? String(mixRadio.value || '').trim() : '';
     state.preferences.industryMix = mixVal || 'open';
-    var industrySelect = el('event-quiz-industry-pick');
-    var industry =
-      industrySelect && (mixVal === 'specific' || mixVal === 'both')
-        ? String(industrySelect.value || '').trim()
-        : '';
+    var profileIndustry =
+      mixVal === 'specific' || mixVal === 'both' ? resolveQuizProfileIndustry() : '';
+    if (
+      window.HubProfileIndustries &&
+      window.HubProfileIndustries.isBareOther &&
+      window.HubProfileIndustries.isBareOther(profileIndustry)
+    ) {
+      profileIndustry = '';
+    }
+    state.preferences.profileIndustry = profileIndustry;
     var extras = checkedValues('event-quiz-extras');
-    var niches = [];
-    if (industry) niches.push(industry);
+    var niches = mapProfileIndustryToNiches(profileIndustry).slice();
     extras.forEach(function (id) {
       if (niches.indexOf(id) === -1) niches.push(id);
     });
@@ -295,19 +352,23 @@
     }
     if (step === 'niches') {
       if (!state.preferences.industryMix) {
-        setStatus('Choose open networking, industry-focused, or both.', 'error');
+        setStatus('Choose open events, industry specific, or both.', 'error');
         return false;
       }
       if (
         (state.preferences.industryMix === 'specific' ||
           state.preferences.industryMix === 'both') &&
-        !(state.preferences.niches || []).some(function (id) {
-          return id !== 'sports-hobbies' && id !== 'women-only';
-        })
+        !String(state.preferences.profileIndustry || '').trim()
       ) {
-        setStatus('Select your industry from the list.', 'error');
         var industrySelect = el('event-quiz-industry-pick');
-        if (industrySelect) industrySelect.focus();
+        var otherInput = el('event-quiz-industry-other');
+        if (industrySelect && industrySelect.value === 'Other') {
+          setStatus('Tell us your industry.', 'error');
+          if (otherInput) otherInput.focus();
+        } else {
+          setStatus('Select your industry from the list.', 'error');
+          if (industrySelect) industrySelect.focus();
+        }
         return false;
       }
     }
@@ -437,30 +498,14 @@
     updateUnlockUi();
   }
 
-  function quizIndustryToUnlockOption(id) {
-    var map = {
-      property: 'Property & Real Estate',
-      hr: 'Recruitment & HR',
-      marketing: 'Marketing, PR & Media',
-      tech: 'IT, Software & Technology',
-      'finance-legal': 'Accountancy & Finance',
-      'aviation-aerospace': 'Aviation & Aerospace',
-    };
-    return map[String(id || '').trim()] || '';
-  }
-
   function prefillProfileFromPreferences() {
     // Location comes from the quiz step — never ask again on unlock.
     var loc = el('event-quiz-profile-location');
     if (loc) loc.value = state.preferences.location || '';
     var industry = el('event-quiz-industry');
     if (industry && !String(industry.value || '').trim()) {
-      var niches = state.preferences.niches || [];
-      var pick = niches.find(function (id) {
-        return quizIndustryToUnlockOption(id);
-      });
-      var mapped = quizIndustryToUnlockOption(pick);
-      if (mapped) industry.value = mapped;
+      var profileIndustry = String(state.preferences.profileIndustry || '').trim();
+      if (profileIndustry) industry.value = profileIndustry;
     }
   }
 
@@ -841,9 +886,11 @@
     var job = el('event-quiz-job-title');
     var industry = el('event-quiz-industry');
     var loc = el('event-quiz-profile-location');
+    var industryValue = industry ? String(industry.value || '').trim() : '';
+    if (!industryValue) industryValue = String(state.preferences.profileIndustry || '').trim();
     state.profile = {
       jobTitle: job ? String(job.value || '').trim() : '',
-      industry: industry ? String(industry.value || '').trim() : '',
+      industry: industryValue,
       location:
         (loc ? String(loc.value || '').trim() : '') ||
         state.preferences.location ||
@@ -1190,13 +1237,19 @@
     document.addEventListener('change', function (e) {
       var t = e.target;
       if (!t) return;
-      if (t.name === 'event-quiz-industry-mix' || t.id === 'event-quiz-industry-pick') {
+      if (
+        t.name === 'event-quiz-industry-mix' ||
+        t.id === 'event-quiz-industry-pick' ||
+        t.id === 'event-quiz-industry-other'
+      ) {
         syncIndustryMixVisibility();
       }
     });
 
     var unlockForm = el('event-quiz-unlock-form');
     if (unlockForm) unlockForm.addEventListener('submit', runUnlock);
+
+    ensureIndustryPickOptions();
 
     document.addEventListener('keydown', function (e) {
       var modal = el('event-quiz-modal');
