@@ -481,7 +481,7 @@
     });
     for (var a = 0; a < aliasKeys.length; a++) {
       var alias = aliasKeys[a];
-      if (norm === alias || norm.indexOf(alias) !== -1) return CITY_ALIASES[alias];
+      if (norm === alias || placeNameMatchesLocation(norm, alias)) return CITY_ALIASES[alias];
     }
 
     if (REGION_SECTORS[norm]) return norm;
@@ -489,7 +489,7 @@
       return b.length - a.length;
     });
     for (var i = 0; i < keys.length; i++) {
-      if (norm === keys[i] || norm.indexOf(keys[i]) !== -1) return keys[i];
+      if (norm === keys[i] || placeNameMatchesLocation(norm, keys[i])) return keys[i];
     }
     return null;
   }
@@ -510,17 +510,53 @@
       .toLowerCase();
   }
 
+  /** Whole-place match — "chester" must not hit Manchester / Winchester / Colchester. */
+  function placeNameMatchesLocation(haystack, place) {
+    var hay = String(haystack || '');
+    var needle = String(place || '').trim();
+    if (!needle || needle.length < 3) return false;
+    var escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('(?:^|[^A-Za-z0-9])' + escaped + '(?:[^A-Za-z0-9]|$)', 'i');
+    return re.test(hay);
+  }
+
+  function regionPlaceNamesForMatch(regionKey) {
+    var names = [];
+    var key = String(regionKey || '')
+      .trim()
+      .toLowerCase();
+    if (!key) return names;
+    names.push(key.replace(/-/g, ' '));
+    if (typeof window.HUB_getNetworkingRegion === 'function') {
+      var meta = window.HUB_getNetworkingRegion(key);
+      if (meta && meta.name) names.push(String(meta.name).trim());
+      var cities = (meta && meta.cities) || [];
+      cities.forEach(function (slug) {
+        var nested =
+          typeof window.HUB_getNetworkingRegion === 'function'
+            ? window.HUB_getNetworkingRegion(slug)
+            : null;
+        if (nested && nested.name) names.push(String(nested.name).trim());
+        else if (slug) names.push(String(slug).replace(/-/g, ' '));
+      });
+    }
+    return names;
+  }
+
   function matchesCityRegion(region, ev) {
-    var hay = eventLocationHaystack(ev);
-    if (hay.indexOf(region) !== -1) return true;
     var allowed = {};
     sectorsForRegion(region).forEach(function (s) {
       allowed[s] = true;
     });
     var eventOc = window.hubEventOutcode(ev);
-    if (!eventOc) return false;
-    var eventSec = sectorOf(eventOc);
-    return !!(allowed[eventOc] || allowed[eventSec]);
+    if (eventOc) {
+      var eventSec = sectorOf(eventOc);
+      return !!(allowed[eventOc] || allowed[eventSec]);
+    }
+    var hay = eventLocationHaystack(ev);
+    return regionPlaceNamesForMatch(region).some(function (name) {
+      return placeNameMatchesLocation(hay, name);
+    });
   }
 
   window.hubEventOutcode = function (ev) {
@@ -637,14 +673,17 @@
         if (state.allowed[allowedOc] || state.allowed[allowedSec]) return true;
         return false;
       }
-      var placeText = normalizeLocationText(raw);
-      if (placeText.length >= 3) {
-        return eventLocationHaystack(ev).indexOf(placeText) !== -1;
-      }
-      return false;
+      var hayAllowed = eventLocationHaystack(ev);
+      var regionKey = cityRegionFromInput(raw);
+      var placeNames = regionKey
+        ? regionPlaceNamesForMatch(regionKey)
+        : [normalizeLocationText(raw)];
+      return placeNames.some(function (name) {
+        return placeNameMatchesLocation(hayAllowed, name);
+      });
     }
     if (state && state.query === raw && state.mode === 'text' && state.text) {
-      return eventLocationHaystack(ev).indexOf(state.text) !== -1;
+      return placeNameMatchesLocation(eventLocationHaystack(ev), state.text);
     }
 
     var parsedOc = parseOutcode(raw);
@@ -662,11 +701,13 @@
 
     var norm = normalizeLocationText(raw);
     if (norm.length >= 3) {
-      return eventLocationHaystack(ev).indexOf(norm) !== -1;
+      return placeNameMatchesLocation(eventLocationHaystack(ev), norm);
     }
 
     return true;
   };
+
+  window.hubPlaceNameMatchesLocation = placeNameMatchesLocation;
 
   window.hubAllowedOutcodesForQuery = function (input) {
     var raw = String(input || '').trim();

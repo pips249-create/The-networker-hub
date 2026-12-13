@@ -188,6 +188,18 @@ function allowedSectors(userOutcode) {
   return allowed;
 }
 
+/**
+ * Whole-place match so "Chester" does not hit Manchester / Winchester / Colchester.
+ */
+function placeNameMatchesLocation(haystack, place) {
+  const hay = String(haystack || '');
+  const needle = String(place || '').trim();
+  if (!needle || needle.length < 3) return false;
+  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp('(?:^|[^A-Za-z0-9])' + escaped + '(?:[^A-Za-z0-9]|$)', 'i');
+  return re.test(hay);
+}
+
 function cityRegionFromInput(raw) {
   const norm = String(raw || '')
     .trim()
@@ -199,13 +211,13 @@ function cityRegionFromInput(raw) {
   const aliasKeys = Object.keys(CITY_ALIASES).sort((a, b) => b.length - a.length);
   for (let i = 0; i < aliasKeys.length; i++) {
     const key = aliasKeys[i];
-    if (norm === key || norm.includes(key)) return CITY_ALIASES[key];
+    if (norm === key || placeNameMatchesLocation(norm, key)) return CITY_ALIASES[key];
   }
 
   if (REGION_SECTORS[norm]) return norm;
   const keys = Object.keys(REGION_SECTORS).sort((a, b) => b.length - a.length);
   for (let i = 0; i < keys.length; i++) {
-    if (norm === keys[i] || norm.includes(keys[i])) return keys[i];
+    if (norm === keys[i] || placeNameMatchesLocation(norm, keys[i])) return keys[i];
   }
   return null;
 }
@@ -334,6 +346,20 @@ function regionLocationTextFilters(regionKey) {
   return { cityName, placeNames };
 }
 
+/** True when city/location_label matches the region name or a nested place (word-safe). */
+function rowMatchesRegionPlaceNames(row, regionKey) {
+  const textFilters = regionLocationTextFilters(regionKey);
+  if (!textFilters) return false;
+  const hay = [row && row.city, row && row.location_label].filter(Boolean).join(' ');
+  if (!hay) return false;
+  const names = [];
+  if (textFilters.cityName) names.push(textFilters.cityName);
+  if (Array.isArray(textFilters.placeNames)) {
+    textFilters.placeNames.forEach((n) => names.push(n));
+  }
+  return names.some((name) => placeNameMatchesLocation(hay, name));
+}
+
 /** Returns unique outcodes for SQL .in() filter, or null if no outcode-based filter. */
 function outcodeListForLocation(input, explicitOutcodes) {
   const fromClient = (explicitOutcodes || []).map((s) => parseOutcode(s)).filter(Boolean);
@@ -389,6 +415,8 @@ module.exports = {
   deriveLocationFields,
   resolveRegionSlug,
   regionLocationTextFilters,
+  placeNameMatchesLocation,
+  rowMatchesRegionPlaceNames,
   outcodeListForLocation,
   haversineMiles,
   bboxForRadiusMiles,

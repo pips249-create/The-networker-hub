@@ -21,6 +21,8 @@ const {
   bboxForRadiusMiles,
   cityRegionFromInput,
   regionLocationTextFilters,
+  placeNameMatchesLocation,
+  rowMatchesRegionPlaceNames,
   parseFullUkPostcode,
   isMetroRadiusRegion,
 } = require('./uk-outcode');
@@ -277,20 +279,7 @@ function rowMatchesMetroSectors(row, params) {
     .toUpperCase();
   if (oc && outcodes && outcodes.length && outcodes.includes(oc)) return true;
 
-  const textFilters = regionLocationTextFilters(region);
-  const names = [];
-  if (textFilters && textFilters.cityName) names.push(textFilters.cityName);
-  if (textFilters && Array.isArray(textFilters.placeNames)) {
-    textFilters.placeNames.forEach((n) => names.push(n));
-  }
-  const hay = [row.city, row.location_label].filter(Boolean).join(' ').toLowerCase();
-  for (let i = 0; i < names.length; i++) {
-    const needle = String(names[i] || '')
-      .trim()
-      .toLowerCase();
-    if (needle.length >= 3 && hay.includes(needle)) return true;
-  }
-  return false;
+  return rowMatchesRegionPlaceNames(row, region);
 }
 
 /** When radius is set without lat/lng, geocode location (full postcode, outcode, or city). */
@@ -389,6 +378,24 @@ function outcodeInOrParts(outcodes) {
   return parts;
 }
 
+/** Whole-word-ish ILIKE parts — avoid %chester% matching Manchester. */
+function placeNameIlikeParts(field, name) {
+  const term = sanitizeSearchTerm(String(name || ''));
+  if (!field || term.length < 3) return [];
+  return [
+    formatIlikeFilter(field, term),
+    formatIlikeFilter(field, term + ' %'),
+    formatIlikeFilter(field, '% ' + term),
+    formatIlikeFilter(field, '% ' + term + ' %'),
+    formatIlikeFilter(field, term + ',%'),
+    formatIlikeFilter(field, '% ' + term + ',%'),
+    formatIlikeFilter(field, term + '-%'),
+    formatIlikeFilter(field, '%-' + term),
+    formatIlikeFilter(field, '%-' + term + '-%'),
+    formatIlikeFilter(field, '%-' + term + ' %'),
+  ].filter(Boolean);
+}
+
 function regionTextOrParts(region) {
   const textFilters = regionLocationTextFilters(region);
   if (!textFilters) return [];
@@ -403,8 +410,8 @@ function regionTextOrParts(region) {
     const cityTerm = sanitizeSearchTerm(String(name || '').toLowerCase());
     if (cityTerm.length < 3 || seen.has(cityTerm)) return;
     seen.add(cityTerm);
-    parts.push(`city.ilike.%${cityTerm}%`);
-    parts.push(`location_label.ilike.%${cityTerm}%`);
+    placeNameIlikeParts('city', name).forEach((part) => parts.push(part));
+    placeNameIlikeParts('location_label', name).forEach((part) => parts.push(part));
   });
   return parts;
 }
@@ -676,7 +683,7 @@ async function fetchBrowseCatalogue(sb, params) {
   const scanParams = { ...params, types: [] };
   let rows = await fetchAllMatchingSlim(sb, scanParams, BROWSE_SLIM_SELECT);
   const capped = !!rows.capped;
-  if (hasGeoRadius(scanParams)) {
+  if (hasGeoRadius(scanParams) || prefersOutcodeLocation(scanParams)) {
     rows = rows.filter((row) => rowPassesGeo(row, scanParams));
   }
   return markBrowseCap(rows, capped);
@@ -835,8 +842,37 @@ function applySqlSort(query, sort) {
     .order('starts_at', { ascending: true, nullsFirst: false });
 }
 
+/**
+ * County / smaller-city pages: keep sector matches; only use place-name text when
+ * outcode is missing (and then only as a whole place, not a substring).
+ */
+function rowPassesOutcodeLocation(row, params) {
+  if (!prefersOutcodeLocation(params)) return true;
+  if (row.format_tab === 'online') return true;
+
+  const outcodes = outcodeListForLocation(params.location, params.outcodes) || [];
+  const oc = String(row.outcode || '')
+    .trim()
+    .toUpperCase();
+  if (oc) {
+    return outcodes.includes(oc);
+  }
+
+  const region = cityRegionFromInput(params.location);
+  if (region && rowMatchesRegionPlaceNames(row, region)) return true;
+
+  // Bare typed place (not an allow-listed region): whole-word match only.
+  const raw = String(params.location || '').trim();
+  if (!region && raw.length >= 3) {
+    const hay = [row.city, row.location_label].filter(Boolean).join(' ');
+    return placeNameMatchesLocation(hay, raw);
+  }
+  return false;
+}
+
 function rowPassesGeo(row, params) {
-  if (!hasGeoRadius(params) || prefersOutcodeLocation(params)) return true;
+  if (prefersOutcodeLocation(params)) return rowPassesOutcodeLocation(row, params);
+  if (!hasGeoRadius(params)) return true;
   if (row.format_tab === 'online') return true;
   if (rowMatchesMetroSectors(row, params)) return true;
   const lat = row.latitude != null ? Number(row.latitude) : null;
@@ -1141,6 +1177,9 @@ async function fetchBrowseEventsPage(sb, rawQuery) {
       slim = slim.filter((row) => rowPassesGeo(row, params));
     } else {
       slim = await fetchAllMatchingSlim(sb, pinParams, PIN_SELECT);
+      if (prefersOutcodeLocation(params)) {
+        slim = slim.filter((row) => rowPassesGeo(row, params));
+      }
     }
     const datesCapped = !!slim.capped;
     slim = filterRowsByTimeOfDay(slim, params.timeOfDay);
