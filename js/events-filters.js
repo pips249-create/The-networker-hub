@@ -458,20 +458,21 @@
     window.hubUserCoords = null;
     window.hubLocationFilterState = null;
     window.hubLocationFilterCoords = null;
+    window.hubLocationFilterCoordsQuery = '';
     if (postcodeInput) postcodeInput.value = '';
     if (toggleNearMe) toggleNearMe.checked = false;
     if (toggleNearMeMobile) toggleNearMeMobile.checked = false;
-    if (locationRadius) locationRadius.value = '15';
-    if (nearRadius) nearRadius.value = '15';
-    if (nearRadiusMobile) nearRadiusMobile.value = '15';
+    if (locationRadius) locationRadius.value = '25';
+    if (nearRadius) nearRadius.value = '25';
+    if (nearRadiusMobile) nearRadiusMobile.value = '25';
     try {
       var raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
       if (raw) {
         var prefs = JSON.parse(raw);
         delete prefs.postcode;
         prefs.nearMe = false;
-        prefs.locationRadius = '15';
-        prefs.nearRadius = '15';
+        prefs.locationRadius = '25';
+        prefs.nearRadius = '25';
         sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(prefs));
       }
     } catch (e) {
@@ -648,13 +649,13 @@
 
   function getLocationRadiusMiles() {
     var el = locationRadius;
-    var n = el ? Number(el.value) : 15;
-    return n === 5 || n === 15 || n === 25 || n === 50 ? n : 15;
+    var n = el ? Number(el.value) : 25;
+    return n === 5 || n === 15 || n === 25 || n === 50 ? n : 25;
   }
 
   function setLocationRadiusMiles(miles) {
     var n = Number(miles);
-    var value = n === 5 || n === 15 || n === 25 || n === 50 ? String(n) : '15';
+    var value = n === 5 || n === 15 || n === 25 || n === 50 ? String(n) : '25';
     if (locationRadius) locationRadius.value = value;
     if (nearRadius) nearRadius.value = value;
     if (nearRadiusMobile) nearRadiusMobile.value = value;
@@ -682,6 +683,7 @@
         postcodeInput.value = '';
         window.hubLocationFilterState = null;
         window.hubLocationFilterCoords = null;
+        window.hubLocationFilterCoordsQuery = '';
       }
       if (toggleNearMe) toggleNearMe.checked = false;
       if (toggleNearMeMobile) toggleNearMeMobile.checked = false;
@@ -893,13 +895,20 @@
     if (!isLocationFilterActive()) return true;
 
     var deliveryFmt = meetingTypeSlug(ev);
-    if (deliveryFmt === 'online') return true;
+    if (deliveryFmt === 'online') {
+      // Location / Near me is about in-person places — don't keep every UK webinar.
+      var inPersonEl = document.getElementById('check-inperson');
+      var onlineEl = document.getElementById('check-online');
+      var wantInPerson = !inPersonEl || inPersonEl.checked;
+      var wantOnline = !onlineEl || onlineEl.checked;
+      return !wantInPerson && wantOnline;
+    }
 
     if (isNearMeActive()) {
       var typedLocation = String(pc || '').trim();
       if (profileOutsideUk() && !window.hubUserCoords && !typedLocation) return false;
-      // Wait for geolocation — do not hide in-person listings before coords exist.
-      if (!window.hubUserCoords) return true;
+      // Wait for geolocation — hide in-person until we know the centre (avoids a UK-wide flash).
+      if (!window.hubUserCoords) return false;
       center = window.hubUserCoords;
       var nearCoords = eventCoords(ev);
       if (center && nearCoords && window.hubDistanceMiles) {
@@ -957,22 +966,30 @@
   }
 
   function resolveLocationFilterCoords(value) {
-    if (!value) {
+    var query = String(value || '').trim();
+    if (!query) {
       window.hubLocationFilterCoords = null;
+      window.hubLocationFilterCoordsQuery = '';
       return Promise.resolve(null);
     }
     /* Sector filters skip geocode; metros and postcodes use mile radius. */
-    if (locationHasOutcodeFilter(value)) {
+    if (locationHasOutcodeFilter(query)) {
       window.hubLocationFilterCoords = null;
+      window.hubLocationFilterCoordsQuery = query;
       return Promise.resolve(null);
     }
     if (window.hubGeocodeLocationQuery) {
-      return window.hubGeocodeLocationQuery(value).then(function (coords) {
+      return window.hubGeocodeLocationQuery(query).then(function (coords) {
+        var still =
+          postcodeInput && String(postcodeInput.value || '').trim() === query;
+        if (!still) return null;
         window.hubLocationFilterCoords = coords;
+        window.hubLocationFilterCoordsQuery = query;
         return coords;
       });
     }
     window.hubLocationFilterCoords = null;
+    window.hubLocationFilterCoordsQuery = query;
     return Promise.resolve(null);
   }
 
@@ -1100,9 +1117,15 @@
     pc = pc.trim();
     if (!pc) {
       window.hubLocationFilterCoords = null;
+      window.hubLocationFilterCoordsQuery = '';
       syncNearRadiusUi();
       applyFilters();
       return;
+    }
+
+    if (window.hubLocationFilterCoordsQuery !== pc) {
+      window.hubLocationFilterCoords = null;
+      window.hubLocationFilterCoordsQuery = pc;
     }
 
     syncNearRadiusUi();
@@ -1520,6 +1543,7 @@
     if (toggleNearMeMobile) toggleNearMeMobile.checked = false;
     window.hubLocationFilterState = null;
     window.hubLocationFilterCoords = null;
+    window.hubLocationFilterCoordsQuery = '';
     syncLocationFieldForFormat();
   }
 
@@ -1643,9 +1667,16 @@
     if (!value) {
       window.hubLocationFilterState = null;
       window.hubLocationFilterCoords = null;
+      window.hubLocationFilterCoordsQuery = '';
       syncNearRadiusUi();
       runLocationFilterRefresh();
       return;
+    }
+    // Drop any previous centre immediately so a fetch cannot reuse York/Goole
+    // coords while "carlisle" is still geocoding.
+    if (window.hubLocationFilterCoordsQuery !== value) {
+      window.hubLocationFilterCoords = null;
+      window.hubLocationFilterCoordsQuery = value;
     }
     locationResolveTimer = setTimeout(function () {
       var resolveFilter = window.hubResolveLocationFilter
@@ -1736,12 +1767,13 @@
     if (priceMaxInput) priceMaxInput.value = '';
     if (toggleNearMe) toggleNearMe.checked = false;
     if (toggleNearMeMobile) toggleNearMeMobile.checked = false;
-    if (locationRadius) locationRadius.value = '15';
-    if (nearRadius) nearRadius.value = '15';
-    if (nearRadiusMobile) nearRadiusMobile.value = '15';
+    if (locationRadius) locationRadius.value = '25';
+    if (nearRadius) nearRadius.value = '25';
+    if (nearRadiusMobile) nearRadiusMobile.value = '25';
     window.hubUserCoords = null;
     window.hubLocationFilterState = null;
     window.hubLocationFilterCoords = null;
+    window.hubLocationFilterCoordsQuery = '';
 
     if (postcodeInput) postcodeInput.value = '';
     finishResetFilters();
@@ -1805,7 +1837,7 @@
 
   window.hubSpotlightLocationLabel = function () {
     if (window.hubIsNearMeActive && window.hubIsNearMeActive()) {
-      var miles = window.hubLocationRadiusMiles ? window.hubLocationRadiusMiles() : 15;
+      var miles = window.hubLocationRadiusMiles ? window.hubLocationRadiusMiles() : 25;
       return 'near you (' + miles + ' mi)';
     }
     var pc = postcodeInput ? String(postcodeInput.value || '').trim() : '';
@@ -1848,6 +1880,7 @@
     window.hubUserCoords = null;
     window.hubLocationFilterState = null;
     window.hubLocationFilterCoords = null;
+    window.hubLocationFilterCoordsQuery = '';
     syncNearRadiusUi();
     applyFilters({ immediate: true });
   };
@@ -1859,6 +1892,7 @@
   window.hubIsNearMeActive = isNearMeActive;
   window.hubNearRadiusMiles = getNearRadiusMiles;
   window.hubLocationRadiusMiles = getLocationRadiusMiles;
+  window.hubSetLocationRadiusMiles = setLocationRadiusMiles;
 
   function bindFilter(el) {
     if (!el) return;

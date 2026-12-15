@@ -60,7 +60,7 @@ const BRANDED_EMAIL_TEMPLATES = {
   organiser_directory_invite_nudge: {
     file: 'organiser-directory-invite-nudge.html',
     marker: 'hub-email-layout-v3-purple',
-    subject: 'Your page for {{group_name}} is still here',
+    subject: 'Your draft page for {{group_name}} is ready',
   },
   organiser_directory_invite_day7: {
     file: 'organiser-directory-invite-day7.html',
@@ -70,12 +70,12 @@ const BRANDED_EMAIL_TEMPLATES = {
   organiser_directory_invite_day21: {
     file: 'organiser-directory-invite-day21.html',
     marker: 'hub-email-layout-v3-purple',
-    subject: 'A quick update for {{group_name}}',
+    subject: 'Claim {{group_name}} free — one minute',
   },
   organiser_directory_invite_day35: {
     file: 'organiser-directory-invite-day35.html',
     marker: 'hub-email-layout-v3-purple',
-    subject: 'Your page for {{group_name}} is still here',
+    subject: "We'll leave {{group_name}} saved for you",
   },
   organiser_claimed_no_event: {
     file: 'organiser-claimed-no-event.html',

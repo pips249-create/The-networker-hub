@@ -1,6 +1,7 @@
 /**
  * Events browse shortlist quiz with teaser → email unlock.
- * Side tab + optional open after the first filter search.
+ * Side tab pulses/bounces after idle browse or first filter use — modal opens
+ * only when the visitor clicks the tab (never while they are typing in search).
  */
 (function () {
   // Order: goal → days → times → industries → budget → format → location
@@ -21,6 +22,10 @@
   var DISMISS_KEY = 'hubEventQuizDismissed';
   var TAB_HIDE_KEY = 'hubEventQuizTabHidden';
   var LAST_MATCHES_KEY = 'hubEventQuizLastMatches';
+  /** Auto-open after this long on browse with no event click (once per session). */
+  var IDLE_PROMPT_MS = 20000;
+  var clickedBrowseEvent = false;
+  var idlePromptTimer = null;
   var state = {
     stepIndex: 0,
     preferences: {
@@ -1165,22 +1170,89 @@
     return false;
   }
 
-  function promptAfterFilterSearch() {
-    if (state.filterPrompted || storageGet(PROMPT_KEY) || storageGet(DISMISS_KEY)) return;
-    if (storageGet(TAB_HIDE_KEY)) return;
-    if (!hasMeaningfulFilter()) return;
+  function alreadyHasShortlist() {
+    return !!loadLastMatches();
+  }
+
+  function canAutoPrompt() {
+    if (state.filterPrompted || storageGet(PROMPT_KEY) || storageGet(DISMISS_KEY)) return false;
+    if (storageGet(TAB_HIDE_KEY)) return false;
+    if (alreadyHasShortlist()) return false;
     var modal = el('event-quiz-modal');
-    if (modal && !modal.hidden) return;
+    if (modal && !modal.hidden) return false;
+    return true;
+  }
+
+  function isTypingInBrowseFilter() {
+    var active = document.activeElement;
+    if (!active || !active.id) return false;
+    return (
+      active.id === 'search' ||
+      active.id === 'postcode' ||
+      active.id === 'price-min-input' ||
+      active.id === 'price-max-input' ||
+      active.id === 'date-range'
+    );
+  }
+
+  /** Attract attention on the side tab only — never auto-open the modal. */
+  function triggerTabNudge() {
+    if (!canAutoPrompt()) return;
+    if (isTypingInBrowseFilter()) return;
     state.filterPrompted = true;
     storageSet(PROMPT_KEY);
+    clearIdlePrompt();
     var wrap = el('event-quiz-tab-wrap');
     if (wrap) wrap.hidden = false;
     var tab = el('event-quiz-tab');
-    if (tab) tab.classList.add('is-pulse');
-    window.setTimeout(function () {
-      if (storageGet(DISMISS_KEY) || storageGet(TAB_HIDE_KEY)) return;
-      if (modal && modal.hidden) openModal();
-    }, 700);
+    if (tab) {
+      tab.classList.remove('is-pulse');
+      // Retrigger CSS animation
+      void tab.offsetWidth;
+      tab.classList.add('is-pulse');
+    }
+  }
+
+  function promptAfterFilterSearch() {
+    if (!hasMeaningfulFilter()) return;
+    // Wait until they leave the search field so typing is never interrupted.
+    if (isTypingInBrowseFilter()) return;
+    triggerTabNudge();
+  }
+
+  function clearIdlePrompt() {
+    if (idlePromptTimer) {
+      window.clearTimeout(idlePromptTimer);
+      idlePromptTimer = null;
+    }
+  }
+
+  function scheduleIdlePrompt() {
+    clearIdlePrompt();
+    if (!canAutoPrompt() || clickedBrowseEvent) return;
+    idlePromptTimer = window.setTimeout(function () {
+      idlePromptTimer = null;
+      if (clickedBrowseEvent || document.visibilityState === 'hidden') return;
+      if (isTypingInBrowseFilter()) {
+        scheduleIdlePrompt();
+        return;
+      }
+      triggerTabNudge();
+    }, IDLE_PROMPT_MS);
+  }
+
+  function markBrowseEventClick(target) {
+    if (!target || !target.closest) return;
+    if (
+      target.closest('a.premium-card-link') ||
+      target.closest('a.event-grid-card-link') ||
+      target.closest('a.map-event-card-cta') ||
+      target.closest('.hub-event-preview-open') ||
+      target.closest('.event-quiz-result-open')
+    ) {
+      clickedBrowseEvent = true;
+      clearIdlePrompt();
+    }
   }
 
   function bindFilterPrompt() {
@@ -1193,8 +1265,9 @@
       function (id) {
         var node = el(id);
         if (!node) return;
+        // Nudge only after they finish with the field — not on every keystroke.
         node.addEventListener('change', schedule);
-        node.addEventListener('input', schedule);
+        node.addEventListener('blur', schedule);
       }
     );
     var freeOnly = el('filter-free-only');
@@ -1202,6 +1275,25 @@
     var chips = el('event-type-chips');
     if (chips) chips.addEventListener('click', schedule);
     document.addEventListener('hub:browse-results', schedule);
+  }
+
+  function bindIdlePrompt() {
+    if (!canAutoPrompt()) return;
+    scheduleIdlePrompt();
+    document.addEventListener(
+      'click',
+      function (e) {
+        markBrowseEventClick(e.target);
+      },
+      true
+    );
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') {
+        clearIdlePrompt();
+      } else if (!clickedBrowseEvent) {
+        scheduleIdlePrompt();
+      }
+    });
   }
 
   function bind() {
@@ -1309,6 +1401,7 @@
     });
 
     bindFilterPrompt();
+    bindIdlePrompt();
     maybePrefillSignedIn();
 
     if (window.location.hash === '#perfect-event' || window.location.hash === '#event-quiz') {

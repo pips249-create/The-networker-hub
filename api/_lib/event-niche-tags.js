@@ -8,9 +8,13 @@ const EVENT_NICHE_TAGS = [
   { id: 'marketing', label: 'Marketing', kind: 'industry' },
   { id: 'tech', label: 'Tech', kind: 'industry' },
   { id: 'property', label: 'Property', kind: 'industry' },
+  { id: 'construction', label: 'Construction', kind: 'industry' },
   { id: 'hr', label: 'HR', kind: 'industry' },
-  { id: 'finance-legal', label: 'Finance & Legal', kind: 'industry' },
+  { id: 'finance-legal', label: 'Finance', kind: 'industry' },
+  { id: 'legal', label: 'Legal', kind: 'industry' },
   { id: 'aviation-aerospace', label: 'Aviation & Aerospace', kind: 'industry' },
+  { id: 'hospitality-food', label: 'Hospitality & Food', kind: 'industry' },
+  { id: 'sports-golf', label: 'Sports & Golf', kind: 'industry' },
   { id: 'women-only', label: 'Women only', kind: 'audience' },
 ];
 
@@ -25,22 +29,68 @@ const ALIASES = {
   tech: 'tech',
   technology: 'tech',
   'it & tech': 'tech',
+  cybersecurity: 'tech',
+  cyber: 'tech',
+  'cyber security': 'tech',
+  infosec: 'tech',
+  'information security': 'tech',
+  'ethical hacking': 'tech',
   property: 'property',
   prop: 'property',
   'real estate': 'property',
-  construction: 'property',
   'property & construction': 'property',
+  construction: 'construction',
+  'construction & property': 'construction',
+  building: 'construction',
   hr: 'hr',
   'human resources': 'hr',
   recruitment: 'hr',
   finance: 'finance-legal',
-  legal: 'finance-legal',
+  accountancy: 'finance-legal',
+  accounting: 'finance-legal',
+  'accountancy & finance': 'finance-legal',
   'finance & legal': 'finance-legal',
+  legal: 'legal',
+  law: 'legal',
+  solicitor: 'legal',
+  solicitors: 'legal',
+  barrister: 'legal',
+  barristers: 'legal',
+  lawyer: 'legal',
+  lawyers: 'legal',
+  'law society': 'legal',
   aviation: 'aviation-aerospace',
   aerospace: 'aviation-aerospace',
   'aviation & aerospace': 'aviation-aerospace',
   'aerospace & aviation': 'aviation-aerospace',
   space: 'aviation-aerospace',
+  hospitality: 'hospitality-food',
+  food: 'hospitality-food',
+  beverage: 'hospitality-food',
+  beverages: 'hospitality-food',
+  'food & beverage': 'hospitality-food',
+  'food and beverage': 'hospitality-food',
+  'f&b': 'hospitality-food',
+  'f & b': 'hospitality-food',
+  catering: 'hospitality-food',
+  restaurant: 'hospitality-food',
+  restaurants: 'hospitality-food',
+  hotel: 'hospitality-food',
+  hotels: 'hospitality-food',
+  leisure: 'hospitality-food',
+  'hospitality & food': 'hospitality-food',
+  'food & hospitality': 'hospitality-food',
+  'retail, hospitality & leisure': 'hospitality-food',
+  'sports & golf': 'sports-golf',
+  'golf & sport': 'sports-golf',
+  'golf & sports': 'sports-golf',
+  golf: 'sports-golf',
+  sport: 'sports-golf',
+  sports: 'sports-golf',
+  'sports-hobbies': 'sports-golf',
+  'sports / hobbies': 'sports-golf',
+  'sports hobbies': 'sports-golf',
+  padel: 'sports-golf',
   'women only': 'women-only',
   "women's": 'women-only',
   "women's networking": 'women-only',
@@ -98,6 +148,38 @@ function nicheTagMatchingSearchTerm(term) {
   if (t === 'prop' || t.indexOf('propert') === 0) return BY_ID.get('property');
   if (t.indexOf('aviation') === 0 || t.indexOf('aerospace') === 0 || t === 'space') {
     return BY_ID.get('aviation-aerospace');
+  }
+  if (
+    t.indexOf('hospital') === 0 ||
+    t.indexOf('food') === 0 ||
+    t.indexOf('beverage') === 0 ||
+    t === 'f&b' ||
+    t.indexOf('cater') === 0 ||
+    t.indexOf('hotel') === 0 ||
+    t.indexOf('restaurant') === 0
+  ) {
+    return BY_ID.get('hospitality-food');
+  }
+  if (t.indexOf('golf') === 0 || t === 'sport' || t === 'sports' || t.indexOf('padel') === 0) {
+    return BY_ID.get('sports-golf');
+  }
+  if (t.indexOf('construct') === 0 || t === 'building') {
+    return BY_ID.get('construction');
+  }
+  if (t.indexOf('cyber') === 0 || t === 'infosec' || t.indexOf('hacking') !== -1) {
+    return BY_ID.get('tech');
+  }
+  if (
+    t === 'legal' ||
+    t === 'law' ||
+    t.indexOf('solicitor') === 0 ||
+    t.indexOf('barrister') === 0 ||
+    t.indexOf('lawyer') === 0
+  ) {
+    return BY_ID.get('legal');
+  }
+  if (t.indexOf('financ') === 0 || t.indexOf('account') === 0) {
+    return BY_ID.get('finance-legal');
   }
   return null;
 }
