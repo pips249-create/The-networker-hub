@@ -395,8 +395,10 @@ async function importNetworkB2bCarlisle(sb) {
     '2027-06-29',
   ];
 
+  // Network B2B already sells/registers several chapters on hub checkout — do not
+  // Link Out Cumbria to Eventbrite. Convert/keep as hub free General admission.
   const description =
-    'Network B2B — Cumbria Business Networking Event in Carlisle. Weekly in-person sessions (typically Tuesday mornings, 9:30–10:30am) to connect, share referrals and grow your business in a relaxed setting. One seat per profession; if your category is taken they’ll help you find another local group. Free to visit — book your spot on Eventbrite. Contact 0191 300 9050 / admin@networkb2b.co.uk. Search for Network B2B Carlisle, Cumbria Business Networking Event or Network B2B breakfast networking.';
+    'Network B2B — Cumbria Business Networking Event in Carlisle. Weekly in-person sessions (typically Tuesday mornings, 9:30–10:30am) to connect, share referrals and grow your business in a relaxed setting. One seat per profession; if your category is taken they’ll help you find another local group. Free to visit — book on The Networker UK. Contact 0191 300 9050 / admin@networkb2b.co.uk. Search for Network B2B Carlisle, Cumbria Business Networking Event or Network B2B breakfast networking.';
 
   await publishOccurrences(
     sb,
@@ -411,15 +413,51 @@ async function importNetworkB2bCarlisle(sb) {
       postcode: '',
       lat: 54.892473,
       lng: -2.932931,
-      bookingUrl:
-        'https://www.eventbrite.co.uk/e/cumbria-business-networking-event-tickets-158093081663',
-      priceLabel: 'Free visitor',
+      // No bookingUrl → not Link Out; hub tickets applied after create.
       recurrencePattern: 'FREQ=WEEKLY;BYDAY=TU',
       description,
+      hubCheckout: true,
     },
     days.map((d) => occ(d, '09:30:00', '10:30:00')),
     IMAGES.nb2b
   );
+
+  if (APPLY) {
+    const { createTicket } = require('../api/_lib/supabase-organiser-events');
+    const { data: cumbria } = await sb
+      .from('events')
+      .select('id, starts_at, checkout_mode')
+      .eq('organiser_id', ORGS.nb2b)
+      .ilike('title', '%Cumbria%')
+      .order('starts_at');
+    for (const row of cumbria || []) {
+      await sb
+        .from('events')
+        .update({
+          checkout_mode: 'hub',
+          external_booking_url: null,
+          external_price_label: null,
+          ticket_sales_enabled: true,
+          min_ticket_price: 0,
+          description,
+        })
+        .eq('id', row.id);
+      const { data: tix } = await sb.from('tickets').select('id').eq('event_id', row.id).limit(1);
+      if (!tix || !tix.length) {
+        await createTicket({
+          eventId: row.id,
+          name: 'General admission',
+          price: 0,
+          status: 'Active',
+          ticketType: 'Standard',
+          visibility: 'public',
+          seriesScope: 'date',
+          saleEnd: row.starts_at,
+        });
+      }
+    }
+    console.log('  · Cumbria listings set to hub free tickets (' + ((cumbria || []).length) + ')');
+  }
 }
 
 async function main() {

@@ -46,7 +46,7 @@ const ORGS = {
 };
 
 const IMAGES = {
-  pp: 'https://cdn.shopify.com/s/files/1/0756/7807/9459/files/Property_and_Poppadoms_Logo.png',
+  pp: 'https://propertyandpoppadoms.co.uk/media/800/lampos-aritonang-3oEcy656LIE-unsplash.webp',
   tbb: 'https://www.thebusinessbreakfast.co.uk/wp-content/uploads/2023/05/cropped-RONJAREBRAND8-1.png',
   bni: 'https://www.bni.com/wp-content/themes/bni-redesign/assets/images/bni-logo.svg',
   shout:

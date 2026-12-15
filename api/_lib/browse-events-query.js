@@ -1045,9 +1045,20 @@ async function attachHasPublicTickets(sb, rows) {
   }));
 }
 
+function usableBrowseCoords(lat, lng) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;
+  // 0,0 is “Null Island” — almost always a missing geocode, not a real venue.
+  if (Math.abs(lat) < 0.05 && Math.abs(lng) < 0.05) return false;
+  return true;
+}
+
 function rowToBrowsePin(row) {
-  const lat = row.latitude != null ? Number(row.latitude) : null;
-  const lng = row.longitude != null ? Number(row.longitude) : null;
+  let lat = row.latitude != null ? Number(row.latitude) : null;
+  let lng = row.longitude != null ? Number(row.longitude) : null;
+  if (!usableBrowseCoords(lat, lng)) {
+    lat = null;
+    lng = null;
+  }
   const membersOnlyEvent = Boolean(row.members_only_event);
   const externalListing = publicListingUsesExternalBooking(row);
   const externalPrice = externalListing
@@ -1279,13 +1290,18 @@ async function fetchBrowseEventsPage(sb, rawQuery) {
     const sorted = sortRows(slim, params.sort, pinParams);
     const occurrenceRows = collapseBrowseSameSlotDuplicates(sorted);
     const pinSeriesCounts = countBrowseSeriesOccurrences(occurrenceRows);
-    const deduped = dedupeBrowseRowsBySeries(occurrenceRows);
+    const deduped = dedupeBrowseRowsBySeries(occurrenceRows).filter((row) =>
+      usableBrowseCoords(
+        row.latitude != null ? Number(row.latitude) : null,
+        row.longitude != null ? Number(row.longitude) : null
+      )
+    );
     const dateTotal = datesCapped ? deduped.length : occurrenceRows.length;
     const pinSlice = deduped.slice(0, MAX_PINS);
     const withModes = await attachAttendanceModes(sb, pinSlice);
     const withExternal = await attachExternalBookingFields(sb, withModes);
     const withPrices = await attachHasPublicTickets(sb, withExternal);
-    const pinEvents = withPrices.map(rowToBrowsePin);
+    const pinEvents = withPrices.map(rowToBrowsePin).filter((pin) => usableBrowseCoords(pin.lat, pin.lng));
     attachBrowseSeriesCounts(pinEvents, idToSeriesCountMap(withModes, pinSeriesCounts));
     return {
       events: pinEvents,

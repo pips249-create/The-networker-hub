@@ -74,11 +74,19 @@
     return formatClass(ev) === 'in-person';
   }
 
+  /**
+   * Number(null) === 0 in JS — never treat a missing lat/lng as Null Island (0,0)
+   * in the Gulf of Guinea.
+   */
   function eventCoordPair(ev) {
     if (!ev) return null;
-    var lat = ev.mapLat != null ? Number(ev.mapLat) : Number(ev.lat);
-    var lng = ev.mapLng != null ? Number(ev.mapLng) : Number(ev.lng);
+    var rawLat = ev.mapLat != null ? ev.mapLat : ev.lat;
+    var rawLng = ev.mapLng != null ? ev.mapLng : ev.lng;
+    if (rawLat == null || rawLng == null || rawLat === '' || rawLng === '') return null;
+    var lat = Number(rawLat);
+    var lng = Number(rawLng);
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    if (Math.abs(lat) < 0.05 && Math.abs(lng) < 0.05) return null;
     return [lat, lng];
   }
 

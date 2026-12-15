@@ -304,7 +304,8 @@
   }
 
   function hideSideTab() {
-    storageSet(TAB_HIDE_KEY, true);
+    // Session only — permanent hide made the tab vanish on event pages forever.
+    storageSet(TAB_HIDE_KEY, false);
     var wrap = el('event-quiz-tab-wrap');
     if (wrap) wrap.hidden = true;
   }
@@ -1300,6 +1301,20 @@
     if (window.__hubEventQuizHandlersAttached) return;
     window.__hubEventQuizHandlersAttached = true;
 
+    if (typeof window.hubEnsureEventQuizShell === 'function') {
+      window.hubEnsureEventQuizShell();
+    }
+    if (!el('event-quiz-modal') || !el('event-quiz-tab')) {
+      return;
+    }
+
+    // Tab hide is session-only — clear any old permanent dismiss so the tab
+    // returns on event pages / next visit.
+    try {
+      window.localStorage.removeItem(TAB_HIDE_KEY);
+    } catch (e) {
+      /* ignore */
+    }
     if (storageGet(TAB_HIDE_KEY)) {
       var wrap = el('event-quiz-tab-wrap');
       if (wrap) wrap.hidden = true;
