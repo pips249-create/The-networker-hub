@@ -36,12 +36,23 @@
   var markersById = Object.create(null);
   var activeSidebarId = null;
   var lastFilteredList = [];
+  /** Pins for the current list filters (national / location search) — kept while a viewport search is active. */
+  var basePinList = [];
+  var viewportToken = 0;
+  var viewportTruncated = false;
+  var viewportLoading = false;
   var sidebarItemsCache = [];
   var sidebarVisibleCount = 50;
   var sidebarMetaTotal = 0;
   var SIDEBAR_PAGE = 50;
   var lastLayoutMobile = null;
   var viewportFilterActive = false;
+  /**
+   * When the national pin batch is truncated, the map must load by viewport
+   * (bbox) as the catalogue grows — a fixed pin cap cannot keep up.
+   */
+  var autoViewportPins = false;
+  var viewportFetchTimer = null;
   var suppressMapEvents = 0;
   var mapUserMoved = false;
   var moveEndTimer = null;
@@ -63,15 +74,58 @@
     return formatClass(ev) === 'in-person';
   }
 
+  /**
+   * Number(null) === 0 in JS — never treat a missing lat/lng as Null Island (0,0)
+   * in the Gulf of Guinea.
+   */
+  function eventCoordPair(ev) {
+    if (!ev) return null;
+    var rawLat = ev.mapLat != null ? ev.mapLat : ev.lat;
+    var rawLng = ev.mapLng != null ? ev.mapLng : ev.lng;
+    if (rawLat == null || rawLng == null || rawLat === '' || rawLng === '') return null;
+    var lat = Number(rawLat);
+    var lng = Number(rawLng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    if (Math.abs(lat) < 0.05 && Math.abs(lng) < 0.05) return null;
+    return [lat, lng];
+  }
+
   function coordsForEvent(ev) {
     if (!isMapMappableFormat(ev)) return null;
-    if (ev.mapLat != null && ev.mapLng != null) {
-      return [ev.mapLat, ev.mapLng];
+    return eventCoordPair(ev);
+  }
+
+  function withPinCoords(ev) {
+    var pair = eventCoordPair(ev);
+    if (!pair) return null;
+    return Object.assign({}, ev, {
+      lat: pair[0],
+      lng: pair[1],
+      mapLat: pair[0],
+      mapLng: pair[1],
+    });
+  }
+
+  /**
+   * National pin fetches are capped (and truncated). Randomised list pages often
+   * include events outside that batch — merge the current list/spotlight so the
+   * cards people just saw can still appear as pins.
+   */
+  function mergeBrowseListIntoPins(pins) {
+    var merged = [];
+    var seen = Object.create(null);
+    function add(ev) {
+      var normalized = withPinCoords(ev);
+      if (!normalized || normalized.id == null) return;
+      var id = String(normalized.id);
+      if (seen[id]) return;
+      seen[id] = true;
+      merged.push(normalized);
     }
-    if (Number.isFinite(ev.lat) && Number.isFinite(ev.lng)) {
-      return [ev.lat, ev.lng];
-    }
-    return null;
+    (pins || []).forEach(add);
+    (window.hubBrowseEvents || []).forEach(add);
+    (window.hubBrowseFeatured || []).forEach(add);
+    return merged;
   }
 
   function eventHref(ev) {
@@ -119,6 +173,16 @@
     return pcInput && pcInput.value ? pcInput.value.trim() : '';
   }
 
+  /** Centre the events API resolved for this exact location text (echoed as `geo`). */
+  function serverGeoForLocation(pc) {
+    var g = window.hubBrowseServerGeo;
+    if (!g || !Number.isFinite(Number(g.lat)) || !Number.isFinite(Number(g.lng))) return null;
+    if (String(g.location || '').trim().toLowerCase() !== String(pc || '').trim().toLowerCase()) {
+      return null;
+    }
+    return [Number(g.lat), Number(g.lng)];
+  }
+
   function resolveUserCoords() {
     if (isNearMeActive() && window.hubUserCoords) return Promise.resolve(window.hubUserCoords);
     if (window.hubLocationFilterCoords) return Promise.resolve(window.hubLocationFilterCoords);
@@ -129,7 +193,11 @@
     }
     if (pc && window.hubGeocodeLocationQuery) {
       return window.hubGeocodeLocationQuery(pc).then(function (coords) {
+        // Town names the browser could not geocode may still have been resolved by the API.
+        if (!coords) coords = serverGeoForLocation(pc);
+        if (postcodeQuery() !== pc) return null;
         window.hubLocationFilterCoords = coords;
+        window.hubLocationFilterCoordsQuery = pc;
         return coords;
       });
     }
@@ -192,6 +260,8 @@
   }
 
   function eventWithinLocationRadius(ev, centerCoords) {
+    // A "Search this area" viewport replaces the typed location / radius.
+    if (viewportFilterActive) return true;
     if (!isLocationRadiusActive() || !centerCoords) return true;
     if (formatClass(ev) === 'online') return true;
     var coords = coordsForEvent(ev);
@@ -224,7 +294,7 @@
     if (viewportFilterActive && map) {
       list = filterEventsInBounds(list);
     }
-    if (isLocationRadiusActive()) {
+    if (isLocationRadiusActive() && !viewportFilterActive) {
       list = list.filter(function (ev) {
         return eventWithinLocationRadius(ev, centerCoords);
       });
@@ -285,7 +355,7 @@
 
   function postcodeHintSuffix() {
     var narrow = window.matchMedia && window.matchMedia('(max-width: 480px)').matches;
-    return narrow ? ' · add postcode' : ' · add postcode for distances';
+    return narrow ? ' · add town or postcode' : ' · add a town or postcode for distances';
   }
 
   function formatSidebarSub(onMap, total, hasCoords) {
@@ -294,11 +364,12 @@
     var nearSuffix = nearMeSubSuffix();
     var pcHint = postcodeHintSuffix();
     if (viewportFilterActive) {
+      // Viewport search replaced location / radius — don't claim "within N miles".
       var areaLead = onMap + ' in this area · ' + total + ' matching · showing ';
       if (hasCoords) {
-        return areaLead + 'nearest ' + shown + more + nearSuffix;
+        return areaLead + 'nearest ' + shown + more;
       }
-      return areaLead + shown + more + pcHint + nearSuffix;
+      return areaLead + shown + more;
     }
     if (hasCoords) {
       return (
@@ -339,14 +410,33 @@
   }
 
   function countMappableInBounds() {
-    if (!map || !lastFilteredList.length) return 0;
+    if (!map) return 0;
     var bounds = map.getBounds();
+    var seen = Object.create(null);
     var n = 0;
-    for (var i = 0; i < lastFilteredList.length; i++) {
-      var coords = coordsForEvent(lastFilteredList[i]);
-      if (coords && bounds.contains(coords)) n += 1;
-    }
+    [basePinList, lastFilteredList].forEach(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var id = list[i] && list[i].id;
+        if (id != null && seen[id]) continue;
+        var coords = coordsForEvent(list[i]);
+        if (coords && bounds.contains(coords)) {
+          if (id != null) seen[id] = true;
+          n += 1;
+        }
+      }
+    });
     return n;
+  }
+
+  /**
+   * The loaded pins only cover the current filters (and a capped batch). When a
+   * place search or the pin cap limits what's loaded, "none here" would be
+   * misleading — a viewport search asks the server for everything in view.
+   */
+  function pinCountIsExact() {
+    if (isLocationRadiusActive()) return false;
+    if (viewportFilterActive ? viewportTruncated : window.hubBrowsePinsTruncated) return false;
+    return !viewportFilterActive;
   }
 
   function hideSearchAreaPrompt() {
@@ -358,14 +448,16 @@
   function showSearchAreaPrompt() {
     if (!mapSearchAreaBtn || !isMapView) return;
     var count = countMappableInBounds();
+    var exact = pinCountIsExact();
     var label = mapSearchAreaBtnLabel || mapSearchAreaBtn;
     if (viewportFilterActive) {
-      label.textContent =
-        count > 0 ? 'Update to this area · ' + count : 'Update to this area · none here';
+      label.textContent = count > 0 ? 'Update to this area · ' + count : 'Update to this area';
     } else if (count > 0) {
       label.textContent = 'Search this area · ' + count + (count === 1 ? ' event' : ' events');
-    } else {
+    } else if (exact) {
       label.textContent = 'Search this area · none here';
+    } else {
+      label.textContent = 'Search this area';
     }
     mapSearchAreaBtn.hidden = false;
     mapSearchAreaBtn.classList.add('is-visible');
@@ -379,9 +471,11 @@
         ? (viewportFilterActive ? 'Update search to this map area, ' : 'Search this map area, ') +
             count +
             (count === 1 ? ' event' : ' events')
-        : viewportFilterActive
-          ? 'Update search to this map area — no events here'
-          : 'Search this map area — no events here'
+        : !exact
+          ? 'Search this map area for events'
+          : viewportFilterActive
+            ? 'Update search to this map area — no events here'
+            : 'Search this map area — no events here'
     );
   }
 
@@ -399,22 +493,103 @@
     }
   }
 
+  function cataloguePinsIncomplete() {
+    return !!window.hubBrowsePinsTruncated;
+  }
+
+  function syncAutoViewportMode() {
+    // Place / near-me searches already scope pins; only national (or otherwise
+    // truncated) batches need continuous viewport loading.
+    autoViewportPins =
+      cataloguePinsIncomplete() && !isLocationRadiusActive() && !isNearMeActive();
+  }
+
+  function shouldAutoFetchViewport() {
+    return autoViewportPins || viewportFilterActive;
+  }
+
+  function preferListFocusCoords() {
+    var coords = [];
+    function collect(list) {
+      (list || []).forEach(function (ev) {
+        var pair = coordsForEvent(withPinCoords(ev) || ev);
+        if (pair) coords.push(pair);
+      });
+    }
+    collect(window.hubBrowseEvents);
+    if (coords.length) return coords;
+    collect(window.hubBrowseFeatured);
+    return coords;
+  }
+
   function clearViewportFilter(rerender) {
+    viewportToken++;
+    viewportLoading = false;
     viewportFilterActive = false;
+    viewportTruncated = false;
     mapUserMoved = false;
+    clearTimeout(viewportFetchTimer);
     hideSearchAreaPrompt();
     if (mapAreaActive) mapAreaActive.hidden = true;
-    if (rerender !== false && lastFilteredList.length && isMapView) {
-      renderMarkers(lastFilteredList);
+    if (rerender !== false && isMapView) {
+      renderMarkers(basePinList);
+      if (autoViewportPins) scheduleViewportFetch(450);
     }
   }
 
+  function scheduleViewportFetch(delayMs) {
+    clearTimeout(viewportFetchTimer);
+    viewportFetchTimer = setTimeout(function () {
+      if (!isMapView || !map || viewportLoading) return;
+      applyViewportFilter();
+    }, delayMs == null ? 360 : delayMs);
+  }
+
+  /**
+   * "Search this area": ask the server for every event inside the visible map
+   * (all other filters kept, typed location dropped) instead of only filtering
+   * the pins already loaded for the list search.
+   */
   function applyViewportFilter() {
-    if (!map || !lastFilteredList.length) return;
-    viewportFilterActive = true;
+    if (!map || viewportLoading) return;
+    var b = map.getBounds();
+    var bounds = {
+      south: b.getSouth(),
+      west: b.getWest(),
+      north: b.getNorth(),
+      east: b.getEast(),
+    };
     mapUserMoved = false;
+    clearTimeout(viewportFetchTimer);
     hideSearchAreaPrompt();
-    renderMarkers(lastFilteredList);
+    var token = ++viewportToken;
+
+    function show(list, truncated) {
+      if (token !== viewportToken || !isMapView) return;
+      viewportLoading = false;
+      viewportFilterActive = true;
+      viewportTruncated = !!truncated;
+      renderMarkers(mergeBrowseListIntoPins(list));
+    }
+
+    if (typeof window.hubBrowseFetchPinsInBounds !== 'function') {
+      show(basePinList, false);
+      return;
+    }
+    viewportLoading = true;
+    setMapHint('Loading events in this area…');
+    window.hubBrowseFetchPinsInBounds(bounds).then(function (res) {
+      if (token !== viewportToken) return;
+      // API failure: fall back to filtering the pins we already have.
+      if (!res) {
+        show(basePinList, false);
+        return;
+      }
+      show(res.pins, res.truncated);
+      if (res.truncated) {
+        setMapHint('This view is busy — zoom in to see every event.');
+      }
+    });
   }
 
   function onMapMoveEnd() {
@@ -423,6 +598,10 @@
     clearTimeout(moveEndTimer);
     moveEndTimer = setTimeout(function () {
       if (!isMapView || suppressMapEvents > 0) return;
+      if (shouldAutoFetchViewport()) {
+        scheduleViewportFetch(380);
+        return;
+      }
       showSearchAreaPrompt();
     }, 280);
   }
@@ -501,7 +680,9 @@
       markerLayer =
         typeof L.markerClusterGroup === 'function'
           ? L.markerClusterGroup({
-              maxClusterRadius: 52,
+              // Wider clusters at UK zoom so ~1,200 pins stay readable.
+              maxClusterRadius: 80,
+              chunkedLoading: true,
               spiderfyOnMaxZoom: true,
               showCoverageOnHover: false,
               zoomToBoundsOnClick: true,
@@ -834,16 +1015,20 @@
     if (!onMap) {
       sidebarItemsCache = [];
       if (mapSidebarSub) {
-        mapSidebarSub.textContent = viewportFilterActive && total
-          ? 'No events in this map area · ' + total + ' match your filters'
-          : isLocationRadiusActive() && total
-            ? 'No events within ' + getNearRadiusMiles() + ' miles · ' + total + ' match your filters'
+        mapSidebarSub.textContent = viewportFilterActive
+          ? 'No events in this map area' + (total ? ' · ' + total + ' match your filters' : '')
+          : isLocationRadiusActive()
+            ? 'No events within ' +
+              getNearRadiusMiles() +
+              ' miles' +
+              (total ? ' · ' + total + ' match your filters' : ' · pan the map and tap Search this area')
             : total
               ? 'No mappable in-person events match your filters.'
               : 'No events to show yet.';
       }
       mapSidebarList.innerHTML = '';
       if (mapSidebarFoot) mapSidebarFoot.hidden = true;
+      updateViewportControls(0);
       return;
     }
 
@@ -944,7 +1129,7 @@
   if (mapAreaResetBtn) {
     mapAreaResetBtn.addEventListener('click', function () {
       clearViewportFilter(true);
-      var mappable = lastFilteredList.filter(function (ev) {
+      var mappable = basePinList.filter(function (ev) {
         return coordsForEvent(ev) != null;
       });
       var coordsList = mappable.map(function (ev) {
@@ -1016,7 +1201,10 @@
 
     if (window.hubServerBrowse && window.hubBrowseFetchPins) {
       window.hubBrowseFetchPins().then(function (pins) {
-        startMapWithList(pins && pins.length ? pins : window.hubBrowseEvents || []);
+        syncAutoViewportMode();
+        startMapWithList(
+          mergeBrowseListIntoPins(pins && pins.length ? pins : window.hubBrowseEvents || [])
+        );
       });
       return;
     }
@@ -1069,7 +1257,7 @@
     if (token !== renderToken || !isMapView || !map) return;
 
     invalidateMapSize(0);
-    updateNearMeCircle(userCoords);
+    updateNearMeCircle(viewportFilterActive ? null : userCoords);
 
     var sourceEvents = events || [];
     var displayEvents = filterEventsForMap(sourceEvents, userCoords);
@@ -1082,10 +1270,19 @@
     if (!placed) {
       if (isNearMeActive() && !userCoords) {
         setMapHint('Turn on location access or enter a postcode to use Near me on the map.');
-      } else if (viewportFilterActive && sourceEvents.length) {
+      } else if (viewportFilterActive) {
         setMapHint('No events in this map area. Pan the map or tap Show all.');
-      } else if (isLocationRadiusActive() && sourceEvents.length) {
-        setMapHint('No events within ' + getNearRadiusMiles() + ' miles. Try a wider radius.');
+      } else if (isLocationRadiusActive() && !viewportFilterActive) {
+        // Show the searched place (not the whole UK) and point at the way out.
+        var placeName = postcodeQuery();
+        setMapHint(
+          'No events within ' +
+            getNearRadiusMiles() +
+            ' miles' +
+            (placeName ? ' of ' + placeName : '') +
+            '. Try a wider radius, or pan the map and tap Search this area.'
+        );
+        if (userCoords) fitMapToLocationRadius(userCoords);
       } else {
         map.setView([54.5, -2.5], 6);
         if (skipped) {
@@ -1099,17 +1296,43 @@
       return;
     }
 
-    setMapHint('');
-    if (isLocationRadiusActive() && userCoords && !viewportFilterActive) {
+    var truncated = viewportFilterActive ? viewportTruncated : window.hubBrowsePinsTruncated;
+    if (viewportFilterActive) {
+      if (truncated) {
+        setMapHint('This view is busy — zoom in to see every event.');
+      } else {
+        setMapHint('');
+      }
+      return;
+    }
+
+    if (isLocationRadiusActive() && userCoords) {
+      setMapHint(truncated ? 'Showing the first ' + placed + ' events here. Zoom in to see more.' : '');
       fitMapToLocationRadius(userCoords);
       return;
     }
-    var coordsList = mappable.map(function (ev) {
+
+    syncAutoViewportMode();
+    if (autoViewportPins) {
+      // Focus the cards the user was just looking at, then load every pin in view
+      // from the server so growth past the national pin cap stays accurate.
+      var focusCoords = preferListFocusCoords();
+      var coordsList = focusCoords.length
+        ? focusCoords
+        : mappable.map(function (ev) {
+            return coordsForEvent(ev);
+          });
+      if (coordsList.length) scheduleMapFit(coordsList);
+      setMapHint('Loading all events in this area…');
+      scheduleViewportFetch(520);
+      return;
+    }
+
+    setMapHint(truncated ? 'Showing the first ' + placed + ' events here. Zoom in to see more.' : '');
+    var allCoords = mappable.map(function (ev) {
       return coordsForEvent(ev);
     });
-    if (!viewportFilterActive) {
-      scheduleMapFit(coordsList);
-    }
+    scheduleMapFit(allCoords);
   }
 
   function renderMarkers(events) {
@@ -1137,6 +1360,7 @@
       setMapHint('');
     }
     lastFilteredList = events || [];
+    if (!viewportFilterActive) basePinList = lastFilteredList;
 
     var placed = 0;
     var skipped = 0;
@@ -1202,7 +1426,11 @@
     if (!isMapView) return;
     clearViewportFilter(false);
     clearNearMeCircle();
-    renderMarkers(filtered || lastFilteredList || []);
+    var list = filtered || lastFilteredList || [];
+    if (window.hubServerBrowse) {
+      list = mergeBrowseListIntoPins(list);
+    }
+    renderMarkers(list);
   };
 
 })();

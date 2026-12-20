@@ -733,6 +733,18 @@
       });
     });
 
+    if (locationQ) {
+      var radiusEl = document.getElementById('location-radius');
+      var currentRadius = radiusEl ? Number(radiusEl.value) : 25;
+      if (currentRadius < 25) {
+        chips.push({ label: 'Try within 25 miles', action: 'widen-radius', value: '25' });
+      }
+      if (currentRadius < 50) {
+        chips.push({ label: 'Try within 50 miles', action: 'widen-radius', value: '50' });
+      }
+      chips.push({ label: 'Clear location', action: 'clear-location' });
+    }
+
     if (
       window.hubGetActiveTimeOfDay &&
       typeof window.hubGetActiveTimeOfDay === 'function' &&
@@ -803,6 +815,25 @@
         }
         if (action === 'organisers') {
           window.location.href = '/events/?mode=organisers&q=' + encodeURIComponent(value);
+          return;
+        }
+        if (action === 'widen-radius') {
+          if (window.hubSetLocationRadiusMiles) {
+            window.hubSetLocationRadiusMiles(value);
+          } else {
+            const radiusSelect = document.getElementById('location-radius');
+            if (radiusSelect) radiusSelect.value = value;
+          }
+          if (window.hubApplyFilters) window.hubApplyFilters({ immediate: true });
+          return;
+        }
+        if (action === 'clear-location') {
+          const postcodeInput = document.getElementById('postcode');
+          if (postcodeInput) {
+            postcodeInput.value = '';
+            postcodeInput.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          if (window.hubApplyFilters) window.hubApplyFilters({ immediate: true });
           return;
         }
         if (action === 'clear-tod') {
@@ -1183,18 +1214,22 @@
         Boolean(regionalName) || document.body.classList.contains('networking-region-page');
       const emptyTitle = searchQ
         ? 'No events found for “' + escapeHtml(searchQ) + '”'
-        : regionalName
-          ? 'No upcoming events in ' + escapeHtml(regionalName) + ' yet'
-          : isRegionalPage
-            ? 'No upcoming events in this area yet'
-            : 'No events match your filters';
+        : locationQ
+          ? 'No events near “' + escapeHtml(locationQ) + '”'
+          : regionalName
+            ? 'No upcoming events in ' + escapeHtml(regionalName) + ' yet'
+            : isRegionalPage
+              ? 'No upcoming events in this area yet'
+              : 'No events match your filters';
       const emptyText = searchQ
         ? 'We search titles, organiser names, cities and venues. Try a shorter word, another spelling, or switch to organisers.'
-        : isRegionalPage
-          ? 'Check back soon, or <a href="' +
-            (window.hubBrowseAllEventsHref || '/events/?browse=all') +
-            '">browse all UK events</a>. Organisers can list a group from the button above.'
-          : 'Try clearing filters, choosing a different date range, or browsing all event types.';
+        : locationQ
+          ? 'Widen the distance (25 or 50 miles), try a nearby town, or clear the location to see the full UK map.'
+          : isRegionalPage
+            ? 'Check back soon, or <a href="' +
+              (window.hubBrowseAllEventsHref || '/events/?browse=all') +
+              '">browse all UK events</a>. Organisers can list a group from the button above.'
+            : 'Try clearing filters, choosing a different date range, or browsing all event types.';
       const suggestionsHtml = buildEmptyStateSuggestionsHtml({
         searchQ: searchQ,
         locationQ: locationQ,

@@ -51,6 +51,7 @@
   align-items: center;
   justify-content: center;
   padding: 8px 14px;
+  border: 0;
   border-radius: 999px;
   background: #e8c8a8;
   color: #1f1a17;
@@ -59,6 +60,7 @@
   font-weight: 700;
   text-decoration: none;
   line-height: 1.2;
+  cursor: pointer;
 }
 
 .event-quiz-detail-nudge-cta:hover,
@@ -93,7 +95,8 @@
   .event-quiz-detail-nudge {
     left: 12px;
     right: 12px;
-    bottom: 16px;
+    /* Keep clear of the Match me side tab, which sits near the bottom on small screens. */
+    bottom: 148px;
     max-width: none;
   }
 }

@@ -30,7 +30,8 @@
   <link rel="stylesheet" href="../css/hub-ranking-badge.css?v=20260706">
   <link rel="stylesheet" href="../css/event-detail.css?v=20261203rev1" />
   <link rel="stylesheet" href="../css/weekly-picks-rail.css?v=20261202weekly6" />
-  <link rel="stylesheet" href="../css/event-quiz-detail-nudge.css?v=20261214nudge1" />
+  <link rel="stylesheet" href="../css/event-quiz.css?v=20261215quiz27" />
+  <link rel="stylesheet" href="../css/event-quiz-detail-nudge.css?v=20261220nudge2" />
   </head>
   <body class="event-detail-page">
     <div id="hub-site-nav"></div>
@@ -655,7 +656,11 @@
     <script src="../js/hub-external-booking-url.js?v=20261117mailto1"></script>
     <script src="../js/event-detail.js?v=20261203rev1"></script>
     <script src="../js/weekly-picks-rail.js?v=20261202weekly6"></script>
-    <script src="../js/event-quiz-detail-nudge.js?v=20261214nudge1" defer></script>
+    <script src="../js/event-niche-tags.js?v=20261215loc6"></script>
+    <script src="../js/profile-industry-niche-map.js?v=20261212quiz1"></script>
+    <script src="../js/event-quiz-shell.js?v=20261215quiz27"></script>
+    <script src="../js/event-quiz.js?v=20261215quiz27" defer></script>
+    <script src="../js/event-quiz-detail-nudge.js?v=20261220nudge2" defer></script>
 
     <div
       class="event-quiz-detail-nudge"
@@ -675,9 +680,14 @@
       <p class="event-quiz-detail-nudge-copy">
         Not the right fit? Tell TINA what you want and we’ll shortlist better matches.
       </p>
-      <a class="event-quiz-detail-nudge-cta" id="event-quiz-detail-nudge-cta" href="/events/#perfect-event"
-        >Match me to events</a
+      <button
+        type="button"
+        class="event-quiz-detail-nudge-cta"
+        id="event-quiz-detail-nudge-cta"
+        data-event-quiz-open
       >
+        Match me to events
+      </button>
     </div>
 
     <div id="hub-site-footer"></div>

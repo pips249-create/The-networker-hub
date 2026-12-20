@@ -1780,6 +1780,7 @@ async function handle(req, res) {
       events: payload.events,
       featured: payload.featured || [],
       pagination: payload.pagination,
+      geo: payload.geo || null,
       meta: payload.meta,
     });
   } catch (e) {

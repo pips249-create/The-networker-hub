@@ -112,7 +112,11 @@ function normalizePreferences(raw) {
   }
   const openToAnyNiche = industryMix === 'open' || !industryIds.length;
 
-  const wantsSportsHobby = niches.includes('sports-hobbies') || niches.includes('sports');
+  const wantsSportsHobby =
+    niches.includes('sports-hobbies') ||
+    niches.includes('sports') ||
+    niches.includes('sports-golf') ||
+    niches.includes('golf');
   const wantsWomenOnly = niches.includes('women-only');
 
   const nicheLabels = industryIds
@@ -219,20 +223,36 @@ const GATED_NICHE_SIGNALS = [
     re: /\b(property\s+investor|property\s+investors|property\s+deal\s+network|\bpdn\b|landlord(?:s)?\b|buy[\s-]?to[\s-]?let|b2l\b|btl\b|real\s+estate\s+investor|for\s+property\s+investor|investors\s+only)\b/i,
   },
   {
+    id: 'construction',
+    re: /\b(for\s+construction\s+(?:professionals|only)|construction\s+(?:summit|expo|professionals\s+only)|builders?\s+only|contractors?\s+only)\b/i,
+  },
+  {
+    id: 'sports-golf',
+    re: /\b(golf\s+(?:networking|business\s+networking|day)|on[\s-]course\s+networking|for\s+golfers?\s+only|sports?\s+networking\s+only)\b/i,
+  },
+  {
     id: 'women-only',
     re: /\b(women[\s-]?only|women'?s\s+networking|ladies\s+networking|female\s+founders|women\s+in\s+business)\b/i,
   },
   {
     id: 'tech',
-    re: /\b(saas\s+founders|tech\s+founders|startup\s+founders\s+only|for\s+founders\s+in\s+tech|developers?\s+only)\b/i,
+    re: /\b(saas\s+founders|tech\s+founders|startup\s+founders\s+only|for\s+founders\s+in\s+tech|developers?\s+only|cyber(?:\s|-)?security\s+(?:only|professionals)|for\s+(?:cisos?|infosec)|infosec\s+(?:only|professionals))\b/i,
   },
   {
     id: 'finance-legal',
-    re: /\b(for\s+(?:solicitors|accountants|lawyers)|legal\s+networking\s+only|finance\s+professionals\s+only)\b/i,
+    re: /\b(for\s+accountants|finance\s+professionals\s+only|accountancy\s+networking\s+only)\b/i,
+  },
+  {
+    id: 'legal',
+    re: /\b(for\s+(?:solicitors|lawyers|barristers)|legal\s+networking\s+only|law\s+society\s+(?:only|members))\b/i,
   },
   {
     id: 'aviation-aerospace',
     re: /\b(for\s+(?:aviation|aerospace)\s+(?:professionals|only)|aviation\s+networking\s+only|aerospace\s+(?:only|professionals\s+only))\b/i,
+  },
+  {
+    id: 'hospitality-food',
+    re: /\b(for\s+(?:hospitality|chefs?|hoteliers|restaurateurs)\s+(?:professionals|only)|hospitality\s+networking\s+only|food\s+(?:&|and)\s+beverage\s+(?:only|professionals)|f\s*&\s*b\s+(?:only|professionals))\b/i,
   },
   {
     id: 'hr',
@@ -346,7 +366,11 @@ function formatSlug(ev) {
 
 function selectedNicheIds(prefs) {
   return (prefs.nicheIds || []).filter(
-    (id) => id && id !== 'sports-hobbies' && id !== 'sports' && id !== 'not-bothered'
+    (id) =>
+      id &&
+      id !== 'sports-hobbies' &&
+      id !== 'sports' &&
+      id !== 'not-bothered'
   );
 }
 
@@ -399,10 +423,14 @@ function industryMatches(ev, prefs) {
 
 function nicheSpecificReason(ids) {
   if (ids.includes('property')) return 'niche_property';
+  if (ids.includes('construction')) return 'niche_construction';
+  if (ids.includes('sports-golf')) return 'niche_sports';
   if (ids.includes('women-only')) return 'niche_women_only';
   if (ids.includes('tech')) return 'niche_tech';
+  if (ids.includes('legal')) return 'niche_legal';
   if (ids.includes('finance-legal')) return 'niche_finance';
   if (ids.includes('aviation-aerospace')) return 'niche_aviation';
+  if (ids.includes('hospitality-food')) return 'niche_hospitality';
   if (ids.includes('hr')) return 'niche_hr';
   if (ids.includes('marketing')) return 'niche_marketing';
   return 'niche_specific';
@@ -493,11 +521,16 @@ function reasonLabel(code) {
     different_industry: 'Different industry than you picked',
     niche_specific: 'Aimed at a specialist audience',
     niche_property: 'Aimed at property investors',
+    niche_construction: 'Aimed at construction professionals',
+    niche_sports: 'Aimed at golf / sports networking',
     niche_women_only: 'Women-only event',
     niche_tech: 'Aimed at a tech / founder audience',
-    niche_finance: 'Aimed at finance / legal professionals',
+    niche_finance: 'Aimed at finance professionals',
+    niche_legal: 'Aimed at legal professionals',
     niche_hr: 'Aimed at HR / people leaders',
     niche_marketing: 'Aimed at marketers',
+    niche_aviation: 'Aimed at aviation / aerospace professionals',
+    niche_hospitality: 'Aimed at hospitality / food & beverage',
     outside_budget: 'Outside your budget',
     price_unclear: 'Price not listed yet (enquire)',
     different_day: 'Falls on a different day',

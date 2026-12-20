@@ -510,6 +510,36 @@
       .toLowerCase();
   }
 
+  /** City / place label only — never venue ("Carlisle House" in Goole). */
+  function eventPlaceNameHaystack(ev) {
+    return [ev.city, ev.locationShort, ev.location, ev.location_label]
+      .filter(Boolean)
+      .join(', ');
+  }
+
+  function textHasPlaceName(haystack, needle) {
+    var term = String(needle || '')
+      .trim()
+      .toLowerCase();
+    if (!term || term.length < 3) return false;
+    var hay = String(haystack || '')
+      .toLowerCase()
+      .trim();
+    if (!hay) return false;
+    return hay
+      .split(',')
+      .map(function (s) {
+        return s.trim();
+      })
+      .some(function (seg) {
+        return seg === term;
+      });
+  }
+
+  function eventMatchesPlaceName(ev, placeText) {
+    return textHasPlaceName(eventPlaceNameHaystack(ev), placeText);
+  }
+
   function matchesCityRegion(region, ev) {
     var hay = eventLocationHaystack(ev);
     if (hay.indexOf(region) !== -1) return true;
@@ -559,13 +589,19 @@
     return !!(region && METRO_RADIUS_REGIONS[region]);
   };
 
-  /** Smaller cities / counties / outcodes — match sectors, not a mile-radius circle. */
+  /**
+   * Smaller known cities / counties / typed outcodes — match sectors, not a mile circle.
+   * Unknown towns (Bridlington, Filey, …) must NOT flip into outcode mode from a fuzzy
+   * postcodes.io allowlist — visitors pick a mile radius and expect nearby towns too.
+   */
   window.hubPrefersOutcodeForLocation = function (input) {
     var raw = String(input || '').trim();
     if (!raw) return false;
     if (window.hubPrefersGeoRadiusForLocation(raw)) return false;
-    var outcodes = window.hubAllowedOutcodesForQuery(raw);
-    return !!(outcodes && outcodes.length);
+    if (parseOutcode(raw) && !cityRegionFromInput(raw)) return true;
+    var region = cityRegionFromInput(raw);
+    if (region) return true;
+    return false;
   };
 
   window.hubResolveLocationFilter = function (input) {
@@ -639,12 +675,12 @@
       }
       var placeText = normalizeLocationText(raw);
       if (placeText.length >= 3) {
-        return eventLocationHaystack(ev).indexOf(placeText) !== -1;
+        return eventMatchesPlaceName(ev, placeText);
       }
       return false;
     }
     if (state && state.query === raw && state.mode === 'text' && state.text) {
-      return eventLocationHaystack(ev).indexOf(state.text) !== -1;
+      return eventMatchesPlaceName(ev, state.text);
     }
 
     var parsedOc = parseOutcode(raw);
@@ -662,7 +698,7 @@
 
     var norm = normalizeLocationText(raw);
     if (norm.length >= 3) {
-      return eventLocationHaystack(ev).indexOf(norm) !== -1;
+      return eventMatchesPlaceName(ev, norm);
     }
 
     return true;

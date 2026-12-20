@@ -1,5 +1,5 @@
 /**
- * Guest-only soft nudge on event detail pages → Match me quiz.
+ * Guest-only soft nudge on event detail pages → on-page Match me quiz.
  * Not an auto-modal; appears after dwell/scroll and respects dismiss + prior quiz.
  */
 (function () {
@@ -40,11 +40,17 @@
     }
   }
 
+  function quizModalOpen() {
+    var modal = document.getElementById('event-quiz-modal');
+    return !!(modal && !modal.hidden);
+  }
+
   function shouldSkip() {
     if (storageGet(NUDGE_DISMISS_KEY)) return true;
     if (storageGet(QUIZ_DISMISS_KEY)) return true;
     if (storageGet(QUIZ_TAB_HIDE_KEY)) return true;
     if (hasCompletedQuiz()) return true;
+    if (quizModalOpen()) return true;
     return false;
   }
 
@@ -92,10 +98,17 @@
       });
     }
     if (cta) {
-      cta.addEventListener('click', function () {
-        // Leaving for the quiz counts as intentional — don't re-nudge later today.
-        storageSet(NUDGE_DISMISS_KEY, true);
-      });
+      // Same-node capture listeners still run after the quiz handler stops bubbling.
+      document.addEventListener(
+        'click',
+        function (e) {
+          var t = e.target;
+          if (t && t.closest && t.closest('#event-quiz-detail-nudge-cta')) {
+            hideNudge(nudge, true);
+          }
+        },
+        true
+      );
     }
 
     var shown = false;

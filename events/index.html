@@ -26,12 +26,14 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/hub.css?v=20261110guestnav1">
 <link rel="stylesheet" href="../css/hub-mobile.css?v=20261106adfirst">
-<link rel="stylesheet" href="../css/events-page.css?v=20261211quiz22">
+<link rel="stylesheet" href="../css/events-page.css?v=20261215quiz27">
+<link rel="stylesheet" href="../css/event-quiz.css?v=20261215quiz27">
 <link rel="stylesheet" href="../css/events-filter-bar.css?v=20261211niche4">
 <link rel="icon" href="/favicon.ico?v=20260823uk3" sizes="any">
 <link rel="icon" href="/assets/favicon.svg?v=20260823uk3" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png?v=20260823uk" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20260823uk">
+<script src="../js/hub-browse-prefetch.js?v=20261212skel1"></script>
 <script src="../js/hub-sponsor-prefetch.js?v=20260828perf2"></script>
 <script src="../js/hub-defer-css.js?v=20260828perf2" data-hrefs="../css/fact-loader.css?v=20260723|../css/hub-ranking-badge.css?v=20260706|../css/organisers-browse.css?v=20261119orgcity1|../css/networking-regions.css?v=20261203faq2"></script>
 <script src="../js/fact-loader.js?v=20260723" defer></script>
@@ -169,15 +171,15 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
           </span>
           <label class="visually-hidden" for="postcode">Location</label>
-          <input type="text" id="postcode" placeholder="Location" autocomplete="postal-code" title="Filter by location">
+          <input type="text" id="postcode" placeholder="Town or postcode" autocomplete="off" title="Filter by town, city or UK postcode (e.g. Bridlington, York, YO15)">
           <a class="filter-city-page-cta" id="filter-city-page-cta" href="#" hidden>Networking in this city →</a>
         </div>
         <label class="filter-location-radius" id="location-radius-wrap">
           <span class="visually-hidden">Distance from location</span>
           <select id="location-radius" aria-label="Distance from location">
             <option value="5">5 mi</option>
-            <option value="15" selected>15 mi</option>
-            <option value="25">25 mi</option>
+            <option value="15">15 mi</option>
+            <option value="25" selected>25 mi</option>
             <option value="50">50 mi</option>
           </select>
         </label>
@@ -196,8 +198,8 @@
             <span class="visually-hidden" for="near-radius-mobile">Distance</span>
             <select id="near-radius-mobile" aria-label="Distance from you" tabindex="-1" hidden>
               <option value="5">Within 5 miles</option>
-              <option value="15" selected>Within 15 miles</option>
-              <option value="25">Within 25 miles</option>
+              <option value="15">Within 15 miles</option>
+              <option value="25" selected>Within 25 miles</option>
               <option value="50">Within 50 miles</option>
             </select>
           </label>
@@ -205,8 +207,8 @@
             <span class="visually-hidden" for="near-radius">Distance</span>
             <select id="near-radius" aria-label="Distance from you" tabindex="-1" hidden>
               <option value="5">Within 5 miles</option>
-              <option value="15" selected>Within 15 miles</option>
-              <option value="25">Within 25 miles</option>
+              <option value="15">Within 15 miles</option>
+              <option value="25" selected>Within 25 miles</option>
               <option value="50">Within 50 miles</option>
             </select>
           </label>
@@ -427,11 +429,21 @@
           </nav>
         </div>
         <h2 class="listings-header" id="all-heading">All listings</h2>
-        <div class="event-listings" id="event-listings">
-          <div class="seo-browse-fallback" id="seo-browse-fallback">
+        <div class="event-listings is-skeleton-loading" id="event-listings" aria-busy="true">
+          <div class="browse-skeleton-grid" id="browse-skeleton-grid" aria-hidden="true">
+            <article class="browse-skeleton-card"><span class="browse-skeleton-media"></span><span class="browse-skeleton-line w90"></span><span class="browse-skeleton-line w70"></span><span class="browse-skeleton-line w45"></span></article>
+            <article class="browse-skeleton-card"><span class="browse-skeleton-media"></span><span class="browse-skeleton-line w85"></span><span class="browse-skeleton-line w60"></span><span class="browse-skeleton-line w40"></span></article>
+            <article class="browse-skeleton-card"><span class="browse-skeleton-media"></span><span class="browse-skeleton-line w95"></span><span class="browse-skeleton-line w55"></span><span class="browse-skeleton-line w50"></span></article>
+            <article class="browse-skeleton-card"><span class="browse-skeleton-media"></span><span class="browse-skeleton-line w80"></span><span class="browse-skeleton-line w65"></span><span class="browse-skeleton-line w35"></span></article>
+            <article class="browse-skeleton-card"><span class="browse-skeleton-media"></span><span class="browse-skeleton-line w88"></span><span class="browse-skeleton-line w58"></span><span class="browse-skeleton-line w42"></span></article>
+            <article class="browse-skeleton-card"><span class="browse-skeleton-media"></span><span class="browse-skeleton-line w92"></span><span class="browse-skeleton-line w62"></span><span class="browse-skeleton-line w48"></span></article>
+            <article class="browse-skeleton-card"><span class="browse-skeleton-media"></span><span class="browse-skeleton-line w78"></span><span class="browse-skeleton-line w68"></span><span class="browse-skeleton-line w38"></span></article>
+            <article class="browse-skeleton-card"><span class="browse-skeleton-media"></span><span class="browse-skeleton-line w86"></span><span class="browse-skeleton-line w52"></span><span class="browse-skeleton-line w44"></span></article>
+          </div>
+          <div class="seo-browse-fallback visually-hidden" id="seo-browse-fallback" aria-hidden="true">
             <p>
               Browse upcoming UK business networking events, meetings, workshops, exhibitions and awards
-              on The Networker UK. Filter by location, date, format and price — or jump to a city below.
+              on The Networker UK. Filter by location, date, format and price - or jump to a city below.
             </p>
             <ul>
               <li><a href="/networking/central-london">Central London networking events</a></li>
@@ -858,7 +870,7 @@
       </div>
       <p class="event-quiz-step-hint" style="margin-top:12px">Also include (optional)</p>
       <div class="event-quiz-options">
-        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-extras" value="sports-hobbies"><span>Sports / hobbies</span></label>
+        <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-extras" value="sports-golf"><span>Sports / golf</span></label>
         <label class="event-quiz-chip"><input type="checkbox" name="event-quiz-extras" value="women-only"><span>Women only</span></label>
       </div>
     </div>
@@ -988,15 +1000,16 @@
 <script src="../js/site-footer.js?v=20261030hubertOff1" data-root="../"></script>
 <!-- Quiz binds immediately — do not wait for the long events browse script chain. -->
 <script src="../js/hub-profile-industries.js?v=20260902other1"></script>
-<script src="../js/event-niche-tags.js?v=20261211niche5"></script>
+<script src="../js/event-niche-tags.js?v=20261215loc6"></script>
 <script src="../js/profile-industry-niche-map.js?v=20261212quiz1"></script>
-<script src="../js/event-quiz.js?v=20261212quiz3" defer></script>
+<script src="../js/event-quiz-shell.js?v=20261215quiz27"></script>
+<script src="../js/event-quiz.js?v=20261215quiz27" defer></script>
 
 <script
   src="../js/hub-page-scripts.js?v=20261007req1"
   defer
   data-attrs='{"hub-organiser-actions.js":{"data-root":"../"}}'
-  data-scripts="../js/hub-favourites.js?v=20260630|../js/hub-organiser-favourites.js?v=20260630|../js/meeting-types.js?v=20260715mc|../js/postcode-outcode.js?v=20261001counties|../js/postcode-geo.js?v=20260723geo|../js/region-landmark-icons.js?v=20261211york1|../js/networking-region-themes.js?v=20261001counties|../js/home-location-chips.js?v=20261001icons|../js/cms-ad-blocks.js?v=20261106adrow|../js/networking-region-directory.js?v=20261118city1|../js/event-niche-tags.js?v=20261211niche5|../js/networking-region-search.js?v=20261211niche5|../js/networking-city-editorial.js?v=20261126mcr1|../js/networking-regions.js?v=20261126mcr1|../js/booking-fees.js?v=20261211noeb1|../js/hub-event-timezone.js?v=20260716|../js/hub-search-match.js?v=20260829search1|../js/profile-countries.js?v=20261015country|../js/events-filters.js?v=20261211newtab1|../js/browse-analytics-client.js?v=20261202q3|../js/events-browse-api.js?v=20261211quiz2|../js/events-map.js?v=20261211newtab1|../js/flexible-event-image.js?v=20261118cover1|../js/hub-event-preview.js?v=20260721|../js/hub-spotlight-carousel.js?v=20261110logosfix|../js/directory-browse-carousel.js?v=20261119dir1|../js/hub-public-urls.js?v=20260807fix3b|../js/events.js?v=20261211newtab1|../js/organisers-filters.js?v=20261119rand1|../js/organisers.js?v=20261120range1|../js/hub-organiser-actions.js?v=20261022listacc1|../js/browse-mode.js?v=20261119orgcity1"
+  data-scripts="../js/hub-favourites.js?v=20260630|../js/hub-organiser-favourites.js?v=20260630|../js/meeting-types.js?v=20260715mc|../js/postcode-outcode.js?v=20261215loc6|../js/postcode-geo.js?v=20261215loc6|../js/region-landmark-icons.js?v=20261211york1|../js/networking-region-themes.js?v=20261001counties|../js/home-location-chips.js?v=20261001icons|../js/cms-ad-blocks.js?v=20261106adrow|../js/networking-region-directory.js?v=20261118city1|../js/event-niche-tags.js?v=20261212niche9|../js/networking-region-search.js?v=20261212niche9|../js/networking-city-editorial.js?v=20261126mcr1|../js/networking-regions.js?v=20261126mcr1|../js/booking-fees.js?v=20261211noeb1|../js/hub-event-timezone.js?v=20260716|../js/hub-search-match.js?v=20260829search1|../js/profile-countries.js?v=20261015country|../js/events-filters.js?v=20261215loc6|../js/browse-analytics-client.js?v=20261202q3|../js/events-browse-api.js?v=20261215loc7|../js/events-map.js?v=20261215loc7|../js/flexible-event-image.js?v=20261118cover1|../js/hub-event-preview.js?v=20260721|../js/hub-spotlight-carousel.js?v=20261110logosfix|../js/directory-browse-carousel.js?v=20261119dir1|../js/hub-public-urls.js?v=20260807fix3b|../js/events.js?v=20261215loc6|../js/organisers-filters.js?v=20261119rand1|../js/organisers.js?v=20261120range1|../js/hub-organiser-actions.js?v=20261022listacc1|../js/browse-mode.js?v=20261119orgcity1"
 ></script>
 </body>
 </html>

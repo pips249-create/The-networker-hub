@@ -7,9 +7,13 @@
     { id: 'marketing', label: 'Marketing', kind: 'industry' },
     { id: 'tech', label: 'Tech', kind: 'industry' },
     { id: 'property', label: 'Property', kind: 'industry' },
+    { id: 'construction', label: 'Construction', kind: 'industry' },
     { id: 'hr', label: 'HR', kind: 'industry' },
-    { id: 'finance-legal', label: 'Finance & Legal', kind: 'industry' },
+    { id: 'finance-legal', label: 'Finance', kind: 'industry' },
+    { id: 'legal', label: 'Legal', kind: 'industry' },
     { id: 'aviation-aerospace', label: 'Aviation & Aerospace', kind: 'industry' },
+    { id: 'hospitality-food', label: 'Hospitality & Food', kind: 'industry' },
+    { id: 'sports-golf', label: 'Sports & Golf', kind: 'industry' },
     { id: 'women-only', label: 'Women only', kind: 'audience' },
   ];
 
@@ -24,20 +28,67 @@
     marketing: 'marketing',
     tech: 'tech',
     technology: 'tech',
+    cybersecurity: 'tech',
+    cyber: 'tech',
+    'cyber security': 'tech',
+    infosec: 'tech',
+    'information security': 'tech',
+    'ethical hacking': 'tech',
     property: 'property',
     prop: 'property',
     'real estate': 'property',
-    construction: 'property',
+    'property & construction': 'property',
+    construction: 'construction',
+    'construction & property': 'construction',
+    building: 'construction',
     hr: 'hr',
     recruitment: 'hr',
     finance: 'finance-legal',
-    legal: 'finance-legal',
+    accountancy: 'finance-legal',
+    accounting: 'finance-legal',
+    'accountancy & finance': 'finance-legal',
     'finance & legal': 'finance-legal',
+    legal: 'legal',
+    law: 'legal',
+    solicitor: 'legal',
+    solicitors: 'legal',
+    barrister: 'legal',
+    barristers: 'legal',
+    lawyer: 'legal',
+    lawyers: 'legal',
+    'law society': 'legal',
     aviation: 'aviation-aerospace',
     aerospace: 'aviation-aerospace',
     'aviation & aerospace': 'aviation-aerospace',
     'aerospace & aviation': 'aviation-aerospace',
     space: 'aviation-aerospace',
+    hospitality: 'hospitality-food',
+    food: 'hospitality-food',
+    beverage: 'hospitality-food',
+    beverages: 'hospitality-food',
+    'food & beverage': 'hospitality-food',
+    'food and beverage': 'hospitality-food',
+    'f&b': 'hospitality-food',
+    'f & b': 'hospitality-food',
+    catering: 'hospitality-food',
+    restaurant: 'hospitality-food',
+    restaurants: 'hospitality-food',
+    hotel: 'hospitality-food',
+    hotels: 'hospitality-food',
+    leisure: 'hospitality-food',
+    'hospitality & food': 'hospitality-food',
+    'food & hospitality': 'hospitality-food',
+    'retail, hospitality & leisure': 'hospitality-food',
+    'sports & golf': 'sports-golf',
+    'golf & sport': 'sports-golf',
+    'golf & sports': 'sports-golf',
+    golf: 'sports-golf',
+    sport: 'sports-golf',
+    sports: 'sports-golf',
+    'sports-hobbies': 'sports-golf',
+    'sports / hobbies': 'sports-golf',
+    'sports hobbies': 'sports-golf',
+    padel: 'sports-golf',
     'women only': 'women-only',
     women: 'women-only',
     womens: 'women-only',
@@ -94,6 +145,44 @@
       else if (q.indexOf('propert') === 0 && id === 'property') score = 90;
       else if ((q === 'prop' || q.indexOf('prop') === 0) && id === 'property' && q.length <= 7) score = 85;
       else if ((q === 'women' || q === 'woman') && id === 'women-only') score = 85;
+      else if (
+        (q.indexOf('hospital') === 0 ||
+          q.indexOf('food') === 0 ||
+          q.indexOf('beverage') === 0 ||
+          q === 'f&b' ||
+          q === 'catering' ||
+          q.indexOf('hotel') === 0 ||
+          q.indexOf('restaurant') === 0) &&
+        id === 'hospitality-food'
+      ) {
+        score = 85;
+      } else if (
+        (q.indexOf('golf') === 0 ||
+          q === 'sport' ||
+          q === 'sports' ||
+          q.indexOf('padel') === 0) &&
+        id === 'sports-golf'
+      ) {
+        score = 85;
+      } else if ((q.indexOf('construct') === 0 || q === 'building') && id === 'construction') {
+        score = 85;
+      } else if (
+        (q.indexOf('cyber') === 0 || q === 'infosec' || q.indexOf('hacking') !== -1) &&
+        id === 'tech'
+      ) {
+        score = 85;
+      } else if (
+        (q === 'legal' ||
+          q === 'law' ||
+          q.indexOf('solicitor') === 0 ||
+          q.indexOf('barrister') === 0 ||
+          q.indexOf('lawyer') === 0) &&
+        id === 'legal'
+      ) {
+        score = 90;
+      } else if ((q.indexOf('financ') === 0 || q.indexOf('account') === 0) && id === 'finance-legal') {
+        score = 85;
+      }
       if (score > 0) {
         scored.push({
           kind: 'niche',

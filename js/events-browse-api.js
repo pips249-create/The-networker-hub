@@ -134,7 +134,7 @@
         params.lat = String(window.hubUserCoords[0]);
         params.lng = String(window.hubUserCoords[1]);
         params.radius = String(
-          window.hubLocationRadiusMiles ? window.hubLocationRadiusMiles() : 15
+          window.hubLocationRadiusMiles ? window.hubLocationRadiusMiles() : 25
         );
       }
     } else if (params.location) {
@@ -148,10 +148,19 @@
         }
       } else {
         params.radius = String(
-          window.hubLocationRadiusMiles ? window.hubLocationRadiusMiles() : 15
+          window.hubLocationRadiusMiles ? window.hubLocationRadiusMiles() : 25
         );
         var filterCoords = window.hubLocationFilterCoords;
-        if (filterCoords && filterCoords.length === 2) {
+        var coordsFor =
+          window.hubLocationFilterCoordsQuery != null
+            ? String(window.hubLocationFilterCoordsQuery)
+            : '';
+        // Only send a centre that was resolved for this exact location string.
+        if (
+          filterCoords &&
+          filterCoords.length === 2 &&
+          coordsFor === params.location
+        ) {
           params.lat = String(filterCoords[0]);
           params.lng = String(filterCoords[1]);
         } else if (
@@ -233,6 +242,8 @@
       ? Number(data.pagination.listingTotal != null ? data.pagination.listingTotal : data.pagination.total) || 0
       : window.hubBrowseEvents.length;
     window.hubBrowsePagination = data.pagination || null;
+    // Server-resolved centre for town-name searches (used for the map radius circle).
+    window.hubBrowseServerGeo = data.geo || null;
     if (data.meta && data.meta.typeCounts) {
       lastTypeCounts = data.meta.typeCounts;
       window.hubBrowseTypeCounts = lastTypeCounts;
@@ -261,11 +272,14 @@
       })
       .then(function (data) {
         window.hubBrowsePins = (data.events || []).slice();
+        window.hubBrowsePinsTruncated = !!(data.pagination && data.pagination.truncated);
+        window.hubBrowseServerGeo = data.geo || null;
         lastPinsSignature = browseFilterSignature(params);
         return window.hubBrowsePins;
       })
       .catch(function () {
         window.hubBrowsePins = [];
+        window.hubBrowsePinsTruncated = false;
         lastPinsSignature = browseFilterSignature(params);
         return [];
       });
@@ -386,8 +400,14 @@
     var sortSelect = el('sort');
     document.body.classList.toggle('browse-results-loading', !!on);
     if (listings) {
+      var hasLiveCards = !!listings.querySelector('.event-grid-card, .org-card, .organiser-card');
+      var hasSkeleton = !!listings.querySelector('.browse-skeleton-grid');
+      listings.classList.toggle('is-skeleton-loading', !!(on && hasSkeleton && !hasLiveCards));
       listings.classList.toggle('is-updating', !!on);
       listings.setAttribute('aria-busy', on ? 'true' : 'false');
+      if (!on) {
+        listings.classList.remove('is-skeleton-loading');
+      }
     }
     if (results) {
       results.classList.toggle('is-updating', !!on);
@@ -395,6 +415,32 @@
     if (sortSelect) {
       sortSelect.setAttribute('aria-busy', on ? 'true' : 'false');
     }
+  }
+
+  function browseUrlSignature(url) {
+    try {
+      var qs = new URL(url, 'https://www.thenetworkeruk.com').searchParams;
+      var keys = [];
+      qs.forEach(function (_val, key) {
+        keys.push(key);
+      });
+      keys.sort();
+      return keys
+        .map(function (key) {
+          return key + '=' + String(qs.get(key) || '');
+        })
+        .join('&');
+    } catch (e) {
+      return String(url || '');
+    }
+  }
+
+  function takeBrowsePrefetch(url) {
+    var pref = window.__hubBrowsePrefetch;
+    if (!pref || !pref.promise || !pref.url) return null;
+    window.__hubBrowsePrefetch = null;
+    if (browseUrlSignature(pref.url) !== browseUrlSignature(url)) return null;
+    return pref.promise;
   }
 
   function hubBrowseFetch(page, options) {
@@ -435,6 +481,17 @@
     }
 
     function fetchBrowseOnce() {
+      var prefetched = page === 1 ? takeBrowsePrefetch(url) : null;
+      if (prefetched) {
+        return prefetched.then(function (data) {
+          if (signal && signal.aborted) {
+            var abortErr = new Error('The user aborted a request.');
+            abortErr.name = 'AbortError';
+            throw abortErr;
+          }
+          return data;
+        });
+      }
       // Allow short HTTP cache (API sends max-age≈60) so identical filter reloads are cheap.
       return fetch(url, { credentials: 'same-origin', signal: signal }).then(function (res) {
         if (!res.ok) {
@@ -545,6 +602,42 @@
     var params = gatherParams(1);
     return fetchPinsIfNeeded(params);
   }
+
+  /**
+   * Pins for the current map viewport only. Ignores the typed location / radius /
+   * near-me centre (the viewport replaces them) but keeps every other filter, so
+   * "Search this area" can reach events beyond the first national pin batch.
+   * bounds: { south, west, north, east }
+   */
+  function hubBrowseFetchPinsInBounds(bounds) {
+    var params = gatherParams(1);
+    ['location', 'lat', 'lng', 'radius', 'outcodes', 'page', 'limit'].forEach(function (key) {
+      delete params[key];
+    });
+    params.mode = 'pins';
+    params.meta = '0';
+    params.bbox = [bounds.south, bounds.west, bounds.north, bounds.east]
+      .map(function (n) {
+        return Number(n).toFixed(5);
+      })
+      .join(',');
+    return fetch(buildUrl(params), { credentials: 'same-origin' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        return {
+          pins: (data.events || []).slice(),
+          truncated: !!(data.pagination && data.pagination.truncated),
+        };
+      })
+      .catch(function () {
+        return null;
+      });
+  }
+
+  window.hubBrowseFetchPinsInBounds = hubBrowseFetchPinsInBounds;
 
   window.hubBrowseInvalidatePins = function () {
     lastPinsSignature = '';

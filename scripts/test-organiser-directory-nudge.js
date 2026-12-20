@@ -107,15 +107,15 @@ async function main() {
   const built = await buildEmailFromTemplate(DIRECTORY_NUDGE_SLUG, preview);
   const html = built.html;
   assert(built.subject.indexOf('City Connectors') !== -1, 'subject names the group: ' + built.subject);
-  assert(built.subject.indexOf('still here') !== -1, 'subject is a check-in: ' + built.subject);
-  assert(html.indexOf('Your page is still here') !== -1, 'headline is the check-in');
+  assert(built.subject.indexOf('draft page') !== -1, 'subject is a draft-ready check-in: ' + built.subject);
+  assert(html.indexOf('Your draft page is ready') !== -1, 'headline is the draft-ready check-in');
   assert(html.indexOf('three days ago') !== -1, 'says when the page was built');
-  assert(html.indexOf('draft page ready') !== -1, 'frames the page as ready to preview');
+  assert(html.indexOf('draft page is ready') !== -1, 'frames the page as ready to preview');
   assert(html.indexOf('under a minute') !== -1, 'says the look takes under a minute');
   assert(html.indexOf('already listed') !== -1, 'mentions editing any dates already listed');
   assert(html.indexOf('Eventbrite') !== -1, 'mentions linking an existing booking site');
   assert(html.indexOf('unclaimed') === -1, 'does not call the page unclaimed');
-  assert(html.indexOf('See your page') !== -1, 'one page button');
+  assert(html.indexOf('Preview your page') !== -1, 'one page button');
   assert(html.indexOf('Browse the events directory') === -1, 'no second button');
   assert(html.indexOf('background:#d4a853') !== -1, 'gold page button');
   assert(html.indexOf('/organisers/city-connectors') !== -1, 'page link substituted');
@@ -147,14 +147,17 @@ async function main() {
     mergeEmailPreviewVariables(DIRECTORY_DAY21_SLUG, {}, 'https://www.thenetworkeruk.com')
   );
   const day21Html = day21.html;
-  assert(day21.subject.indexOf('A quick update for City Connectors') !== -1, 'day 21 subject: ' + day21.subject);
-  assert(day21Html.indexOf('Hope you\'re having a great week') !== -1, 'day 21 opens with the week');
+  assert(
+    day21.subject.indexOf('Claim City Connectors free') !== -1,
+    'day 21 subject: ' + day21.subject
+  );
+  assert(day21Html.indexOf('is on the directory - claim it free') !== -1, 'day 21 headline asks to claim');
   assert(day21Html.indexOf('Top Clubs and Harbour &amp; City Hosts') !== -1, 'day 21 names two hosts');
-  assert(day21Html.indexOf('Zero extra cost') !== -1, 'day 21 mentions keeping ticket sales');
-  assert(day21Html.indexOf('Keep your booking site') !== -1, 'day 21 mentions linking Eventbrite or Ticket Tailor');
-  assert(day21Html.indexOf('already listed') !== -1, 'day 21 mentions editing meetings already listed');
+  assert(day21Html.indexOf('100% of ticket sales') !== -1, 'day 21 mentions keeping ticket sales');
+  assert(day21Html.indexOf('Eventbrite or Ticket Tailor') !== -1, 'day 21 mentions linking Eventbrite or Ticket Tailor');
   assert(day21Html.indexOf('draft page for') !== -1, 'day 21 says the draft is saved');
-  assert(day21Html.indexOf('See your page') !== -1, 'day 21 has one page button');
+  assert(day21Html.indexOf('Claim City Connectors free') !== -1, 'day 21 has one claim button');
+  assert(day21Html.indexOf('Hope you\'re having a great week') === -1, 'day 21 drops the fluff opener');
   assert(day21Html.indexOf('unclaimed') === -1, 'day 21 does not call the page unclaimed');
   assert(day21Html.indexOf('{{') === -1, 'day 21 has no unresolved placeholders');
   assert(day21Html.indexOf('https://www.thenetworkeruk.com/unsubscribe') !== -1, 'day 21 has an unsubscribe link');
@@ -166,12 +169,12 @@ async function main() {
     mergeEmailPreviewVariables(DIRECTORY_DAY35_SLUG, {}, 'https://www.thenetworkeruk.com')
   );
   const day35Html = day35.html;
-  assert(day35.subject.indexOf('Your page for City Connectors is still here') !== -1, 'day 35 subject: ' + day35.subject);
+  assert(day35.subject.indexOf("We'll leave City Connectors saved for you") !== -1, 'day 35 subject: ' + day35.subject);
   assert(day35Html.indexOf("won't keep nudging") !== -1, 'day 35 is a quiet close');
   assert(day35Html.indexOf('clogging') === -1, 'day 35 avoids aggressive breakup copy');
   assert(day35Html.indexOf('isn\'t a priority') === -1, 'day 35 does not assume directory is not a priority');
   assert(day35Html.indexOf('co-organiser') !== -1, 'day 35 uses British spelling');
-  assert(day35Html.indexOf('Take a look at your page') !== -1, 'day 35 has one page button');
+  assert(day35Html.indexOf('Open your saved page') !== -1, 'day 35 has one page button');
   assert(day35Html.indexOf('Send us the details') !== -1, 'day 35 offers the event form');
   assert(day35Html.indexOf('link the booking site you already use') !== -1, 'day 35 mentions linking booking');
   assert(day35Html.indexOf('/add-your-event') !== -1, 'day 35 links to the event form');

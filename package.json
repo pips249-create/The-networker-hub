@@ -18,6 +18,7 @@
     "test:stripe-webhook-raw-body": "node scripts/test-stripe-webhook-raw-body.js",
     "test:browse-events": "node scripts/test-browse-events-timeout.js",
     "test:browse-same-slot-dedupe": "node scripts/test-browse-same-slot-dedupe.js",
+    "test:browse-place-geocode": "node scripts/test-browse-place-geocode.js",
     "test:seo-api-timeout": "node scripts/test-seo-api-timeout.js",
     "test:series-seo-canonical": "node scripts/test-series-seo-canonical.js",
     "test:soft-landing-seo": "node scripts/test-soft-landing-seo.js",
