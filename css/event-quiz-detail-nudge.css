@@ -2,7 +2,7 @@
 
 .event-quiz-detail-nudge {
   position: fixed;
-  right: 18px;
+  right: 68px;
   bottom: 24px;
   z-index: 880;
   display: grid;
@@ -91,12 +91,20 @@
   outline: none;
 }
 
+body.hub-cookie-banner-open .event-quiz-detail-nudge {
+  bottom: calc(var(--hub-cookie-banner-h, 140px) + 16px);
+}
+
 @media (max-width: 640px) {
   .event-quiz-detail-nudge {
     left: 12px;
-    right: 12px;
-    /* Keep clear of the Match me side tab, which sits near the bottom on small screens. */
-    bottom: 148px;
+    right: 56px;
+    /* Sit above the sticky Buy ticket bar and clear the Match me side tab. */
+    bottom: 88px;
     max-width: none;
+  }
+
+  body.hub-cookie-banner-open .event-quiz-detail-nudge {
+    bottom: calc(var(--hub-cookie-banner-h, 140px) + 80px);
   }
 }
