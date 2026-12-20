@@ -1124,14 +1124,14 @@ function injectNetworkingRegionContent(html, meta) {
 
   if (meta.listingsHtml) {
     const listingsReplaced = out.replace(
-      /<div class="event-listings" id="event-listings">\s*<div class="seo-browse-fallback"[\s\S]*?<\/div>\s*<\/div>/i,
+      /<div class="event-listings"[^>]*\bid="event-listings"[^>]*>\s*(?:<div class="browse-skeleton-grid"[^>]*>[\s\S]*?<\/div>\s*)?<div class="seo-browse-fallback"[\s\S]*?<\/div>\s*<\/div>/i,
       meta.listingsHtml
     );
     if (listingsReplaced !== out) {
       out = listingsReplaced;
     } else {
       out = out.replace(
-        /<div class="event-listings" id="event-listings"><\/div>/i,
+        /<div class="event-listings"[^>]*\bid="event-listings"[^>]*><\/div>/i,
         meta.listingsHtml
       );
     }

@@ -346,18 +346,28 @@ function regionLocationTextFilters(regionKey) {
   return { cityName, placeNames };
 }
 
-/** True when city/location_label matches the region name or a nested place (word-safe). */
+/** True when city/location_label matches the region name or a nested place as a whole segment. */
 function rowMatchesRegionPlaceNames(row, regionKey) {
   const textFilters = regionLocationTextFilters(regionKey);
   if (!textFilters) return false;
-  const hay = [row && row.city, row && row.location_label].filter(Boolean).join(' ');
+  const hay = [row && row.city, row && row.location_label].filter(Boolean).join(', ');
   if (!hay) return false;
   const names = [];
   if (textFilters.cityName) names.push(textFilters.cityName);
   if (Array.isArray(textFilters.placeNames)) {
     textFilters.placeNames.forEach((n) => names.push(n));
   }
-  return names.some((name) => placeNameMatchesLocation(hay, name));
+  const segments = hay
+    .toLowerCase()
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return names.some((name) => {
+    const term = String(name || '')
+      .trim()
+      .toLowerCase();
+    return term.length >= 3 && segments.some((seg) => seg === term);
+  });
 }
 
 /** Returns unique outcodes for SQL .in() filter, or null if no outcode-based filter. */

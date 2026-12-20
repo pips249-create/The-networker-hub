@@ -179,7 +179,63 @@
 
   var locationQueryCache = Object.create(null);
 
-  /** Geocode a postcode or place name (postcodes.io). */
+  var PLACE_GEO_FALLBACKS = {
+    bridlington: [54.0844, -0.1932],
+    scarborough: [54.2816, -0.4022],
+    hull: [53.7446, -0.3326],
+    'kingston upon hull': [53.7446, -0.3326],
+    beverley: [53.8416, -0.4322],
+    york: [53.962, -1.0837],
+    leeds: [53.8007, -1.5503],
+    whitby: [54.4858, -0.6136],
+    filey: [54.2077, -0.2938],
+    driffield: [54.0057, -0.4401],
+    carlisle: [54.8926, -2.933],
+    goole: [53.7048, -0.8745],
+  };
+
+  var PLACE_GEO_ALIASES = {
+    hull: 'kingston upon hull',
+    brum: 'birmingham',
+    mcr: 'manchester',
+  };
+
+  function normalisePlaceGeoQuery(raw) {
+    return String(raw || '')
+      .split(',')[0]
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9\s'.-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function pickBestPlaceRow(rows, query) {
+    var needle = String(query || '').replace(/[^a-z0-9]+/g, '');
+    if (!needle) return null;
+    var typeRank = { city: 0, town: 1, 'suburban area': 2, village: 3, hamlet: 4 };
+    var best = null;
+    var bestScore = Infinity;
+    (rows || []).forEach(function (row, index) {
+      if (!row || row.latitude == null || row.longitude == null) return;
+      var nameKey = String(row.name_1 || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '');
+      if (!nameKey) return;
+      var exact = nameKey === needle;
+      var prefix = !exact && nameKey.indexOf(needle) === 0;
+      if (!exact && !prefix) return;
+      var type = String(row.local_type || '').toLowerCase();
+      var score = (exact ? 0 : 20) + (typeRank[type] != null ? typeRank[type] : 5) * 2 + index * 0.01;
+      if (score < bestScore) {
+        bestScore = score;
+        best = row;
+      }
+    });
+    return best;
+  }
+
+  /** Geocode a postcode or town/city name (postcodes.io postcodes + places). */
   window.hubGeocodeLocationQuery = function (input) {
     var raw = String(input || '').trim();
     if (!raw) return Promise.resolve(null);
@@ -187,11 +243,15 @@
       return Promise.resolve(locationQueryCache[raw]);
     }
 
+    function cacheAndReturn(coords) {
+      locationQueryCache[raw] = coords;
+      return coords;
+    }
+
     return window.hubGeocodePostcode(raw).then(function (coords) {
-      if (coords) {
-        locationQueryCache[raw] = coords;
-        return coords;
-      }
+      if (coords) return cacheAndReturn(coords);
+
+      // Fuzzy postcode search (e.g. partial codes) — not town names.
       return fetch(
         'https://api.postcodes.io/postcodes?q=' + encodeURIComponent(raw) + '&limit=1'
       )
@@ -201,21 +261,43 @@
         .then(function (data) {
           if (data.status === 200 && data.result && data.result.length && data.result[0]) {
             var row = data.result[0];
-            var c = [row.latitude, row.longitude];
-            locationQueryCache[raw] = c;
-            return c;
+            return cacheAndReturn([row.latitude, row.longitude]);
           }
-          locationQueryCache[raw] = null;
-          return null;
+
+          // Town / city names: Bridlington, Scarborough, Hull…
+          var placeQ = normalisePlaceGeoQuery(raw);
+          var aliased = PLACE_GEO_ALIASES[placeQ] || placeQ;
+          if (aliased.length < 3) return cacheAndReturn(null);
+
+          return fetch(
+            'https://api.postcodes.io/places?q=' + encodeURIComponent(aliased) + '&limit=10'
+          )
+            .then(function (res2) {
+              return res2.json();
+            })
+            .then(function (placeData) {
+              var best = pickBestPlaceRow(placeData && placeData.result, aliased);
+              if (best) return cacheAndReturn([Number(best.latitude), Number(best.longitude)]);
+              var fallback = PLACE_GEO_FALLBACKS[aliased] || PLACE_GEO_FALLBACKS[placeQ];
+              return cacheAndReturn(fallback ? fallback.slice() : null);
+            })
+            .catch(function () {
+              var fallback2 = PLACE_GEO_FALLBACKS[aliased] || PLACE_GEO_FALLBACKS[placeQ];
+              return cacheAndReturn(fallback2 ? fallback2.slice() : null);
+            });
         })
         .catch(function () {
-          locationQueryCache[raw] = null;
-          return null;
+          var placeQ2 = normalisePlaceGeoQuery(raw);
+          var aliased2 = PLACE_GEO_ALIASES[placeQ2] || placeQ2;
+          var fallback3 = PLACE_GEO_FALLBACKS[aliased2] || PLACE_GEO_FALLBACKS[placeQ2];
+          return cacheAndReturn(fallback3 ? fallback3.slice() : null);
         });
     });
   };
 
   window.hubLocationFilterCoords = null;
+  /** Location string the current hubLocationFilterCoords were resolved for. */
+  window.hubLocationFilterCoordsQuery = '';
 
   var placeExpandCache = Object.create(null);
 
@@ -226,6 +308,11 @@
     knaresborough: ['north yorkshire', 'yorkshire', 'hg5'],
     york: ['north yorkshire', 'yorkshire', 'yo1', 'yo10', 'yo24', 'yo31'],
     scarborough: ['north yorkshire', 'yorkshire', 'yo11', 'yo12'],
+    bridlington: ['east yorkshire', 'yorkshire', 'yo15', 'yo16', 'scarborough'],
+    filey: ['north yorkshire', 'yorkshire', 'yo14', 'scarborough'],
+    driffield: ['east yorkshire', 'yorkshire', 'yo25'],
+    hull: ['east yorkshire', 'yorkshire', 'hu1', 'hu2', 'hu3'],
+    'kingston upon hull': ['east yorkshire', 'yorkshire', 'hu1', 'hu2', 'hu3'],
     whitby: ['north yorkshire', 'yorkshire', 'yo21', 'yo22'],
     selby: ['north yorkshire', 'yorkshire', 'yo8'],
     leeds: ['west yorkshire', 'yorkshire', 'ls1'],

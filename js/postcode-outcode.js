@@ -543,6 +543,36 @@
     return names;
   }
 
+  /** City / place label only — never venue ("Carlisle House" in Goole). */
+  function eventPlaceNameHaystack(ev) {
+    return [ev.city, ev.locationShort, ev.location, ev.location_label]
+      .filter(Boolean)
+      .join(', ');
+  }
+
+  function textHasPlaceName(haystack, needle) {
+    var term = String(needle || '')
+      .trim()
+      .toLowerCase();
+    if (!term || term.length < 3) return false;
+    var hay = String(haystack || '')
+      .toLowerCase()
+      .trim();
+    if (!hay) return false;
+    return hay
+      .split(',')
+      .map(function (s) {
+        return s.trim();
+      })
+      .some(function (seg) {
+        return seg === term;
+      });
+  }
+
+  function eventMatchesPlaceName(ev, placeText) {
+    return textHasPlaceName(eventPlaceNameHaystack(ev), placeText);
+  }
+
   function matchesCityRegion(region, ev) {
     var allowed = {};
     sectorsForRegion(region).forEach(function (s) {
@@ -553,9 +583,8 @@
       var eventSec = sectorOf(eventOc);
       return !!(allowed[eventOc] || allowed[eventSec]);
     }
-    var hay = eventLocationHaystack(ev);
     return regionPlaceNamesForMatch(region).some(function (name) {
-      return placeNameMatchesLocation(hay, name);
+      return eventMatchesPlaceName(ev, name);
     });
   }
 
@@ -595,13 +624,19 @@
     return !!(region && METRO_RADIUS_REGIONS[region]);
   };
 
-  /** Smaller cities / counties / outcodes — match sectors, not a mile-radius circle. */
+  /**
+   * Smaller known cities / counties / typed outcodes — match sectors, not a mile circle.
+   * Unknown towns (Bridlington, Filey, …) must NOT flip into outcode mode from a fuzzy
+   * postcodes.io allowlist — visitors pick a mile radius and expect nearby towns too.
+   */
   window.hubPrefersOutcodeForLocation = function (input) {
     var raw = String(input || '').trim();
     if (!raw) return false;
     if (window.hubPrefersGeoRadiusForLocation(raw)) return false;
-    var outcodes = window.hubAllowedOutcodesForQuery(raw);
-    return !!(outcodes && outcodes.length);
+    if (parseOutcode(raw) && !cityRegionFromInput(raw)) return true;
+    var region = cityRegionFromInput(raw);
+    if (region) return true;
+    return false;
   };
 
   window.hubResolveLocationFilter = function (input) {
@@ -673,17 +708,20 @@
         if (state.allowed[allowedOc] || state.allowed[allowedSec]) return true;
         return false;
       }
-      var hayAllowed = eventLocationHaystack(ev);
       var regionKey = cityRegionFromInput(raw);
-      var placeNames = regionKey
-        ? regionPlaceNamesForMatch(regionKey)
-        : [normalizeLocationText(raw)];
-      return placeNames.some(function (name) {
-        return placeNameMatchesLocation(hayAllowed, name);
-      });
+      if (regionKey) {
+        return regionPlaceNamesForMatch(regionKey).some(function (name) {
+          return eventMatchesPlaceName(ev, name);
+        });
+      }
+      var placeText = normalizeLocationText(raw);
+      if (placeText.length >= 3) {
+        return eventMatchesPlaceName(ev, placeText);
+      }
+      return false;
     }
     if (state && state.query === raw && state.mode === 'text' && state.text) {
-      return placeNameMatchesLocation(eventLocationHaystack(ev), state.text);
+      return eventMatchesPlaceName(ev, state.text);
     }
 
     var parsedOc = parseOutcode(raw);
@@ -701,7 +739,7 @@
 
     var norm = normalizeLocationText(raw);
     if (norm.length >= 3) {
-      return placeNameMatchesLocation(eventLocationHaystack(ev), norm);
+      return eventMatchesPlaceName(ev, norm);
     }
 
     return true;

@@ -5,6 +5,7 @@ const { isEventCurrentlyFeatured } = require('./event-featured-plans');
 const { SPOTLIGHT_CAROUSEL_MAX } = require('./spotlight-carousel-limits');
 const {
   countBrowseSeriesOccurrences,
+  collapseBrowseSameSlotDuplicates,
   dedupeBrowseRowsBySeries,
   idToSeriesCountMap,
   attachBrowseSeriesCounts,
@@ -21,9 +22,8 @@ const {
   bboxForRadiusMiles,
   cityRegionFromInput,
   regionLocationTextFilters,
-  placeNameMatchesLocation,
-  rowMatchesRegionPlaceNames,
   parseFullUkPostcode,
+  parseOutcode,
   isMetroRadiusRegion,
 } = require('./uk-outcode');
 const { geocodeUkLocation } = require('./postcode-geocode');
@@ -44,12 +44,12 @@ const DEFAULT_LIMIT = 12;
 /** When Dates is unset, keep Soonest / Next browse near-term (far series dates stay findable via the Dates filter). */
 const DEFAULT_BROWSE_HORIZON_MONTHS = 12;
 /** Map pins — keep payload under serverless limits as the catalogue grows. */
-const MAX_PINS = 800;
+const MAX_PINS = 1200;
 /** Max bbox candidates pulled into Node for haversine filter. */
 const GEO_MATCH_CAP = 1500;
 const IN_CHUNK = 80;
 const PIN_SELECT =
-  'id, slug, title, city, format_tab, latitude, longitude, starts_at, outcode, min_ticket_price, image_url, photo_url, image_position, event_type, type_tab, featured, featured_until, average_rating, review_count, organiser_id, series_group_id, recurrence_pattern, recurrence_end_date';
+  'id, slug, title, city, location_label, format_tab, latitude, longitude, starts_at, outcode, min_ticket_price, image_url, photo_url, image_position, event_type, type_tab, featured, featured_until, average_rating, review_count, organiser_id, series_group_id, recurrence_pattern, recurrence_end_date';
 
 const BROWSE_SLIM_SELECT =
   'id, organiser_id, title, series_group_id, recurrence_pattern, recurrence_end_date, latitude, longitude, outcode, city, location_label, format_tab, type_tab, starts_at, min_ticket_price, average_rating, review_count, featured, featured_until, created_at';
@@ -98,6 +98,35 @@ function withDefaultBrowseHorizon(params, at) {
   const ceiling = defaultBrowseDateTo(at);
   if (ceiling) next.dateTo = ceiling;
   return next;
+}
+
+/** Resolved centre/radius echoed to the client (map circle when its own geocode fails). */
+function geoSummary(params) {
+  if (!hasGeoRadius(params)) return null;
+  return {
+    lat: params.lat,
+    lng: params.lng,
+    radiusMi: params.radiusMi,
+    location: params.location || '',
+  };
+}
+
+/** "south,west,north,east" map viewport → validated bounds, or null. */
+function parseViewportBbox(raw) {
+  if (raw == null || raw === '') return null;
+  const parts = String(raw)
+    .split(',')
+    .map((n) => Number(String(n).trim()));
+  if (parts.length !== 4 || parts.some((n) => !Number.isFinite(n))) return null;
+  let [south, west, north, east] = parts;
+  if (south > north) [south, north] = [north, south];
+  if (west > east) [west, east] = [east, west];
+  south = Math.max(-90, south);
+  north = Math.min(90, north);
+  west = Math.max(-180, west);
+  east = Math.min(180, east);
+  if (north - south <= 0 || east - west <= 0) return null;
+  return { south, west, north, east };
 }
 
 function parseBrowseQuery(query) {
@@ -156,7 +185,11 @@ function parseBrowseQuery(query) {
     .map((s) => s.trim().toLowerCase())
     .filter((s) => timeOfDayAllowed.has(s));
 
+  const bbox = parseViewportBbox(q.bbox);
+  const geoLocation = bbox ? '' : String(q.location || '').trim();
+
   return {
+    bbox,
     limit,
     page,
     offset,
@@ -180,12 +213,14 @@ function parseBrowseQuery(query) {
     dateFrom: q.dateFrom || null,
     dateTo: q.dateTo || null,
     timeOfDay,
-    location: String(q.location || '').trim(),
-    outcodes,
-    lat: q.lat != null && String(q.lat).trim() !== '' ? Number(q.lat) : null,
-    lng: q.lng != null && String(q.lng).trim() !== '' ? Number(q.lng) : null,
-    radiusMi:
-      q.radius != null && String(q.radius).trim() !== ''
+    // A map viewport (bbox) replaces the typed location / radius entirely.
+    location: geoLocation,
+    outcodes: bbox ? [] : outcodes,
+    lat: !bbox && q.lat != null && String(q.lat).trim() !== '' ? Number(q.lat) : null,
+    lng: !bbox && q.lng != null && String(q.lng).trim() !== '' ? Number(q.lng) : null,
+    radiusMi: bbox
+      ? null
+      : q.radius != null && String(q.radius).trim() !== ''
         ? Number(q.radius)
         : q.radiusMi != null
           ? Number(q.radiusMi)
@@ -245,15 +280,21 @@ function hasGeoRadius(params) {
   );
 }
 
-/** Smaller cities / counties / outcodes — match sectors, not a mile-radius circle. */
+/**
+ * Smaller known cities / counties / typed outcodes — match sectors, not a mile circle.
+ * Unknown towns must use geo radius even if the client sent a fuzzy outcode allowlist
+ * (e.g. Bridlington → YO15 only would hide Scarborough ~16 mi away).
+ */
 function prefersOutcodeLocation(params) {
   const raw = String(params.location || '').trim();
   if (!raw) return false;
   if (parseFullUkPostcode(raw)) return false;
   const region = cityRegionFromInput(raw);
   if (region && isMetroRadiusRegion(region)) return false;
-  const list = outcodeListForLocation(raw, params.outcodes);
-  return !!(list && list.length);
+  if (region) return true;
+  const parsed = parseOutcode(raw);
+  if (parsed && !region) return true;
+  return false;
 }
 
 /**
@@ -279,7 +320,20 @@ function rowMatchesMetroSectors(row, params) {
     .toUpperCase();
   if (oc && outcodes && outcodes.length && outcodes.includes(oc)) return true;
 
-  return rowMatchesRegionPlaceNames(row, region);
+  const textFilters = regionLocationTextFilters(region);
+  const names = [];
+  if (textFilters && textFilters.cityName) names.push(textFilters.cityName);
+  if (textFilters && Array.isArray(textFilters.placeNames)) {
+    textFilters.placeNames.forEach((n) => names.push(n));
+  }
+  const hay = [row.city, row.location_label].filter(Boolean).join(' ');
+  for (let i = 0; i < names.length; i++) {
+    const needle = String(names[i] || '')
+      .trim()
+      .toLowerCase();
+    if (needle.length >= 3 && textHasPlaceName(hay, needle)) return true;
+  }
+  return false;
 }
 
 /** When radius is set without lat/lng, geocode location (full postcode, outcode, or city). */
@@ -378,21 +432,33 @@ function outcodeInOrParts(outcodes) {
   return parts;
 }
 
-/** Whole-word-ish ILIKE parts — avoid %chester% matching Manchester. */
-function placeNameIlikeParts(field, name) {
-  const term = sanitizeSearchTerm(String(name || ''));
-  if (!field || term.length < 3) return [];
+/**
+ * Whole-place match — avoid `%chester%` matching Colchester / Dorchester /
+ * Chester Moor, or `%york%` matching Yorkshire. Outcodes cover the wider area.
+ */
+function textHasPlaceName(haystack, needle) {
+  const term = String(needle || '')
+    .trim()
+    .toLowerCase();
+  if (!term || term.length < 3) return false;
+  const hay = String(haystack || '')
+    .toLowerCase()
+    .trim();
+  if (!hay) return false;
+  // Exact comma-separated segment only ("York" or "York, North Yorkshire").
+  return hay
+    .split(',')
+    .map((s) => s.trim())
+    .some((seg) => seg === term);
+}
+
+function placeNameIlikeOrParts(field, term) {
+  const cityTerm = sanitizeSearchTerm(String(term || '').toLowerCase());
+  if (cityTerm.length < 3) return [];
+  // Quote via formatIlikeFilter — commas/spaces break PostgREST .or() parsing.
   return [
-    formatIlikeFilter(field, term),
-    formatIlikeFilter(field, term + ' %'),
-    formatIlikeFilter(field, '% ' + term),
-    formatIlikeFilter(field, '% ' + term + ' %'),
-    formatIlikeFilter(field, term + ',%'),
-    formatIlikeFilter(field, '% ' + term + ',%'),
-    formatIlikeFilter(field, term + '-%'),
-    formatIlikeFilter(field, '%-' + term),
-    formatIlikeFilter(field, '%-' + term + '-%'),
-    formatIlikeFilter(field, '%-' + term + ' %'),
+    formatIlikeFilter(field, cityTerm),
+    formatIlikeFilter(field, cityTerm + ',%'),
   ].filter(Boolean);
 }
 
@@ -410,8 +476,8 @@ function regionTextOrParts(region) {
     const cityTerm = sanitizeSearchTerm(String(name || '').toLowerCase());
     if (cityTerm.length < 3 || seen.has(cityTerm)) return;
     seen.add(cityTerm);
-    placeNameIlikeParts('city', name).forEach((part) => parts.push(part));
-    placeNameIlikeParts('location_label', name).forEach((part) => parts.push(part));
+    placeNameIlikeOrParts('city', cityTerm).forEach((part) => parts.push(part));
+    placeNameIlikeOrParts('location_label', cityTerm).forEach((part) => parts.push(part));
   });
   return parts;
 }
@@ -430,23 +496,64 @@ function applyOutcodeFilter(query, params) {
   if (!raw) return query;
   const region = cityRegionFromInput(raw);
   if (region) return query;
-  const terms = tokenizeSearchQuery(raw);
-  if (!terms.length) return query;
 
-  let next = query;
-  terms.forEach((term) => {
-    if (term.length < 3) return;
-    const patterns = searchTermIlikePatterns(term, { fuzzy: false });
-    const orParts = [];
-    patterns.forEach((pattern) => {
-      ['city', 'location_label', 'venue'].forEach((field) => {
-        const part = formatIlikeFilter(field, pattern);
-        if (part) orParts.push(part);
-      });
-    });
-    if (orParts.length) next = next.or(orParts.join(','));
-  });
-  return next;
+  // Unknown town (e.g. Carlisle) before geo resolves: match city / location_label
+  // as a whole place only. Never search venue — "Carlisle House" in Goole was
+  // matching a Carlisle town filter via loose %carlisle%.
+  const placeTerm = sanitizeSearchTerm(
+    String(raw)
+      .split(',')[0]
+      .trim()
+      .toLowerCase()
+  );
+  if (placeTerm.length < 3) return query;
+  const orParts = placeNameIlikeOrParts('city', placeTerm).concat(
+    placeNameIlikeOrParts('location_label', placeTerm)
+  );
+  if (!orParts.length) return query;
+  return query.or(orParts.join(','));
+}
+
+/**
+ * Town-name searches (Bridlington, Hull …): also keep listings whose city /
+ * location label names that town, even when lat/lng were never filled in.
+ */
+function placeNameTerm(params) {
+  if (!hasGeoRadius(params) || prefersOutcodeLocation(params)) return '';
+  const first = String(params.location || '').split(',')[0].trim();
+  if (!first || parseFullUkPostcode(first) || /\d/.test(first)) return '';
+  if (metroCityRegion(params)) return '';
+  const term = sanitizeSearchTerm(first.toLowerCase());
+  return term.length >= 3 ? term : '';
+}
+
+function rowMatchesPlaceName(row, params) {
+  const term = placeNameTerm(params);
+  if (!term) return false;
+  const hay = [row.city, row.location_label].filter(Boolean).join(' ');
+  return textHasPlaceName(hay, term);
+}
+
+/** Nationwide webinars should not flood “events near Bridlington”. */
+function includeOnlineInLocationFilter(params) {
+  if (!params) return true;
+  const hasPlace =
+    prefersOutcodeLocation(params) ||
+    hasGeoRadius(params) ||
+    !!(params.bbox && (params.bbox.south != null || params.bbox.north != null));
+  if (!hasPlace) return true;
+  // Location set + in-person on → local in-person only. Online-only when in-person is off.
+  return params.inPerson === false && params.online !== false;
+}
+
+function applyViewportBboxFilter(query, params) {
+  const box = params.bbox;
+  if (!box) return query;
+  return query
+    .gte('latitude', box.south.toFixed(6))
+    .lte('latitude', box.north.toFixed(6))
+    .gte('longitude', box.west.toFixed(6))
+    .lte('longitude', box.east.toFixed(6));
 }
 
 function applyGeoBboxFilter(query, params) {
@@ -457,9 +564,11 @@ function applyGeoBboxFilter(query, params) {
   const minLng = box.minLng.toFixed(6);
   const maxLng = box.maxLng.toFixed(6);
   const orParts = [
-    'format_tab.eq.online',
     `and(latitude.gte.${minLat},latitude.lte.${maxLat},longitude.gte.${minLng},longitude.lte.${maxLng})`,
   ];
+  if (includeOnlineInLocationFilter(params)) {
+    orParts.unshift('format_tab.eq.online');
+  }
 
   // Metro city pages: also include the city's own postcode sectors / city name.
   const region = metroCityRegion(params);
@@ -467,6 +576,12 @@ function applyGeoBboxFilter(query, params) {
     const outcodes = outcodeListForLocation(params.location, params.outcodes);
     outcodeInOrParts(outcodes).forEach((part) => orParts.push(part));
     regionTextOrParts(region).forEach((part) => orParts.push(part));
+  }
+
+  const placeTerm = placeNameTerm(params);
+  if (placeTerm) {
+    placeNameIlikeOrParts('city', placeTerm).forEach((part) => orParts.push(part));
+    placeNameIlikeOrParts('location_label', placeTerm).forEach((part) => orParts.push(part));
   }
 
   return query.or(orParts.join(','));
@@ -483,6 +598,7 @@ function applyBrowseFilters(query, params) {
   next = applySearchFilter(next, params);
   next = applyOutcodeFilter(next, params);
   next = applyGeoBboxFilter(next, params);
+  next = applyViewportBboxFilter(next, params);
 
   if (Array.isArray(params.niches) && params.niches.length) {
     // Overlap: event has any of the selected niche labels.
@@ -653,7 +769,7 @@ function filterRowsByTypes(rows, types) {
  * HTTP 504. Share one scan, and remember it briefly so paging/sorting does
  * not scan again.
  */
-const CATALOGUE_TTL_MS = 30000;
+const CATALOGUE_TTL_MS = 90000;
 const catalogueCache = new Map();
 
 function browseCatalogueKey(params) {
@@ -844,11 +960,11 @@ function applySqlSort(query, sort) {
 
 /**
  * County / smaller-city pages: keep sector matches; only use place-name text when
- * outcode is missing (and then only as a whole place, not a substring).
+ * outcode is missing (and then only as an exact place segment).
  */
 function rowPassesOutcodeLocation(row, params) {
   if (!prefersOutcodeLocation(params)) return true;
-  if (row.format_tab === 'online') return true;
+  if (row.format_tab === 'online') return includeOnlineInLocationFilter(params);
 
   const outcodes = outcodeListForLocation(params.location, params.outcodes) || [];
   const oc = String(row.outcode || '')
@@ -859,13 +975,21 @@ function rowPassesOutcodeLocation(row, params) {
   }
 
   const region = cityRegionFromInput(params.location);
-  if (region && rowMatchesRegionPlaceNames(row, region)) return true;
-
-  // Bare typed place (not an allow-listed region): whole-word match only.
-  const raw = String(params.location || '').trim();
-  if (!region && raw.length >= 3) {
+  if (region) {
+    const textFilters = regionLocationTextFilters(region);
+    const names = [];
+    if (textFilters && textFilters.cityName) names.push(textFilters.cityName);
+    if (textFilters && Array.isArray(textFilters.placeNames)) {
+      textFilters.placeNames.forEach((n) => names.push(n));
+    }
     const hay = [row.city, row.location_label].filter(Boolean).join(' ');
-    return placeNameMatchesLocation(hay, raw);
+    return names.some((name) => textHasPlaceName(hay, name));
+  }
+
+  const raw = String(params.location || '').trim();
+  if (raw.length >= 3) {
+    const hay = [row.city, row.location_label].filter(Boolean).join(' ');
+    return textHasPlaceName(hay, raw);
   }
   return false;
 }
@@ -873,8 +997,9 @@ function rowPassesOutcodeLocation(row, params) {
 function rowPassesGeo(row, params) {
   if (prefersOutcodeLocation(params)) return rowPassesOutcodeLocation(row, params);
   if (!hasGeoRadius(params)) return true;
-  if (row.format_tab === 'online') return true;
+  if (row.format_tab === 'online') return includeOnlineInLocationFilter(params);
   if (rowMatchesMetroSectors(row, params)) return true;
+  if (rowMatchesPlaceName(row, params)) return true;
   const lat = row.latitude != null ? Number(row.latitude) : null;
   const lng = row.longitude != null ? Number(row.longitude) : null;
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;
@@ -957,9 +1082,20 @@ async function attachHasPublicTickets(sb, rows) {
   }));
 }
 
+function usableBrowseCoords(lat, lng) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;
+  // 0,0 is “Null Island” — almost always a missing geocode, not a real venue.
+  if (Math.abs(lat) < 0.05 && Math.abs(lng) < 0.05) return false;
+  return true;
+}
+
 function rowToBrowsePin(row) {
-  const lat = row.latitude != null ? Number(row.latitude) : null;
-  const lng = row.longitude != null ? Number(row.longitude) : null;
+  let lat = row.latitude != null ? Number(row.latitude) : null;
+  let lng = row.longitude != null ? Number(row.longitude) : null;
+  if (!usableBrowseCoords(lat, lng)) {
+    lat = null;
+    lng = null;
+  }
   const membersOnlyEvent = Boolean(row.members_only_event);
   const externalListing = publicListingUsesExternalBooking(row);
   const externalPrice = externalListing
@@ -1131,13 +1267,15 @@ async function fetchBrowsePageIds(sb, params) {
     }
   }
 
-  const seriesCounts = countBrowseSeriesOccurrences(filtered);
   const sorted = sortRows(filtered, params.sort, params);
-  const deduped = dedupeBrowseRowsBySeries(sorted);
+  // Same-slot clones (accidental republishes) must not inflate "N dates".
+  const occurrenceRows = collapseBrowseSameSlotDuplicates(sorted);
+  const seriesCounts = countBrowseSeriesOccurrences(occurrenceRows);
+  const deduped = dedupeBrowseRowsBySeries(occurrenceRows);
   const listingTotal = deduped.length;
   // A full 5,000-row scan is a ceiling, not the catalogue size. Don't publish
   // that ceiling as "N dates".
-  const dateTotal = datesCapped ? listingTotal : sorted.length;
+  const dateTotal = datesCapped ? listingTotal : occurrenceRows.length;
   const slice = deduped.slice(params.offset, params.offset + params.limit);
 
   return {
@@ -1189,15 +1327,21 @@ async function fetchBrowseEventsPage(sb, rawQuery) {
         slim = slim.filter(rowPassesFiveStars);
       }
     }
-    const pinSeriesCounts = countBrowseSeriesOccurrences(slim);
     const sorted = sortRows(slim, params.sort, pinParams);
-    const deduped = dedupeBrowseRowsBySeries(sorted);
-    const dateTotal = datesCapped ? deduped.length : sorted.length;
+    const occurrenceRows = collapseBrowseSameSlotDuplicates(sorted);
+    const pinSeriesCounts = countBrowseSeriesOccurrences(occurrenceRows);
+    const deduped = dedupeBrowseRowsBySeries(occurrenceRows).filter((row) =>
+      usableBrowseCoords(
+        row.latitude != null ? Number(row.latitude) : null,
+        row.longitude != null ? Number(row.longitude) : null
+      )
+    );
+    const dateTotal = datesCapped ? deduped.length : occurrenceRows.length;
     const pinSlice = deduped.slice(0, MAX_PINS);
     const withModes = await attachAttendanceModes(sb, pinSlice);
     const withExternal = await attachExternalBookingFields(sb, withModes);
     const withPrices = await attachHasPublicTickets(sb, withExternal);
-    const pinEvents = withPrices.map(rowToBrowsePin);
+    const pinEvents = withPrices.map(rowToBrowsePin).filter((pin) => usableBrowseCoords(pin.lat, pin.lng));
     attachBrowseSeriesCounts(pinEvents, idToSeriesCountMap(withModes, pinSeriesCounts));
     return {
       events: pinEvents,
@@ -1207,7 +1351,11 @@ async function fetchBrowseEventsPage(sb, rawQuery) {
         page: 1,
         limit: MAX_PINS,
         totalPages: 1,
+        // More series matched than pins returned — clients should offer
+        // "search this area" (bbox) instead of implying the map is complete.
+        truncated: deduped.length > MAX_PINS,
       },
+      geo: geoSummary(params),
       meta: null,
       featured: [],
     };
@@ -1225,7 +1373,21 @@ async function fetchBrowseEventsPage(sb, rawQuery) {
         // users refine the grid (Option B: relevant premium).
         // One card per series: page past sibling dates instead of stopping after
         // the first 48 featured rows (a long series used to fill that window).
-        const { pageUpcomingFeaturedSeries } = require('./event-featured-slots');
+        const {
+          pageUpcomingFeaturedSeries,
+          getFeaturedSpotlightSlotStatus,
+        } = require('./event-featured-slots');
+        // No active Premium slots → skip the featured series scan on default browse.
+        if (params.mode !== 'featured') {
+          try {
+            const slots = await getFeaturedSpotlightSlotStatus();
+            if (slots && Number(slots.used) === 0) {
+              return { rows: [], idToSeriesCount: new Map() };
+            }
+          } catch (_) {
+            /* fall through and scan */
+          }
+        }
         const pack = await pageUpcomingFeaturedSeries(sb, {
           select: '*',
           maxSeries: SPOTLIGHT_CAROUSEL_MAX,
@@ -1294,6 +1456,7 @@ async function fetchBrowseEventsPage(sb, rawQuery) {
       offset: params.offset,
       totalPages,
     },
+    geo: geoSummary(params),
     meta,
   };
 }
@@ -1309,6 +1472,9 @@ module.exports = {
   hourInTimeOfDayBucket,
   rowPassesTimeOfDay,
   filterRowsByTimeOfDay,
+  regionTextOrParts,
+  textHasPlaceName,
+  includeOnlineInLocationFilter,
   DEFAULT_BROWSE_HORIZON_MONTHS,
   BROWSE_VIEW,
   BROWSE_SLIM_SELECT,

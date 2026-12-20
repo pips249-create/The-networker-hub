@@ -21,8 +21,12 @@ function prefersOutcodeLocation(location, outcodes) {
   if (parseFullUkPostcode(raw)) return false;
   const region = cityRegionFromInput(raw);
   if (region && isMetroRadiusRegion(region)) return false;
-  const list = outcodeListForLocation(raw, outcodes);
-  return !!(list && list.length);
+  if (region) return true;
+  const { parseOutcode } = require('../api/_lib/uk-outcode');
+  if (parseOutcode(raw) && !region) return true;
+  // Ignore client fuzzy outcode allowlists for unknown towns (Bridlington → YO15).
+  void outcodes;
+  return false;
 }
 
 function prefersGeoRadius(location) {
@@ -83,6 +87,11 @@ assert(!prefersOutcodeLocation('Manchester'));
 assert(!prefersOutcodeLocation('Liverpool'));
 assert(!prefersOutcodeLocation('Glasgow'));
 assert(!prefersOutcodeLocation('Tarporley'));
+assert(
+  !prefersOutcodeLocation('Bridlington', ['YO15', 'YO16']),
+  'unknown towns stay on mile radius even if client sends fuzzy outcodes'
+);
+assert(!prefersOutcodeLocation('Filey'));
 
 assert(prefersGeoRadius('Birmingham'));
 assert(prefersGeoRadius('Glasgow'));
@@ -172,9 +181,12 @@ assert(!placeNameMatchesLocation('Colchester', 'Chester'), 'Colchester is not Ch
 assert(placeNameMatchesLocation('Chester-le-Street', 'Chester'));
 assert(cityRegion('Winchester') !== 'chester', 'Winchester must not resolve as Chester');
 assert(cityRegion('Colchester') !== 'chester', 'Colchester must not resolve as Chester');
+assert(cityRegion('Dorchester') !== 'chester', 'Dorchester must not resolve as Chester');
 assert(cityRegion('Manchester') === 'manchester');
 assert(cityRegion('Chester') === 'chester');
 assert(cityRegion('Cheshire') === 'cheshire');
+assert(cityRegion('Near Chester') === 'chester', 'Chester as a whole word still resolves');
+assert(cityRegion('Chester, Cheshire') === 'cheshire', 'longer county name wins in free text');
 
 assert(
   rowMatchesRegionPlaceNames({ city: 'Chester', location_label: '' }, 'cheshire'),
@@ -187,6 +199,53 @@ assert(
 assert(
   !rowMatchesRegionPlaceNames({ city: 'Colchester', location_label: '' }, 'chester'),
   'Colchester must not pass Chester text fallback'
+);
+
+const {
+  regionTextOrParts,
+  textHasPlaceName,
+  includeOnlineInLocationFilter,
+} = require('../api/_lib/browse-events-query');
+
+assert(textHasPlaceName('Chester', 'chester'));
+assert(textHasPlaceName('York, North Yorkshire', 'york'));
+assert(!textHasPlaceName('Chester Moor', 'chester'), 'Chester Moor must not match Chester');
+assert(!textHasPlaceName('Colchester', 'chester'), 'Colchester must not match Chester');
+assert(!textHasPlaceName('Dorchester', 'chester'), 'Dorchester must not match Chester');
+assert(!textHasPlaceName('Yorkshire', 'york'), 'Yorkshire must not match York');
+assert(textHasPlaceName('York', 'york'));
+assert(
+  !textHasPlaceName('Carlisle House', 'carlisle'),
+  'venue name Carlisle House must not match town Carlisle'
+);
+assert(textHasPlaceName('Carlisle', 'carlisle'));
+assert(textHasPlaceName('Carlisle, Cumbria', 'carlisle'));
+
+const chesterParts = regionTextOrParts('chester').join(',');
+assert(!/ilike\.%chester%/i.test(chesterParts), 'Chester SQL must not use loose %chester%');
+assert(/city\.ilike\.chester\b/i.test(chesterParts) || /city\.ilike\."chester"/i.test(chesterParts));
+
+assert(
+  !includeOnlineInLocationFilter({
+    location: 'Bridlington',
+    lat: 54.08,
+    lng: -0.19,
+    radiusMi: 25,
+    inPerson: true,
+    online: true,
+  }),
+  'location + in-person should not keep every UK webinar'
+);
+assert(
+  includeOnlineInLocationFilter({
+    location: 'Bridlington',
+    lat: 54.08,
+    lng: -0.19,
+    radiusMi: 25,
+    inPerson: false,
+    online: true,
+  }),
+  'online-only location browse may still include webinars'
 );
 
 console.log('test-browse-location-filter: ok');

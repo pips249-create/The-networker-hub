@@ -1,0 +1,742 @@
+[
+  {
+    "slug": "billericay",
+    "pageTitle": "Golf Networking Danbury",
+    "nextMeeting": "Tuesday, 4 May 2027 \u00b7 07:15",
+    "meetingDay": "monthly.",
+    "venue": "The Warren Estate.",
+    "postcode": "",
+    "membership": "\u00a385 + VAT per month, with no joining fee",
+    "guest": "\u00a350 + VAT",
+    "dates": [
+      {
+        "day": "2027-05-04",
+        "start": "07:15:00",
+        "raw": "Tuesday, 4 May 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-06-01",
+        "start": "07:15:00",
+        "raw": "Tuesday, 1 June 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-07-06",
+        "start": "07:15:00",
+        "raw": "Tuesday, 6 July 2027 \u00b7 07:15."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/billericay"
+  },
+  {
+    "slug": "dartford",
+    "pageTitle": "Golf Networking Dartford",
+    "nextMeeting": "Tuesday, 20 April 2027 \u00b7 08:30",
+    "meetingDay": "Third Tuesday monthly from 08:30.",
+    "venue": "Birchwood Park Golf Club.",
+    "postcode": "",
+    "membership": "\u00a379 + VAT per month, with no joining fee",
+    "guest": "\u00a350 + VAT",
+    "dates": [
+      {
+        "day": "2027-04-20",
+        "start": "08:30:00",
+        "raw": "Tuesday, 20 April 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-05-18",
+        "start": "08:30:00",
+        "raw": "Tuesday, 18 May 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-06-15",
+        "start": "08:30:00",
+        "raw": "Tuesday, 15 June 2027 \u00b7 08:30."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/dartford"
+  },
+  {
+    "slug": "derby",
+    "pageTitle": "Golf Networking Derby",
+    "nextMeeting": "Thursday, 14 January 2027 \u00b7 08:30",
+    "meetingDay": "monthly.",
+    "venue": "Chevin Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2027-01-14",
+        "start": "08:30:00",
+        "raw": "Thursday, 14 January 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-02-11",
+        "start": "08:30:00",
+        "raw": "Thursday, 11 February 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-03-11",
+        "start": "08:30:00",
+        "raw": "Thursday, 11 March 2027 \u00b7 08:30."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/derby"
+  },
+  {
+    "slug": "gainsborough",
+    "pageTitle": "Golf Networking Gainsborough",
+    "nextMeeting": "Thursday, 17 December 2026 \u00b7 07:15",
+    "meetingDay": "monthly.",
+    "venue": "Thonock Park Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2026-12-17",
+        "start": "07:15:00",
+        "raw": "Thursday, 17 December 2026 \u00b7 07:15"
+      },
+      {
+        "day": "2027-01-21",
+        "start": "07:15:00",
+        "raw": "Thursday, 21 January 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-02-18",
+        "start": "07:15:00",
+        "raw": "Thursday, 18 February 2027 \u00b7 07:15."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/gainsborough"
+  },
+  {
+    "slug": "harrogate",
+    "pageTitle": "Golf Networking Harrogate",
+    "nextMeeting": "Wednesday, 16 December 2026 \u00b7 07:00",
+    "meetingDay": "monthly.",
+    "venue": "Rudding Park Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2026-12-16",
+        "start": "07:00:00",
+        "raw": "Wednesday, 16 December 2026 \u00b7 07:00"
+      },
+      {
+        "day": "2027-01-06",
+        "start": "07:00:00",
+        "raw": "Wednesday, 6 January 2027 \u00b7 07:00"
+      },
+      {
+        "day": "2027-02-03",
+        "start": "07:00:00",
+        "raw": "Wednesday, 3 February 2027 \u00b7 07:00."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/harrogate"
+  },
+  {
+    "slug": "hartlepool",
+    "pageTitle": "Golf Networking Hartlepool",
+    "nextMeeting": "Tuesday, 12 January 2027 \u00b7 09:30",
+    "meetingDay": "monthly.",
+    "venue": "Hartlepool Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2027-01-12",
+        "start": "09:30:00",
+        "raw": "Tuesday, 12 January 2027 \u00b7 09:30"
+      },
+      {
+        "day": "2027-02-09",
+        "start": "09:30:00",
+        "raw": "Tuesday, 9 February 2027 \u00b7 09:30"
+      },
+      {
+        "day": "2027-03-09",
+        "start": "09:30:00",
+        "raw": "Tuesday, 9 March 2027 \u00b7 09:30."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/hartlepool"
+  },
+  {
+    "slug": "huddersfield",
+    "pageTitle": "Golf Networking Huddersfield",
+    "nextMeeting": "Thursday, 14 January 2027 \u00b7 07:15",
+    "meetingDay": "monthly.",
+    "venue": "Woodsome Hall Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2027-01-14",
+        "start": "07:15:00",
+        "raw": "Thursday, 14 January 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-02-11",
+        "start": "07:15:00",
+        "raw": "Thursday, 11 February 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-03-11",
+        "start": "07:15:00",
+        "raw": "Thursday, 11 March 2027 \u00b7 07:15."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/huddersfield"
+  },
+  {
+    "slug": "leeds",
+    "pageTitle": "Golf Networking Leeds",
+    "nextMeeting": "Thursday, 17 December 2026 \u00b7 07:15",
+    "meetingDay": "monthly.",
+    "venue": "Howley Hall Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2026-12-17",
+        "start": "07:15:00",
+        "raw": "Thursday, 17 December 2026 \u00b7 07:15"
+      },
+      {
+        "day": "2027-01-28",
+        "start": "07:15:00",
+        "raw": "Thursday, 28 January 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-02-25",
+        "start": "07:15:00",
+        "raw": "Thursday, 25 February 2027 \u00b7 07:15."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/leeds"
+  },
+  {
+    "slug": "leicester",
+    "pageTitle": "Golf Networking Leicester",
+    "nextMeeting": "Thursday, 7 January 2027 \u00b7 07:15",
+    "meetingDay": "monthly.",
+    "venue": "Kirby Muxloe Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2027-01-07",
+        "start": "07:15:00",
+        "raw": "Thursday, 7 January 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-02-04",
+        "start": "07:15:00",
+        "raw": "Thursday, 4 February 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-03-04",
+        "start": "07:15:00",
+        "raw": "Thursday, 4 March 2027 \u00b7 07:15."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/leicester"
+  },
+  {
+    "slug": "liverpool",
+    "pageTitle": "Golf Networking Liverpool",
+    "nextMeeting": "Thursday, 17 December 2026 \u00b7 08:15",
+    "meetingDay": "monthly.",
+    "venue": "Childwall Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2026-12-17",
+        "start": "08:15:00",
+        "raw": "Thursday, 17 December 2026 \u00b7 08:15"
+      },
+      {
+        "day": "2027-01-21",
+        "start": "08:15:00",
+        "raw": "Thursday, 21 January 2027 \u00b7 08:15"
+      },
+      {
+        "day": "2027-02-18",
+        "start": "08:15:00",
+        "raw": "Thursday, 18 February 2027 \u00b7 08:15."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/liverpool"
+  },
+  {
+    "slug": "manchester",
+    "pageTitle": "Golf Networking Manchester",
+    "nextMeeting": "Tuesday, 5 January 2027 \u00b7 07:00",
+    "meetingDay": "monthly.",
+    "venue": "Manchester Golf Club.",
+    "postcode": "",
+    "membership": "\u00a379 + VAT per month, with no joining fee",
+    "guest": "\u00a350 + VAT",
+    "dates": [
+      {
+        "day": "2027-01-05",
+        "start": "07:00:00",
+        "raw": "Tuesday, 5 January 2027 \u00b7 07:00"
+      },
+      {
+        "day": "2027-02-02",
+        "start": "07:00:00",
+        "raw": "Tuesday, 2 February 2027 \u00b7 07:00"
+      },
+      {
+        "day": "2027-03-02",
+        "start": "07:00:00",
+        "raw": "Tuesday, 2 March 2027 \u00b7 07:00."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/manchester"
+  },
+  {
+    "slug": "newbiggin",
+    "pageTitle": "Golf Networking Newbiggin-by-the-Sea",
+    "nextMeeting": "Wednesday, 19 May 2027 \u00b7 07:30",
+    "meetingDay": "Third Wednesday monthly (from 19 May 2027) from 07:30.",
+    "venue": "Newbiggin Golf Club, Prospect Place, Newbiggin by the Sea, Northumberland, NE64 6DW.",
+    "postcode": "NE64 6DW",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2027-05-19",
+        "start": "07:30:00",
+        "raw": "Wednesday, 19 May 2027 \u00b7 07:30"
+      },
+      {
+        "day": "2027-06-16",
+        "start": "07:30:00",
+        "raw": "Wednesday, 16 June 2027 \u00b7 07:30"
+      },
+      {
+        "day": "2027-07-21",
+        "start": "07:30:00",
+        "raw": "Wednesday, 21 July 2027 \u00b7 07:30."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/newbiggin"
+  },
+  {
+    "slug": "north-lincolnshire",
+    "pageTitle": "Golf Networking North Lincolnshire",
+    "nextMeeting": "Wednesday, 16 December 2026 \u00b7 07:15",
+    "meetingDay": "monthly.",
+    "venue": "Forest Pines Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2026-12-16",
+        "start": "07:15:00",
+        "raw": "Wednesday, 16 December 2026 \u00b7 07:15"
+      },
+      {
+        "day": "2027-01-20",
+        "start": "07:15:00",
+        "raw": "Wednesday, 20 January 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-02-17",
+        "start": "07:15:00",
+        "raw": "Wednesday, 17 February 2027 \u00b7 07:15."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/north-lincolnshire"
+  },
+  {
+    "slug": "northants",
+    "pageTitle": "Golf Networking Wellingborough",
+    "nextMeeting": "Wednesday, 13 January 2027 \u00b7 08:30",
+    "meetingDay": "monthly.",
+    "venue": "Wellingborough Golf Club.",
+    "postcode": "",
+    "membership": "\u00a379 + VAT per month, with no joining fee",
+    "guest": "\u00a350 + VAT",
+    "dates": [
+      {
+        "day": "2027-01-13",
+        "start": "08:30:00",
+        "raw": "Wednesday, 13 January 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-02-10",
+        "start": "08:30:00",
+        "raw": "Wednesday, 10 February 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-03-10",
+        "start": "08:30:00",
+        "raw": "Wednesday, 10 March 2027 \u00b7 08:30."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/northants"
+  },
+  {
+    "slug": "nottingham",
+    "pageTitle": "Golf Networking Nottingham",
+    "nextMeeting": "Wednesday, 21 April 2027 \u00b7 Times to be confirmed",
+    "meetingDay": "Third Wednesday monthly where possible (from 21 April 2027), times to be confirmed.",
+    "venue": "Stanton-on-the-Wolds Golf Club.",
+    "postcode": "",
+    "membership": "\u00a379 + VAT per month, with no joining fee",
+    "guest": "\u00a345 + VAT",
+    "dates": [],
+    "url": "https://www.pro5networking.co.uk/group/nottingham"
+  },
+  {
+    "slug": "sheffield",
+    "pageTitle": "Golf Networking Sheffield",
+    "nextMeeting": "Wednesday, 13 January 2027 \u00b7 07:15",
+    "meetingDay": "monthly.",
+    "venue": "Wortley Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2027-01-13",
+        "start": "07:15:00",
+        "raw": "Wednesday, 13 January 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-02-10",
+        "start": "07:15:00",
+        "raw": "Wednesday, 10 February 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-03-10",
+        "start": "07:15:00",
+        "raw": "Wednesday, 10 March 2027 \u00b7 07:15."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/sheffield"
+  },
+  {
+    "slug": "sittingbourne-milton",
+    "pageTitle": "Golf Networking Sittingbourne",
+    "nextMeeting": "Thursday, 14 January 2027 \u00b7 08:30",
+    "meetingDay": "monthly.",
+    "venue": "Sittingbourne & Milton Regis Golf Club.",
+    "postcode": "",
+    "membership": "\u00a379 + VAT per month, with no joining fee",
+    "guest": "\u00a350 + VAT",
+    "dates": [
+      {
+        "day": "2027-01-14",
+        "start": "08:30:00",
+        "raw": "Thursday, 14 January 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-02-11",
+        "start": "08:30:00",
+        "raw": "Thursday, 11 February 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-03-11",
+        "start": "08:30:00",
+        "raw": "Thursday, 11 March 2027 \u00b7 08:30."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/sittingbourne-milton"
+  },
+  {
+    "slug": "south-manchester",
+    "pageTitle": "Golf Networking Sale",
+    "nextMeeting": "Friday, 8 January 2027 \u00b7 08:30",
+    "meetingDay": "monthly.",
+    "venue": "Sale Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2027-01-08",
+        "start": "08:30:00",
+        "raw": "Friday, 8 January 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-02-12",
+        "start": "08:30:00",
+        "raw": "Friday, 12 February 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-03-12",
+        "start": "08:30:00",
+        "raw": "Friday, 12 March 2027 \u00b7 08:30."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/south-manchester"
+  },
+  {
+    "slug": "the-essex",
+    "pageTitle": "Golf Networking Earls Colne",
+    "nextMeeting": "Tuesday, 15 December 2026 \u00b7 07:15",
+    "meetingDay": "monthly.",
+    "venue": "The Essex Golf & Country Club.",
+    "postcode": "",
+    "membership": "\u00a379 + VAT per month, with no joining fee",
+    "guest": "\u00a350 + VAT",
+    "dates": [
+      {
+        "day": "2026-12-15",
+        "start": "07:15:00",
+        "raw": "Tuesday, 15 December 2026 \u00b7 07:15"
+      },
+      {
+        "day": "2027-01-19",
+        "start": "07:15:00",
+        "raw": "Tuesday, 19 January 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-02-16",
+        "start": "07:15:00",
+        "raw": "Tuesday, 16 February 2027 \u00b7 07:15."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/the-essex"
+  },
+  {
+    "slug": "weald-of-kent",
+    "pageTitle": "Golf Networking Maidstone",
+    "nextMeeting": "Thursday, 22 April 2027 \u00b7 07:45",
+    "meetingDay": "Thursday monthly (from 22 April 2027) from 07:45.",
+    "venue": "Weald of Kent Golf Course, Maidstone Road, Headcorn, Ashford, TN27 9PT.",
+    "postcode": "TN27 9PT",
+    "membership": "\u00a379 + VAT per month, with no joining fee",
+    "guest": "\u00a350 + VAT",
+    "dates": [
+      {
+        "day": "2027-04-22",
+        "start": "07:45:00",
+        "raw": "Thursday, 22 April 2027 \u00b7 07:45"
+      },
+      {
+        "day": "2027-05-27",
+        "start": "07:45:00",
+        "raw": "Thursday, 27 May 2027 \u00b7 07:45"
+      },
+      {
+        "day": "2027-06-24",
+        "start": "07:45:00",
+        "raw": "Thursday, 24 June 2027 \u00b7 07:45."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/weald-of-kent"
+  },
+  {
+    "slug": "west-lancashire",
+    "pageTitle": "Golf Networking Skelmersdale",
+    "nextMeeting": "Thursday, 28 January 2027 \u00b7 07:15",
+    "meetingDay": "monthly.",
+    "venue": "Dean Wood Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2027-01-28",
+        "start": "07:15:00",
+        "raw": "Thursday, 28 January 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-02-25",
+        "start": "07:15:00",
+        "raw": "Thursday, 25 February 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-03-25",
+        "start": "07:15:00",
+        "raw": "Thursday, 25 March 2027 \u00b7 07:15."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/west-lancashire"
+  },
+  {
+    "slug": "west-midlands",
+    "pageTitle": "Golf Networking Bridgnorth",
+    "nextMeeting": "Tuesday, 22 December 2026 \u00b7 08:00",
+    "meetingDay": "monthly.",
+    "venue": "The Astbury Golf and Lodge Resort.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": "\u00a340 + VAT",
+    "dates": [
+      {
+        "day": "2026-12-22",
+        "start": "08:00:00",
+        "raw": "Tuesday, 22 December 2026 \u00b7 08:00"
+      },
+      {
+        "day": "2027-01-26",
+        "start": "08:00:00",
+        "raw": "Tuesday, 26 January 2027 \u00b7 08:00"
+      },
+      {
+        "day": "2027-02-23",
+        "start": "08:00:00",
+        "raw": "Tuesday, 23 February 2027 \u00b7 08:00."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/west-midlands"
+  },
+  {
+    "slug": "worksop",
+    "pageTitle": "Golf Networking Worksop",
+    "nextMeeting": "Wednesday, 6 January 2027 \u00b7 09:00",
+    "meetingDay": "First Wednesday monthly from 11:30 (Nov to Mar 09:00).",
+    "venue": "Worksop Golf Club.",
+    "postcode": "",
+    "membership": "\u00a379 + VAT per month, with no joining fee",
+    "guest": "\u00a350 + VAT",
+    "dates": [
+      {
+        "day": "2027-01-06",
+        "start": "09:00:00",
+        "raw": "Wednesday, 6 January 2027 \u00b7 09:00"
+      },
+      {
+        "day": "2027-02-03",
+        "start": "09:00:00",
+        "raw": "Wednesday, 3 February 2027 \u00b7 09:00"
+      },
+      {
+        "day": "2027-03-03",
+        "start": "09:00:00",
+        "raw": "Wednesday, 3 March 2027 \u00b7 09:00."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/worksop"
+  },
+  {
+    "slug": "bradford",
+    "pageTitle": "Golf Networking Bradford",
+    "nextMeeting": "Tuesday, 11 May 2027 \u00b7 07:45",
+    "meetingDay": "Second Tuesday monthly (from May 2027) from 07:45.",
+    "venue": "Northcliffe Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": null,
+    "dates": [
+      {
+        "day": "2027-05-11",
+        "start": "07:45:00",
+        "raw": "Tuesday, 11 May 2027 \u00b7 07:45"
+      },
+      {
+        "day": "2027-06-08",
+        "start": "07:45:00",
+        "raw": "Tuesday, 8 June 2027 \u00b7 07:45"
+      },
+      {
+        "day": "2027-07-13",
+        "start": "07:45:00",
+        "raw": "Tuesday, 13 July 2027 \u00b7 07:45."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/bradford"
+  },
+  {
+    "slug": "cheshire",
+    "pageTitle": "Golf Networking Macclesfield",
+    "nextMeeting": "Wednesday, 19 May 2027 \u00b7 08:30",
+    "meetingDay": "Third Wednesday monthly (from May 2027) from 08:30.",
+    "venue": "The Tytherington Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": null,
+    "dates": [
+      {
+        "day": "2027-05-19",
+        "start": "08:30:00",
+        "raw": "Wednesday, 19 May 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-06-16",
+        "start": "08:30:00",
+        "raw": "Wednesday, 16 June 2027 \u00b7 08:30"
+      },
+      {
+        "day": "2027-07-21",
+        "start": "08:30:00",
+        "raw": "Wednesday, 21 July 2027 \u00b7 08:30."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/cheshire"
+  },
+  {
+    "slug": "wirral",
+    "pageTitle": "Golf Networking Wirral",
+    "nextMeeting": "Friday, 7 May 2027 \u00b7 07:15",
+    "meetingDay": "First Friday monthly (from May 2027) from 07:15.",
+    "venue": "Leasowe Golf Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": null,
+    "dates": [
+      {
+        "day": "2027-05-07",
+        "start": "07:15:00",
+        "raw": "Friday, 7 May 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-06-04",
+        "start": "07:15:00",
+        "raw": "Friday, 4 June 2027 \u00b7 07:15"
+      },
+      {
+        "day": "2027-07-02",
+        "start": "07:15:00",
+        "raw": "Friday, 2 July 2027 \u00b7 07:15."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/wirral"
+  },
+  {
+    "slug": "norwich",
+    "pageTitle": "Golf Networking Norwich",
+    "nextMeeting": "Wednesday, 19 May 2027 \u00b7 07:30",
+    "meetingDay": "Third Wednesday monthly (from May 2027) from 07:30.",
+    "venue": "Sprowston Manor Hotel, Golf & Country Club.",
+    "postcode": "",
+    "membership": "\u00a369 + VAT per month, with no joining fee",
+    "guest": null,
+    "dates": [
+      {
+        "day": "2027-05-19",
+        "start": "07:30:00",
+        "raw": "Wednesday, 19 May 2027 \u00b7 07:30"
+      },
+      {
+        "day": "2027-06-16",
+        "start": "07:30:00",
+        "raw": "Wednesday, 16 June 2027 \u00b7 07:30"
+      },
+      {
+        "day": "2027-07-21",
+        "start": "07:30:00",
+        "raw": "Wednesday, 21 July 2027 \u00b7 07:30."
+      }
+    ],
+    "url": "https://www.pro5networking.co.uk/group/norwich"
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "title": "TRN \u2014 Productisation: Package Your Services and Build Recurring Revenue",
+    "day": "2027-01-12",
+    "start": "10:00:00",
+    "end": "10:45:00",
+    "online": true,
+    "city": "",
+    "venue": "",
+    "url": "https://therecruitmentnetwork.com/events/productisation-package-your-services-and-build-recurring-revenue",
+    "priceLabel": "Free",
+    "industries": [
+      "HR"
+    ],
+    "description": "Productisation: Package Your Services and Build Recurring Revenue with The Recruitment Network \u2014 free online webinar for recruitment business owners and leaders. Join online. Book via The Recruitment Network. Ideal for recruitment agency networking, BD strategy and TRN community events."
+  },
+  {
+    "title": "TRN \u2014 AI Execution Plan: Your 90 Days to Live Implementation",
+    "day": "2027-01-14",
+    "start": "10:00:00",
+    "end": "10:45:00",
+    "online": true,
+    "city": "",
+    "venue": "",
+    "url": "https://therecruitmentnetwork.com/events/ai-execution-plan-your-90-days-to-live-implementation",
+    "priceLabel": "Free",
+    "industries": [
+      "HR"
+    ],
+    "description": "AI Execution Plan: Your 90 Days to Live Implementation with The Recruitment Network \u2014 free online webinar for recruitment business owners and leaders. Join online. Book via The Recruitment Network. Ideal for recruitment agency networking, BD strategy and TRN community events."
+  },
+  {
+    "title": "TRN \u2014 Reset Your BD for 2027: Building a Business Development Strategy That Works",
+    "day": "2027-01-19",
+    "start": "12:00:00",
+    "end": "12:45:00",
+    "online": true,
+    "city": "",
+    "venue": "",
+    "url": "https://therecruitmentnetwork.com/events/reset-your-bd-for-2027-building-a-business-development-strategy-that-works",
+    "priceLabel": "Free",
+    "industries": [
+      "HR"
+    ],
+    "description": "Reset Your BD for 2027: Building a Business Development Strategy That Works with The Recruitment Network \u2014 free online webinar for recruitment business owners and leaders. Join online. Book via The Recruitment Network. Ideal for recruitment agency networking, BD strategy and TRN community events."
+  },
+  {
+    "title": "TRN \u2014 Key Account Management: Win a Bigger Share of Your Best Clients\u2019 Spend",
+    "day": "2027-01-27",
+    "start": "12:00:00",
+    "end": "12:45:00",
+    "online": true,
+    "city": "",
+    "venue": "",
+    "url": "https://therecruitmentnetwork.com/events/key-account-management-win-a-bigger-share-of-your-best-clients-spend",
+    "priceLabel": "Free",
+    "industries": [
+      "HR"
+    ],
+    "description": "Key Account Management: Win a Bigger Share of Your Best Clients\u2019 Spend with The Recruitment Network \u2014 free online webinar for recruitment business owners and leaders. Join online. Book via The Recruitment Network. Ideal for recruitment agency networking, BD strategy and TRN community events."
+  },
+  {
+    "title": "TRN \u2014 Commission and Incentives: Build a Reward Scheme That Keeps Your Best Billers in 2027",
+    "day": "2027-01-28",
+    "start": "10:00:00",
+    "end": "10:45:00",
+    "online": true,
+    "city": "",
+    "venue": "",
+    "url": "https://therecruitmentnetwork.com/events/commission-and-incentives-build-a-reward-scheme-that-keeps-your-best-billers-in-2027",
+    "priceLabel": "Free",
+    "industries": [
+      "HR"
+    ],
+    "description": "Commission and Incentives: Build a Reward Scheme That Keeps Your Best Billers in 2027 with The Recruitment Network \u2014 free online webinar for recruitment business owners and leaders. Join online. Book via The Recruitment Network. Ideal for recruitment agency networking, BD strategy and TRN community events."
+  },
+  {
+    "title": "TRN \u2014 London Regional Meet Up | The 2X Business Challenge",
+    "day": "2027-02-03",
+    "start": "09:00:00",
+    "end": "12:00:00",
+    "online": false,
+    "city": "London",
+    "venue": "London",
+    "url": "https://therecruitmentnetwork.com/events/london-2027-the-2x-business-challenge-double-your-performance.-not-your-headcount",
+    "priceLabel": "Free",
+    "industries": [
+      "HR"
+    ],
+    "description": "London Regional Meet Up | The 2X Business Challenge with The Recruitment Network \u2014 free regional meetup for recruitment business owners and leaders. Meet in London. Book via The Recruitment Network. Ideal for recruitment agency networking, BD strategy and TRN community events."
+  },
+  {
+    "title": "TRN \u2014 Bristol Regional Meet Up | The 2X Business Challenge",
+    "day": "2027-02-04",
+    "start": "09:00:00",
+    "end": "12:00:00",
+    "online": false,
+    "city": "Bristol",
+    "venue": "Bristol",
+    "url": "https://therecruitmentnetwork.com/events/bristol-the-2x-business-challenge-double-your-performance.-not-your-headcount",
+    "priceLabel": "Free",
+    "industries": [
+      "HR"
+    ],
+    "description": "Bristol Regional Meet Up | The 2X Business Challenge with The Recruitment Network \u2014 free regional meetup for recruitment business owners and leaders. Meet in Bristol. Book via The Recruitment Network. Ideal for recruitment agency networking, BD strategy and TRN community events."
+  },
+  {
+    "title": "TRN \u2014 Birmingham Regional Meet Up | The 2X Business Challenge",
+    "day": "2027-02-09",
+    "start": "09:00:00",
+    "end": "12:00:00",
+    "online": false,
+    "city": "Birmingham",
+    "venue": "Birmingham",
+    "url": "https://therecruitmentnetwork.com/events/birmingham-the-2x-business-challenge-double-your-performance.-not-your-headcount",
+    "priceLabel": "Free",
+    "industries": [
+      "HR"
+    ],
+    "description": "Birmingham Regional Meet Up | The 2X Business Challenge with The Recruitment Network \u2014 free regional meetup for recruitment business owners and leaders. Meet in Birmingham. Book via The Recruitment Network. Ideal for recruitment agency networking, BD strategy and TRN community events."
+  },
+  {
+    "title": "TRN \u2014 Leeds Regional Meet Up | The 2X Business Challenge",
+    "day": "2027-02-10",
+    "start": "09:00:00",
+    "end": "12:00:00",
+    "online": false,
+    "city": "Leeds",
+    "venue": "DoubleTree by Hilton Leeds City Centre",
+    "url": "https://therecruitmentnetwork.com/events/leeds-the-2x-business-challenge-double-your-performance.-not-your-headcount",
+    "priceLabel": "Free",
+    "industries": [
+      "HR"
+    ],
+    "description": "Leeds Regional Meet Up | The 2X Business Challenge with The Recruitment Network \u2014 free regional meetup for recruitment business owners and leaders. Meet in Leeds at DoubleTree by Hilton Leeds City Centre. Book via The Recruitment Network. Ideal for recruitment agency networking, BD strategy and TRN community events."
+  }
+]
