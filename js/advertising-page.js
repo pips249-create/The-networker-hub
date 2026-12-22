@@ -184,6 +184,7 @@
     'ad-pkg-events-mini': 'events',
     'city-partner-package': 'events',
     'county-partner-package': 'events',
+    'niche-partner-package': 'events',
     'ad-pkg-events-spotlight': 'events',
     'ad-pkg-events-directory-carousel': 'events',
     'ad-pkg-organisers-main': 'organisers',
@@ -220,6 +221,7 @@
       'Event Page Partner',
       'City Sponsor',
       'County Sponsor',
+      'Industry Sponsor',
       'Directory carousel',
       'Featured Event Boost',
       'Not sure yet',
@@ -1148,6 +1150,16 @@
         if (countyCheckout) {
           window.setTimeout(function () {
             countyCheckout.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 280);
+        }
+      }
+      if (id === 'niche-partner-package') {
+        var nicheCheckout = document.getElementById('niche-partner-checkout');
+        var nichePanel = document.getElementById('niche-partner-available-panel');
+        if (nichePanel) nichePanel.open = true;
+        if (nicheCheckout) {
+          window.setTimeout(function () {
+            nicheCheckout.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }, 280);
         }
       }

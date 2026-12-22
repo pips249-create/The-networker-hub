@@ -618,6 +618,98 @@ async function createCountyPartnerCheckoutSession(opts) {
 }
 
 /**
+ * Industry Sponsor (Events niche landings) — monthly subscription or prepaid 6 / 12 months.
+ */
+async function createNichePartnerCheckoutSession(opts) {
+  const stripe = getStripeClient();
+  const niches = Array.isArray(opts.niches) ? opts.niches : [];
+  if (!niches.length) throw new Error('missing_niches');
+
+  const {
+    normalizeNichePartnerTerm,
+    calculateNichePartnerQuote,
+    listNichePartnerNiches,
+  } = require('./networking-niche-partners');
+
+  const term = normalizeNichePartnerTerm(opts.termMonths != null ? opts.termMonths : opts.term);
+  const quote = calculateNichePartnerQuote(niches.length, new Date(), term.termMonths || 'monthly');
+  const prepaid = quote.billingMode === 'prepaid';
+  const nicheNames = niches
+    .map((slug) => {
+      const match = listNichePartnerNiches().find((n) => n.slug === slug);
+      return match ? match.name : slug;
+    })
+    .join(', ');
+
+  const launchNote = quote.isLaunch ? ' Launch rate until 1 Mar 2027.' : '';
+  const termLabel = prepaid
+    ? quote.termMonths === 12
+      ? '1 year prepaid'
+      : quote.termMonths + ' months prepaid'
+    : 'monthly';
+  const discountNote =
+    prepaid && quote.discountPercent > 0
+      ? ' Includes ' + quote.discountPercent + '% prepaid discount.'
+      : '';
+  const vatNote =
+    quote.vatPence > 0
+      ? ' Includes 20% VAT (£' + (quote.vatPence / 100).toFixed(2) + ').'
+      : '';
+
+  const lineItems = [
+    {
+      price_data: {
+        currency: 'gbp',
+        product_data: {
+          name: 'Industry Sponsor: ' + nicheNames + (prepaid ? ' (' + termLabel + ')' : ''),
+          description:
+            'Logo + link on industry networking pages. Website only, not in hub emails.' +
+            launchNote +
+            discountNote +
+            vatNote +
+            (prepaid ? '' : ' Renews monthly until cancelled.'),
+        },
+        unit_amount: quote.totalPence,
+        ...(prepaid ? {} : { recurring: { interval: 'month' } }),
+      },
+      quantity: 1,
+    },
+  ];
+
+  const metadata = {
+    checkout_type: 'hub_sponsorship',
+    revenue_category: 'events',
+    placement: 'niche_partner',
+    networking_niches: niches.join(','),
+    package_name: 'Industry Sponsor: ' + nicheNames,
+    billing_mode: quote.billingMode,
+    term_months: prepaid ? String(quote.termMonths) : 'monthly',
+    discount_percent: String(quote.discountPercent || 0),
+    amount_ex_vat_pence: String(quote.subtotalExVatPence),
+    vat_pence: String(quote.vatPence),
+  };
+  const { withAffiliateMetadata } = require('./affiliate-programme');
+  const metaWithAffiliate = withAffiliateMetadata(metadata, opts.affiliateCode);
+
+  const sessionParams = {
+    mode: prepaid ? 'payment' : 'subscription',
+    customer_email: opts.email,
+    client_reference_id: 'niche-partner-' + niches.join('-').slice(0, 100),
+    metadata: metaWithAffiliate,
+    success_url: opts.successUrl,
+    cancel_url: opts.cancelUrl,
+    line_items: lineItems,
+  };
+
+  if (!prepaid) {
+    sessionParams.subscription_data = { metadata: metaWithAffiliate };
+  }
+
+  applyCheckoutReceiptEmail(sessionParams, opts.email);
+  return stripe.checkout.sessions.create(sessionParams);
+}
+
+/**
  * Membership dues subscription — membership (+ optional organiser VAT) + booking fee (4.5% + 20p).
  */
 async function createMembershipCheckoutSession(opts) {
@@ -929,6 +1021,7 @@ module.exports = {
   createConnectionsCreditsCheckoutSession,
   createCityPartnerCheckoutSession,
   createCountyPartnerCheckoutSession,
+  createNichePartnerCheckoutSession,
   createDirectoryCarouselCheckoutSession,
   createMembershipCheckoutSession,
   createConnectedBookingCheckoutSession,

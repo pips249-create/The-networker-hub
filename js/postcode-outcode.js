@@ -476,12 +476,16 @@
     if (!norm) return null;
     if (CITY_ALIASES[norm]) return CITY_ALIASES[norm];
 
+    var text = norm.replace(
+      /\b(chester[- ]le[- ]street|chester moor|newcastle[- ]under[- ]lyme|newcastle emlyn|new york)\b/g,
+      ' '
+    );
     var aliasKeys = Object.keys(CITY_ALIASES).sort(function (a, b) {
       return b.length - a.length;
     });
     for (var a = 0; a < aliasKeys.length; a++) {
       var alias = aliasKeys[a];
-      if (norm === alias || placeNameMatchesLocation(norm, alias)) return CITY_ALIASES[alias];
+      if (placeNameMatchesLocation(text, alias)) return CITY_ALIASES[alias];
     }
 
     if (REGION_SECTORS[norm]) return norm;
@@ -489,7 +493,7 @@
       return b.length - a.length;
     });
     for (var i = 0; i < keys.length; i++) {
-      if (norm === keys[i] || placeNameMatchesLocation(norm, keys[i])) return keys[i];
+      if (placeNameMatchesLocation(text, keys[i])) return keys[i];
     }
     return null;
   }

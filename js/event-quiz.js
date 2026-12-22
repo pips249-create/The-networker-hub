@@ -22,6 +22,8 @@
   var DISMISS_KEY = 'hubEventQuizDismissed';
   var TAB_HIDE_KEY = 'hubEventQuizTabHidden';
   var LAST_MATCHES_KEY = 'hubEventQuizLastMatches';
+  var ARRIVAL_PULSE_KEY = 'hubEventQuizArrivalPulse';
+  var ARRIVAL_PULSE_DELAY_MS = 3000;
   /** Auto-open after this long on browse with no event click (once per session). */
   var IDLE_PROMPT_MS = 20000;
   var clickedBrowseEvent = false;
@@ -288,6 +290,10 @@
     if (tab) tab.classList.remove('is-pulse');
     var reopen = el('event-quiz-reopen');
     if (reopen) reopen.classList.remove('is-pulse');
+    if (!state.openTracked) {
+      state.openTracked = true;
+      postQuiz({ action: 'opened' }).catch(function () {});
+    }
     // Prefill in background — never block advancing through questions.
     if (!state.sessionPrefillStarted) {
       state.sessionPrefillStarted = true;
@@ -1214,6 +1220,26 @@
     }
   }
 
+  function scheduleArrivalPulse() {
+    if (storageGet(ARRIVAL_PULSE_KEY)) return;
+    window.setTimeout(function () {
+      var wrap = el('event-quiz-tab-wrap');
+      var tab = el('event-quiz-tab');
+      var modal = el('event-quiz-modal');
+      if (!tab || (wrap && wrap.hidden) || (modal && !modal.hidden)) return;
+      if (tab.classList.contains('is-pulse')) return;
+      storageSet(ARRIVAL_PULSE_KEY);
+      tab.classList.add('is-arrival-pulse');
+      tab.addEventListener(
+        'animationend',
+        function () {
+          tab.classList.remove('is-arrival-pulse');
+        },
+        { once: true }
+      );
+    }, ARRIVAL_PULSE_DELAY_MS);
+  }
+
   function promptAfterFilterSearch() {
     if (!hasMeaningfulFilter()) return;
     // Wait until they leave the search field so typing is never interrupted.
@@ -1321,6 +1347,7 @@
     }
 
     updateReopenUi();
+    scheduleArrivalPulse();
 
     // Single capture-phase handler — do not also set onclick (that double-fired Next).
     document.addEventListener(

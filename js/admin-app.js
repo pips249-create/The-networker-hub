@@ -761,6 +761,31 @@
     { slug: 'networking', name: 'Networking' },
   ];
 
+  /** Events industry landings (/networking/industry/:slug), self-serve checkout on /advertising. */
+  var NETWORKING_NICHE_PARTNER_SLUGS = [
+    { slug: 'property', name: 'Property' },
+    { slug: 'construction', name: 'Construction' },
+    { slug: 'women', name: "Women's" },
+    { slug: 'sports-golf', name: 'Sports & golf' },
+    { slug: 'marketing', name: 'Marketing' },
+  ];
+
+  function isNichePartnerSlotKey(key) {
+    return String(key || '').indexOf('networking_niche_partner_') === 0;
+  }
+
+  function nichePartnerSlugFromSlot(slotKey) {
+    return String(slotKey || '').replace(/^networking_niche_partner_/, '');
+  }
+
+  function nichePartnerSlotFromSlug(slug) {
+    return 'networking_niche_partner_' + String(slug || '').trim();
+  }
+
+  function nichePartnerPlacementPaths(slug) {
+    return '/networking/industry/' + slug;
+  }
+
   function isCityPartnerSlotKey(key) {
     return String(key || '').indexOf('networking_city_partner_') === 0;
   }
@@ -781,6 +806,7 @@
     return (
       isCityPartnerSlotKey(key) ||
       isCountyPartnerSlotKey(key) ||
+      isNichePartnerSlotKey(key) ||
       isOpportunityCountySponsorSlotKey(key) ||
       isIndustrySponsorSlotKey(key)
     );
@@ -962,6 +988,30 @@
           'Logo + link on ' +
           countyPartnerPlacementPaths(countySlug) +
           ' — Events only. Separate from Opportunities County Sponsor.',
+        tagline: '',
+        ctaLabel: 'Find out more',
+        ctaUrl: 'https://',
+        ctaColor: '#2d2636',
+      };
+    }
+    if (isNichePartnerSlotKey(key)) {
+      var nicheSlug = nichePartnerSlugFromSlot(key);
+      var niche = null;
+      for (var ni = 0; ni < NETWORKING_NICHE_PARTNER_SLUGS.length; ni++) {
+        if (NETWORKING_NICHE_PARTNER_SLUGS[ni].slug === nicheSlug) {
+          niche = NETWORKING_NICHE_PARTNER_SLUGS[ni];
+          break;
+        }
+      }
+      return {
+        key: key,
+        group: 'Industry pages',
+        label: 'Events Industry Sponsor: ' + (niche ? niche.name : nicheSlug),
+        preview: 'city_partner',
+        help:
+          'Logo + link on ' +
+          nichePartnerPlacementPaths(nicheSlug) +
+          '. Events only, separate from Opportunities Industry Sponsor.',
         tagline: '',
         ctaLabel: 'Find out more',
         ctaUrl: 'https://',
@@ -2056,7 +2106,7 @@
       return 'Progress against your sales targets.';
     }
     if (route === 'sponsorship') {
-      if (hash.indexOf('home-partners') !== -1 || hash.indexOf('city-partners') !== -1 || hash.indexOf('county-partners') !== -1 || hash.indexOf('opportunity-county-partners') !== -1 || hash.indexOf('industry-partners') !== -1 || hash === 'sponsorship/partners') {
+      if (hash.indexOf('home-partners') !== -1 || hash.indexOf('city-partners') !== -1 || hash.indexOf('county-partners') !== -1 || hash.indexOf('opportunity-county-partners') !== -1 || hash.indexOf('industry-partners') !== -1 || hash.indexOf('niche-partners') !== -1 || hash === 'sponsorship/partners') {
         return 'Home, city, county, and industry partner placements.';
       }
       if (hash.indexOf('enquir') !== -1) return 'Advertising enquiries from the public form.';
@@ -2141,6 +2191,10 @@
         title = 'Events County Sponsor placements';
         subtitle =
           'Logo + link on /networking/:county (Events) — separate from Opportunities county pages. Place from checkout or enquiries.';
+      } else if (fullHash === 'sponsorship/niche-partners') {
+        title = 'Events Industry Sponsor placements';
+        subtitle =
+          'Logo + link on /networking/industry/:industry (Events). Separate from Opportunities Industry Sponsor. Place from checkout or enquiries.';
       } else if (fullHash === 'sponsorship/opportunity-county-partners') {
         title = 'Opportunities County Sponsor placements';
         subtitle =
@@ -7710,6 +7764,56 @@
     downloadAdminCsv('event-quiz-signups.csv', rows);
   }
 
+  function renderEventQuizUsage(usage) {
+    if (!usage || !usage.available) {
+      return (
+        '<div class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">' +
+        'Quiz usage counts are not set up yet — run migration 370_event_quiz_daily_stats.sql in Supabase.' +
+        '</div>'
+      );
+    }
+    var periods = [
+      { label: 'Last 7 days', totals: usage.last7Days || {} },
+      { label: 'Last 30 days', totals: usage.last30Days || {} },
+      { label: 'All time', totals: usage.allTime || {} },
+    ];
+    function pct(part, whole) {
+      if (!whole) return '';
+      return ' <span class="text-xs font-normal text-slate-400">(' + Math.round((part / whole) * 100) + '%)</span>';
+    }
+    var rows = periods
+      .map(function (p) {
+        var t = p.totals;
+        var opened = Number(t.opened) || 0;
+        var previewed = Number(t.previewed) || 0;
+        var unlocked = Number(t.unlocked) || 0;
+        var repeat = Number(t.repeat_unlock) || 0;
+        return (
+          '<tr class="border-t border-slate-100">' +
+          '<td class="px-3 py-2 text-sm font-semibold text-slate-700">' + esc(p.label) + '</td>' +
+          '<td class="px-3 py-2 text-sm font-bold text-brand-900">' + esc(String(opened)) + '</td>' +
+          '<td class="px-3 py-2 text-sm font-bold text-brand-900">' + esc(String(previewed)) + pct(previewed, opened) + '</td>' +
+          '<td class="px-3 py-2 text-sm font-bold text-brand-900">' + esc(String(unlocked)) + pct(unlocked, previewed) + '</td>' +
+          '<td class="px-3 py-2 text-sm font-bold text-brand-900">' + esc(String(repeat)) + '</td>' +
+          '</tr>'
+        );
+      })
+      .join('');
+    return (
+      '<div><h4 class="text-sm font-bold text-brand-900 mb-1">Quiz usage</h4>' +
+      '<p class="text-xs text-slate-500 mb-2">Anonymous daily counts' +
+      (usage.since ? ' since ' + esc(usage.since) : '') +
+      '. Opened = quiz window opened (once per page view). Previewed = answered the questions and saw the match preview. ' +
+      'Unlocked = new email entered. Repeat = an existing email unlocked again. Percentages show how many reached that step from the step before.</p>' +
+      '<div class="overflow-x-auto rounded-xl border border-slate-200"><table class="min-w-full text-left">' +
+      '<thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr>' +
+      '<th class="px-3 py-2">Period</th><th class="px-3 py-2">Opened</th><th class="px-3 py-2">Previewed</th>' +
+      '<th class="px-3 py-2">Unlocked</th><th class="px-3 py-2">Repeat</th></tr></thead><tbody>' +
+      rows +
+      '</tbody></table></div></div>'
+    );
+  }
+
   function renderEventQuizPanel(data) {
     if (!data || data.error || data.ok === false) {
       return (
@@ -7808,6 +7912,7 @@
       '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"><p class="text-xs text-slate-500">Members from quiz</p><p class="text-lg font-bold text-brand-900">' +
       esc(String(totals.attributedMembers || 0)) +
       '</p></div></div>' +
+      renderEventQuizUsage(data.usage) +
       '<div><h4 class="text-sm font-bold text-brand-900 mb-2">By location</h4>' +
       '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">' +
       locationCards +
@@ -11592,7 +11697,8 @@
       hash.indexOf('city-partners') !== -1 ||
       hash.indexOf('opportunity-county-partners') !== -1 ||
       hash.indexOf('county-partners') !== -1 ||
-      hash.indexOf('industry-partners') !== -1
+      hash.indexOf('industry-partners') !== -1 ||
+      hash.indexOf('niche-partners') !== -1
     ) {
       tab = 'partners';
       rememberHubTab('sponsorship', 'partners');
@@ -11648,6 +11754,10 @@
         withHubTabs(tabsHtml, renderIndustryPartnersPage);
         return;
       }
+      if (hash.indexOf('niche-partners') !== -1) {
+        withHubTabs(tabsHtml, renderNichePartnersPage);
+        return;
+      }
       withHubTabs(tabsHtml, function () {
         main.innerHTML =
           '<div class="space-y-4">' +
@@ -11656,6 +11766,7 @@
           '<a href="#sponsorship/city-partners" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-brand-300 transition"><p class="font-bold text-brand-900">City partners</p><p class="text-xs text-slate-500 mt-1">City exclusivity waitlist and slots</p></a>' +
           '<a href="#sponsorship/county-partners" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-brand-300 transition"><p class="font-bold text-brand-900">Events county sponsors</p><p class="text-xs text-slate-500 mt-1">/networking/:county — separate from Opportunities</p></a>' +
           '<a href="#sponsorship/opportunity-county-partners" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-brand-300 transition"><p class="font-bold text-brand-900">Opportunities county sponsors</p><p class="text-xs text-slate-500 mt-1">/opportunities/networking/:county</p></a>' +
+          '<a href="#sponsorship/niche-partners" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-brand-300 transition"><p class="font-bold text-brand-900">Events industry sponsors</p><p class="text-xs text-slate-500 mt-1">/networking/industry/:industry, online checkout</p></a>' +
           '<a href="#sponsorship/industry-partners" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-brand-300 transition"><p class="font-bold text-brand-900">Industry sponsors</p><p class="text-xs text-slate-500 mt-1">Opportunities categories — enquiry + manual logo</p></a>' +
           '</div></div>';
       });
@@ -11687,6 +11798,10 @@
     }
     if (hash === 'sponsorship/opportunity-county-partners') {
       renderOpportunityCountyPartnersPage();
+      return;
+    }
+    if (hash === 'sponsorship/niche-partners') {
+      renderNichePartnersPage();
       return;
     }
     if (hash === 'sponsorship/industry-partners') {
@@ -12522,6 +12637,66 @@
         })
         .catch(function () {
           var el = document.querySelector('[data-county-partner-status="' + slotKey + '"]');
+          if (el) {
+            el.innerHTML =
+              '<span class="admin-ad-picker-badge admin-ad-picker-badge--error">Could not load</span>';
+          }
+        });
+    });
+  }
+
+  function renderNichePartnersPage() {
+    var cards = NETWORKING_NICHE_PARTNER_SLUGS.map(function (niche) {
+      var slotKey = nichePartnerSlotFromSlug(niche.slug);
+      return (
+        '<a href="#sponsorship/' +
+        esc(slotKey) +
+        '" class="admin-ad-picker-card" data-niche-partner-slot="' +
+        attrEsc(slotKey) +
+        '">' +
+        '<div class="admin-ad-picker-card-head">' +
+        '<span class="admin-ad-picker-type">Events</span>' +
+        '<span class="admin-ad-picker-status" data-niche-partner-status="' +
+        attrEsc(slotKey) +
+        '">…</span>' +
+        '</div>' +
+        '<p class="admin-ad-picker-label">' +
+        esc(niche.name) +
+        '</p>' +
+        '<p class="admin-ad-picker-help">' +
+        esc(nichePartnerPlacementPaths(niche.slug)) +
+        '</p>' +
+        '<span class="admin-ad-picker-action">Edit placement →</span>' +
+        '</a>'
+      );
+    }).join('');
+
+    main.innerHTML =
+      '<div class="space-y-6">' +
+      sponsorshipBackLinkHtml() +
+      '<section class="space-y-3">' +
+      '<h3 class="font-bold text-brand-900">Events Industry Sponsor placements</h3>' +
+      '<p class="text-sm text-slate-600">Logo + link on Events industry pages (/networking/industry/:industry). Separate from Opportunities Industry Sponsor. Sponsors can check out online on /advertising. Upload logo + link here to publish.</p>' +
+      '</section>' +
+      '<div class="admin-ad-picker-grid">' +
+      cards +
+      '</div></div>';
+
+    NETWORKING_NICHE_PARTNER_SLUGS.forEach(function (niche) {
+      var slotKey = nichePartnerSlotFromSlug(niche.slug);
+      adminGet('/api/admin/sponsor?slot=' + encodeURIComponent(slotKey))
+        .then(function (data) {
+          var el = document.querySelector('[data-niche-partner-status="' + slotKey + '"]');
+          if (!el) return;
+          if (!data || data.error) {
+            el.innerHTML =
+              '<span class="admin-ad-picker-badge admin-ad-picker-badge--error">Could not load</span>';
+            return;
+          }
+          el.innerHTML = sponsorSlotStatusBadge(data.block);
+        })
+        .catch(function () {
+          var el = document.querySelector('[data-niche-partner-status="' + slotKey + '"]');
           if (el) {
             el.innerHTML =
               '<span class="admin-ad-picker-badge admin-ad-picker-badge--error">Could not load</span>';
@@ -15793,6 +15968,8 @@
             ? 'Required: company logo and website link. Live industry sponsor block is logo + link only (no button or colour).'
             : isOpportunityCountySponsorSlotKey(currentSlotKey)
               ? 'Required: company logo and website link. Live Opportunities County Sponsor block is logo + link only (no button or colour).'
+              : isNichePartnerSlotKey(currentSlotKey)
+                ? 'Required: company logo and website link. Live Events Industry Sponsor block is logo + link only (no button or colour).'
               : isCountyPartnerSlotKey(currentSlotKey)
                 ? 'Required: company logo and website link. Live Events County Sponsor block is logo + link only (no button or colour).'
                 : 'Required: company logo and website link. Live city partner block is logo + link only (no button or colour).';
@@ -15824,6 +16001,10 @@
                   opportunityCountySponsorSlugFromSlot(currentSlotKey)
                 ) +
                 ' (not included in emails).'
+              : isNichePartnerSlotKey(currentSlotKey)
+                ? 'Logo + link, matches the Events Industry Sponsor block on ' +
+                  nichePartnerPlacementPaths(nichePartnerSlugFromSlot(currentSlotKey)) +
+                  ' (not included in emails).'
               : isCountyPartnerSlotKey(currentSlotKey)
                 ? 'Logo + link — matches the Events County Sponsor block on ' +
                   countyPartnerPlacementPaths(countyPartnerSlugFromSlot(currentSlotKey)) +
@@ -15915,7 +16096,7 @@
       if (slot.preview === 'compact' || slot.preview === 'city_partner') {
         var badge =
           slot.preview === 'city_partner'
-            ? isIndustrySponsorSlotKey(currentSlotKey)
+            ? isIndustrySponsorSlotKey(currentSlotKey) || isNichePartnerSlotKey(currentSlotKey)
               ? 'Industry Sponsor'
               : isOpportunityCountySponsorSlotKey(currentSlotKey) ||
                   isCountyPartnerSlotKey(currentSlotKey)
@@ -16119,6 +16300,8 @@
             ? 'Upload or paste a logo before publishing an active industry sponsor ad.'
             : isOpportunityCountySponsorSlotKey(currentSlotKey)
               ? 'Upload or paste a logo before publishing an active Opportunities County Sponsor ad.'
+              : isNichePartnerSlotKey(currentSlotKey)
+                ? 'Upload or paste a logo before publishing an active Events Industry Sponsor ad.'
               : isCountyPartnerSlotKey(currentSlotKey)
                 ? 'Upload or paste a logo before publishing an active Events County Sponsor ad.'
                 : 'Upload or paste a logo before publishing an active city partner ad.',

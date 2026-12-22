@@ -5924,6 +5924,14 @@ body.nav-menu-open .ad-sticky-cta {
   content: 'Showing city list · ';
 }
 
+#county-partner-available-panel[open] .city-partner-city-picker-hint::before {
+  content: 'Showing county list · ';
+}
+
+#niche-partner-available-panel[open] .city-partner-city-picker-hint::before {
+  content: 'Showing industry list · ';
+}
+
 .city-partner-available-panel .city-partner-city-grid {
   margin: 0;
   padding: 12px 14px 14px;

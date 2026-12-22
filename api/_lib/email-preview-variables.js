@@ -647,10 +647,13 @@ function mergeEmailPreviewVariables(slug, extraVars, siteUrl) {
     vars.event_when = vars.event_when || 'Tue 12 May 2026 · 08:00';
     vars.organiser_name = vars.organiser_name || 'City Connectors';
     vars.events_url = vars.events_url || browseEventsUrl(site);
-    vars.interest_kicker = vars.interest_kicker || 'Ticket interest';
-    vars.interest_title = vars.interest_title || "You're on the list";
-    vars.interest_body =
-      vars.interest_body ||
+    vars.interest_subject =
+      vars.interest_subject ||
+      'Your ticket request for ' + (vars.event_name || 'City Connectors Breakfast') + ' was sent to the organiser';
+    vars.interest_kicker = vars.interest_kicker || 'Ticket request';
+    vars.interest_title = vars.interest_title || 'Request sent to the organiser';
+    vars.interest_body_html =
+      vars.interest_body_html ||
       'Hi Alex, we\'ve told <strong style="color:#452d5c;">City Connectors</strong> that you want tickets for <strong style="color:#452d5c;">City Connectors Breakfast</strong> (Tue 12 May 2026 · 08:00), and shared your contact details so they can reply.';
     vars.interest_next =
       vars.interest_next ||
@@ -861,6 +864,20 @@ function mergeEmailPreviewVariables(slug, extraVars, siteUrl) {
     vars.monthly_note =
       vars.monthly_note ||
       'Your subscription renews monthly until cancelled. We publish your logo once creative is approved. This email is your payment confirmation — keep it for your records.';
+  }
+
+  if (slug === 'niche_partner_payment_welcome') {
+    vars.contact_name = vars.contact_name || 'Alex';
+    vars.niche_names = vars.niche_names || 'Construction';
+    vars.advertising_url = vars.advertising_url || site + '/advertising#niche-partner-package';
+    vars.creative_email = vars.creative_email || supportEmail();
+    vars.amount_paid = vars.amount_paid || '£34.80';
+    vars.amount_line =
+      vars.amount_line ||
+      'Amount paid: <strong style="color:#1c2040;">' + vars.amount_paid + '</strong>.';
+    vars.monthly_note =
+      vars.monthly_note ||
+      'Your subscription renews monthly until cancelled. We publish your logo once creative is approved. This email is your payment confirmation, so keep it for your records.';
   }
 
   if (slug === 'opportunity_listing_payment_receipt') {

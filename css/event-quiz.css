@@ -16,22 +16,24 @@
 }
 
 .event-quiz-tab-hide {
-  width: 28px;
-  height: 28px;
-  margin-right: 8px;
-  border: 0;
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  border: 1px solid rgba(26, 20, 16, 0.18);
   border-radius: 999px;
-  background: #1a1410;
-  color: #f5f0e8;
-  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  color: rgba(26, 20, 16, 0.55);
+  font-size: 0.8rem;
   line-height: 1;
   cursor: pointer;
-  box-shadow: -2px 4px 12px rgba(20, 16, 28, 0.25);
+  opacity: 0.75;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
-.event-quiz-tab-hide:hover {
-  background: #000;
-  color: #fff;
+.event-quiz-tab-hide:hover,
+.event-quiz-tab-hide:focus-visible {
+  opacity: 1;
+  color: #1a1410;
 }
 
 .event-quiz-reopen {
@@ -120,11 +122,11 @@
   margin: 0;
   padding: 24px 18px;
   min-width: 60px;
-  /* Brand lavender + ink — high contrast on cream browse and pale detail pages */
+  /* Orange stands out against the purple-and-cream browse page; ink text keeps contrast readable. */
   border: 1px solid rgba(26, 20, 16, 0.12);
   border-left: 4px solid #1a1410;
   border-radius: 16px 0 0 16px;
-  background: #c397c3;
+  background: #f97316;
   color: #1a1410;
   font-family: 'DM Sans', system-ui, sans-serif;
   font-size: 0.98rem;
@@ -140,9 +142,15 @@
   transition: background 0.2s ease, padding 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
+.event-quiz-tab::before {
+  content: '\2726';
+  font-size: 1.05em;
+  line-height: 1;
+}
+
 .event-quiz-tab:hover,
 .event-quiz-tab:focus-visible {
-  background: #d0a9d0;
+  background: #fb8a3c;
   outline: none;
   padding-top: 28px;
   padding-bottom: 28px;
@@ -156,6 +164,18 @@
   animation: event-quiz-tab-bounce 0.9s ease-in-out 6;
 }
 
+.event-quiz-tab.is-arrival-pulse {
+  animation: event-quiz-tab-bounce 0.9s ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-quiz-tab.is-pulse,
+  .event-quiz-reopen.is-pulse,
+  .event-quiz-tab.is-arrival-pulse {
+    animation: none;
+  }
+}
+
 @keyframes event-quiz-tab-bounce {
   0%,
   100% {
@@ -167,7 +187,7 @@
   25% {
     box-shadow:
       -12px 18px 44px rgba(20, 16, 28, 0.4),
-      0 0 0 7px rgba(195, 151, 195, 0.55);
+      0 0 0 7px rgba(249, 115, 22, 0.45);
     transform: rotate(180deg) translateX(14px);
   }
   50% {
@@ -176,7 +196,7 @@
   75% {
     box-shadow:
       -12px 18px 44px rgba(20, 16, 28, 0.4),
-      0 0 0 7px rgba(195, 151, 195, 0.4);
+      0 0 0 7px rgba(249, 115, 22, 0.32);
     transform: rotate(180deg) translateX(10px);
   }
 }
