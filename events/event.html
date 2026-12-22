@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../css/event-detail.css?v=20261203rev1" />
   <link rel="stylesheet" href="../css/weekly-picks-rail.css?v=20261202weekly6" />
   <link rel="stylesheet" href="../css/event-quiz.css?v=20261222quiz29" />
+  <link rel="stylesheet" href="../css/event-quiz-detail-nudge.css?v=20261220nudge3" />
   </head>
   <body class="event-detail-page">
     <div id="hub-site-nav"></div>
@@ -659,6 +660,36 @@
     <script src="../js/profile-industry-niche-map.js?v=20261212quiz1"></script>
     <script src="../js/event-quiz-shell.js?v=20261215quiz27"></script>
     <script src="../js/event-quiz.js?v=20261222quiz29" defer></script>
+    <script src="../js/event-quiz-detail-nudge.js?v=20261220nudge2" defer></script>
+
+    <div
+      class="event-quiz-detail-nudge"
+      id="event-quiz-detail-nudge"
+      hidden
+      role="dialog"
+      aria-label="Find a better-fit event"
+    >
+      <button
+        type="button"
+        class="event-quiz-detail-nudge-dismiss"
+        id="event-quiz-detail-nudge-dismiss"
+        aria-label="Dismiss"
+      >
+        ×
+      </button>
+      <p class="event-quiz-detail-nudge-copy">
+        Not the right fit? Tell TINA what you want and we’ll shortlist better matches.
+      </p>
+      <button
+        type="button"
+        class="event-quiz-detail-nudge-cta"
+        id="event-quiz-detail-nudge-cta"
+        data-event-quiz-open
+      >
+        Match me to events
+      </button>
+    </div>
+
     <div id="hub-site-footer"></div>
 
     <div class="hub-rm-modal" id="hub-rm-modal" hidden>
