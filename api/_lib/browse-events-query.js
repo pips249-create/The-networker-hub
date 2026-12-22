@@ -799,7 +799,7 @@ async function fetchBrowseCatalogue(sb, params) {
   const scanParams = { ...params, types: [] };
   let rows = await fetchAllMatchingSlim(sb, scanParams, BROWSE_SLIM_SELECT);
   const capped = !!rows.capped;
-  if (hasGeoRadius(scanParams)) {
+  if (hasGeoRadius(scanParams) || prefersOutcodeLocation(scanParams)) {
     rows = rows.filter((row) => rowPassesGeo(row, scanParams));
   }
   return markBrowseCap(rows, capped);
@@ -958,8 +958,45 @@ function applySqlSort(query, sort) {
     .order('starts_at', { ascending: true, nullsFirst: false });
 }
 
+/**
+ * County / smaller-city pages: keep sector matches; only use place-name text when
+ * outcode is missing (and then only as an exact place segment).
+ */
+function rowPassesOutcodeLocation(row, params) {
+  if (!prefersOutcodeLocation(params)) return true;
+  if (row.format_tab === 'online') return includeOnlineInLocationFilter(params);
+
+  const outcodes = outcodeListForLocation(params.location, params.outcodes) || [];
+  const oc = String(row.outcode || '')
+    .trim()
+    .toUpperCase();
+  if (oc) {
+    return outcodes.includes(oc);
+  }
+
+  const region = cityRegionFromInput(params.location);
+  if (region) {
+    const textFilters = regionLocationTextFilters(region);
+    const names = [];
+    if (textFilters && textFilters.cityName) names.push(textFilters.cityName);
+    if (textFilters && Array.isArray(textFilters.placeNames)) {
+      textFilters.placeNames.forEach((n) => names.push(n));
+    }
+    const hay = [row.city, row.location_label].filter(Boolean).join(' ');
+    return names.some((name) => textHasPlaceName(hay, name));
+  }
+
+  const raw = String(params.location || '').trim();
+  if (raw.length >= 3) {
+    const hay = [row.city, row.location_label].filter(Boolean).join(' ');
+    return textHasPlaceName(hay, raw);
+  }
+  return false;
+}
+
 function rowPassesGeo(row, params) {
-  if (!hasGeoRadius(params) || prefersOutcodeLocation(params)) return true;
+  if (prefersOutcodeLocation(params)) return rowPassesOutcodeLocation(row, params);
+  if (!hasGeoRadius(params)) return true;
   if (row.format_tab === 'online') return includeOnlineInLocationFilter(params);
   if (rowMatchesMetroSectors(row, params)) return true;
   if (rowMatchesPlaceName(row, params)) return true;
@@ -1278,6 +1315,9 @@ async function fetchBrowseEventsPage(sb, rawQuery) {
       slim = slim.filter((row) => rowPassesGeo(row, params));
     } else {
       slim = await fetchAllMatchingSlim(sb, pinParams, PIN_SELECT);
+      if (prefersOutcodeLocation(params)) {
+        slim = slim.filter((row) => rowPassesGeo(row, params));
+      }
     }
     const datesCapped = !!slim.capped;
     slim = filterRowsByTimeOfDay(slim, params.timeOfDay);

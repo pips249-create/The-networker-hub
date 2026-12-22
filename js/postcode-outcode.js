@@ -476,12 +476,16 @@
     if (!norm) return null;
     if (CITY_ALIASES[norm]) return CITY_ALIASES[norm];
 
+    var text = norm.replace(
+      /\b(chester[- ]le[- ]street|chester moor|newcastle[- ]under[- ]lyme|newcastle emlyn|new york)\b/g,
+      ' '
+    );
     var aliasKeys = Object.keys(CITY_ALIASES).sort(function (a, b) {
       return b.length - a.length;
     });
     for (var a = 0; a < aliasKeys.length; a++) {
       var alias = aliasKeys[a];
-      if (norm === alias || norm.indexOf(alias) !== -1) return CITY_ALIASES[alias];
+      if (placeNameMatchesLocation(text, alias)) return CITY_ALIASES[alias];
     }
 
     if (REGION_SECTORS[norm]) return norm;
@@ -489,7 +493,7 @@
       return b.length - a.length;
     });
     for (var i = 0; i < keys.length; i++) {
-      if (norm === keys[i] || norm.indexOf(keys[i]) !== -1) return keys[i];
+      if (placeNameMatchesLocation(text, keys[i])) return keys[i];
     }
     return null;
   }
@@ -508,6 +512,39 @@
       .filter(Boolean)
       .join(' ')
       .toLowerCase();
+  }
+
+  /** Whole-place match — "chester" must not hit Manchester / Winchester / Colchester. */
+  function placeNameMatchesLocation(haystack, place) {
+    var hay = String(haystack || '');
+    var needle = String(place || '').trim();
+    if (!needle || needle.length < 3) return false;
+    var escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('(?:^|[^A-Za-z0-9])' + escaped + '(?:[^A-Za-z0-9]|$)', 'i');
+    return re.test(hay);
+  }
+
+  function regionPlaceNamesForMatch(regionKey) {
+    var names = [];
+    var key = String(regionKey || '')
+      .trim()
+      .toLowerCase();
+    if (!key) return names;
+    names.push(key.replace(/-/g, ' '));
+    if (typeof window.HUB_getNetworkingRegion === 'function') {
+      var meta = window.HUB_getNetworkingRegion(key);
+      if (meta && meta.name) names.push(String(meta.name).trim());
+      var cities = (meta && meta.cities) || [];
+      cities.forEach(function (slug) {
+        var nested =
+          typeof window.HUB_getNetworkingRegion === 'function'
+            ? window.HUB_getNetworkingRegion(slug)
+            : null;
+        if (nested && nested.name) names.push(String(nested.name).trim());
+        else if (slug) names.push(String(slug).replace(/-/g, ' '));
+      });
+    }
+    return names;
   }
 
   /** City / place label only — never venue ("Carlisle House" in Goole). */
@@ -541,16 +578,18 @@
   }
 
   function matchesCityRegion(region, ev) {
-    var hay = eventLocationHaystack(ev);
-    if (hay.indexOf(region) !== -1) return true;
     var allowed = {};
     sectorsForRegion(region).forEach(function (s) {
       allowed[s] = true;
     });
     var eventOc = window.hubEventOutcode(ev);
-    if (!eventOc) return false;
-    var eventSec = sectorOf(eventOc);
-    return !!(allowed[eventOc] || allowed[eventSec]);
+    if (eventOc) {
+      var eventSec = sectorOf(eventOc);
+      return !!(allowed[eventOc] || allowed[eventSec]);
+    }
+    return regionPlaceNamesForMatch(region).some(function (name) {
+      return eventMatchesPlaceName(ev, name);
+    });
   }
 
   window.hubEventOutcode = function (ev) {
@@ -673,6 +712,12 @@
         if (state.allowed[allowedOc] || state.allowed[allowedSec]) return true;
         return false;
       }
+      var regionKey = cityRegionFromInput(raw);
+      if (regionKey) {
+        return regionPlaceNamesForMatch(regionKey).some(function (name) {
+          return eventMatchesPlaceName(ev, name);
+        });
+      }
       var placeText = normalizeLocationText(raw);
       if (placeText.length >= 3) {
         return eventMatchesPlaceName(ev, placeText);
@@ -703,6 +748,8 @@
 
     return true;
   };
+
+  window.hubPlaceNameMatchesLocation = placeNameMatchesLocation;
 
   window.hubAllowedOutcodesForQuery = function (input) {
     var raw = String(input || '').trim();

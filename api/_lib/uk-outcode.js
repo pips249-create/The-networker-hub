@@ -188,6 +188,18 @@ function allowedSectors(userOutcode) {
   return allowed;
 }
 
+/**
+ * Whole-place match so "Chester" does not hit Manchester / Winchester / Colchester.
+ */
+function placeNameMatchesLocation(haystack, place) {
+  const hay = String(haystack || '');
+  const needle = String(place || '').trim();
+  if (!needle || needle.length < 3) return false;
+  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp('(?:^|[^A-Za-z0-9])' + escaped + '(?:[^A-Za-z0-9]|$)', 'i');
+  return re.test(hay);
+}
+
 /** Different places that contain a region name (Chester Moor is County Durham, not Chester). */
 const LOOKALIKE_PLACES_RE =
   /\b(chester[- ]le[- ]street|chester moor|newcastle[- ]under[- ]lyme|newcastle emlyn|new york)\b/g;
@@ -351,6 +363,30 @@ function regionLocationTextFilters(regionKey) {
   return { cityName, placeNames };
 }
 
+/** True when city/location_label matches the region name or a nested place as a whole segment. */
+function rowMatchesRegionPlaceNames(row, regionKey) {
+  const textFilters = regionLocationTextFilters(regionKey);
+  if (!textFilters) return false;
+  const hay = [row && row.city, row && row.location_label].filter(Boolean).join(', ');
+  if (!hay) return false;
+  const names = [];
+  if (textFilters.cityName) names.push(textFilters.cityName);
+  if (Array.isArray(textFilters.placeNames)) {
+    textFilters.placeNames.forEach((n) => names.push(n));
+  }
+  const segments = hay
+    .toLowerCase()
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return names.some((name) => {
+    const term = String(name || '')
+      .trim()
+      .toLowerCase();
+    return term.length >= 3 && segments.some((seg) => seg === term);
+  });
+}
+
 /** Returns unique outcodes for SQL .in() filter, or null if no outcode-based filter. */
 function outcodeListForLocation(input, explicitOutcodes) {
   const fromClient = (explicitOutcodes || []).map((s) => parseOutcode(s)).filter(Boolean);
@@ -406,6 +442,8 @@ module.exports = {
   deriveLocationFields,
   resolveRegionSlug,
   regionLocationTextFilters,
+  placeNameMatchesLocation,
+  rowMatchesRegionPlaceNames,
   outcodeListForLocation,
   haversineMiles,
   bboxForRadiusMiles,

@@ -158,7 +158,12 @@ assert(yorkshireOutcodes.includes('S1'), 'Sheffield S1 belongs on Yorkshire');
 assert(yorkshireOutcodes.includes('HU1'), 'Hull HU1 belongs on Yorkshire');
 assert(yorkshireOutcodes.includes('DN1'), 'Doncaster DN1 belongs on Yorkshire');
 
-const { regionLocationTextFilters } = require('../api/_lib/uk-outcode');
+const {
+  regionLocationTextFilters,
+  placeNameMatchesLocation,
+  rowMatchesRegionPlaceNames,
+  cityRegionFromInput: cityRegion,
+} = require('../api/_lib/uk-outcode');
 const yorkText = regionLocationTextFilters('yorkshire');
 assert(yorkText && /yorkshire/i.test(yorkText.cityName));
 assert(
@@ -166,6 +171,37 @@ assert(
     yorkText.placeNames.some((n) => /leeds/i.test(n)) &&
     yorkText.placeNames.some((n) => /sheffield/i.test(n)),
   'Yorkshire text fallback includes nested cities'
+);
+
+assert(placeNameMatchesLocation('Chester', 'Chester'));
+assert(placeNameMatchesLocation('Near Chester, UK', 'Chester'));
+assert(!placeNameMatchesLocation('Manchester', 'Chester'), 'Manchester is not Chester');
+assert(!placeNameMatchesLocation('Winchester', 'Chester'), 'Winchester is not Chester');
+assert(!placeNameMatchesLocation('Colchester', 'Chester'), 'Colchester is not Chester');
+assert(placeNameMatchesLocation('Chester-le-Street', 'Chester'));
+assert(cityRegion('Winchester') !== 'chester', 'Winchester must not resolve as Chester');
+assert(cityRegion('Colchester') !== 'chester', 'Colchester must not resolve as Chester');
+assert(cityRegion('Dorchester') !== 'chester', 'Dorchester must not resolve as Chester');
+assert(cityRegion('Chester-le-Street') !== 'chester', 'Chester-le-Street must not resolve as Chester');
+assert(cityRegion('Chester Moor') !== 'chester', 'Chester Moor must not resolve as Chester');
+assert(cityRegion('New York') !== 'york', 'New York must not resolve as York');
+assert(cityRegion('Manchester') === 'manchester');
+assert(cityRegion('Chester') === 'chester');
+assert(cityRegion('Cheshire') === 'cheshire');
+assert(cityRegion('Near Chester') === 'chester', 'Chester as a whole word still resolves');
+assert(cityRegion('Chester, Cheshire') === 'cheshire', 'longer county name wins in free text');
+
+assert(
+  rowMatchesRegionPlaceNames({ city: 'Chester', location_label: '' }, 'cheshire'),
+  'Chester city belongs on Cheshire text fallback'
+);
+assert(
+  !rowMatchesRegionPlaceNames({ city: 'Manchester', location_label: '' }, 'cheshire'),
+  'Manchester must not pass Cheshire text fallback'
+);
+assert(
+  !rowMatchesRegionPlaceNames({ city: 'Colchester', location_label: '' }, 'chester'),
+  'Colchester must not pass Chester text fallback'
 );
 
 const {
