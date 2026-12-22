@@ -3,6 +3,7 @@
  */
 const { sessionFromRequest, requireAdmin, json, setCors } = require('../auth');
 const { getSupabaseAdmin, isSupabaseConfigured } = require('../supabase');
+const { loadEventQuizStats } = require('../event-quiz-stats');
 
 function parseBody(req) {
   let body = req.body;
@@ -121,7 +122,10 @@ async function loadMemberFlagsByEmail(sb, emails) {
 
 async function getEventQuizOverview(limit) {
   const sb = getSupabaseAdmin();
-  const rows = await loadEventQuizRows(sb, limit);
+  const [rows, usage] = await Promise.all([
+    loadEventQuizRows(sb, limit),
+    loadEventQuizStats().catch(() => null),
+  ]);
   const memberFlags = await loadMemberFlagsByEmail(
     sb,
     rows.map((r) => r.email)
@@ -182,6 +186,7 @@ async function getEventQuizOverview(limit) {
     },
     byLocation: summariseLocations(rows),
     bySource: summariseCounts(rows, 'source'),
+    usage,
     entries,
   };
 }

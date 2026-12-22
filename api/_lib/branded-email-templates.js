@@ -110,7 +110,7 @@ const BRANDED_EMAIL_TEMPLATES = {
   ticket_interest_received: {
     file: 'ticket-interest-received.html',
     marker: 'hub-email-layout-v3-purple',
-    subject: "You're on the list for {{event_name}}",
+    subject: '{{interest_subject}}',
   },
   opportunity_listing_live: {
     file: 'opportunity-listing-live.html',

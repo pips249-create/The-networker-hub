@@ -299,9 +299,12 @@ async function sendVisitorTicketInterestReceivedEmail({
       privacy_url: legalPolicyUrl(site, 'privacy'),
       terms_url: legalPolicyUrl(site, 'terms'),
       contact_url: contactUrl(site),
-      interest_kicker: isPrice ? 'Price enquiry' : 'Ticket interest',
-      interest_title: isPrice ? 'We emailed the organiser' : "You're on the list",
-      interest_body: isPrice
+      interest_subject: isPrice
+        ? 'Your price question about ' + eventName + ' was sent to the organiser'
+        : 'Your ticket request for ' + eventName + ' was sent to the organiser',
+      interest_kicker: isPrice ? 'Price enquiry' : 'Ticket request',
+      interest_title: isPrice ? 'We emailed the organiser' : 'Request sent to the organiser',
+      interest_body_html: isPrice
         ? 'Hi ' +
           safeAttendee +
           ', we\'ve emailed <strong style="color:#452d5c;">' +

@@ -647,10 +647,13 @@ function mergeEmailPreviewVariables(slug, extraVars, siteUrl) {
     vars.event_when = vars.event_when || 'Tue 12 May 2026 · 08:00';
     vars.organiser_name = vars.organiser_name || 'City Connectors';
     vars.events_url = vars.events_url || browseEventsUrl(site);
-    vars.interest_kicker = vars.interest_kicker || 'Ticket interest';
-    vars.interest_title = vars.interest_title || "You're on the list";
-    vars.interest_body =
-      vars.interest_body ||
+    vars.interest_subject =
+      vars.interest_subject ||
+      'Your ticket request for ' + (vars.event_name || 'City Connectors Breakfast') + ' was sent to the organiser';
+    vars.interest_kicker = vars.interest_kicker || 'Ticket request';
+    vars.interest_title = vars.interest_title || 'Request sent to the organiser';
+    vars.interest_body_html =
+      vars.interest_body_html ||
       'Hi Alex, we\'ve told <strong style="color:#452d5c;">City Connectors</strong> that you want tickets for <strong style="color:#452d5c;">City Connectors Breakfast</strong> (Tue 12 May 2026 · 08:00), and shared your contact details so they can reply.';
     vars.interest_next =
       vars.interest_next ||

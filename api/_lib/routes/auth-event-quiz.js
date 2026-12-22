@@ -7,6 +7,7 @@ const { enforceRateLimitAsync } = require('../rate-limit');
 const { runEventQuizMatch } = require('../event-quiz-match');
 const { addEventQuizSignup } = require('../event-quiz-signup');
 const { sendEventQuizResultsEmail } = require('../event-quiz-email');
+const { recordEventQuizStat } = require('../event-quiz-stats');
 const { siteBase, browseEventsUrl } = require('../hub-email-urls');
 
 function parseBody(req) {
@@ -56,6 +57,15 @@ module.exports = async function handler(req, res) {
     .trim()
     .toLowerCase();
 
+  if (action === 'opened') {
+    const openLimit = await enforceRateLimitAsync(req, res, 'event_quiz_opened', {
+      max: 10,
+      windowMs: 300_000,
+    });
+    if (openLimit.allowed) await recordEventQuizStat('opened');
+    return json(res, 200, { ok: true });
+  }
+
   const limited = await enforceRateLimitAsync(
     req,
     res,
@@ -76,6 +86,7 @@ module.exports = async function handler(req, res) {
   try {
     if (action === 'teaser') {
       const result = await runEventQuizMatch(body.preferences || body, { reveal: false });
+      await recordEventQuizStat('previewed');
       return json(res, 200, {
         ok: true,
         summary: result.summary,
@@ -129,6 +140,10 @@ module.exports = async function handler(req, res) {
           alreadyRegistered: false,
         };
       }
+
+      // Signed-in visitors skip the teaser step, so their unlock is also their preview.
+      if (!matchIds.length) await recordEventQuizStat('previewed');
+      await recordEventQuizStat(signup.alreadyRegistered ? 'repeat_unlock' : 'unlocked');
 
       const registerUrl = registerUrlFor(signup.email, signup.name, body);
       // Don't block the unlock response on outbound email.
