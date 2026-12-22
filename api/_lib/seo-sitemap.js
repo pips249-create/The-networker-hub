@@ -8,6 +8,7 @@ const { publicEventSlug } = require('./event-slug');
 const { publicOrganiserSlug } = require('./organiser-slug');
 const { publicOpportunitySlug } = require('./opportunity-slug');
 const { NETWORKING_REGION_SLUGS } = require('./networking-regions');
+const { listNetworkingNiches } = require('./networking-niches');
 const { OPPORTUNITY_INDUSTRY_SLUGS } = require('./opportunity-industries');
 const { selectSeriesSitemapRows } = require('./event-series-peers');
 
@@ -37,6 +38,7 @@ const STATIC_PATHS = [
   '/partners',
   '/legal-policies',
   ...NETWORKING_REGION_SLUGS.map((slug) => '/networking/' + slug),
+  ...listNetworkingNiches().map((niche) => niche.path),
   ...OPPORTUNITY_INDUSTRY_SLUGS.map((slug) => '/opportunities/industry/' + slug),
 ];
 

@@ -133,6 +133,7 @@ function isPublicListingPath(pathname, searchParams) {
   const oppMatch = path.match(/^\/opportunities\/([^/]+)$/);
   if (oppMatch && !SKIP_OPPORTUNITY_SLUGS.has(decodeURIComponent(oppMatch[1]))) return true;
   if (/^\/networking\/[^/]+$/.test(path)) return true;
+  if (/^\/networking\/industry\/[^/]+$/.test(path)) return true;
   if (/^\/opportunities\/networking\/[^/]+$/.test(path)) return true;
   if (/^\/opportunities\/industry\/[^/]+$/.test(path)) return true;
   if (path === '/rankings/badge') return true;
@@ -724,7 +725,7 @@ const NETWORKING_REGION_THEMES = {
 function absolutizeDirectoryTemplateAssets(html) {
   return String(html || '')
     .replace(/((?:href|src)\s*=\s*["'])\.\.\/(css|js|assets)\//gi, '$1/$2/')
-    .replace(/(data-hrefs\s*=\s*["'])([^"']*)(["'])/gi, function (_match, open, value, close) {
+    .replace(/(data-(?:hrefs|scripts)\s*=\s*["'])([^"']*)(["'])/gi, function (_match, open, value, close) {
       return open + value.replace(/\.\.\/(css|js|assets)\//g, '/$1/') + close;
     })
     .replace(/(data-root\s*=\s*["'])\.\.\/(["'])/gi, '$1/$2');
@@ -1208,6 +1209,127 @@ function injectNetworkingRegionContent(html, meta) {
   return out;
 }
 
+function injectNetworkingNicheContent(html, meta) {
+  const niche = meta && meta.niche;
+  if (!niche || !niche.heading) return html;
+
+  const slug = String(meta.slug || niche.slug || '').trim().toLowerCase();
+  const name = escapeHtml(niche.name);
+  const lowerHeading = escapeHtml(String(niche.heading).toLowerCase());
+  const answerText = String(meta.answerText || '').trim();
+
+  let out = String(html || '');
+  out = out.replace(
+    /<script[^>]+src=["'][^"']*hub-seo-static\.js[^"']*["'][^>]*><\/script>\s*/gi,
+    ''
+  );
+  out = out.replace(
+    /<script[^>]+src=["'][^"']*hub-seo-schema\.js[^"']*["'][^>]*><\/script>\s*/gi,
+    ''
+  );
+  out = out.replace(
+    /<script\s+type=["']application\/ld\+json["'][^>]*data-hubert-seo=["']static["'][^>]*>[\s\S]*?<\/script>\s*/i,
+    ''
+  );
+  out = out.replace(
+    /<body([^>]*)class=["']([^"']*)["']([^>]*)>/i,
+    '<body$1class="$2 networking-region-page networking-niche-page"$3 data-niche="' + escapeHtml(slug) + '">'
+  );
+  out = out.replace(
+    /<p class="events-hero-badge" id="events-hero-badge">[\s\S]*?<\/p>/i,
+    '<p class="events-hero-badge" id="events-hero-badge">UK industry networking directory</p>'
+  );
+  out = out.replace(
+    /<h1 id="events-hero-heading">[\s\S]*?<\/h1>/i,
+    '<h1 id="events-hero-heading"><span class="accent">' + name + '</span> networking events</h1>'
+  );
+  out = out.replace(
+    /<p class="events-hero-lede" id="events-hero-lede">[\s\S]*?<\/p>/i,
+    '<p class="events-hero-lede" id="events-hero-lede">Discover upcoming ' +
+      lowerHeading +
+      ' across the UK.<br>Filter by online/in person, date, location and price.</p>'
+  );
+  out = out.replace(
+    /<section class="networking-region-intro"[^>]*id="networking-region-intro"[^>]*>/i,
+    '<section class="networking-region-intro" id="networking-region-intro" data-niche="' +
+      escapeHtml(slug) +
+      '" aria-labelledby="networking-region-intro-heading">'
+  );
+  out = out.replace(
+    /<p class="networking-region-kicker">Your local business community<\/p>/i,
+    '<p class="networking-region-kicker">' + escapeHtml(niche.kicker || '') + '</p>'
+  );
+  out = out.replace(
+    /<h2 id="networking-region-intro-heading">[\s\S]*?<\/h2>/i,
+    '<h2 id="networking-region-intro-heading"><span class="networking-region-name-accent">' +
+      name +
+      '</span> networking across the UK</h2>'
+  );
+  if (answerText) {
+    out = out.replace(
+      /<p id="networking-region-intro-copy">[\s\S]*?<\/p>/i,
+      '<p id="networking-region-intro-copy" data-hub-ssr-answer="1">' + escapeHtml(answerText) + '</p>'
+    );
+  }
+  out = out.replace(
+    /(<div class="networking-region-city-partner" id="networking-region-city-partner">[\s\S]*?)City Sponsor slot available([\s\S]*?)>City Sponsor<([\s\S]*?)\/advertising#city-partner-package/i,
+    '$1Industry Sponsor slot available$2>Industry Sponsor<$3/advertising#niche-partner-package'
+  );
+  const related = Array.isArray(meta.relatedNiches) ? meta.relatedNiches : [];
+  if (related.length) {
+    const links = related
+      .map(function (other) {
+        return '<a href="' + escapeHtml(other.path) + '">' + escapeHtml(other.name) + '</a>';
+      })
+      .join(', ');
+    out = out.replace(
+      /<p class="networking-region-county-link"[^>]*id="networking-region-county-link"[^>]*>[\s\S]*?<\/p>/i,
+      '<p class="networking-region-county-link" id="networking-region-county-link">More industry networking: ' +
+        links +
+        '.</p>'
+    );
+  }
+
+  if (meta.listingsHtml) {
+    const listingsReplaced = out.replace(
+      /<div class="event-listings"[^>]*\bid="event-listings"[^>]*>\s*(?:<div class="browse-skeleton-grid"[^>]*>[\s\S]*?<\/div>\s*)?<div class="seo-browse-fallback"[\s\S]*?<\/div>\s*<\/div>/i,
+      meta.listingsHtml
+    );
+    out =
+      listingsReplaced !== out
+        ? listingsReplaced
+        : out.replace(/<div class="event-listings"[^>]*\bid="event-listings"[^>]*><\/div>/i, meta.listingsHtml);
+  }
+
+  if (meta.faqHtml && /id=["']networking-region-faq["']/i.test(out)) {
+    out = out.replace(
+      /<section[^>]*id=["']networking-region-faq["'][^>]*>[\s\S]*?<\/section>/i,
+      meta.faqHtml
+    );
+  }
+
+  if (typeof meta.listingsTotal === 'number' && meta.listingsTotal >= 0) {
+    const listings = meta.listingsTotal;
+    const dates = Number(meta.dateTotal) || 0;
+    out = out.replace(
+      /<strong id="results-count">[\s\S]*?<\/strong>/i,
+      '<strong id="results-count">' + escapeHtml(String(listings)) + '</strong>'
+    );
+    if (dates > listings && listings > 0) {
+      out = out.replace(
+        /<span id="results-count-noun">[\s\S]*?<\/span>/i,
+        '<span id="results-count-noun">' + (listings === 1 ? 'listing' : 'listings') + '</span>'
+      );
+      out = out.replace(
+        /<span id="results-date-note"[^>]*>[\s\S]*?<\/span>/i,
+        '<span id="results-date-note"> · ' + escapeHtml(String(dates)) + ' dates</span>'
+      );
+    }
+  }
+
+  return out;
+}
+
 function injectOpportunityIndustryContent(html, meta) {
   const industry = meta && meta.industry;
   if (!industry || !industry.label) return html;
@@ -1609,6 +1731,7 @@ const HARD_404_SEO_TYPES = new Set([
   'organiser',
   'opportunity',
   'networking-region',
+  'networking-niche',
   'opportunity-industry',
 ]);
 
@@ -1922,6 +2045,7 @@ export default async function middleware(request) {
   const oppIndustryMatch = pathname.match(/^\/opportunities\/industry\/([^/]+)$/);
   const oppMatch = pathname.match(/^\/opportunities\/([^/]+)$/);
   const networkingMatch = pathname.match(/^\/networking\/([^/]+)$/);
+  const networkingNicheMatch = pathname.match(/^\/networking\/industry\/([^/]+)$/);
   const rankingBadgePath = pathname === '/rankings/badge';
   const qSlug = String(url.searchParams.get('slug') || '').trim();
 
@@ -1974,6 +2098,10 @@ export default async function middleware(request) {
   } else if (networkingMatch) {
     slug = decodeURIComponent(networkingMatch[1]);
     type = 'networking-region';
+    templatePath = '/events/';
+  } else if (networkingNicheMatch) {
+    slug = decodeURIComponent(networkingNicheMatch[1]);
+    type = 'networking-niche';
     templatePath = '/events/';
   } else if (rankingBadgePath) {
     type = 'ranking-badge';
@@ -2045,7 +2173,13 @@ export default async function middleware(request) {
     }
     if (!meta || !meta.ok) return passThroughIfGated(siteGated);
 
-    if (meta.canonical && HARD_404_SEO_TYPES.has(type) && type !== 'networking-region' && type !== 'opportunity-industry') {
+    if (
+      meta.canonical &&
+      HARD_404_SEO_TYPES.has(type) &&
+      type !== 'networking-region' &&
+      type !== 'networking-niche' &&
+      type !== 'opportunity-industry'
+    ) {
       try {
         const canonicalPath = new URL(meta.canonical).pathname.replace(/\/$/, '') || '/';
         const currentPath = pathname.replace(/\/$/, '') || '/';
@@ -2071,6 +2205,8 @@ export default async function middleware(request) {
       html = injectOpportunityDetailContent(html, meta);
     } else if (type === 'networking-region') {
       html = injectNetworkingRegionContent(html, meta);
+    } else if (type === 'networking-niche') {
+      html = injectNetworkingNicheContent(html, meta);
     } else if (type === 'opportunity-industry') {
       html = injectOpportunityIndustryContent(html, meta);
     }

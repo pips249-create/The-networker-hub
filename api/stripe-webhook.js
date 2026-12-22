@@ -42,6 +42,11 @@ const {
   handleCountyPartnerSubscriptionDeleted,
 } = require('./_lib/county-partner-subscriptions');
 const {
+  handleNichePartnerCheckoutCompleted,
+  handleNichePartnerSubscriptionUpdated,
+  handleNichePartnerSubscriptionDeleted,
+} = require('./_lib/niche-partner-subscriptions');
+const {
   handleOpportunityListingSubscriptionUpdated,
   handleOpportunityListingSubscriptionDeleted,
   handleOpportunityListingInvoicePaid,
@@ -217,6 +222,9 @@ async function handler(req, res) {
       const countyPartnerResult = await runHandler('county_partner', () =>
         handleCountyPartnerCheckoutCompleted(session)
       );
+      const nichePartnerResult = await runHandler('niche_partner', () =>
+        handleNichePartnerCheckoutCompleted(session)
+      );
       const membershipResult = await runHandler('membership', () =>
         handleMembershipCheckoutCompleted(session)
       );
@@ -252,6 +260,7 @@ async function handler(req, res) {
           cityPartnerResult,
           directoryCarouselResult,
           countyPartnerResult,
+          nichePartnerResult,
           membershipResult,
           connectedBookingResult,
           premiumResult,
@@ -273,6 +282,9 @@ async function handler(req, res) {
       const countyPartnerResult = await runHandler('county_partner_sub_updated', () =>
         handleCountyPartnerSubscriptionUpdated(subscription)
       );
+      const nichePartnerResult = await runHandler('niche_partner_sub_updated', () =>
+        handleNichePartnerSubscriptionUpdated(subscription)
+      );
       const membershipResult = await runHandler('membership_sub_updated', () =>
         handleMembershipSubscriptionUpdated(subscription)
       );
@@ -288,6 +300,7 @@ async function handler(req, res) {
           ok: true,
           cityPartnerResult,
           countyPartnerResult,
+          nichePartnerResult,
           membershipResult,
           connectedBookingResult,
           listingResult,
@@ -302,6 +315,9 @@ async function handler(req, res) {
       );
       const countyPartnerResult = await runHandler('county_partner_sub_deleted', () =>
         handleCountyPartnerSubscriptionDeleted(subscription)
+      );
+      const nichePartnerResult = await runHandler('niche_partner_sub_deleted', () =>
+        handleNichePartnerSubscriptionDeleted(subscription)
       );
       const membershipResult = await runHandler('membership_sub_deleted', () =>
         handleMembershipSubscriptionDeleted(subscription)
@@ -318,6 +334,7 @@ async function handler(req, res) {
           ok: true,
           cityPartnerResult,
           countyPartnerResult,
+          nichePartnerResult,
           membershipResult,
           connectedBookingResult,
           listingResult,

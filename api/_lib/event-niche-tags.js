@@ -16,6 +16,9 @@ const EVENT_NICHE_TAGS = [
   { id: 'hospitality-food', label: 'Hospitality & Food', kind: 'industry' },
   { id: 'sports-golf', label: 'Sports & Golf', kind: 'industry' },
   { id: 'women-only', label: 'Women only', kind: 'audience' },
+  { id: 'young-professionals', label: 'Young professionals', kind: 'audience' },
+  // How the event runs, not who it is for: never a quiz audience gate or industry page.
+  { id: 'active-outdoor', label: 'Active & Outdoor', kind: 'format' },
 ];
 
 const BY_ID = new Map(EVENT_NICHE_TAGS.map((t) => [t.id, t]));
@@ -96,6 +99,26 @@ const ALIASES = {
   "women's networking": 'women-only',
   'women-only': 'women-only',
   womens: 'women-only',
+  'young professionals': 'young-professionals',
+  'young professional': 'young-professionals',
+  'early career': 'young-professionals',
+  'early careers': 'young-professionals',
+  'next gen': 'young-professionals',
+  'next generation': 'young-professionals',
+  'future leaders': 'young-professionals',
+  graduates: 'young-professionals',
+  'active & outdoor': 'active-outdoor',
+  'active and outdoor': 'active-outdoor',
+  netwalk: 'active-outdoor',
+  netwalking: 'active-outdoor',
+  'walk and talk': 'active-outdoor',
+  'walk & talk': 'active-outdoor',
+  hike: 'active-outdoor',
+  hiking: 'active-outdoor',
+  'run club': 'active-outdoor',
+  yoga: 'active-outdoor',
+  pilates: 'active-outdoor',
+  sweatworking: 'active-outdoor',
 };
 
 function nicheTagById(id) {
@@ -145,6 +168,7 @@ function nicheTagMatchingSearchTerm(term) {
   if (ALIASES[t]) return BY_ID.get(ALIASES[t]) || null;
   // Partial: "women" → Women only; "prop" → Property (alias); skip ambiguous stems
   if (t === 'women' || t === 'woman') return BY_ID.get('women-only');
+  if (t.indexOf('young') === 0 || t === 'yp' || t === 'graduate') return BY_ID.get('young-professionals');
   if (t === 'prop' || t.indexOf('propert') === 0) return BY_ID.get('property');
   if (t.indexOf('aviation') === 0 || t.indexOf('aerospace') === 0 || t === 'space') {
     return BY_ID.get('aviation-aerospace');
@@ -162,6 +186,9 @@ function nicheTagMatchingSearchTerm(term) {
   }
   if (t.indexOf('golf') === 0 || t === 'sport' || t === 'sports' || t.indexOf('padel') === 0) {
     return BY_ID.get('sports-golf');
+  }
+  if (t.indexOf('netwalk') === 0 || t.indexOf('hik') === 0 || t === 'outdoor' || t === 'outdoors') {
+    return BY_ID.get('active-outdoor');
   }
   if (t.indexOf('construct') === 0 || t === 'building') {
     return BY_ID.get('construction');

@@ -41,6 +41,7 @@
     var key = String(slotOrSubject || '').trim().toLowerCase();
     if (PLACEMENT_AD_PATHS[key]) return PLACEMENT_AD_PATHS[key];
     if (key.indexOf('networking_county_partner_') === 0) return '/advertising#county-partner-package';
+    if (key.indexOf('networking_niche_partner_') === 0) return '/advertising#niche-partner-package';
     if (key.indexOf('opportunity_county_sponsor_') === 0) {
       return '/advertising#opportunity-county-partner-package';
     }
@@ -526,6 +527,7 @@
   function regionPartnerBadge(slot) {
     var key = String(slot || '');
     if (key.indexOf('opportunity_industry_sponsor_') === 0) return 'Industry Sponsor';
+    if (key.indexOf('networking_niche_partner_') === 0) return 'Industry Sponsor';
     if (key.indexOf('opportunity_county_sponsor_') === 0) return 'County Sponsor';
     if (key.indexOf('networking_county_partner_') === 0) return 'County Sponsor';
     return 'City Sponsor';
@@ -535,6 +537,9 @@
     var key = String(slot || '');
     if (key.indexOf('opportunity_industry_sponsor_') === 0) {
       return '/advertising#industry-partner-package';
+    }
+    if (key.indexOf('networking_niche_partner_') === 0) {
+      return '/advertising#niche-partner-package';
     }
     if (key.indexOf('opportunity_county_sponsor_') === 0) {
       return '/advertising#opportunity-county-partner-package';

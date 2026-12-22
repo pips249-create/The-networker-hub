@@ -1061,6 +1061,93 @@ async function buildNetworkingRegionMeta(slug, origin) {
   };
 }
 
+async function buildNetworkingNicheMeta(slug, origin) {
+  const {
+    getNetworkingNiche,
+    buildNetworkingNicheSeoCopy,
+    buildNetworkingNicheFaqSchema,
+  } = require('./networking-niches');
+  const { buildNetworkingNicheSsr } = require('./networking-niche-ssr');
+  const niche = getNetworkingNiche(slug);
+  if (!niche) return null;
+
+  const { directoryCalendarYear } = require('./directory-calendar-year');
+  const year = directoryCalendarYear();
+  const canonical = absoluteUrl(origin, niche.path);
+  const image = absoluteUrl(origin, OG_SHARE_IMAGE);
+  const ssr = await buildNetworkingNicheSsr(niche.slug, origin);
+  const eventCount = Number(ssr.total) || 0;
+  const dateCount = Number(ssr.dateTotal) || eventCount;
+  const copy = buildNetworkingNicheSeoCopy(niche, eventCount);
+
+  const countBit =
+    dateCount > eventCount && eventCount > 0
+      ? `${eventCount} listings covering ${dateCount} dates`
+      : `${eventCount} upcoming listings`;
+  const description = trimText(
+    eventCount > 0
+      ? `${niche.heading} in the UK: browse ${countBit}. ${niche.tagline}`
+      : `${niche.heading} in the UK. ${niche.tagline}`,
+    160
+  );
+  const title = `${niche.heading} UK ${year} | The Networker UK`;
+  const meta = { title, description, canonical, image, ogType: 'website' };
+  const collectionPage = {
+    '@type': 'CollectionPage',
+    '@id': canonical + '#directory',
+    url: canonical,
+    name: `${niche.heading} ${year}`,
+    description,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'The Networker UK',
+      url: absoluteUrl(origin, '/'),
+    },
+    about: { '@type': 'Thing', name: niche.name },
+  };
+  const breadcrumbs = buildBreadcrumbListSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Networking', path: '/events/' },
+      { name: niche.heading, path: niche.path },
+    ],
+    origin
+  );
+
+  const schemaParts = [collectionPage, breadcrumbs];
+  if (ssr.itemList) schemaParts.push(ssr.itemList);
+  const faqSchema = buildNetworkingNicheFaqSchema(copy.faqs, canonical);
+  if (faqSchema) schemaParts.push(faqSchema);
+
+  return {
+    ok: true,
+    type: 'networking-niche',
+    slug: niche.slug,
+    niche: {
+      slug: niche.slug,
+      nicheId: niche.nicheId,
+      name: niche.name,
+      heading: niche.heading,
+      kicker: niche.kicker,
+      path: niche.path,
+      year,
+    },
+    relatedNiches: require('./networking-niches')
+      .listNetworkingNiches()
+      .filter((other) => other.slug !== niche.slug)
+      .map((other) => ({ name: other.name, path: other.path })),
+    listingsHtml: ssr.listingsHtml,
+    listingsTotal: eventCount,
+    dateTotal: dateCount,
+    answerText: copy.answerText,
+    faqHtml: copy.faqHtml,
+    ...meta,
+    openGraph: buildOpenGraphTags(meta),
+    schema: buildSchemaGraphFromParts(schemaParts, origin),
+    breadcrumbs: breadcrumbs.itemListElement,
+  };
+}
+
 async function buildOpportunityIndustryMeta(slug, origin) {
   const industry = getOpportunityIndustry(slug);
   if (!industry) return null;
@@ -1217,6 +1304,7 @@ async function buildSeoMetaUncached(type, slug, origin) {
   if (t === 'organiser') return buildOrganiserMeta(s, origin);
   if (t === 'opportunity') return buildOpportunityMeta(s, origin);
   if (t === 'networking-region') return await buildNetworkingRegionMeta(s, origin);
+  if (t === 'networking-niche') return await buildNetworkingNicheMeta(s, origin);
   if (t === 'opportunity-industry') return await buildOpportunityIndustryMeta(s, origin);
   return null;
 }

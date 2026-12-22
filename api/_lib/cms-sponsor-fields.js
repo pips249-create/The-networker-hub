@@ -80,10 +80,15 @@ function isIndustrySponsorSlot(slot) {
   return String(slot || '').trim().startsWith('opportunity_industry_sponsor_');
 }
 
+function isNichePartnerSlot(slot) {
+  return String(slot || '').trim().startsWith('networking_niche_partner_');
+}
+
 function isRegionPartnerSlot(slot) {
   return (
     isCityPartnerSlot(slot) ||
     isCountyPartnerSlot(slot) ||
+    isNichePartnerSlot(slot) ||
     isOpportunityCountySponsorSlot(slot) ||
     isIndustrySponsorSlot(slot)
   );
@@ -212,6 +217,7 @@ module.exports = {
   isCountyPartnerSlot,
   isOpportunityCountySponsorSlot,
   isIndustrySponsorSlot,
+  isNichePartnerSlot,
   isRegionPartnerSlot,
   sponsorPlacementEnded,
   isEmailSponsorBlock,

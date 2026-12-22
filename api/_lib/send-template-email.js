@@ -200,6 +200,7 @@ const TRANSACTIONAL_EMAIL_SLUGS = new Set([
   'opportunity_listing_rejected',
   'city_partner_payment_welcome',
   'county_partner_payment_welcome',
+  'niche_partner_payment_welcome',
   'payout_requested',
   'payout_approved',
   'payout_paid',
@@ -855,6 +856,7 @@ function shouldSkipEmailAllowlist(slug) {
     slug === 'partner_programme_invite' ||
     slug === 'city_partner_payment_welcome' ||
     slug === 'county_partner_payment_welcome' ||
+    slug === 'niche_partner_payment_welcome' ||
     slug === 'opportunity_listing_payment_receipt' ||
     slug === 'member_roster_renewal_receipt'
   ) {

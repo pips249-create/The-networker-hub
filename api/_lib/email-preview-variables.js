@@ -866,6 +866,20 @@ function mergeEmailPreviewVariables(slug, extraVars, siteUrl) {
       'Your subscription renews monthly until cancelled. We publish your logo once creative is approved. This email is your payment confirmation — keep it for your records.';
   }
 
+  if (slug === 'niche_partner_payment_welcome') {
+    vars.contact_name = vars.contact_name || 'Alex';
+    vars.niche_names = vars.niche_names || 'Construction';
+    vars.advertising_url = vars.advertising_url || site + '/advertising#niche-partner-package';
+    vars.creative_email = vars.creative_email || supportEmail();
+    vars.amount_paid = vars.amount_paid || '£34.80';
+    vars.amount_line =
+      vars.amount_line ||
+      'Amount paid: <strong style="color:#1c2040;">' + vars.amount_paid + '</strong>.';
+    vars.monthly_note =
+      vars.monthly_note ||
+      'Your subscription renews monthly until cancelled. We publish your logo once creative is approved. This email is your payment confirmation, so keep it for your records.';
+  }
+
   if (slug === 'opportunity_listing_payment_receipt') {
     const {
       buildOpportunityListingVatReceipt,

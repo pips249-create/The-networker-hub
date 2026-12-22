@@ -129,9 +129,11 @@
             var typeLabel =
               item.nicheKind === 'audience'
                 ? 'Audience'
-                : item.kind === 'niche'
-                  ? 'Industry'
-                  : 'Filter';
+                : item.nicheKind === 'format'
+                  ? 'Format'
+                  : item.kind === 'niche'
+                    ? 'Industry'
+                    : 'Filter';
             return (
               '<li role="option" class="networking-region-suggest-item networking-region-suggest-item--niche" data-index="' +
               i +

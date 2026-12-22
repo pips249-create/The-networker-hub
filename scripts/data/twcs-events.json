@@ -1,0 +1,22 @@
+[
+  {
+    "organiserId": "38fc6df2-00b4-4a8e-afd3-14a4ea80be84",
+    "organiserName": "The Welsh Construction Shows",
+    "title": "The Welsh Construction Show Cardiff 2027",
+    "titleMatch": "The Welsh Construction Show Car",
+    "date": "2027-05-19T07:00:00Z",
+    "endDate": "2027-05-19T12:00:00Z",
+    "venue": "Cardiff City Stadium",
+    "addressLine1": "Leckwith Road",
+    "city": "Cardiff",
+    "postcode": "CF11 8AZ",
+    "locationLabel": "Cardiff City Stadium, Leckwith Road, Cardiff, CF11 8AZ",
+    "eventType": "Exhibition",
+    "eventFormat": "In person",
+    "priceLabel": "Free",
+    "bookingUrl": "https://twcs.wales/book-visit/",
+    "imageUrl": "https://twcs.wales/wp-content/uploads/2018/08/twcs-logo.png",
+    "industries": ["Construction"],
+    "description": "The Welsh Construction Show returns to Cardiff City Stadium on Wednesday 19 May 2027, from 8am to 1pm. It's the biggest construction trade show in Wales.\n\nMeet 80+ exhibitors including suppliers, tradespeople and service providers, see new products and live demonstrations, pick up on-the-day exclusive deals and hear informative seminars from UK experts. Over 500 contractors, developers, business owners and construction professionals from across South Wales attend, and exhibitors describe it as weeks of networking packed into one morning.\n\nFree to attend. Pre-register to receive a complimentary goodie bag on the day."
+  }
+]
