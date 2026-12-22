@@ -147,6 +147,16 @@
     text = text.replace(/^fro(?:m)?(\s+)/i, 'From$1');
     // Never brand ticket platforms on the card (imports sometimes stored "See Eventbrite").
     if (
+      /^(enquire|inquire|ask|contact)(\s+(for\s+)?(price|pricing|details|tickets?))?\s+(on|via|at|with)\s+(eventbrite|ticket\s*tailor|trybooking|humanitix|meetup)\s*$/i.test(
+        text
+      )
+    ) {
+      return 'Enquire for price';
+    }
+    if (
+      /^(see|view|book|buy|get|register|tickets?)(\s+(tickets?|free|now))?\s*(on|via|at|with)?\s*(eventbrite|ticket\s*tailor|trybooking|humanitix|meetup)\s*$/i.test(
+        text
+      ) ||
       /^(see|view|book|buy|get)?\s*(tickets?\s*(on|via|at)\s*)?(eventbrite|ticket\s*tailor|trybooking|humanitix|meetup)\s*$/i.test(
         text
       ) ||
@@ -154,6 +164,9 @@
     ) {
       return 'Get tickets';
     }
+    text = text
+      .replace(/\s+(on|via|at|with)\s+(eventbrite|ticket\s*tailor|trybooking|humanitix|meetup)\s*$/i, '')
+      .trim();
     return text;
   }
 

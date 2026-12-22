@@ -74,6 +74,9 @@ module.exports = wrapHandler(async function handler(req, res) {
   if (String(req.query?.route || '').trim() === 'county-partner') {
     return require('./_lib/routes/county-partner')(req, res);
   }
+  if (String(req.query?.route || '').trim() === 'niche-partner') {
+    return require('./_lib/routes/niche-partner')(req, res);
+  }
 
   res.setHeader('Access-Control-Allow-Origin', '*');
   // Keep short: Command Centre sponsor edits must appear on browse heroes quickly.
@@ -83,6 +86,7 @@ module.exports = wrapHandler(async function handler(req, res) {
   const isRegionPartnerRequest =
     slotHint.indexOf('networking_city_partner_') === 0 ||
     slotHint.indexOf('networking_county_partner_') === 0 ||
+    slotHint.indexOf('networking_niche_partner_') === 0 ||
     slotHint.indexOf('opportunity_county_sponsor_') === 0 ||
     slotHint.indexOf('opportunity_industry_sponsor_') === 0 ||
     slotHint === 'networking_city_partner' ||

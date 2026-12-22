@@ -79,19 +79,20 @@ async function main() {
   const html = built.html;
   const subject = built.subject;
   assert(subject.indexOf('City Connectors') !== -1, 'subject names the group: ' + subject);
-  assert(subject.indexOf("We love what you're doing at") !== -1, 'subject leads with the compliment: ' + subject);
-  assert(html.indexOf("We love what you're doing at City Connectors") !== -1, 'headline names the group');
+  assert(subject.indexOf("Fancy a look at the page we've made for") !== -1, 'subject invites a look: ' + subject);
+  assert(html.indexOf('We push traffic. You run the events.') !== -1, 'headline is traffic partner');
+  assert(html.indexOf('We have built the home of networking') !== -1, 'positions Networker UK as built');
   assert(html.indexOf("haven't heard of us") === -1, 'old headline is gone');
   assert(html.indexOf('17,000') !== -1, 'mentions last year audience');
   assert(html.indexOf('Zero fees') !== -1, 'says listing keeps the ticket price');
   assert(html.indexOf('Know your room') !== -1, 'mentions visit tracking');
   assert(html.indexOf('Reminders that help') !== -1, 'mentions reminders');
   assert(html.indexOf('Already book elsewhere') !== -1, 'mentions linking an existing booking site');
-  assert(html.indexOf('We know how busy you are') !== -1, 'acknowledges they are busy');
-  assert(html.indexOf('already added some of your events') !== -1, 'mentions events already listed for them');
+  assert(html.indexOf("Fancy looking at the page we've made") !== -1, 'invites a look at the page');
+  assert(html.indexOf("It's free") !== -1, 'says looking is free');
+  assert(html.indexOf('already listed some of your dates') !== -1, 'mentions events already listed for them');
   assert(html.indexOf('17,000+ directory users') !== -1, 'ties pre-listed events to directory users');
-  assert(html.indexOf('Claim the page when you') !== -1, 'asks them to claim when ready');
-  assert(html.indexOf('meetings and workshops') !== -1, 'mentions meetings and workshops');
+  assert(html.indexOf('Claim the page') === -1, 'avoids claim language');
   assert(html.indexOf('Book a short tour') !== -1, 'offers a tour');
   assert(html.indexOf('Browse the events directory') === -1, 'no second directory button');
   assert(html.indexOf('speaking with you soon') === -1, 'drops the extra sign-off');
@@ -100,7 +101,8 @@ async function main() {
   assert(html.indexOf('{{') === -1, 'no unresolved placeholders');
   assert(html.indexOf('https://www.thenetworkeruk.com/unsubscribe') !== -1, 'invite has an unsubscribe link');
   assert(!/[\u2013\u2014]|&ndash;|&mdash;/.test(html), 'invite uses hyphens, not en dashes');
-  assert(html.indexOf('See your page') !== -1, 'page button');
+  assert(!/[\u2013\u2014]|&ndash;|&mdash;/.test(subject), 'subject has no em dashes');
+  assert(html.indexOf('Have a look at your page') !== -1, 'page button');
   assert(
     html.indexOf('Powered by') === -1 && html.indexOf('organisers_sponsor') === -1,
     'first invite has no organiser sponsor'
@@ -112,18 +114,22 @@ async function main() {
   const followHtml = followBuilt.html;
   const followSubject = followBuilt.subject;
   assert(followSubject.indexOf('City Connectors') !== -1, 'follow-up subject names the group: ' + followSubject);
-  assert(/unclaimed/i.test(followSubject), 'follow-up subject says unclaimed: ' + followSubject);
-  assert(followHtml.indexOf('has not been claimed') !== -1, 'says the page has not been claimed');
+  assert(followSubject.indexOf('still waiting') !== -1, 'follow-up subject is soft: ' + followSubject);
+  assert(/unclaimed/i.test(followSubject) === false, 'follow-up subject avoids unclaimed: ' + followSubject);
+  assert(followHtml.indexOf('We have built the home of networking') !== -1, 'follow-up positions Networker UK as built');
+  assert(followHtml.indexOf('still waiting') !== -1, 'says the page is still waiting');
   assert(followHtml.indexOf('17,000') !== -1, 'follow-up mentions last year audience');
   assert(followHtml.indexOf('reviews') !== -1, 'follow-up mentions reviews');
   assert(followHtml.indexOf('first visits versus returning guests') !== -1, 'follow-up mentions visit tracking');
-  assert(followHtml.indexOf('booking system') !== -1, 'follow-up mentions the booking system');
-  assert(followHtml.indexOf('Claim your page') !== -1, 'claim button');
+  assert(followHtml.indexOf('booking tools') !== -1, 'follow-up mentions booking tools');
+  assert(followHtml.indexOf('Have a look at your page') !== -1, 'look button');
   assert(followHtml.indexOf('/organisers/city-connectors') !== -1, 'follow-up page link substituted');
   assert(followHtml.indexOf('/events/') !== -1, 'follow-up events link substituted');
   assert(followHtml.indexOf('{{') === -1, 'follow-up has no unresolved placeholders');
   assert(followHtml.indexOf('we wrote') === -1, 'follow-up does not assume a previous email');
-  pass('follow-up template builds — ' + followSubject);
+  assert(!/[\u2013\u2014]|&ndash;|&mdash;/.test(followHtml), 'follow-up uses hyphens, not en dashes');
+  assert(!/[\u2013\u2014]|&ndash;|&mdash;/.test(followSubject), 'follow-up subject has no em dashes');
+  pass('follow-up template builds - ' + followSubject);
 
   const sent = directoryInviteCreateMessage({
     sendInvite: true,

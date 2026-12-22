@@ -228,6 +228,43 @@
       if (window.hubSyncMobileFilterToggle) window.hubSyncMobileFilterToggle();
       return;
     }
+    var nicheLanding = window.hubNicheLanding;
+    if (nicheLanding && nicheLanding.name) {
+      var nicheNow = new Date();
+      var nicheYear = nicheNow.getMonth() >= 11 ? nicheNow.getFullYear() + 1 : nicheNow.getFullYear();
+      if (heroBadge) heroBadge.textContent = 'UK industry networking directory';
+      if (heroTitle) {
+        heroTitle.innerHTML =
+          mode === 'organisers'
+            ? '<span class="accent"></span> networking groups'
+            : '<span class="accent"></span> networking events';
+        var nicheAccent = heroTitle.querySelector('.accent');
+        if (nicheAccent) nicheAccent.textContent = nicheLanding.name;
+      }
+      if (heroSub) {
+        var nicheLower = String(nicheLanding.name).toLowerCase();
+        heroSub.innerHTML =
+          mode === 'organisers'
+            ? 'Discover ' + nicheLower + ' networking groups across the UK.<br>Filter by city, format, guest visits, and rating.'
+            : 'Discover upcoming ' + nicheLower + ' networking events across the UK.<br>Filter by online/in person, date, location and price.';
+      }
+      if (listingsHeader) listingsHeader.textContent = c.heading;
+      if (searchInput) searchInput.placeholder = c.searchPlaceholder;
+      if (searchLabel) searchLabel.textContent = c.searchLabel;
+      if (filterBar) filterBar.setAttribute('aria-label', c.filterLabel);
+      if (filterHeading) filterHeading.textContent = c.filterTitle;
+      if (filterInboxHeading) filterInboxHeading.textContent = c.filterTitle;
+      document.title =
+        (nicheLanding.heading || nicheLanding.name + ' networking events') +
+        ' UK ' +
+        nicheYear +
+        ' | The Networker UK';
+      initSponsorHub(mode);
+      syncBrowseToggles(mode);
+      syncOrganiserCta();
+      if (window.hubSyncMobileFilterToggle) window.hubSyncMobileFilterToggle();
+      return;
+    }
     if (heroBadge) heroBadge.textContent = c.badge;
     if (heroTitle) heroTitle.innerHTML = c.title;
     if (heroSub) heroSub.innerHTML = c.sub;

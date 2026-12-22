@@ -5,6 +5,7 @@
  * Usage:
  *   node scripts/import-t-wave2-events.js
  *   node scripts/import-t-wave2-events.js --apply
+ *   node scripts/import-t-wave2-events.js --data=wip-branches-events.json --prefix=wip-branches [--apply]
  */
 const path = require('path');
 const fs = require('fs');
@@ -26,10 +27,12 @@ const {
   normalizeExternalPriceLabel,
 } = require('../api/_lib/connected-booking-util');
 const { planSeriesDateUpsert } = require('./lib/coverage-event-upsert');
+const { normalizeEventNicheTags } = require('../api/_lib/event-niche-tags');
 
 const APPLY = process.argv.includes('--apply');
-const SOURCE_PREFIX = 't-wave2';
-const DATA_PATH = path.join(__dirname, 'data', 't-wave2-events.json');
+const argOf = (name) => (process.argv.find((a) => a.startsWith('--' + name + '=')) || '').split('=')[1];
+const SOURCE_PREFIX = argOf('prefix') || 't-wave2';
+const DATA_PATH = path.join(__dirname, 'data', argOf('data') || 't-wave2-events.json');
 
 const ORGANISER_WEBSITES = {};
 
@@ -168,6 +171,8 @@ async function publishOne(sb, spec) {
     attendanceMode: 'tickets',
     photoUrl: spec.imageUrl,
   };
+  const niches = normalizeEventNicheTags(spec.industries || []);
+  if (niches.length) base.industries = niches;
 
   const toCreate = plan.isNewSeries ? occurrences : plan.missing;
   if (!APPLY) {
@@ -223,6 +228,7 @@ async function publishOne(sb, spec) {
   };
   if (geo.lat != null) patch.latitude = geo.lat;
   if (geo.lng != null) patch.longitude = geo.lng;
+  if (niches.length) patch.industries = niches;
 
   for (const ev of events) {
     const { error } = await sb.from('events').update(patch).eq('id', ev.id);

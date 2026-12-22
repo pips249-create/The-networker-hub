@@ -348,6 +348,7 @@
       var raw = String(new URLSearchParams(location.search).get('niche') || '')
         .trim()
         .toLowerCase();
+      if (!raw && window.hubNicheLanding) raw = String(window.hubNicheLanding.nicheId || '');
       if (!raw) return;
       var tag =
         window.HubEventNicheTags && typeof window.HubEventNicheTags.nicheTagById === 'function'
@@ -355,7 +356,7 @@
           : null;
       activeNicheId = tag ? tag.id : raw;
       window.hubBrowseNiche = activeNicheId;
-      if (searchInput && tag && !String(searchInput.value || '').trim()) {
+      if (searchInput && tag && !window.hubNicheLanding && !String(searchInput.value || '').trim()) {
         searchInput.value = tag.label;
       }
     } catch (e) {
@@ -1741,7 +1742,7 @@
     // Regional landings lock Location to the city. Clear filters must leave that
     // page — otherwise Norfolk (etc.) stays filled and it looks like clear failed
     // (especially when sort was Soonest / other extras kept you on the landing).
-    if (regional && regional.location) {
+    if ((regional && regional.location) || window.hubNicheLanding) {
       window.location.href = BROWSE_ALL_EVENTS_HREF;
       return;
     }
@@ -2219,7 +2220,9 @@
             hint:
               item.nicheKind === 'audience'
                 ? 'Audience filter →'
-                : 'Industry filter →',
+                : item.nicheKind === 'format'
+                  ? 'Format filter →'
+                  : 'Industry filter →',
           };
         });
       },

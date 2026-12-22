@@ -188,6 +188,22 @@ function allowedSectors(userOutcode) {
   return allowed;
 }
 
+/** Different places that contain a region name (Chester Moor is County Durham, not Chester). */
+const LOOKALIKE_PLACES_RE =
+  /\b(chester[- ]le[- ]street|chester moor|newcastle[- ]under[- ]lyme|newcastle emlyn|new york)\b/g;
+
+/** Whole-word place match: "dorchester" and "chesterfield" must not match "chester". */
+function containsPlace(text, place) {
+  let i = text.indexOf(place);
+  while (i !== -1) {
+    const before = text.charAt(i - 1);
+    const after = text.charAt(i + place.length);
+    if (!/[a-z-]/.test(before) && !/[a-z-]/.test(after)) return true;
+    i = text.indexOf(place, i + 1);
+  }
+  return false;
+}
+
 function cityRegionFromInput(raw) {
   const norm = String(raw || '')
     .trim()
@@ -196,16 +212,17 @@ function cityRegionFromInput(raw) {
   if (!norm) return null;
   if (CITY_ALIASES[norm]) return CITY_ALIASES[norm];
 
+  const text = norm.replace(LOOKALIKE_PLACES_RE, ' ');
   const aliasKeys = Object.keys(CITY_ALIASES).sort((a, b) => b.length - a.length);
   for (let i = 0; i < aliasKeys.length; i++) {
     const key = aliasKeys[i];
-    if (norm === key || norm.includes(key)) return CITY_ALIASES[key];
+    if (containsPlace(text, key)) return CITY_ALIASES[key];
   }
 
   if (REGION_SECTORS[norm]) return norm;
   const keys = Object.keys(REGION_SECTORS).sort((a, b) => b.length - a.length);
   for (let i = 0; i < keys.length; i++) {
-    if (norm === keys[i] || norm.includes(keys[i])) return keys[i];
+    if (containsPlace(text, keys[i])) return keys[i];
   }
   return null;
 }
@@ -396,4 +413,5 @@ module.exports = {
   isMetroRadiusRegion,
   METRO_RADIUS_REGIONS,
   REGION_SECTORS,
+  CITY_ALIASES,
 };

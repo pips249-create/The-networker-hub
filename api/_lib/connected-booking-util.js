@@ -197,6 +197,16 @@ function normalizeExternalPriceLabel(raw) {
   text = text.replace(/^fro(?:m)?(\s+)/i, 'From$1');
   // Never brand ticket platforms on browse cards (imports sometimes stored "See Eventbrite").
   if (
+    /^(enquire|inquire|ask|contact)(\s+(for\s+)?(price|pricing|details|tickets?))?\s+(on|via|at|with)\s+(eventbrite|ticket\s*tailor|trybooking|humanitix|meetup)\s*$/i.test(
+      text
+    )
+  ) {
+    return 'Enquire for price';
+  }
+  if (
+    /^(see|view|book|buy|get|register|tickets?)(\s+(tickets?|free|now))?\s*(on|via|at|with)?\s*(eventbrite|ticket\s*tailor|trybooking|humanitix|meetup)\s*$/i.test(
+      text
+    ) ||
     /^(see|view|book|buy|get)?\s*(tickets?\s*(on|via|at)\s*)?(eventbrite|ticket\s*tailor|trybooking|humanitix|meetup)\s*$/i.test(
       text
     ) ||
@@ -204,6 +214,10 @@ function normalizeExternalPriceLabel(raw) {
   ) {
     return 'Get tickets';
   }
+  // Strip leftover platform names when the rest is a usable price label.
+  text = text
+    .replace(/\s+(on|via|at|with)\s+(eventbrite|ticket\s*tailor|trybooking|humanitix|meetup)\s*$/i, '')
+    .trim();
   if (text.length > 80) return text.slice(0, 80).trim();
   return text;
 }

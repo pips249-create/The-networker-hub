@@ -23,6 +23,10 @@ const long = 'x'.repeat(200);
 assert.strictEqual(normalizeExternalBookingNote(long).length, 160);
 
 assert.strictEqual(normalizeExternalPriceLabel('From £455.00'), 'From £455.00');
+assert.strictEqual(normalizeExternalPriceLabel('Enquire on Eventbrite'), 'Enquire for price');
+assert.strictEqual(normalizeExternalPriceLabel('Book on Eventbrite'), 'Get tickets');
+assert.strictEqual(normalizeExternalPriceLabel('See Eventbrite'), 'Get tickets');
+assert.strictEqual(normalizeExternalPriceLabel('From £195 on Eventbrite'), 'From £195');
 
 function bodyHas(body, key) {
   return Boolean(body) && Object.prototype.hasOwnProperty.call(body, key);

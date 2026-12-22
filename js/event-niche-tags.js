@@ -15,6 +15,8 @@
     { id: 'hospitality-food', label: 'Hospitality & Food', kind: 'industry' },
     { id: 'sports-golf', label: 'Sports & Golf', kind: 'industry' },
     { id: 'women-only', label: 'Women only', kind: 'audience' },
+    { id: 'young-professionals', label: 'Young professionals', kind: 'audience' },
+    { id: 'active-outdoor', label: 'Active & Outdoor', kind: 'format' },
   ];
 
   var BY_ID = {};
@@ -92,6 +94,26 @@
     'women only': 'women-only',
     women: 'women-only',
     womens: 'women-only',
+    'young professionals': 'young-professionals',
+    'young professional': 'young-professionals',
+    'early career': 'young-professionals',
+    'early careers': 'young-professionals',
+    'next gen': 'young-professionals',
+    'next generation': 'young-professionals',
+    'future leaders': 'young-professionals',
+    graduates: 'young-professionals',
+    'active & outdoor': 'active-outdoor',
+    'active and outdoor': 'active-outdoor',
+    netwalk: 'active-outdoor',
+    netwalking: 'active-outdoor',
+    'walk and talk': 'active-outdoor',
+    'walk & talk': 'active-outdoor',
+    hike: 'active-outdoor',
+    hiking: 'active-outdoor',
+    'run club': 'active-outdoor',
+    yoga: 'active-outdoor',
+    pilates: 'active-outdoor',
+    sweatworking: 'active-outdoor',
   };
 
   function nicheTagById(id) {
@@ -145,6 +167,7 @@
       else if (q.indexOf('propert') === 0 && id === 'property') score = 90;
       else if ((q === 'prop' || q.indexOf('prop') === 0) && id === 'property' && q.length <= 7) score = 85;
       else if ((q === 'women' || q === 'woman') && id === 'women-only') score = 85;
+      else if ((q.indexOf('young') === 0 || q === 'yp' || q.indexOf('graduate') === 0) && id === 'young-professionals') score = 85;
       else if (
         (q.indexOf('hospital') === 0 ||
           q.indexOf('food') === 0 ||
@@ -162,6 +185,16 @@
           q === 'sports' ||
           q.indexOf('padel') === 0) &&
         id === 'sports-golf'
+      ) {
+        score = 85;
+      } else if (
+        (q.indexOf('netwalk') === 0 ||
+          q.indexOf('hik') === 0 ||
+          q.indexOf('walk') === 0 ||
+          q.indexOf('yoga') === 0 ||
+          q.indexOf('pilates') === 0 ||
+          q.indexOf('outdoor') === 0) &&
+        id === 'active-outdoor'
       ) {
         score = 85;
       } else if ((q.indexOf('construct') === 0 || q === 'building') && id === 'construction') {
