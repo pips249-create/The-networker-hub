@@ -7710,6 +7710,56 @@
     downloadAdminCsv('event-quiz-signups.csv', rows);
   }
 
+  function renderEventQuizUsage(usage) {
+    if (!usage || !usage.available) {
+      return (
+        '<div class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">' +
+        'Quiz usage counts are not set up yet — run migration 370_event_quiz_daily_stats.sql in Supabase.' +
+        '</div>'
+      );
+    }
+    var periods = [
+      { label: 'Last 7 days', totals: usage.last7Days || {} },
+      { label: 'Last 30 days', totals: usage.last30Days || {} },
+      { label: 'All time', totals: usage.allTime || {} },
+    ];
+    function pct(part, whole) {
+      if (!whole) return '';
+      return ' <span class="text-xs font-normal text-slate-400">(' + Math.round((part / whole) * 100) + '%)</span>';
+    }
+    var rows = periods
+      .map(function (p) {
+        var t = p.totals;
+        var opened = Number(t.opened) || 0;
+        var previewed = Number(t.previewed) || 0;
+        var unlocked = Number(t.unlocked) || 0;
+        var repeat = Number(t.repeat_unlock) || 0;
+        return (
+          '<tr class="border-t border-slate-100">' +
+          '<td class="px-3 py-2 text-sm font-semibold text-slate-700">' + esc(p.label) + '</td>' +
+          '<td class="px-3 py-2 text-sm font-bold text-brand-900">' + esc(String(opened)) + '</td>' +
+          '<td class="px-3 py-2 text-sm font-bold text-brand-900">' + esc(String(previewed)) + pct(previewed, opened) + '</td>' +
+          '<td class="px-3 py-2 text-sm font-bold text-brand-900">' + esc(String(unlocked)) + pct(unlocked, previewed) + '</td>' +
+          '<td class="px-3 py-2 text-sm font-bold text-brand-900">' + esc(String(repeat)) + '</td>' +
+          '</tr>'
+        );
+      })
+      .join('');
+    return (
+      '<div><h4 class="text-sm font-bold text-brand-900 mb-1">Quiz usage</h4>' +
+      '<p class="text-xs text-slate-500 mb-2">Anonymous daily counts' +
+      (usage.since ? ' since ' + esc(usage.since) : '') +
+      '. Opened = quiz window opened (once per page view). Previewed = answered the questions and saw the match preview. ' +
+      'Unlocked = new email entered. Repeat = an existing email unlocked again. Percentages show how many reached that step from the step before.</p>' +
+      '<div class="overflow-x-auto rounded-xl border border-slate-200"><table class="min-w-full text-left">' +
+      '<thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr>' +
+      '<th class="px-3 py-2">Period</th><th class="px-3 py-2">Opened</th><th class="px-3 py-2">Previewed</th>' +
+      '<th class="px-3 py-2">Unlocked</th><th class="px-3 py-2">Repeat</th></tr></thead><tbody>' +
+      rows +
+      '</tbody></table></div></div>'
+    );
+  }
+
   function renderEventQuizPanel(data) {
     if (!data || data.error || data.ok === false) {
       return (
@@ -7808,6 +7858,7 @@
       '<div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"><p class="text-xs text-slate-500">Members from quiz</p><p class="text-lg font-bold text-brand-900">' +
       esc(String(totals.attributedMembers || 0)) +
       '</p></div></div>' +
+      renderEventQuizUsage(data.usage) +
       '<div><h4 class="text-sm font-bold text-brand-900 mb-2">By location</h4>' +
       '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">' +
       locationCards +

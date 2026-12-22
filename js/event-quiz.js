@@ -288,6 +288,10 @@
     if (tab) tab.classList.remove('is-pulse');
     var reopen = el('event-quiz-reopen');
     if (reopen) reopen.classList.remove('is-pulse');
+    if (!state.openTracked) {
+      state.openTracked = true;
+      postQuiz({ action: 'opened' }).catch(function () {});
+    }
     // Prefill in background — never block advancing through questions.
     if (!state.sessionPrefillStarted) {
       state.sessionPrefillStarted = true;
